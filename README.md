@@ -1,6 +1,6 @@
 # The Midnight Ledger
 
-A text adventure and shop-management game set in Fenmere.
+A text adventure and shop-management game set in Bellwick.
 
 **[Play The Midnight Ledger on GitHub Pages](https://jaderdias.github.io/midnight-ledger/)**
 

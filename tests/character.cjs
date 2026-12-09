@@ -1,7 +1,20 @@
 const vm=require("node:vm"),fs=require("node:fs"),assert=require("node:assert/strict");
+const html=fs.readFileSync("dist/index.html","utf8");
+assert.match(html,/<select id="character-gender" name="gender">/);
+assert.match(html,/<select id="character-orientation" name="orientation">/);
+assert.match(html,/A BELLWICK STORY/);
 const context=vm.createContext({assert,localStorage:{getItem(){return null;}}});
 vm.runInContext(["story.js","story-middle.js","story-end.js","game.js"].map(x=>fs.readFileSync("dist/"+x,"utf8")).join("\n")+`
   let s=init();
+  const genderSelect={options:[{value:""},{value:"Nonbinary"},{value:CUSTOM_IDENTITY}]};
+  assert.equal(identitySelection(genderSelect,""),"");
+  assert.equal(identitySelection(genderSelect,"Nonbinary"),"Nonbinary");
+  assert.equal(identitySelection(genderSelect,"Two-spirit"),CUSTOM_IDENTITY);
+  const updated=profileFromForm(new Map([["name","  Ada  "],["gender",CUSTOM_IDENTITY],["gender-custom","  Two-spirit  "],["orientation","Bisexual"],["orientation-custom","Ignored"]]));
+  assert.equal(updated.name,"Ada");
+  assert.equal(updated.gender,"Two-spirit");
+  assert.equal(updated.orientation,"Bisexual");
+  assert.equal(profileFromForm(new Map([["orientation",CUSTOM_IDENTITY]])).orientation,"");
   assert.equal(MEMORIES.length,6);
   assert(MEMORIES.every(m=>Object.hasOwn(SCENES,m.node)));
   assert.equal(answerMemory(s,"past","invalid"),false);

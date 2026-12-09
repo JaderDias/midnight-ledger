@@ -5,7 +5,7 @@ const ARCS={
   bread:{title:"What We Owe the Living",day:1,chapter:1,desc:"Colm wants to know why the same three bags stay at the back of the church.",steps:[
     TS("church","A bag without a name",`Colm shows you the unclaimed bread by turning the bags around. On the back of each label there is a second label, with an old delivery address. One says number eleven, like any reasonable house on any reasonable street. There has never been a number eleven on the street the bag names.
 
-He says that Ada used to leave a candle burning while she made the deliveries. You point out that she would have known the daylight wouldn't go out just because she walked to the far end of Fenmere. Colm lets this pass. What worries him is that a young woman came to look at the labels yesterday and left when he asked if he could help. He thinks perhaps he has been waiting for people who have been waiting just as long to be invited.`,[
+He says that Ada used to leave a candle burning while she made the deliveries. You point out that she would have known the daylight wouldn't go out just because she walked to the far end of Bellwick. Colm lets this pass. What worries him is that a young woman came to look at the labels yesterday and left when he asked if he could help. He thinks perhaps he has been waiting for people who have been waiting just as long to be invited.`,[
     TC("Give Colm two candles to keep the church open late",{stock:["candles",2],favor:"colm",mark:"breadLight"}),TC("Offer to trace the addresses yourself",{favor:"lewis"})]),
     TS("bridge","Number eleven",`Lewis sets his boot against a brick half buried in the verge. When he lifts it up, there is a number on the reverse. Eleven. He explains that the council built a new road over the last yards of the old one. A house can be gone without being far away. Then he tells you that the woman at the church was Beth Cale, whose mother once lived here and still brings her address to appointments at the surgery, copied onto a slip of card.
 
@@ -13,7 +13,7 @@ There is an obvious way to help: find Beth and give her the right address in you
     TC("Take a rubbing of the number for Beth",{gear:"survey",favor:"lewis"}),TC("Ask Lewis to come and tell Beth himself",{favor:"lewis",mark:"breadWitness"})]),
     TS("inn","Beth at the back table",`You arrive in the interval between Nell’s lunch crowd and the men who come in early enough to claim not to be drinking. Beth has a dozen envelopes on the table and a black line on one thumbnail where a bit of newsprint rubbed off. The envelopes contain letters her mother wrote to the right people and the wrong departments. The last is addressed to herself. Inside is a recipe for a cake that requires three eggs, which they could not have afforded where she was living at the time.
 
-Beth looks at the old number and doesn't say anything for a while. Then she asks if you can stop giving the bread to a list. Her mother would have wanted it taken somewhere it could be eaten. It sounds as simple as putting bread in a different room. You have heard a good many things in Fenmere that sound simple right until the people involved start agreeing.`,[
+Beth looks at the old number and doesn't say anything for a while. Then she asks if you can stop giving the bread to a list. Her mother would have wanted it taken somewhere it could be eaten. It sounds as simple as putting bread in a different room. You have heard a good many things in Bellwick that sound simple right until the people involved start agreeing.`,[
     TC("Put £8 toward a shelf anyone can use",{pay:8,mark:"breadFund",favor:"nell"}),TC("Set a notice at the shop and ask for volunteers",{favor:"nell",reputation:1})]),
     TS("shop","A shelf at ordinary height",`Beth brings a box of signs on a Wednesday. One says Free and one says Help yourself. She chooses the second. “The first makes people look for a price,” she says. You fix the shelf at the height of the counter so that someone in the shop can reach it without first asking whether they are allowed to reach it.
 
@@ -31,7 +31,7 @@ You wait out the sixth minute. The next broadcast comes from a schoolteacher who
     TC("Answer with the weather and ask what supplies are needed",{favor:"lewis",mark:"answered"}),TC("Keep the address private and take the message to Lenore",{favor:"lenore"})]),
     TS("mill","A message that can travel",`Lenore runs her thumb along the hanger where the keeper's coat used to be. She knows the schoolteacher. It turns out there are villages that have used the old transmitters for letters of introduction, birth announcements, and warnings for a long time. Not every warning is for the same kind of person. It helps if they are written in language a stranger can understand.
 
-She gives you two envelopes. One contains the route through the reed beds. The second contains nothing. In the case of an interception, she says, there should be something worth losing that doesn't name the people they are looking for. If you have stock to spare, the other village has asked for light. You think about what it would mean to be known, outside Fenmere, as the person who gives that light without asking what those people plan to see by it.`,[
+She gives you two envelopes. One contains the route through the reed beds. The second contains nothing. In the case of an interception, she says, there should be something worth losing that doesn't name the people they are looking for. If you have stock to spare, the other village has asked for light. You think about what it would mean to be known, outside Bellwick, as the person who gives that light without asking what those people plan to see by it.`,[
     TC("Send three candles with the coded weather report",{stock:["candles",3],favor:"lenore",mark:"signalGift"}),TC("Send only the safe route and keep names off the air",{reputation:1,mark:"signalPrivate"})]),
     TS("repair","A line kept open",`The station comes back early today. This time, the person on the other end says only “received,” but they say it in the way somebody says a name for the first time. Mara writes it on the back of the shop's inventory sheet. She offers to keep enough spare parts in reserve to stop the other radio going quiet again.
 
@@ -58,12 +58,12 @@ Eventually Owen reads the old names aloud. The people with family among them hav
 You find a box for the transcript. It doesn't need to be one nobody can open. It needs to be one the people who made it know how to find. Elsie has contributed a sign, made from a lid off her crate. Use the door, it says. The paint is still wet.`,[
     TC("Pin the safe routes in the window",{reputation:2,mark:"publicRoutes"}),TC("Leave the routes in the keeping of the people who live there",{favor:"owen",reputation:1,mark:"privateRoutes"})])
   ]},
-  winter:{title:"A Place to Keep the Light",day:5,chapter:6,needs:2,desc:"Another hard rain approaches. Fenmere needs to decide what the shop is for.",steps:[
+  winter:{title:"A Place to Keep the Light",day:5,chapter:6,needs:2,desc:"Another hard rain approaches. Bellwick needs to decide what the shop is for.",steps:[
     TS("bridge","The level rises",`Lewis carries a ruler attached to a long piece of scrap timber. He uses it as though he could make careful measurement be enough. He isn't asking you to agree the forecast is bad. He is asking whether he should knock on the doors before or after dusk.
 
 On the back of a receipt from Ada’s shop, you draw the low side of the valley far larger than it is on any council plan. For the length of one errand it doesn't matter whether people meet here out of kindness or because you do reasonably good trade in the afternoon. What matters is that there is a place they already know how to reach. You and Lewis start by making a list of those who will need more than a knock.`,[
     TC("Put three candles aside for the low houses",{stock:["candles",3],reputation:1,mark:"winterStock"}),TC("Ask the road crew to mark and light the turnoffs",{favor:"lewis",mark:"winterRoute"})]),
-    TS("market","Goods meant for a different day",`The van can't cross with a full load, so Elsie has brought the supply crates up one at a time in a wheelbarrow. On the third journey you take over. When you get back, she has carried her next load in her apron. It is the kind of efficiency that never appears on one of the forms you have found in Fenmere.
+    TS("market","Goods meant for a different day",`The van can't cross with a full load, so Elsie has brought the supply crates up one at a time in a wheelbarrow. On the third journey you take over. When you get back, she has carried her next load in her apron. It is the kind of efficiency that never appears on one of the forms you have found in Bellwick.
 
 She gives you three possible plans. Make people pay the ordinary price so there will be money to open tomorrow. Give away essentials, but put down which suppliers expect to be paid later. Or find enough food and dry blankets today not to need an argument about pricing until the river goes down. A town is permitted to have all three sorts of shop, she says. The trouble is needing all of them at the same hour.`,[
     TC("Pay £15 for emergency stock now",{pay:15,add:["tea",5],reputation:2}),TC("Arrange a pool of donated essentials with Elsie",{favor:"elsie",add:["candles",3]})]),
@@ -78,18 +78,18 @@ A dozen people have made promises about the shop. This doesn't mean you'll be ab
   ]}
 };
 
-// A late Fenmere lead. The story stays in the player's town save.
+// A late Bellwick lead. The story stays in the player's town save.
 ARCS.deposit={
   "title": "The Last Deposit",
   "afterHours": true,
   "day": 1,
   "chapter": 4,
-  "desc": "Fenmere Mutual has a receipt in Ada’s name for a deposit nobody is supposed to open.",
+  "desc": "Bellwick Mutual has a receipt in Ada’s name for a deposit nobody is supposed to open.",
   "steps": [
     {
       "place": "shop",
       "title": "Account pending",
-      "body": "A receipt has come through the shop door without an envelope. You take it off the mat and the wet old carpet lets go of it reluctantly. Fenmere Mutual acknowledges receipt of a single deposit, to be transferred before dawn. The list of authorized witnesses has one line. Ada Bell signed it twenty-seven years ago.\n\nThe date printed across her signature is tomorrow's. On the reverse, in pencil, is a promise: nobody else from this town. You have seen Ada make a promise in pencil before. It means she expects the paper to outlast whoever wrote it.\n\nThere is an address at the bottom, though it is easier to remember the bank by the clock that has been stuck at seven minutes to six since you were young. At the window across the street Nell is taking down the chairs. She looks at the slip in your hand, not your face, as she pulls the blind.",
+      "body": "A receipt has come through the shop door without an envelope. You take it off the mat and the wet old carpet lets go of it reluctantly. Bellwick Mutual acknowledges receipt of a single deposit, to be transferred before dawn. The list of authorized witnesses has one line. Ada Bell signed it twenty-seven years ago.\n\nThe date printed across her signature is tomorrow's. On the reverse, in pencil, is a promise: nobody else from this town. You have seen Ada make a promise in pencil before. It means she expects the paper to outlast whoever wrote it.\n\nThere is an address at the bottom, though it is easier to remember the bank by the clock that has been stuck at seven minutes to six since you were young. At the window across the street Nell is taking down the chairs. She looks at the slip in your hand, not your face, as she pulls the blind.",
       "choices": [
         {
           "label": "Keep the original receipt",
@@ -117,7 +117,7 @@ ARCS.deposit={
     {
       "place": "bank",
       "title": "The widow’s receipt",
-      "body": "The public counter is closed. A woman in a shirt with its collar repaired from the inside is making a second cup of coffee that neither of you is likely to drink. Vittoria Giovanni puts a cup on the edge of a blank ledger page. It leaves no ring.\n\n“You’re thinking of the family,” she says when you give her your name. “Giovanni is the family. Tonight I answer to the Hecata.” The smallest safe in the room contains a row of calling cards, each one belonging to somebody who was dead before you left Fenmere. She says the family was paid to put names back on the papers of people who didn't get graves. It was good work until they discovered that the people paying them had kept the originals.\n\nVittoria turns a receipt toward you. There is a thumbprint in the box marked PERSON RECEIVED. The ink is wet. She asks whether Ada ever told you who can withdraw a debt once the person who owes it is dead.",
+      "body": "The public counter is closed. A woman in a shirt with its collar repaired from the inside is making a second cup of coffee that neither of you is likely to drink. Vittoria Giovanni puts a cup on the edge of a blank ledger page. It leaves no ring.\n\n“You’re thinking of the family,” she says when you give her your name. “Giovanni is the family. Tonight I answer to the Hecata.” The smallest safe in the room contains a row of calling cards, each one belonging to somebody who was dead before you left Bellwick. She says the family was paid to put names back on the papers of people who didn't get graves. It was good work until they discovered that the people paying them had kept the originals.\n\nVittoria turns a receipt toward you. There is a thumbprint in the box marked PERSON RECEIVED. The ink is wet. She asks whether Ada ever told you who can withdraw a debt once the person who owes it is dead.",
       "choices": [
         {
           "label": "Ask Vittoria to witness the transfer, not just file it",
@@ -147,7 +147,7 @@ ARCS.deposit={
     {
       "place": "archive",
       "title": "The fifth chime",
-      "body": "The clock in the archive is being wound by someone who does it six turns left-handed and one turn right. Wen Sallow announces in a dry voice that they are Malkavian, not on the council, and not the reason the clock is wrong. They have been sorting the dispatch times because for thirty years the bank has published the time of every important closing as six o'clock. The entries are always out by seven minutes.\n\nThey hand you a photograph of the bank when it opened. The clock is already stopped. At the edge of the picture a child is holding the hand of a person you can't see. Wen thinks it is more useful to know what a photograph deliberately left out than to know who took it.\n\nThere are three slips to choose from. On two of them the time is written carefully. The third is a receipt for a harp that no one in Fenmere has ever owned. It is the only one with a witness.",
+      "body": "The clock in the archive is being wound by someone who does it six turns left-handed and one turn right. Wen Sallow announces in a dry voice that they are Malkavian, not on the council, and not the reason the clock is wrong. They have been sorting the dispatch times because for thirty years the bank has published the time of every important closing as six o'clock. The entries are always out by seven minutes.\n\nThey hand you a photograph of the bank when it opened. The clock is already stopped. At the edge of the picture a child is holding the hand of a person you can't see. Wen thinks it is more useful to know what a photograph deliberately left out than to know who took it.\n\nThere are three slips to choose from. On two of them the time is written carefully. The third is a receipt for a harp that no one in Bellwick has ever owned. It is the only one with a witness.",
       "choices": [
         {
           "label": "Ask Wen to come with you as a witness",
@@ -405,7 +405,7 @@ ARCS.deposit={
     {
       "place": "bridge",
       "title": "The passage of a single guest",
-      "body": "The ferry emerges so quietly that the first movement you see is the reflection of its light breaking against the bank. Four people carry the coffin ashore. Only one of them knows the name of the elder inside. The others have been told to treat the weight as if it mattered more than the reason for taking it.\n\nAcross the water a bell sounds once. Rook turns her head. She heard that same bell up north, in the hour before the Sabbat came asking for the thing no one had properly buried. Anca says she recognizes it too. A figure by the landing says, “The Sword of Caine would like its property back.” Anca says that the Sabbat can stop calling people property, and the figure walks into the rain without answering. Then the lid shifts a fraction of an inch. The hands on the coffin tighten together. No one lets go. Nobody comes out.\n\nYou can see the lights of the bank, pale and square at the end of the road. They are the only lights in Fenmere level with the water. As the coffin passes you, someone inside says Ada’s name.",
+      "body": "The ferry emerges so quietly that the first movement you see is the reflection of its light breaking against the bank. Four people carry the coffin ashore. Only one of them knows the name of the elder inside. The others have been told to treat the weight as if it mattered more than the reason for taking it.\n\nAcross the water a bell sounds once. Rook turns her head. She heard that same bell up north, in the hour before the Sabbat came asking for the thing no one had properly buried. Anca says she recognizes it too. A figure by the landing says, “The Sword of Caine would like its property back.” Anca says that the Sabbat can stop calling people property, and the figure walks into the rain without answering. Then the lid shifts a fraction of an inch. The hands on the coffin tighten together. No one lets go. Nobody comes out.\n\nYou can see the lights of the bank, pale and square at the end of the road. They are the only lights in Bellwick level with the water. As the coffin passes you, someone inside says Ada’s name.",
       "choices": [
         {
           "label": "Stay with the ferry hands until they reach the bank door",
@@ -546,7 +546,7 @@ ARCS.deposit={
     {
       "place": "shop",
       "title": "The receipt you keep",
-      "body": "By morning the new receipt has stopped curling. You put it inside the cover of Ada’s cashbook. Nobody comes to check whether the shop opens at the usual hour. For the first time in several days that feels more like freedom than neglect.\n\nA customer counts coins into your hand. She is buying tea. She does not say that the house she came from was in the ledger, and you don't tell her you know. There should be at least one place in Fenmere where she can buy something without giving a second account of who she is.\n\nThe chime over the door sounds on the way out. By the time the next person comes in, you have moved the cashbook further back from the counter.",
+      "body": "By morning the new receipt has stopped curling. You put it inside the cover of Ada’s cashbook. Nobody comes to check whether the shop opens at the usual hour. For the first time in several days that feels more like freedom than neglect.\n\nA customer counts coins into your hand. She is buying tea. She does not say that the house she came from was in the ledger, and you don't tell her you know. There should be at least one place in Bellwick where she can buy something without giving a second account of who she is.\n\nThe chime over the door sounds on the way out. By the time the next person comes in, you have moved the cashbook further back from the counter.",
       "choices": [
         {
           "label": "File the receipt with the records of people who can still answer for it",

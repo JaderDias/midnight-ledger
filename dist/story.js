@@ -3,10 +3,10 @@ const CHAPTERS=["The Road Back","People Who Remember","The Second Bell","Below t
 const S=(ch,when,title,body,options)=>({ch,when,title,body:body.trim(),options});
 const O=(label,to,changes={},test=null)=>({label,to,changes,test});
 const SCENES={
-start:S(0,"FRIDAY · COUNTY ROAD 6","The road into Fenmere",`
+start:S(0,"FRIDAY · COUNTY ROAD 6","The road into Bellwick",`
 The bus stops a mile short of town. The driver tells you this is as far as he goes on Fridays, though the timetable taped behind his head says otherwise. He reaches across the aisle to lift your suitcase down. The kindness makes it harder to ask what, exactly, happens on Fridays.
 
-Fenmere lies at the bottom of a long fold in the land. Beyond the roofs, the reservoir looks like a piece of dull tin. You remember an orchard there. There was a boy who could climb higher than you and a pear tree with a bent branch that took your weight. The water came after you left. Twenty-seven years is enough for a valley to acquire a different shape and for a child to acquire an entirely different face. You are counting on the second part.
+Bellwick lies at the bottom of a long fold in the land. Beyond the roofs, the reservoir looks like a piece of dull tin. You remember an orchard there. There was a boy who could climb higher than you and a pear tree with a bent branch that took your weight. The water came after you left. Twenty-seven years is enough for a valley to acquire a different shape and for a child to acquire an entirely different face. You are counting on the second part.
 
 In your coat is a letter from a solicitor. Your aunt Ada is missing, her taxes are paid, and you are the only relative they could find. The envelope also contains something the solicitor did not mention: a strip from a yellow measuring tape, cut at the height you reached on Ada’s kitchen wall the last summer you were here.
 
@@ -87,7 +87,7 @@ You decide to follow Ada's work rather than the woman. All three places will be 
 archive:S(1,"SATURDAY · PUBLIC ARCHIVE","The books that don't match",`
 The brass key opens the archive side door. Inside, a volunteer is eating rye crackers over a wastebasket. He puts the lid on his tin and asks a question Ada taught you to answer in childhood: who had the last slice? “Whoever cut the loaf,” you say. You have no idea why that was the right answer, but he gives you a pair of cotton gloves and shows you the right cabinet.
 
-Fenmere has two official copies of the grant that made the reservoir possible. On the public copy, compulsory purchase applied down to the old pear orchard. On the working copy, there is a ninth parcel, a square the size of a kitchen garden, marked as never to pass from the hand of L. Vale. The signatures are twenty-six years apart. The one in the working copy presses so hard at the final turn that the ink has bitten through the paper.
+Bellwick has two official copies of the grant that made the reservoir possible. On the public copy, compulsory purchase applied down to the old pear orchard. On the working copy, there is a ninth parcel, a square the size of a kitchen garden, marked as never to pass from the hand of L. Vale. The signatures are twenty-six years apart. The one in the working copy presses so hard at the final turn that the ink has bitten through the paper.
 
 The volunteer has penciled “same hand” on a slip he uses as a bookmark. When he sees you notice it, he turns his own hand over as though he might find an explanation there. He says Ada asked him to compare the two and then took the key to the overflow building.
 
@@ -112,7 +112,7 @@ Lewis has left a maintenance plank across the ditch. It takes you into the reed 
 You memorize the landmarks that would let you find the landing in the dark, when the inhabited part of town would be impossible to see from here.
 `,[O("Mark the light and room number on your map","return1",{proof:1,flag:"watermap"}),O("Practice the crossing with Mara before you leave","return1",{ties:1,flag:"rope"})]),
 return1:S(1,"SATURDAY · BEFORE NOON","Two things make a pattern",`
-A café has set its tables in intervals so small that it is possible to reach for the wrong cup. You and Mara sit where you can see both sides of the square. Whatever you learned could, by itself, be paperwork or grief. You have had enough time away from Fenmere to discover how often family secrets are only the names people give to money.
+A café has set its tables in intervals so small that it is possible to reach for the wrong cup. You and Mara sit where you can see both sides of the square. Whatever you learned could, by itself, be paperwork or grief. You have had enough time away from Bellwick to discover how often family secrets are only the names people give to money.
 
 Mara turns a sugar packet until its seam is parallel to the edge of the table. The other accounts matter, she says, because Ada refused to let any one person tell the whole story. She paid for ferry crossings she didn't take and volunteered for laundry at the church so she could listen to people whose own names didn't appear on stationery.
 
@@ -127,7 +127,7 @@ She knows the surname Vale. There is a charitable trust with that name on the ne
 
 The woman with the closed umbrella opens the café door. At noon she seemed to avoid sunlight; here she steps through a band of it like anyone else. For that you find yourself absurdly grateful. She pays Nell for a delivery to Ada’s house and gives Mara an envelope with no address. All she says to you is, “Your aunt measured that wall every year. She liked having some proof time went forward.”
 
-The envelope contains a return bus ticket and a voucher for a boat crossing at 11:10. It would be prudent to use the first. Its date is the morning after you were supposed to come home as a child, when none of the buses through Fenmere were running.
+The envelope contains a return bus ticket and a voucher for a boat crossing at 11:10. It would be prudent to use the first. Its date is the morning after you were supposed to come home as a child, when none of the buses through Bellwick were running.
 `,[O("Ask Mara to meet you after supper","supper",{ties:1}),O("Give Mara the vouchers and tell her where you’ll be","supper",{resolve:1,flag:"vouchers"})]),
 };
 
