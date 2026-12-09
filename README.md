@@ -2,20 +2,16 @@
 
 A text adventure and shop-management game set in Fenmere.
 
+**[Play The Midnight Ledger on GitHub Pages](https://jaderdias.github.io/midnight-ledger/)**
+
 ## Host it yourself
 
 Publish the contents of `dist/` on any static web server. The entry point is `index.html`. No build step, backend, dependencies, API keys, or ChatGPT login are required. The GitHub visibility setting and the visibility of the hosted site are separate.
 
-To test locally:
-
-```sh
-python3 -m http.server 8000 --directory dist
-```
-
-Open http://localhost:8000. On iPhone, open your host's HTTPS URL in Safari. The game saves in the browser; saves from a different domain or device do not transfer automatically.
+To play locally on a desktop, open `dist/index.html` in your browser and keep the other files in `dist/` alongside it. On iPhone, use the GitHub Pages link above or your own HTTPS URL in Safari. The game saves in the browser; saves from a different domain or device do not transfer automatically.
 
 ## Tests
 
 ```sh
-node tests/check.cjs && node tests/town.cjs
+node tests/check.cjs && node tests/town.cjs && node tests/character.cjs && node tests/deposit.cjs
 ```
