@@ -1,0 +1,54 @@
+"use strict";
+const STOCK={
+  tea:{name:"Loose tea", cost:2, standard:5, min:3,max:9, note:"A dry black blend from Elsie’s market stall."},
+  candles:{name:"Beeswax candles",cost:3,standard:7,min:4,max:11,note:"The kind Ada always kept by the back door."},
+  preserves:{name:"Pear preserves",cost:4,standard:9,min:5,max:13,note:"From fruit grown on the higher side of the reservoir."},
+  repair:{name:"Repaired radios",cost:7,standard:16,min:9,max:23,note:"Second-hand sets from Mara’s bench. Needs the repair counter."}
+};
+const PLACES={
+  shop:{name:"Ada’s shop",when:"BACK OF HIGH STREET",contact:null,copy:"The sign says PROVISIONS, in flaking gilt. Inside, the shelves are shallow enough that you cannot hide an empty row by moving boxes to the front. Under the till is a tin marked CHANGE, and under that, a note in Ada’s hand: Good stock is what they're still glad they bought tomorrow."},
+  market:{name:"Market Square",when:"HIGH STREET",contact:"elsie",copy:"Elsie Hart sets out her jars in order of hue, not price. It makes the lighter ones look like morning. The other stallholders have put down a board over the place where last winter’s frost pushed up the stones; if you step on the end closest to the cheese stall, it rocks like a seesaw."},
+  inn:{name:"The Bream Inn",when:"EAST END",contact:"nell",copy:"Nell leaves the top latch open while there is still stew on the stove. A stack of unpaid tabs sits beneath the serving hatch, held together by an elastic band she's been threatening to replace for years. If you ask who owes what, she tells you who needs carrying home."},
+  bridge:{name:"Causeway and bridge",when:"RESERVOIR ROAD",contact:"lewis",copy:"The oldest stones on the bridge are still warm on the inland face. Lewis knows which cracks are new and which ones only look new when it rains. He has marked places where somebody should stand if there is another flood, and never mentioned it to the council."},
+  repair:{name:"Bell’s Repair",when:"HIGH STREET",contact:"mara",copy:"There are three radios on Mara’s bench and a small label printer that only works after it has heard a raised voice. She keeps the good screws in the saucer from a set that belonged to her grandmother. Nothing is thrown away before she has held it up to the light."},
+  church:{name:"St. Orison’s",when:"CHURCH LANE",contact:"colm",copy:"The outer steps have been replaced with three different kinds of stone. Inside, Colm has left a box of blank labels beside the bread, in case somebody new comes in who doesn't want to say their name out loud."},
+  archive:{name:"Public archive",when:"FORMER COUNCIL BUILDING",contact:"owen",copy:"Owen has moved the fragile records to the top shelf, though the shelves no longer fit the room. When somebody asks whether a particular box has been lost, he offers to let them hold it before answering. Most people change the question once it is in their hands."},
+  mill:{name:"The old mill",when:"BELOW THE RESERVOIR",contact:"lenore",copy:"The wheel isn't connected to anything that has been used in years. Lenore oils it anyway. The gaps between the boards let in enough light to read by, or to choose the places in the room where you won't be seen from outside."}
+};
+const PEOPLE={
+  elsie:{name:"Elsie Hart",role:"Market supplier",place:"market",hello:"Elsie lays aside a chipped saucer for you. “Ada used to show up just before I packed the stall. If you know what you need, tell me before I start counting it.”",friendly:"Elsie slides the supplier’s price list across the counter instead of the one with neat handwriting. She treats this as a less intimate gesture than looking you in the eye.",gift:"tea"},
+  nell:{name:"Nell Pike",role:"Innkeeper",place:"inn",hello:"“There’s a difference between making a place for someone and making them explain why they need one,” Nell says. She sets down a cup without asking which you came for.",friendly:"Nell tips tomorrow’s bookings toward you. “The Ferry Society is in. They’ll need more tea than they say, and fewer things to talk about.”",gift:"tea"},
+  lewis:{name:"Lewis Bell",role:"Road keeper",place:"bridge",hello:"Lewis asks how old he looked when you first recognized him. He claims you took too long to answer. Only then does he ask what the road is like from the other direction.",friendly:"Lewis draws the lower turnoff in your notebook. “I've had thirty years to be wrong about it,” he says. “Come with me once before you send somebody else.”",gift:"candles"},
+  mara:{name:"Mara Bell",role:"Repairer",place:"repair",hello:"Mara asks whether the shop could take repaired sets on commission. Under the dotted line she's drawn, you can still read the note she started to write about Ada.",friendly:"Mara says you don't have to be interested in a set to listen to it while she tunes it. Then she tunes it to the frequency you noticed yesterday.",gift:"tea"},
+  colm:{name:"Colm Fraser",role:"Church caretaker",place:"church",hello:"Colm shows you the back stairs first. The wood is worn in the middle, but the third step is worn only on the edge. He tells you whose shoulders made it necessary to carry the bread sideways.",friendly:"Colm shakes the end of the wick into a butter dish and asks whether you will put a note on the counter. He has been taking the same three bags twice a week for fifteen years.",gift:"candles"},
+  owen:{name:"Owen Price",role:"Archive volunteer",place:"archive",hello:"Owen says he is taking his lunch break and then spends it finding a book for you. The bookmark in it is a deposit slip with somebody's lunch order written on the back.",friendly:"“People think I keep secrets because I have the keys,” Owen says. “Really I keep them because they haven't come back to tell me what I may do with them.”",gift:"preserves"},
+  lenore:{name:"Lenore Ash",role:"Keeper of the mill",place:"mill",hello:"Lenore has changed the lock and left the door open. She says nobody ought to have to decipher which of those two signals she means.",friendly:"She pulls over a second chair without moving the papers off the table. “You can read the parts that are about you,” she says. “The other parts belong to different people.”",gift:"tea"}
+};
+const CONTRACTS={
+  elsie:{item:"preserves",qty:3,reward:33,title:"Three jars for the county stall"},
+  nell:{item:"tea",qty:4,reward:26,title:"Tea for the Ferry Society"},
+  lewis:{item:"candles",qty:3,reward:27,title:"Emergency candles for the road crew"},
+  mara:{item:"repair",qty:2,reward:39,title:"Two working radios for the ferry shelter"},
+  colm:{item:"candles",qty:3,reward:27,title:"Candles for the west aisle"},
+  owen:{item:"tea",qty:3,reward:20,title:"Tea for the volunteers"},
+  lenore:{item:"preserves",qty:3,reward:34,title:"A pantry order for the mill"}
+};
+const DAYS=[
+  {name:"Market morning",desc:"Good footfall. Locals notice fair prices.",boost:{tea:1,preserves:1}},
+  {name:"Rain all afternoon",desc:"Tea and candles sell; preserves are quieter.",boost:{tea:2,candles:1,preserves:-1}},
+  {name:"Clear and cold",desc:"Quieter on the street. Candle sales pick up after dark.",boost:{candles:2}},
+  {name:"Coach in from the county",desc:"Visitors buy gifts and stop to browse.",boost:{preserves:2,repair:1}},
+  {name:"Power cuts on the low road",desc:"Candles and working radios are in demand.",boost:{candles:2,repair:2}},
+  {name:"Saturday trade",desc:"A busy day for every shelf.",boost:{tea:1,candles:1,preserves:1,repair:1}},
+  {name:"A quiet Sunday",desc:"Fewer passers-by; regulars still come in.",boost:{tea:-1,preserves:-1}}
+];
+const GEAR={
+ key:["Shop key","Ada’s note is tied around its neck. It cannot be sold."],
+ notebook:["Field notebook","Your notes from the first weekend and the stories people tell afterward."],
+ torch:["Winding torch","Lewis’s gift. Its light reaches the lower culvert."],
+ radio:["Ada’s red radio","Mara repaired it without replacing the paper label under the dial."],
+ roster:["St. Orison’s roster","Signed by the volunteers, with permission from those named."],
+ survey:["Surveyor’s copy","The old rights of way, in ink rather than from memory."],
+ transcript:["Fenmere testimony","An account the witnesses agreed could leave the town."],
+ deed:["Community provision agreement","Fenmere’s new plan for the shop, signed in several different inks."]
+};
