@@ -8,7 +8,7 @@ function readTown(){
 }
 function townBeat(s){return s.node==="end"?6:(SCENES[s.node]?.ch??0);}
 function canTown(s){return s.turns>=4||s.node==="end";}
-function townPlaces(t){return ["shop","market","inn","bridge","repair",...(t.maxChapter>=1?["church","archive"]:[]),...(t.maxChapter>=4?["mill"]:[])];}
+function townPlaces(t){return ["shop","market","inn","bridge","repair",...(t.maxChapter>=1?["church","archive"]:[]),...(t.maxChapter>=4?["mill","bank"]:[])];}
 function townForecast(t){return DAYS[(t.day-1)%DAYS.length];}
 function fmt(v){return "£"+v.toLocaleString("en-GB");}
 function townTrust(t,id){return t.contacts[id]||0;}
@@ -27,6 +27,13 @@ const UPGRADES={
  counter:{name:"Repair counter",cost:35,desc:"Unlocks repaired radios and Mara’s commercial order."},
  clerk:{name:"Hire a shop assistant",cost:25,desc:"Open in one action instead of two. Pay £4 in wages each time you open."}
 };
+function arcChoiceAllowed(t,e){return !e.requiresAny||e.requiresAny.some(mark=>t.marks[mark]);}
+function arcOutcome(t,id){return ARCS[id]?.endings?.[t.marks[id+"Outcome"]];}
+function arcText(t,id,step){
+ const extras=(step.variants||[]).filter(([mark])=>t.marks[mark]).map(([,copy])=>copy);
+ if(step===ARCS[id].steps[ARCS[id].steps.length-1]&&arcOutcome(t,id))extras.unshift(arcOutcome(t,id)[1]);
+ return [step.body,...extras].join("\n\n");
+}
 function openingCost(t){return t.upgrades.clerk?1:2;}
 function wages(t){return t.upgrades.clerk?4:0;}
 function reserve(t,id){return t.orders.filter(x=>x.id===id).reduce((a,b)=>a+b.qty,0);}
@@ -129,10 +136,15 @@ function townPerform(t,type,a,b){
    const arc=ARCS[a];const state=arcStatus(t,a); const n=t.stages[a]||0;
    const step=arc?.steps[n], e=step?.choices[b]?.e;
    if((state!=="ready"&&state!=="active")||!step||step.place!==t.place||!e)return deny("This lead isn’t available here.");
-   if(!needs(1))return deny("Following a lead takes one action.");
+   if(!arcChoiceAllowed(t,e))return deny("This option needs more evidence or a witness.");
+   if(!arc.afterHours&&!needs(1))return deny("Following a lead takes one action.");
    if(e.pay&&t.cash<e.pay)return deny("Not enough cash for this choice.");
    if(e.stock&&t.items[e.stock[0]]<e.stock[1])return deny("You’re short on the needed stock.");
-   t.ap--;t.stages[a]=n+1;
+   const next=e.jump??(n+1);
+   if(!arc.afterHours)t.ap--;
+   t.stages[a]=next;
+   for(const id of step.meet||[])if(!townTrust(t,id))townFavor(t,id);
+   if(e.outcome&&arc.endings?.[e.outcome])t.marks[a+"Outcome"]=e.outcome;
    if(e.pay)spend(e.pay);
    if(e.stock)t.items[e.stock[0]]-=e.stock[1];
    if(e.add)t.items[e.add[0]]=Math.min(maxStock(t)-reserve(t,e.add[0]),t.items[e.add[0]]+e.add[1]);
@@ -141,7 +153,7 @@ function townPerform(t,type,a,b){
    if(e.reputation)townReputation(t,e.reputation);
    if(e.mark)t.marks[e.mark]=true;
    if(e.policy)t.policy=e.policy;
-   return n+1===arc.steps.length?done("Resolved: "+arc.title+"."):done("Recorded: "+step.title+". Next: "+PLACES[arc.steps[n+1].place].name+".");
+   return next===arc.steps.length?done("Resolved: "+arc.title+"."):done("Recorded: "+step.title+". Next: "+PLACES[arc.steps[next].place].name+".");
  }
  return deny("That action isn’t available.");
 }
