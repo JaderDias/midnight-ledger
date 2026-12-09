@@ -55,7 +55,7 @@ Mara is on the other side of a wall. You recognize her footsteps. You recognize 
 Upstairs, Ada is asking where you are. Nobody answers at first. You learn that the lack of air in your lungs can no longer explain why it is difficult to speak. When you call to her, your voice is still yours. You listen to it for any difference and hear only how afraid you are that there will be one.
 `,[O("Tell Ada the truth before she has to ask","plan",{ties:1,flag:"truth"}),O("Ask Miriam to help you stay focused on the people","plan",{flag:"discipline",resolve:1})]),
 plan:S(4,"SUNDAY · 03:16 A.M.","A plan that belongs to the living",`
-You park on a road where an apple warehouse has left its lights on for a truck that isn't coming. Over the next hill stretches Fenmere, a strip of lamplight held between dark fields. If someone dropped a stone in the reservoir from here, you would not hear it. This close to town that feels more suspicious than it should.
+You park on a road where an apple warehouse has left its lights on for a truck that isn't coming. Over the next hill stretches Bellwick, a strip of lamplight held between dark fields. If someone dropped a stone in the reservoir from here, you would not hear it. This close to town that feels more suspicious than it should.
 
 The council has scheduled an inspection of the lower ward before dawn. The notice appeared minutes ago on a board outside the dentist. Lewis can put off the inspection crew for a while using the same authority that lets him move debris off the road. He cannot stop them indefinitely, and he refuses to be coaxed into pretending that he can.
 
@@ -109,7 +109,7 @@ June taps the folder in your hand. She says, “I'm not in there by accident thi
 court:S(5,"SUNDAY · THE OLD COURTHOUSE","A promise in the right room",`
 The court arrives in a hired car with a crack across the windscreen. The woman who gets out doesn't give you a title. She steps aside to let a mortal cleaner finish locking the courtyard doors. Only afterward does she ask who is going to stop her taking the book, and where that person would prefer to be buried.
 
-Lenore reads the first entry aloud. When she says the second name, you see the newcomer recognize it. Not out of sympathy: it is the name of someone whose absence the court used as the basis for a different arrangement. For the first time tonight the people bargaining over Fenmere are forced to use the same record as the people being bargained over.
+Lenore reads the first entry aloud. When she says the second name, you see the newcomer recognize it. Not out of sympathy: it is the name of someone whose absence the court used as the basis for a different arrangement. For the first time tonight the people bargaining over Bellwick are forced to use the same record as the people being bargained over.
 
 Vale has come to the other side of the table. You offer him no chance to speak for his victims and every chance to arrange his own retirement. He opens his mouth, remembers what June said, and waits. Much of the authority in the room consists of people waiting for an answer in the order somebody else put them in.
 
@@ -138,14 +138,14 @@ Lenore puts a clock in the window of the inn. It isn't an old clock rescued from
 The court calls the agreement temporary. Ada says that it had better be, since everyone who signed it can still think of something they should have asked for.`],
 shelter:["The road stays open",`You count the people in the van twice. Different people count different things. June counts initials, Mara counts heads, and Ada counts by touching one person’s hand and asking them what they need. The numbers agree. It is the first time all night that the way something was counted has not worked against the people doing the counting.
 
-The ledger hasn't traveled as far as the witnesses. There are still rooms full of paperwork in Fenmere where decisions can be hidden from the people they concern. You will have to decide how to go back for the rest. Nobody at the table you borrow for breakfast calls getting out a failure.
+The ledger hasn't traveled as far as the witnesses. There are still rooms full of paperwork in Bellwick where decisions can be hidden from the people they concern. You will have to decide how to go back for the rest. Nobody at the table you borrow for breakfast calls getting out a failure.
 
 A woman gives you a pear from her purse. Your first thought is that you've never had one so cold. Your second is that one day you will be able to eat a pear without thinking about the water.`],
 keep:["A copy survives",`You do not get the hearing you were trying to get. Someone changes a time on a board; someone goes home; a promise from a person in a position to keep it is converted into a number to ring next week. It would be satisfying to be able to name which of these things was done deliberately.
 
 You keep the copy anyway. June refuses to call it only a copy. Mara makes a second; Ada puts a third in a tea tin. A man who said this morning that he had nothing to tell you comes back after supper to ask if the room has a lock. You say yes and show him that the key is on the inside.
 
-You don't know if Fenmere will ever have the public reckoning you imagined. You have made sure that if it does, the people who were told to stay absent can be asked how they want to be present.`],
+You don't know if Bellwick will ever have the public reckoning you imagined. You have made sure that if it does, the people who were told to stay absent can be asked how they want to be present.`],
 debt:["A favor owed",`The officer takes the ledger in exchange for written safe passage. You get as far as the end of the lane before you understand which parts of the bargain have been allowed to sound like freedom. Three people are safer. The machinery that put them there is almost entirely intact.
 
 Lenore shows you the copy she kept, but she won't let you see where it goes when you hand it back. “You had your turn with a secret,” she tells you. It is harder to trust her on these terms than it was to accept her help in the dark.
@@ -155,5 +155,5 @@ scar:["A place on the other shore",`You reach the other shore after the van and 
 
 Later a person will tell you that they saw the van get across and decided to open their front door. You won't quite remember which corner of the road they were standing on. You will remember that the person who helped you did not ask for a reason before they stopped.
 
-There is still a dark way through Fenmere. Tomorrow, somebody who knows it will be doing something other than closing a gate.`]
+There is still a dark way through Bellwick. Tomorrow, somebody who knows it will be doing something other than closing a gate.`]
 };
