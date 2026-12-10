@@ -146,6 +146,7 @@ function boot(){
   }
   function renderTabletop(){
     const {origin,attributes,skills,health,willpower}=sheetValues(s);
+    const latePools=Object.keys(SHEET_CHECKS).map(key=>{const check=sheetCheck(s,key);return NAMES[key]+": "+(check.bonus?"+"+check.bonus+" ("+check.parts.join(" + ")+")":"no bonus");}).join(" · ");
     const dots=(label,value,total=5)=>'<div class="sheet-dots"><dt>'+escape(label)+'</dt><dd aria-label="'+value+' out of '+total+'"><span aria-hidden="true">'+'●'.repeat(value)+'○'.repeat(total-value)+'</span><span class="dot-number">'+value+'</span></dd></div>';
     const info=[["Background",origin?.[2]],["Touchstone",memoryChoice(s,"anchor")?.[2]],["Conviction",memoryChoice(s,"line")?.[2]],["Desire",memoryChoice(s,"need")?.[2]],["Ambition",memoryChoice(s,"future")?.[2]]];
     if(s.turned)info.unshift(["Clan","Brujah"],["Hunger",s.hunger+"/5"],["Humanity",s.humanity+"/6 (Bellwick scale)"]);else info.unshift(["State","Human"]);
