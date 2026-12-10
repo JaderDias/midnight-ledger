@@ -115,3 +115,45 @@ h1{font-size:clamp(2.2rem,4.7vw,4.25rem);max-width:18ch;letter-spacing:-.043em}
   header .toolbar { justify-content: flex-start; }
   header .toolbar button { min-height: 36px; }
 }
+
+/* Scene panels: a landscape and the cast currently in front of it. */
+#scene-art { scroll-margin-top: 8px; }
+.scene-art {
+  position: relative; isolation: isolate; overflow: hidden; margin: 0;
+  height: clamp(120px, 17.5vw, 196px);
+  border: 1px solid var(--line); background: #292a38; color: #fff1da;
+}
+.scene-art::after {
+  content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg,#15131ec2,transparent 58%),linear-gradient(100deg,#19162161,transparent 52%);
+}
+.scene-landscape { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.scene-art-label {
+  position: absolute; z-index: 1; bottom: 10px; left: 13px;
+  max-width: calc(100% - 24px); padding: 5px 8px;
+  background: #1b1826df; border: 1px solid #e2bc8e70; color: #fff1da;
+  font: 700 .71rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+}
+.scene-portraits {
+  position: absolute; z-index: 1; bottom: 9px; right: 12px;
+  display: flex; align-items: flex-end; justify-content: flex-end; gap: 7px; max-width: calc(100% - 24px);
+}
+.scene-portrait {
+  display: grid; grid-template-rows: auto auto; width: clamp(48px, 7vw, 82px);
+  flex-shrink: 1; min-width: 0; border: 1px solid #e2bc8eaa; box-shadow: 0 3px 12px #15151f80;
+  background: #231d2b; color: #f9e3cb; text-align: center;
+}
+.scene-portrait svg { display: block; width: 100%; height: auto; max-height: 97px; background:#252331; }
+.scene-portrait > span {
+  display: grid; place-items: center; padding: 3px 2px; min-height: 19px;
+  font: 600 .65rem/1.1 system-ui,sans-serif; text-wrap: balance; overflow-wrap: anywhere;
+}
+.scene-art-inline { margin: 12px 0 16px; height: clamp(112px, 15vw, 164px); }
+@media (max-width: 600px) {
+  .scene-art { height: 126px; }
+  .scene-art-inline { height: 113px; }
+  .scene-art-label { inset: 6px auto auto 7px; font-size: .59rem; letter-spacing: .065em; padding: 3px 5px; }
+  .scene-portraits { bottom: 6px; right: 7px; gap: 4px; max-width: calc(100% - 14px); }
+  .scene-portrait { width: clamp(42px, 12vw, 62px); }
+  .scene-portrait > span { font-size: .58rem; min-height: 17px; }
+}

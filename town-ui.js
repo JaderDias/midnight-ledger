@@ -1,5 +1,5 @@
 "use strict";
-function createTownUI({getStory,onStory,shell,nav,announce}){
+function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
  let t=readTown(), mode="story", flash="", storage=true;
  const word=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function save(){try{localStorage.setItem(TOWNKEY,JSON.stringify(t));}catch{storage=false;}}
@@ -41,7 +41,7 @@ function createTownUI({getStory,onStory,shell,nav,announce}){
    }
    if(t.place==="shop")out+='<div class="row">'+tab("Open the shop ledger","shop","accent")+tab("Check stock and supplies","inventory")+'</div>';
    if(t.place==="market")out+='<div class="row">'+btn("Unload a delivery · Earn £8","work","","",!t.ap,"accent")+tab("Check supplier prices","shop")+'</div>';
-   out+=pending.map(([id,a])=>{const step=a.steps[t.stages[id]||0];return '<section class="lead-scene"><p class="eyebrow">LEAD · '+a.title+(a.afterHours?' · AFTER HOURS':'')+'</p><h2>'+step.title+'</h2>'+para(arcText(t,id,step))+'<div class="row">'+step.choices.map((o,i)=>{const e=o.e;const available=arcChoiceAllowed(t,e);return btn(o.label+(!available?" · Needs a witness or evidence":""),"arc",id,i,!available||(!a.afterHours&&!t.ap)||(e.pay&&t.cash<e.pay)||(e.stock&&t.items[e.stock[0]]<e.stock[1]));}).join("")+'</div></section>'}).join("");
+   out+=pending.map(([id,a])=>{const index=t.stages[id]||0,step=a.steps[index];return '<section class="lead-scene"><p class="eyebrow">LEAD · '+a.title+(a.afterHours?' · AFTER HOURS':'')+'</p><h2>'+step.title+'</h2>'+BellwickArt.lead(id,index,step.place)+para(arcText(t,id,step))+'<div class="row">'+step.choices.map((o,i)=>{const e=o.e;const available=arcChoiceAllowed(t,e);return btn(o.label+(!available?" · Needs a witness or evidence":""),"arc",id,i,!available||(!a.afterHours&&!t.ap)||(e.pay&&t.cash<e.pay)||(e.stock&&t.items[e.stock[0]]<e.stock[1]));}).join("")+'</div></section>'}).join("");
    out+='<h2 class="town-h2">Where next?</h2><p class="town-foot">Travel is free. Trading, conversations and following leads use actions.</p><div class="town-grid">'+townPlaces(t).map(k=>'<div class="town-card map-card '+(k===t.place?"selected":"")+'"><p class="eyebrow">'+PLACES[k].when+'</p><h3>'+PLACES[k].name+'</h3>'+(k!==t.place?go("Visit "+PLACES[k].name,k):'<p class="here">You are here</p>')+'</div>').join("")+'</div>';
    return out;
  }
@@ -77,9 +77,10 @@ function createTownUI({getStory,onStory,shell,nav,announce}){
    navState();
    if(mode==="story"){shell.hidden=true;onStory();return;}
    shell.hidden=false;onStory(true);
+   BellwickArt.town(sceneArt,mode,t.place,Object.entries(ARCS).some(([id,a])=>mode==="town"&&a.afterHours&&["ready","active"].includes(arcStatus(t,id))&&a.steps[t.stages[id]||0]?.place===t.place));
    const v={town:townView,shop:shopView,inventory:inventoryView,contacts:contactsView,leads:leadsView};
    shell.innerHTML=status()+'<section class="town-stage">'+(flash?'<p class="town-message" role="status" tabindex="-1">'+word(flash)+'</p>':'')+(v[mode]||v.town)()+footer()+'</section>';
-   if(focus){shell.querySelector("#town-title").focus({preventScroll:true});nav.scrollIntoView({block:"start"});}
+   if(focus){shell.querySelector("#town-title").focus({preventScroll:true});sceneArt.scrollIntoView({block:"start"});}
  }
  function show(view,focus=true){
    const s=getStory();if(view!=="story"&&!canTown(s))return;unlock(s);
