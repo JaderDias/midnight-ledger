@@ -1,6 +1,6 @@
 # The Midnight Ledger
 
-A text adventure and shop-management game set in Bellwick.
+A text adventure and shop-management game set in Bellwick. Trading and inventory unlock when you take Ada’s shop key and ledger on Saturday morning. You can open for trade with what’s already on the shelves or carry on with the story.
 
 **[Play The Midnight Ledger on GitHub Pages](https://jaderdias.github.io/midnight-ledger/)**
 

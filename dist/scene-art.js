@@ -6,7 +6,7 @@ const BellwickArt=(()=>{
 const scenes={
   start:["road","dusk","driver"],road:["bridge","dusk","lewis"],street:["street","dusk","mara"],
   inn:["inn","warm","nell","stranger"],repair:["repair","warm","mara"],house:["house","warm"],
-  letter:["house","night"],morning:["house","day","mara"],square:["market","day","mara","stranger"],
+  letter:["house","night"],morning:["house","day","mara"],shopfront:["shop","day","mara"],square:["market","day","mara","stranger"],
   archive:["archive","day","owen"],church:["church","day","colm"],ferry:["ferry","day","mara"],
   return1:["cafe","day","mara"],cafe:["cafe","day","mara","nell","stranger"],
   supper:["house","warm","nell","lewis","mara"],tape:["house","night","mara"],

@@ -4,6 +4,19 @@ vm.runInContext(["story.js","town-data.js","town-stories.js","town-engine.js","g
 const t=initialTown();
 function go(type,a,b){const r=townPerform(t,type,a,b);assert(r.ok,r.msg);return r;}
 assert.equal(t.cash,38);assert.equal(canTown(init()),false);
+for(const id of ["house","letter","morning","shopfront"])assert.equal(canTown({...init(),node:id,turns:9}),false);
+for(let i=0;i<SCENES.morning.options.length;i++){
+  const arrival=advance({...init(),node:"morning"},i);
+  assert.equal(arrival.node,"shopfront");
+  assert.equal(canTown(arrival),false);
+  const takeover=advance(arrival,0);
+  assert.equal(takeover.node,"square");
+  assert.equal(takeover.flags.shopTaken,true);
+  assert.equal(canTown(takeover),true);
+  assert.equal(canTown(restartStory(takeover)),false);
+}
+assert.equal(canTown({...init(),node:"square",turns:8}),true);
+assert.equal(canTown({...init(),node:"end",turns:32}),true);
 assert(!townPlaces(t).includes("mill"));assert(!townPlaces(t).includes("archive"));
 assert.equal(arcStatus(t,"radio"),"locked");
 assert(!townPerform(t,"buy","repair",3).ok);
