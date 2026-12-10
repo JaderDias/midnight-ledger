@@ -6,6 +6,10 @@ A text adventure and shop-management game set in Bellwick.
 
 Use **Light mode** in the game header to switch to a parchment theme. Dark is the default, and your choice is saved in this browser independently of your game progress.
 
+## Choice consequences
+
+Every main-story and lead decision gets an in-world response. Checks can change that response, and some things you learn or arrange on the way help in later scenes.
+
 ## Scene illustrations
 
 The story, town, and open leads have original vector illustrations. Locations keep their own backdrop, with lighting and portraits changing to match the current page. The artwork also works offline.
@@ -23,5 +27,5 @@ To play locally on a desktop, open `dist/index.html` in your browser and keep th
 ## Tests
 
 ```sh
-node tests/check.cjs && node tests/town.cjs && node tests/character.cjs && node tests/deposit.cjs && node tests/art.cjs
+node tests/check.cjs && node tests/town.cjs && node tests/character.cjs && node tests/deposit.cjs && node tests/art.cjs && node tests/story-review.cjs && node tests/lead-review.cjs
 ```

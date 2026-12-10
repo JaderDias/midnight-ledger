@@ -20,7 +20,7 @@ vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
    BellwickArt.story(el,"end",id);
    assert(el.innerHTML.includes('data-place="'+entry[0]+'"'));
  }
- BellwickArt.story(el,"inn");assert(el.innerHTML.includes("Woman with umbrella"));assert(!el.innerHTML.includes("Lenore"));
+ BellwickArt.story(el,"inn");assert(el.innerHTML.includes("Woman in the snug"));assert(!el.innerHTML.includes("Lenore"));
  BellwickArt.story(el,"knock");assert(el.innerHTML.includes("Lenore"));
  BellwickArt.story(el,"house");assert(!el.innerHTML.includes("data-person"));
  for(const [id,arc] of Object.entries(ARCS)){
@@ -36,6 +36,9 @@ vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
    BellwickArt.town(el,"town",id,false);
    assert(el.innerHTML.includes('data-place="'+id+'"'));
  }
+ BellwickArt.story(el,"start");assert(el.innerHTML.includes("stone bridge over the reservoir"));
+ BellwickArt.story(el,"landing",null,{from:"knock",index:0});assert(el.innerHTML.includes('data-person="Lenore"'));
+ BellwickArt.story(el,"landing",null,{from:"knock",index:1});assert(el.innerHTML.includes('data-person="Mara"'));assert(!el.innerHTML.includes('data-person="Lenore"'));
  BellwickArt.story(el,"road");const day=el.innerHTML;
  BellwickArt.story(el,"bridge");assert(el.innerHTML.includes('data-place="bridge"'));assert.notEqual(el.innerHTML,day);
 `,context);

@@ -134,7 +134,7 @@ function townPerform(t,type,a,b){
  }
  if(type==="arc"){
    const arc=ARCS[a];const state=arcStatus(t,a); const n=t.stages[a]||0;
-   const step=arc?.steps[n], e=step?.choices[b]?.e;
+   const step=arc?.steps[n], choice=step?.choices[b], e=choice?.e;
    if((state!=="ready"&&state!=="active")||!step||step.place!==t.place||!e)return deny("This lead isn’t available here.");
    if(!arcChoiceAllowed(t,e))return deny("This option needs more evidence or a witness.");
    if(!arc.afterHours&&!needs(1))return deny("Following a lead takes one action.");
@@ -153,7 +153,8 @@ function townPerform(t,type,a,b){
    if(e.reputation)townReputation(t,e.reputation);
    if(e.mark)t.marks[e.mark]=true;
    if(e.policy)t.policy=e.policy;
-   return next===arc.steps.length?done("Resolved: "+arc.title+"."):done("Recorded: "+step.title+". Next: "+PLACES[arc.steps[next].place].name+".");
+   const progress=next===arc.steps.length?"Resolved: "+arc.title+".":"Next: "+PLACES[arc.steps[next].place].name+".";
+   return done(choice.after+" "+progress);
  }
  return deny("That action isn’t available.");
 }
