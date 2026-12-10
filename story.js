@@ -10,8 +10,8 @@ Bellwick lies at the bottom of a long fold in the land. Beyond the roofs, the re
 
 In your coat is a letter from a solicitor. Your aunt Ada is missing, her taxes are paid, and you are the only relative they could find. The envelope also contains something the solicitor did not mention: a strip from a yellow measuring tape, cut at the height you reached on Ada’s kitchen wall the last summer you were here.
 
-The driver leaves the doors open. For a moment you think he is waiting for you to change your mind. Then he shouts down after you that there is a pothole in the dark just past the bridge. You thank him. When you reach it, the pothole has already been filled.
-`,[O("Ask the driver why he won’t cross the bridge","road",{notice:1}),O("Take the old footpath and see what survived","road",{resolve:1})]),
+The driver leaves the doors open. Through the gap between the hills you can see the stone arches of the causeway below and the roofs on the far bank. An old footpath cuts away from the paved road beside the bus stop. You have time to ask him one more thing before he turns the bus around.
+`,[O("Ask the driver why he won’t cross the bridge","road",{notice:1,flag:"driverTiming"}),O("Take the old footpath and see what survived","road",{resolve:1,flag:"maintenancePath"})]),
 road:S(0,"FRIDAY · THE CAUSEWAY","A place on the map",`
 Near the bridge, the pavement narrows around a pear tree. Its trunk has grown through the railing, the iron buried in the bark. The council could have cut it down. Instead someone poured new concrete in a careful circle around its roots. You put your hand on the bark. The tree is warm from the last of the afternoon, as if something inside it is still keeping summer hours.
 
@@ -91,7 +91,7 @@ Bellwick has two official copies of the grant that made the reservoir possible. 
 
 The volunteer has penciled “same hand” on a slip he uses as a bookmark. When he sees you notice it, he turns his own hand over as though he might find an explanation there. He says Ada asked him to compare the two and then took the key to the overflow building.
 
-You copy the parcel number before giving him back his gloves. He puts the crackers away with such deliberation that you nearly miss him telling you to look beneath the crosswalk when the water goes down.
+You turn the parcel number over in your head before giving him back his gloves. He puts the crackers away with such deliberation that you nearly miss him telling you to look beneath the crosswalk when the water goes down.
 `,[O("Take a close copy of the exception and the signature","return1",{proof:1,flag:"parcel"}),O("Ask the volunteer to testify if you find Ada","return1",{ties:1,flag:"archivist"})]),
 church:S(1,"SATURDAY · ST. ORISON’S","Bread for the absent",`
 The church smells of damp candles and the orange peel somebody tucked under a radiator to sweeten the air. Fourteen paper grocery bags stand behind the last pew. Each has a name, a preferred kind of bread, and a small drawing so a volunteer who can’t read can still get it right. Ada’s bag has a teacup. It hasn’t been collected.

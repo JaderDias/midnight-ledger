@@ -19,7 +19,7 @@ At the end, Ada doesn't say goodbye. She says, “You were never the price, even
 Outside, there are footsteps much like the pair you heard last night. This time a person knocks.
 `,[O("Have Mara keep a copy before opening the door","knock",{proof:1,flag:"recording"}),O("Tell Mara why Ada’s last words matter to you","knock",{ties:1,flag:"promise"})]),
 knock:S(2,"SATURDAY · THE BACK STEP","A woman named Lenore",`
-The woman with the umbrella takes off her hat. You are relieved that it has left a line in her hair. She calls herself Lenore, not Mrs. Vale. At the mention of the photograph she gives you a look that is not quite an admission. “I was there,” she says. “The rest I had better tell you when it can do you some good.”
+The woman with the umbrella takes off her hat. You are relieved that it has left a line in her hair. She calls herself Lenore, not Mrs. Vale. She brings up the old photograph on the inn wall before you ask. “I was there,” she says. “The rest I had better tell you when it can do you some good.”
 
 She says Ada is alive as of this evening. She will not say Ada is well, or that Ada will want to see her. The lower gate opens at 11:10 and will be shut again long before half past. The man who is holding Ada would rather she agree to stay. That preference has kept her alive, and it will eventually stop being enough.
 
@@ -44,13 +44,13 @@ You go under a beam low enough to put a hand on your head as you pass. On the ot
 At a fork, you have time to open a service door for anyone who may need it or go straight to the sound of crockery. Whoever arranged the passage expects visitors to be escorted in and escorted out. Ada, who used to make you untie the spare boat before stepping into the first one, would have an opinion about that.
 
 You can smell strong coffee ahead, and underneath it a sweet iron odor you have smelled once before, when a bicycle accident took the skin off your knee.
-`,[O("Unbolt a way out before going farther","witness",{flag:"exit",ties:1}),O("Go straight toward Ada’s photo room","witness",{resolve:1})]),
+`,[O("Unbolt a way out before going farther","witness",{flag:"exit",ties:1}),O("Follow the sound of crockery toward Ada’s room","witness",{resolve:1})]),
 witness:S(3,"SUNDAY · JUST AFTER MIDNIGHT","An unsuitable witness",`
 It isn't a coffin you find. It is a man in a grey coat eating nothing from a dinner plate. Opposite him sits a woman with a clean white dressing over her wrist. He speaks to her with the patience of a physician. When she turns her arm away, he moves faster than a body is made to move. She looks at the ceiling while he drinks. He never puts a hand over her mouth.
 
 The certainty arrives slowly, and the first thing it does is make you want to be wrong. You look for a transfusion tube, then for a needle, then for movie blood. The woman sees you in the doorway and tells you to go. The man lifts his head. His mouth starts to do the usual polite thing, and stops when he sees that the usual polite thing is no longer available to him.
 
-“Elias Vale,” he says. His voice is the one that answered from the far side of the water. “If I tell you I am what you think I am, will you stop making that poor woman account for it?” You ask her name. She says June. That is the first lawful thing anybody has done in the room.
+“Elias Vale,” he says. He has the same careful lift at the end of his greeting as the man you watched from the stairs. “If I tell you I am what you think I am, will you stop making that poor woman account for it?” You ask her name. She says June. That is the first lawful thing anybody has done in the room.
 
 Later, people will offer you a number of names for what Elias Vale is. For now you can only think the plain one: vampire. It feels childish, which doesn't make the woman’s arm stop bleeding.
 `,[O("Stay beside June until the bleeding stops","ada",{humanity:1,flag:"june",ties:1}),O("Ask Vale why June could not refuse","ada",{resolve:1,flag:"challenged"})]),
