@@ -6,6 +6,10 @@ A text adventure and shop-management game set in Bellwick.
 
 Use **Light mode** in the game header to switch to a parchment theme. Dark is the default, and your choice is saved in this browser independently of your game progress.
 
+## Scene illustrations
+
+The story, town, and open leads have original vector illustrations. Locations keep their own backdrop, with lighting and portraits changing to match the current page. The artwork also works offline.
+
 ## Backstory and checks
 
 In Chapter 5, leaving the planning scene locks the six backstory questions for that playthrough. Late story checks use the sheet: a relevant attribute of 3+ and a relevant skill of 2+ each contribute one die, on top of the story pool. The choice label shows when the sheet adds dice. Identity details remain editable and do not affect rolls.
@@ -19,5 +23,5 @@ To play locally on a desktop, open `dist/index.html` in your browser and keep th
 ## Tests
 
 ```sh
-node tests/check.cjs && node tests/town.cjs && node tests/character.cjs && node tests/deposit.cjs
+node tests/check.cjs && node tests/town.cjs && node tests/character.cjs && node tests/deposit.cjs && node tests/art.cjs
 ```

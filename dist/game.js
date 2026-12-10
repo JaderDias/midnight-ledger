@@ -95,7 +95,7 @@ function boot(){
   const restored=restore(), character=document.querySelector("#character-dialog"), profileForm=document.querySelector("#character-form"), edit=document.querySelector("#edit-character"), skip=document.querySelector("#skip-character");
   let s=restored||init(),local=true,creating=false,pendingChoice=null;
   const lockDialog=document.querySelector("#lock-dialog");
-  const storyLayout=document.querySelector("#story-layout"), town=createTownUI({getStory:()=>s,onStory:(hide)=>{storyLayout.hidden=!!hide;if(!hide)render();},shell:document.querySelector("#town-shell"),nav:document.querySelector("#view-nav")});
+  const sceneArt=document.querySelector("#scene-art"), storyLayout=document.querySelector("#story-layout"), town=createTownUI({getStory:()=>s,sceneArt,onStory:(hide)=>{storyLayout.hidden=!!hide;if(!hide)render();},shell:document.querySelector("#town-shell"),nav:document.querySelector("#view-nav")});
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s));}catch{local=false;}};
   const escape=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   function syncIdentityField(field){
@@ -164,6 +164,7 @@ function boot(){
   const numbers=(label,value,total,css)=>'<div class="stat"><dt>'+label+'<span>'+value+' / '+total+'</span></dt><dd class="pips" aria-hidden="true">'+Array.from({length:total},(_,i)=>'<span class="'+(i<value?'filled '+css:'')+'"></span>').join("")+'</dd></div>';
   function render(move=false){
     town.sync(s);s.townSupport=town.support();
+    BellwickArt.story(sceneArt,s.node,s.ending);
     const end=s.node==="end", sc=end?null:SCENES[s.node], title=end?ENDINGS[s.ending][0]:sc.title, ch=end?5:sc.ch;
     let body=end?ENDINGS[s.ending][1]:sc.body;
     if(s.node==="return1"&&s.visits.length>1)body="You have two accounts now, and the places where they disagree are as useful as the places where they line up. Mara gathers the papers before the waitress has to ask. “Let’s put these where we can look at them together,” she says. You let yourself finish the coffee before you go.\n\n"+body.replace(/The sound of the noon bell[\s\S]*$/,"At the café window, the waitress has put a small stone on the missing man’s newspaper to keep it from blowing away. The stone is wet underneath. You tell Mara what you meant to ask at the first stop but didn’t yet know how to put into words. She says she has a question like that too. She will tell you inside.");
@@ -181,7 +182,7 @@ function boot(){
     sheet.innerHTML='<p class="eyebrow">FIELD NOTES</p><h2 class="profile-name">'+escape(s.profile.name||"Bellwick")+'</h2>'+(identity?'<dl class="profile-summary">'+identity+'</dl>':'')+'<ol class="progress" aria-label="Chapter '+(ch+1)+' of six">'+CHAPTERS.map((_,i)=>'<li class="'+(i===ch?'current':i<ch?'done':'')+'"></li>').join("")+'</ol><div class="scene-label">'+(s.turned?'BRUJAH · FLEDGLING':'HUMAN')+'</div><dl>'+numbers("Observation",s.notice,6,"human")+numbers("Rapport",s.ties,6,"human")+numbers("Resolve",s.resolve,6,"expose")+(s.turned?numbers("Hunger",s.hunger,5,"")+numbers("Humanity",s.humanity,6,"human"):"")+'</dl>'+
     (clues?'<hr class="rule"><h3>Collected clues</h3><ul class="clues">'+clues+'</ul>':'')+(s.logs.length?'<hr class="rule"><details><summary>Journal · '+s.turns+'</summary><ol class="journal">'+s.logs.map(x=>'<li>'+escape(x)+'</li>').join("")+'</ol></details>':'<p class="intro">You haven’t been back in twenty-seven years.</p>')+
     '<p class="save">'+(local?'Saves in this browser':'Browser storage unavailable')+'</p>';
-    if(move){document.querySelector("#scene-title").focus({preventScroll:true});story.scrollIntoView({block:"start"});}
+    if(move){document.querySelector("#scene-title").focus({preventScroll:true});sceneArt.scrollIntoView({block:"start"});}
   }
   function select(i,confirmed=false){
     if(!options(s)[i])return;
