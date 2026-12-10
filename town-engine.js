@@ -61,10 +61,12 @@ function townPerform(t,type,a,b){
    if(!needs(1))return deny("No time left. Start the next day.");
    if(t.used[a])return deny("You’ve already spent time with "+p.name+" today.");
    if(type==="gift"&&!t.items[p.gift])return deny("You don’t have that item.");
+   const wasKnown=townTrust(t,a)>0;
    if(type==="gift"){t.items[p.gift]--; townFavor(t,a); if(t.policy==="refuge")townReputation(t,1);}
    townFavor(t,a);t.used[a]=true;t.ap--;
    if(a==="lewis"&&townTrust(t,a)>=3)addGear(t,"torch");
-   return done(townTrust(t,a)>=3?p.friendly:p.hello);
+   const reply=townTrust(t,a)>=3?p.friendly:p.hello;
+   return done((wasKnown?"":"“"+p.name+".” "+p.name.split(" ")[0]+" gives you their name before going back to work. ")+reply);
  }
  if(type==="buy"||type==="order"){
    if(!allowedStock(t,a)||!Number.isInteger(b)||b<1||b>12)return deny("That product isn’t available.");
@@ -143,6 +145,8 @@ function townPerform(t,type,a,b){
    const next=e.jump??(n+1);
    if(!arc.afterHours)t.ap--;
    t.stages[a]=next;
+   t.seenLeadScenes??={};
+   (t.seenLeadScenes[a]??={})[n]=true;
    for(const id of step.meet||[])if(!townTrust(t,id))townFavor(t,id);
    if(e.outcome&&arc.endings?.[e.outcome])t.marks[a+"Outcome"]=e.outcome;
    if(e.pay)spend(e.pay);
@@ -154,7 +158,7 @@ function townPerform(t,type,a,b){
    if(e.mark)t.marks[e.mark]=true;
    if(e.policy)t.policy=e.policy;
    const progress=next===arc.steps.length?"Resolved: "+arc.title+".":"Next: "+PLACES[arc.steps[next].place].name+".";
-   return done(choice.after+" "+progress);
+   return {...done(choice.after+" "+progress),narration:choice.after,progress};
  }
  return deny("That action isn’t available.");
 }

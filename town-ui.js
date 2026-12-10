@@ -1,6 +1,6 @@
 "use strict";
 function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
- let t=readTown(), mode="story", flash="", storage=true;
+ let t=readTown(), mode="story", flash="", leadReply=null, storage=true;
  const word=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function save(){try{localStorage.setItem(TOWNKEY,JSON.stringify(t));}catch{storage=false;}}
  const views={story:"Story",town:"Town",shop:"Shop",inventory:"Inventory",contacts:"Contacts",leads:"Leads"};
@@ -30,18 +30,32 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
    const f=townForecast(t);
    return '<div class="town-strip"><div><small>SHOP DAY</small><strong>'+t.day+'</strong></div><div><small>ACTIONS</small><strong>'+t.ap+' / '+TOWNLIMIT+'</strong></div><div><small>CASH</small><strong>'+fmt(t.cash)+'</strong></div><div><small>REPUTATION</small><strong>'+t.rep+' / 20</strong></div></div><div class="forecast"><span><strong>'+f.name+'</strong> · '+f.desc+'</span>'+btn("Start next day","day","","",false,"accent")+'</div>'+(t.buffer?'<p class="town-message">Overhead due: '+fmt(t.buffer)+'; putting in a market shift can help cover it.</p>':'');
  }
+ const anonymousPlace={
+  market:"The stallholder sets out jars in order of hue, not price. It makes the lighter ones look like morning. At the cheese stall a loose stone rocks under a board.",
+  inn:"The innkeeper leaves the top latch open while there is stew on the stove. A stack of unpaid tabs sits beneath the serving hatch.",
+  bridge:"The road keeper knows which cracks are new and which only look new when it rains. The oldest stones are still warm on the inland face.",
+  repair:"There are three radios on the repairer’s bench and a small label printer that only works after it has heard a raised voice.",
+  church:"The outer steps have been replaced with three different kinds of stone. Inside, the caretaker has left a box of blank labels beside the bread.",
+  archive:"The volunteer has moved the fragile records to the top shelf, though the shelves no longer fit the room.",
+  mill:"The wheel isn’t connected to anything that has been used in years. The keeper oils it anyway."
+ };
+ function knownCast(){
+   return new Set([...storyNames(getStory()),...Object.keys(PEOPLE).filter(id=>townTrust(t,id)>0),...BellwickArt.namesFromLeads(t.seenLeadScenes)]);
+ }
  function townView(){
    const p=PLACES[t.place], c=p.contact&&PEOPLE[p.contact], id=p.contact;
    const pending=Object.entries(ARCS).filter(([id,a])=>["ready","active"].includes(arcStatus(t,id))&&a.steps[t.stages[id]||0].place===t.place);
    let out=head("FREE ROAM",p.name,p.when);
-   out+=para(p.copy);
-   if(c){const known=townTrust(t,id)>0, trust=townTrust(t,id), contract=CONTRACTS[id], accepted=t.accepted[id];
-     out+='<div class="town-card contact-spot"><div><h2>'+c.name+'</h2><p>'+c.role+(known?' · Rapport '+trust+'/6':' · Not yet introduced')+'</p></div><div class="row">'+btn(known?"Talk to "+c.name.split(" ")[0]:"Introduce yourself","talk",id,"",!t.ap||!!t.used[id])+btn("Bring "+STOCK[c.gift].name.toLowerCase(),"gift",id,"",!t.ap||!!t.used[id]||!t.items[c.gift])+'</div>'+
+   const names=knownCast();
+   if(leadReply)out+='<div class="town-narration" tabindex="-1">'+para(leadReply.narration)+'<p class="hint">'+word(leadReply.progress)+'</p></div>';
+   out+=para(c&&!names.has(id)?(anonymousPlace[t.place]||p.copy):p.copy);
+   if(c){const known=names.has(id), trust=townTrust(t,id), contract=CONTRACTS[id], accepted=t.accepted[id];
+     out+='<div class="town-card contact-spot"><div><h2>'+(known?c.name:c.role)+'</h2><p>'+(known?c.role+' · Rapport '+trust+'/6':'Not yet introduced')+'</p></div><div class="row">'+btn(known?"Talk to "+c.name.split(" ")[0]:"Introduce yourself","talk",id,"",!t.ap||!!t.used[id])+btn("Bring "+STOCK[c.gift].name.toLowerCase(),"gift",id,"",!t.ap||!!t.used[id]||!t.items[c.gift])+'</div>'+
      (accepted?'<p><strong>'+contract.title+'</strong> · '+contract.qty+' × '+STOCK[contract.item].name+' · '+fmt(contract.reward)+'</p>'+btn("Deliver order","fulfill",id,"",!t.ap||t.items[contract.item]<contract.qty,"accent"):contractAvailable(t,id)?'<p><strong>'+contract.title+'</strong> · '+contract.qty+' × '+STOCK[contract.item].name+' · '+fmt(contract.reward)+'</p>'+btn("Accept order","accept",id):"")+'</div>';
    }
    if(t.place==="shop")out+='<div class="row">'+tab("Open the shop ledger","shop","accent")+tab("Check stock and supplies","inventory")+'</div>';
    if(t.place==="market")out+='<div class="row">'+btn("Unload a delivery · Earn £8","work","","",!t.ap,"accent")+tab("Check supplier prices","shop")+'</div>';
-   out+=pending.map(([id,a])=>{const index=t.stages[id]||0,step=a.steps[index];return '<section class="lead-scene"><p class="eyebrow">LEAD · '+a.title+(a.afterHours?' · AFTER HOURS':'')+'</p><h2>'+step.title+'</h2>'+BellwickArt.lead(id,index,step.place)+para(arcText(t,id,step))+'<div class="row">'+step.choices.map((o,i)=>{const e=o.e;const available=arcChoiceAllowed(t,e);return btn(o.label+(!available?" · Needs a witness or evidence":""),"arc",id,i,!available||(!a.afterHours&&!t.ap)||(e.pay&&t.cash<e.pay)||(e.stock&&t.items[e.stock[0]]<e.stock[1]));}).join("")+'</div></section>'}).join("");
+   out+=pending.map(([id,a])=>{const index=t.stages[id]||0,step=a.steps[index];return '<section class="lead-scene"><p class="eyebrow">LEAD · '+a.title+(a.afterHours?' · AFTER HOURS':'')+'</p><h2>'+step.title+'</h2>'+BellwickArt.lead(id,index,step.place,names)+para(arcText(t,id,step))+'<div class="row">'+step.choices.map((o,i)=>{const e=o.e;const available=arcChoiceAllowed(t,e);return btn(o.label+(!available?" · Needs a witness or evidence":""),"arc",id,i,!available||(!a.afterHours&&!t.ap)||(e.pay&&t.cash<e.pay)||(e.stock&&t.items[e.stock[0]]<e.stock[1]));}).join("")+'</div></section>'}).join("");
    out+='<h2 class="town-h2">Where next?</h2><p class="town-foot">Travel is free. Trading, conversations and following leads use actions.</p><div class="town-grid">'+townPlaces(t).map(k=>'<div class="town-card map-card '+(k===t.place?"selected":"")+'"><p class="eyebrow">'+PLACES[k].when+'</p><h3>'+PLACES[k].name+'</h3>'+(k!==t.place?go("Visit "+PLACES[k].name,k):'<p class="here">You are here</p>')+'</div>').join("")+'</div>';
    return out;
  }
@@ -77,29 +91,29 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
    navState();
    if(mode==="story"){shell.hidden=true;onStory();return;}
    shell.hidden=false;onStory(true);
-   BellwickArt.town(sceneArt,mode,t.place,Object.entries(ARCS).some(([id,a])=>mode==="town"&&a.afterHours&&["ready","active"].includes(arcStatus(t,id))&&a.steps[t.stages[id]||0]?.place===t.place));
+   BellwickArt.town(sceneArt,mode,t.place,Object.entries(ARCS).some(([id,a])=>mode==="town"&&a.afterHours&&["ready","active"].includes(arcStatus(t,id))&&a.steps[t.stages[id]||0]?.place===t.place),knownCast());
    const v={town:townView,shop:shopView,inventory:inventoryView,contacts:contactsView,leads:leadsView};
    shell.innerHTML=status()+'<section class="town-stage">'+(flash?'<p class="town-message" role="status" tabindex="-1">'+word(flash)+'</p>':'')+(v[mode]||v.town)()+footer()+'</section>';
    if(focus){shell.querySelector("#town-title").focus({preventScroll:true});sceneArt.scrollIntoView({block:"start"});}
  }
  function show(view,focus=true){
    const s=getStory();if(view!=="story"&&!canTown(s))return;unlock(s);
-   if(!Object.hasOwn(views,view))return;mode=view;flash="";render(focus);
+   if(!Object.hasOwn(views,view))return;mode=view;flash="";leadReply=null;render(focus);
  }
  nav.addEventListener("click",ev=>{const k=ev.target.closest("[data-view]");if(k)show(k.dataset.view);});
  shell.addEventListener("click",ev=>{
    const a=ev.target.closest("[data-action]");if(!a)return;
    const {action,arg,n}=a.dataset;
    if(action==="view"){show(arg);return;}
-   const r=townPerform(t,action,arg,n===""?undefined:Number(n));flash=r.msg;
+   const r=townPerform(t,action,arg,n===""?undefined:Number(n));leadReply=r.narration?r:null;flash=leadReply?"":r.msg;
    if(r.ok)save();
    if(action==="travel"&&r.ok){mode="town";render(true);}else {
      render(false);
      const same=[...shell.querySelectorAll("button[data-action]")].find(x=>x.dataset.action===action&&x.dataset.arg===arg&&x.dataset.n===n&&!x.disabled);
-     (same||shell.querySelector(".town-message"))?.focus({preventScroll:true});
-     if(action==="arc"&&r.ok)shell.querySelector(".town-message")?.scrollIntoView({block:"nearest"});
+     (leadReply?shell.querySelector(".town-narration"):same||shell.querySelector(".town-message"))?.focus({preventScroll:true});
+     if(leadReply)shell.querySelector(".town-narration")?.scrollIntoView({block:"nearest"});
      else if(action!=="price"&&action!=="day"&&action!=="buy"&&action!=="order"&&action!=="upgrade"&&action!=="open")shell.querySelector(".town-message")?.scrollIntoView({block:"nearest"});
    }
  });
- return {sync(s){unlock(s);navState();},show,support(){return {proof:t.gear.includes("transcript"),community:t.marks.communityShelf||t.rep>=7,road:t.gear.includes("torch")||t.marks.publicRoutes};}};
+ return {knownCast,sync(s){unlock(s);navState();},show,support(){return {proof:t.gear.includes("transcript"),community:t.marks.communityShelf||t.rep>=7,road:t.gear.includes("torch")||t.marks.publicRoutes};}};
 }

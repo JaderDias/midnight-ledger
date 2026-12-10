@@ -2,7 +2,7 @@
 const TC=(label,e,after)=>({label,e,after});
 const TS=(place,title,body,choices)=>({place,title,body,choices});
 const ARCS={
-  bread:{title:"What We Owe the Living",day:1,chapter:1,desc:"Colm wants to know why the same three bags stay at the back of the church.",steps:[
+  bread:{title:"What We Owe the Living",day:1,chapter:1,desc:"The caretaker wants to know why the same three bags stay at the back of the church.",steps:[
     TS("church","A bag without a name",`Colm shows you the unclaimed bread by turning the bags around. On the back of each label there is a second label, with an old delivery address. One says number eleven, like any reasonable house on any reasonable street. There has never been a number eleven on the street the bag names.
 
 He says that Ada used to leave a candle burning while she made the deliveries. You point out that she would have known the daylight wouldn't go out just because she walked to the far end of Bellwick. Colm lets this pass. What worries him is that a young woman came to look at the labels yesterday and left when he asked if he could help. He thinks perhaps he has been waiting for people who have been waiting just as long to be invited.`,[
