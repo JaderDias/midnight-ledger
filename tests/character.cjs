@@ -65,6 +65,20 @@ vm.runInContext(["story.js","story-middle.js","story-end.js","game.js"].map(x=>f
     assert.equal(restore().backgroundLocked,true);
   }
   localStorage.getItem=()=>JSON.stringify(s);
+  const completed={...s,node:"end",ending:"daylight",backgroundLocked:true,background:{past:"medic",instinct:"look",future:"home"}};
+  const restarted=restartStory(completed);
+  assert.equal(restarted.node,"start");
+  assert.equal(restarted.turns,0);
+  assert.equal(backgroundLocked(restarted),false);
+  assert.equal(Object.keys(restarted.background).length,0);
+  assert.equal(restarted.profile.name,"Éloïse");
+  assert.equal(restarted.profile.gender,"Nonbinary");
+  assert.equal(restarted.profile.orientation,"Bi");
+  assert.equal(completed.background.past,"medic");
+  assert.equal(answerMemory(restarted,"past","driver"),true);
+  localStorage.getItem=()=>JSON.stringify(restartStory(completed));
+  assert.equal(Object.keys(restore().background).length,0);
+  localStorage.getItem=()=>JSON.stringify(s);
   const old=JSON.parse(JSON.stringify(s));delete old.profile;
   localStorage.getItem=()=>JSON.stringify(old);
   const migrated=restore();
