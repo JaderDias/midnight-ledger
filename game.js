@@ -78,6 +78,7 @@ function storyNames(s){
   for(const [id,names] of Object.entries(STORY_INTRODUCTIONS)){
     if(SCENES[id].options.some(o=>seen.has(o.label)))known.push(...names);
   }
+  if(seen.has("Get everyone into the van and stay human")||seen.has("Ask Miriam what joining her would cost"))known.push("miriam");
   return [...new Set(known)];
 }
 function init(){return {profile:cleanProfile(),background:{},childhoodCrush:"",backgroundLocked:false,knownPeople:["ada"],node:"start",notice:2,ties:2,resolve:2,proof:0,pressure:0,turned:false,hunger:0,humanity:5,visits:[],flags:{},logs:[],roll:null,turns:0,ending:null};}
@@ -91,7 +92,10 @@ function settings(s,o){
   const community=final&&(s.flags.warned||s.flags.june||s.townSupport?.community)&&o.test==="ties"?1:0;
   const discipline=final&&s.turned&&o.test==="resolve"?1:0;
   const locked=backgroundLocked(s), sheet=locked?sheetCheck(s,o.test):null;
-  return {dice:clamp(s[o.test]+(sheet?.bonus??backgroundBonus(s,o.test))+evidence+route+community+discipline+warning,2,locked?11:8),dc:final?3:2,sheet,warning};
+  const pursued=(s.node==="cross"||final)&&s.flags.valeTrail&&!s.flags.valeCountered;
+  const advantage=s.node==="gatehouse"&&((o.test==="ties"&&s.flags.porterHelps)||(o.test==="notice"&&s.flags.valeDistracted))?1:0;
+  const dc=(final?3:2)+(pursued?1:0);
+  return {dice:clamp(s[o.test]+(sheet?.bonus??backgroundBonus(s,o.test))+evidence+route+community+discipline+warning+advantage,s.node==="cross"?dc:2,locked?11:8),dc,sheet,warning,advantage,pursued};
 }
 function advance(s,index,rng=Math.random){
   const o=options(s)[index];if(!o)return s;
@@ -110,6 +114,8 @@ function advance(s,index,rng=Math.random){
   for(const k of ["notice","ties","resolve","proof","humanity"])if(c[k])n[k]=clamp(n[k]+c[k],0,k==="proof"?9:6);
   if(c.visit&&!n.visits.includes(c.visit))n.visits.push(c.visit);
   if(c.flag)n.flags[c.flag]=true;
+  const outcomeFlag=n.roll?(n.roll.ok?c.onPass:c.onFail):null;
+  if(outcomeFlag)n.flags[outcomeFlag]=true;
   if(c.turn){n.turned=true;n.hunger=2;}
   if(c.ending){
     n.ending=n.roll&&!n.roll.ok?c.failEnding:c.ending;
@@ -214,6 +220,8 @@ function boot(){
     if(s.node==="bridge"&&s.flags.maintenancePath)body+="\n\nFrom the bridge you can see where the old footpath joins the maintenance lane. That is one way back that doesn’t depend on the barrier being open.";
     if(s.node==="public"&&s.flags.archivist)body+="\n\nThe archive volunteer is already inside. This time he puts his name on the cabinet reference and tells the investigator which copy he filed first.";
     if(s.node==="knock"&&s.flags.photo)body=body.replace("before you ask.", "before you ask. The ring on the hand holding her hat has the same dark stone.");
+    if(s.node==="cross"&&s.flags.valeTrail)body=body.replace("Then June says,", "The man holding the order tells Mara where he saw her leave the mill. Neither of you needs him to explain how he knew to look.\n\nThen June says,");
+    if(s.node==="cross"&&s.flags.serviceClear&&!s.flags.valeTrail)body=body.replace("Then June says,", "The men at the gate keep asking which way you came. The worker who opened the service gate didn’t make the report Vale was counting on.\n\nThen June says,");
     if(s.node==="cross"&&s.flags.recording)body+="\n\nMara pats her coat. She made sure one copy of Ada’s voice stayed behind in town. Whatever goes missing from here, it won’t be the only copy.";
     if(s.node==="house"&&s.profile.name)body=body.replace("an envelope with your name and a date",()=>`an envelope. Ada has written ${s.profile.name} on the front, beside a date`);
     if(s.node==="square")body+="\n\nThe plinth by the pump is still chipped where the three of you used to sit after school. Elin always brought something to share and pretended she’d bought too much. Jamie could make you laugh in the middle of a row and knew exactly when he shouldn’t try. You’d spent so much time with the two of them that summer that Ada had started setting out three glasses without asking.";
@@ -224,7 +232,7 @@ function boot(){
     restart.hidden=!s.turns&&Object.keys(s.background).length===0;
     story.innerHTML='<div class="scene-label">'+(end?'AFTERMATH':escape(sc.when))+'</div><p class="eyebrow">CHAPTER '+(ch+1)+' / '+escape(CHAPTERS[ch])+'</p><h1 id="scene-title" tabindex="-1">'+escape(title)+'</h1>'+roll+'<div class="prose">'+prose([crush?.[1],payoff,body].filter(Boolean).join("\n\n"))+'</div>'+storyIdentity()+(question?memoryCard(question,true):'')+
     (s.node===LOCK_SCENE&&!backgroundLocked(s)?'<div class="notice"><strong>Last chance to revise your backstory</strong><p>Leaving this scene locks your answers. Unanswered questions stay blank, and your attributes and skills start counting toward late-game rolls.</p><button class="smallbtn" type="button" data-review-background>Review your backstory</button></div>':backgroundLocked(s)&&!end?'<p class="hint">Backstory locked · Character sheet bonuses active</p>':'')+
-    (end?'<p class="notice">First weekend resolved · '+s.turns+' decisions · '+(s.turned?'Embraced':'Remained human')+'</p><div class="row"><button class="filledbtn" data-town="leads">Continue in Bellwick</button><button class="smallbtn" data-town="shop">Run your shop</button></div><footer>Unofficial Vampire: The Masquerade fan chronicle · Original story and rules</footer>':'<div class="prompt">What do you do?</div><div class="choices">'+options(s).map((o,i)=>{const d=o.test?settings(s,o):null;return '<button class="choice" data-choice="'+i+'"><span class="key" aria-hidden="true">'+(i+1)+'</span><span><b>'+escape(o.label)+'</b>'+(d?'<small>'+NAMES[o.test]+' check · '+d.dice+' dice · Difficulty '+d.dc+(d.warning?' · Driver’s warning +1 die':'')+(d.sheet?.bonus?' · +'+d.sheet.bonus+' from sheet ('+escape(d.sheet.parts.join(' + '))+')':'')+'</small>':'')+'</span></button>';}).join("")+'</div>');
+    (end?'<p class="notice">First weekend resolved · '+s.turns+' decisions · '+(s.turned?'Embraced':'Remained human')+'</p><div class="row"><button class="filledbtn" data-town="leads">Continue in Bellwick</button><button class="smallbtn" data-town="shop">Run your shop</button></div><footer>Unofficial Vampire: The Masquerade fan chronicle · Original story and rules</footer>':'<div class="prompt">What do you do?</div><div class="choices">'+options(s).map((o,i)=>{const d=o.test?settings(s,o):null;return '<button class="choice" data-choice="'+i+'"><span class="key" aria-hidden="true">'+(i+1)+'</span><span><b>'+escape(o.label)+'</b>'+(d?'<small>'+NAMES[o.test]+' check · '+d.dice+' dice · Difficulty '+d.dc+(d.warning?' · Driver’s warning +1 die':'')+(d.advantage?' · Earlier choice +1 die':'')+(d.pursued?' · Vale’s men are on your trail':'')+(d.sheet?.bonus?' · +'+d.sheet.bonus+' from sheet ('+escape(d.sheet.parts.join(' + '))+')':'')+'</small>':'')+'</span></button>';}).join("")+'</div>');
     if(s.beat?.from==="shopfront")story.insertAdjacentHTML("beforeend",'<div class="story-open-town"><p>The shop is yours to run. Count the shelves or open the ledger when you’re ready.</p><div class="row"><button class="smallbtn" data-town="inventory">Count the shelves</button><button class="smallbtn" data-town="shop">Open Ada’s ledger</button></div></div>');
     else if(!end&&canTown(s))story.insertAdjacentHTML('beforeend','<div class="story-open-town"><p>Want to take a different route? You can leave this scene and pick up here later.</p><div class="row"><button class="smallbtn" data-town="town">Explore Bellwick</button><button class="smallbtn" data-town="shop">Run Ada’s shop</button><button class="smallbtn" data-town="leads">Check your leads</button></div></div>');
     const clues=Object.keys(CLUES).filter(k=>s.flags[k]).map(k=>'<li>'+CLUES[k]+'</li>').join("");
