@@ -4,6 +4,8 @@ A text adventure and shop-management game set in Bellwick.
 
 **[Play The Midnight Ledger on GitHub Pages](https://jaderdias.github.io/midnight-ledger/)**
 
+Use **Light mode** in the game header to switch to a parchment theme. Dark is the default, and your choice is saved in this browser independently of your game progress.
+
 ## Host it yourself
 
 Publish the contents of `dist/` on any static web server. The entry point is `index.html`. No build step, backend, dependencies, API keys, or ChatGPT login are required. The GitHub visibility setting and the visibility of the hosted site are separate.
