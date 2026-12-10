@@ -73,8 +73,17 @@ Mara arrives with two rolls and a printout of Ada’s last repair ticket. If you
 
 “Did you get the key?” Mara asks. “Then you can get into the archive. Every outside lock on the old council buildings takes that key. She wouldn't have left it unless there was something she wanted you to look at.”
 
-The dog has moved on to the postwoman. Across the lane a child in a yellow raincoat stamps water out of a loose paving stone. You are relieved to find that it makes exactly the sound you expect. Mara offers to show you around. She knows which people will talk as long as you aren’t seen listening.
-`,[O("Let Mara in on Ada’s letter","square",{ties:1,flag:"mara"}),O("Show her the key but keep the letter private","square",{resolve:1})]),
+The dog has moved on to the postwoman. Across the lane a child in a yellow raincoat stamps water out of a loose paving stone. You are relieved to find that it makes exactly the sound you expect. Mara offers to show you around. She knows which people will talk as long as you aren’t seen listening. First, though, she has something for you at the provisions shop.
+`,[O("Let Mara in on Ada’s letter","shopfront",{ties:1,flag:"mara"}),O("Show her the key but keep the letter private","shopfront",{resolve:1})]),
+shopfront:S(1,"SATURDAY · ADA’S PROVISIONS","The first tally",`
+The gilt lettering has lost the bottom of its P. Behind the glass, three jars of preserves stand in the kind of perfect line that makes you think someone was called away in the middle of setting out the rest. Mara takes a little steel key from the lining of her coat. This one, she says, is for the shop, not the council buildings.
+
+She lifts a loose corner of the till mat. Under it is a note Ada dated the week she disappeared. If she was gone by Saturday, she wanted you to take over until she could turn the sign herself. Below that, in slightly smaller handwriting: The change tin is for stock. Don’t spend it twice. You take a moment to get past the word “until.”
+
+The ledger is open at the first page of the week. Ada ruled a column for what was on the shelf, one for what she paid, and one for the price on the tag. A local restock can go straight on the shelf; a larger supplier order arrives the next shop day. “And the tags are yours to change,” Mara says. “Just remember people can walk past a price as easily as they can walk past a closed door.”
+
+You can take over without opening this minute. People are already setting up across the square, and Ada’s missing-person notice is still pinned crookedly on the post outside. You put a pencil beside the till. There will be time to decide what to put in the window.
+`,[O("Take the shop key and keep Ada’s ledger","square",{flag:"shopTaken"})]),
 square:S(1,"SATURDAY · MARKET SQUARE","The Saturday market",`
 Under the striped awning, a man cuts a wheel of cheese with a wire. The wire makes a sound like a plucked string. Beyond him, a girl counts change into a man's open hands while he reads the prices back to her slowly for practice. Every small place says it is dying. The market goes on furnishing evidence to the contrary.
 

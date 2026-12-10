@@ -34,6 +34,9 @@ const STORY_PAYOFFS={
     "Mara reads the line about not volunteering twice. She stops asking whether Ada might simply have gone away. Then she folds the letter along its original creases and gives it back to you.",
     "Mara turns the key over without reaching for the envelope under your elbow. “All right. I can show you what this opens without knowing what she wrote.” She fetches her coat."
   ],
+  shopfront:[
+    "You turn the shop key once to make sure it catches. Then you put it on a separate ring from the brass council key. You can come back to count stock and open the till whenever you’re ready."
+  ],
   square:[
     "Mara points you away from the wide council steps. The side door is down an alley that smells of wet cardboard. You take the brass key out before you reach it.",
     "You cut between two bread stalls toward the church. The bell rope is still, but through the half-open door you can hear somebody pulling a chair across the stones.",

@@ -7,7 +7,10 @@ function readTown(){
   try{const x=JSON.parse(localStorage.getItem(TOWNKEY));return x?.version===1&&x.items&&x.contacts&&Array.isArray(x.log)?x:initialTown();}catch{return initialTown();}
 }
 function townBeat(s){return s.node==="end"?6:(SCENES[s.node]?.ch??0);}
-function canTown(s){return s.turns>=4||s.node==="end";}
+function canTown(s){
+  // Existing saves already beyond the handover keep their town access.
+  return s.flags?.shopTaken===true||s.node==="end"||(townBeat(s)>=1&&s.node!=="morning"&&s.node!=="shopfront");
+}
 function townPlaces(t){return ["shop","market","inn","bridge","repair",...(t.maxChapter>=1?["church","archive"]:[]),...(t.maxChapter>=4?["mill","bank"]:[])];}
 function townForecast(t){return DAYS[(t.day-1)%DAYS.length];}
 function fmt(v){return "£"+v.toLocaleString("en-GB");}

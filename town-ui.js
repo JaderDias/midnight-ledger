@@ -23,6 +23,7 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
  }
  function navState(){
    nav.hidden=!canTown(getStory());
+   if(nav.hidden){nav.innerHTML="";return;}
    nav.innerHTML=Object.entries(views).map(([k,v])=>'<button type="button" class="view-tab" data-view="'+k+'" '+(mode===k?'aria-current="page"':'')+'>'+v+'</button>').join("");
  }
  const footer=()=>'<p class="town-foot">'+(storage?'Progress saves on this device.':'Browser storage not available.')+' Story scenes stay where you left them.</p>';
@@ -63,6 +64,7 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
  function shopView(){
    const active=getStory().turned, estimate=Object.keys(STOCK).filter(k=>allowedStock(t,k)).reduce((total,k)=>total+Math.min(t.items[k],demand(t,k))*t.prices[k],0);
    let out=head("BUSINESS LEDGER","Ada’s provisions",active?"Trade at dusk, when the lights across the high street come on.":"Buy stock, set prices, and keep enough cash for the next order.");
+   if(t.day===1&&!t.daysOpened)out+=para("Ada’s pencil is still by the till. You can start with the stock already on the shelves. Check your inventory, adjust a price if you want, then open for trade. The till receipt will show what sold.")+'<div class="row">'+tab("Count what’s on the shelves","inventory")+'</div>';
    out+='<section class="town-card shop-open"><div><h2>'+ (t.opened?'Till closed for today':'Open for trade')+'</h2><p>'+(t.opened?'Trade again tomorrow. You can still deliver orders or restock.':'Spend '+openingCost(t)+(openingCost(t)===1?' action':' actions')+(wages(t)?' and '+fmt(wages(t))+' on wages':'')+'. At current prices and stock, estimated sales: '+fmt(estimate)+'.')+'</p></div>'+btn(active?"Trade after dusk":"Open for trade","open","","",t.opened||t.ap<openingCost(t)||t.cash<wages(t)||!Object.keys(STOCK).some(k=>allowedStock(t,k)&&t.items[k]),"accent")+'</section>';
    out+='<p class="town-foot">Weekly overhead: '+fmt(t.policy==="cooperative"?12:18)+' every seven days. Supplier orders arrive next day; quick restocks are available immediately. Higher prices usually sell fewer units.</p>';
    out+='<div class="town-grid shelves">'+Object.entries(STOCK).filter(([id])=>allowedStock(t,id)).map(([id,k])=>'<section class="town-card"><p class="eyebrow">SHELF STOCK · '+t.items[id]+' / '+maxStock(t)+'</p><h3>'+k.name+'</h3><p>'+k.note+'</p><div class="price-row"><span><small>SELLING PRICE</small><strong>'+fmt(t.prices[id])+'</strong></span><div class="row">'+btn("Lower "+k.name.toLowerCase()+" by £1","price",id,-1,t.prices[id]<=k.min)+btn("Raise "+k.name.toLowerCase()+" by £1","price",id,1,t.prices[id]>=k.max)+'</div></div><p class="town-foot">Estimated demand: '+demand(t,id)+' · Supplier: '+fmt(unitCost(t,id))+'/unit</p><div class="row">'+btn("Restock 3 · "+fmt(unitCost(t,id)*3),"buy",id,3,!availability(id,3))+btn("Order 8 · "+fmt(unitCost(t,id)*8),"order",id,8,!availability(id,8))+'</div></section>').join("")+'</div>';
@@ -72,6 +74,7 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
  }
  function inventoryView(){
    return head("OWNED & INCOMING","Inventory","Supplies for trade and favors, and the things you’ve found.")+
+   (t.day===1&&!t.daysOpened?'<div class="row">'+tab("Back to Ada’s ledger","shop","accent")+'</div>':'')+
    '<h2 class="town-h2">Stockroom</h2><div class="town-grid">'+Object.entries(STOCK).filter(([id])=>allowedStock(t,id)).map(([id,k])=>'<section class="town-card"><h3>'+k.name+' <span class="quantity">× '+t.items[id]+'</span></h3><p>'+k.note+'</p>'+btn("Give one to the community shelf","donate",id,"",!t.ap||!t.items[id])+'</section>').join("")+'</div>'+
    '<h2 class="town-h2">On order</h2>'+(t.orders.length?'<ul class="clues">'+t.orders.map(x=>'<li>'+x.qty+' × '+STOCK[x.id].name+' · Day '+x.day+'</li>').join("")+'</ul>':'<p class="town-foot">No deliveries pending.</p>')+
    '<h2 class="town-h2">Personal items</h2><div class="town-grid">'+t.gear.map(id=>'<section class="town-card"><h3>'+GEAR[id][0]+'</h3><p>'+GEAR[id][1]+'</p></section>').join("")+'</div>';
@@ -103,6 +106,7 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
  nav.addEventListener("click",ev=>{const k=ev.target.closest("[data-view]");if(k)show(k.dataset.view);});
  shell.addEventListener("click",ev=>{
    const a=ev.target.closest("[data-action]");if(!a)return;
+   if(!canTown(getStory()))return;
    const {action,arg,n}=a.dataset;
    if(action==="view"){show(arg);return;}
    const r=townPerform(t,action,arg,n===""?undefined:Number(n));leadReply=r.narration?r:null;flash=leadReply?"":r.msg;
