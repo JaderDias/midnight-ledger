@@ -102,9 +102,15 @@ function reservoirValley(t){
  out+=path(shoreline+"V260H0Z",slate,"#a6998e",1);
  out+=seq(22,i=>{const y=144+(i*19)%110,x=440+(i*113)%402-(y-144)*2.1;return path("M"+x+" "+y+"h"+(27+(i%6)*16),"none",glint,i%5===0?2:1,'opacity="'+(.15+i%3*.08)+'"');});
  out+=path("M572 131l52-4m-68 10h98m-114 9h120m-132 13h139m-105 23h104","none",glint,2,'opacity=".32"');
- const homes=[[656,111,25,17],[691,108,22,14],[721,113,23,18],[746,107,27,21],[781,114,21,17],[811,109,26,23],[840,115,22,13]];
- out+=homes.map(([x,y,w,h],i)=>house(x,y,w,h,i%2?"#715e62":"#8a6e68")).join("");
- out+=at(758,86,rect(0,0,10,26,"#625967")+path("M-2 0 5-9 12 0Z",ink)+windowPane(4,4,2,7));
+ // The far-bank terrace is drawn over the water. Roofs sit above its
+ // retaining edge, and every cottage has a visible footing on dry ground.
+ out+='<g data-feature="cottages-on-dry-bank">'+
+   path("M643 139Q663 127 694 124L751 117 802 116 858 121 915 123 974 122 1043 101 1200 81V127L1045 144Q974 149 912 148L856 147 819 144 764 148 721 148 688 146Z","#77706c","#9a8f81",1.3)+
+   path("M643 139Q684 145 721 148h43l55-4 37 3 56 1q62 1 133-4","none","#b0a599",3)+
+   path("M691 139Q755 131 816 133t131-2","none","#bca693",2);
+ const homes=[[662,116,25,17],[697,112,22,18],[727,114,23,17],[754,109,27,22],[789,113,21,17],[817,109,26,23],[851,116,22,17]];
+ out+=homes.map(([x,y,w,h],i)=>rect(x-2,y+h,w+4,3,"#514d52")+house(x,y,w,h,i%2?"#715e62":"#8a6e68")).join("");
+ out+=at(768,82,rect(0,0,10,26,"#625967")+path("M-2 0 5-9 12 0Z",ink)+windowPane(4,4,2,7))+'</g>';
  return out;
 }
 function causewayDeck(x,y,s){
@@ -127,29 +133,42 @@ function countyRoad(t){
 }
 function bridgeView(t){
  return reservoirValley(t)+
-   path("M0 199Q150 168 270 177L307 195 274 227Q128 246 0 246Z","#414651")+
+   path("M0 196Q151 164 330 170L353 192 329 227Q176 248 0 249Z","#48514b","#68736a",1.5)+
    path("M790 166Q988 174 1200 115V250Q1027 215 790 215Z","#414651")+
    path("M790 173Q1010 171 1163 129L1200 139 1200 161Q1035 201 790 198Z","#6b5b60",ink,2)+
-   causewayDeck(255,172,1.96)+
-   path("M0 210Q136 182 269 174L278 193Q152 209 61 260H0Z","#6b5b60",ink,3)+
-   tree(298,205,1.17)+path("M269 162h23m20 0h36m-80 13h22m24 0h32","none",ink,3)+
+   causewayDeck(329,171,1.67)+
+   path("M0 210Q137 177 329 169L333 190Q157 206 57 248H0Z","#6b5b60",ink,2)+
+   path("M127 196 252 183q19-3 32-16l44-3m-76 19v13m76-32v12","none","#a3988d",2.5)+
+   '<g data-feature="pear-tree-on-bank">'+
+   path("M244 218q26-21 62-18l20 7-6 15q-45 19-76-4z","#675b4e","#807264",1.5)+
+   path("M252 218l25-5 18 2 15-6","none","#95806a",2)+tree(283,215,1.09)+'</g>'+
    reeds(95,264,16)+reeds(943,265,14);
 }
-function outside(p,t){
+function outside(p,t,key){
  if(p==="road")return countyRoad(t);
  if(p==="bridge")return bridgeView(t);
- if(p==="service")return reservoirValley(t)+path("M0 217 313 171 735 154 879 161 620 195 193 260H0Z","#625a66",ink,3)+stoneArch(541,96,125,94)+seq(7,i=>rect(552+i*14,154,3,33,"#ae9a89"))+reeds(760,255,16);
+ if(p==="service")return reservoirValley(t)+
+   path("M0 217 313 171 735 154 879 161 620 195 193 260H0Z","#625a66",ink,3)+
+   path("M474 155V126l77-35 142 6 46 39v29Z","#655c64","#a28f87",2)+
+   path("M481 137h61m121-4h52m-222-13h62m110-3h39","none","#97847e",2)+
+   stoneArch(541,96,125,94)+seq(7,i=>rect(552+i*14,154,3,33,"#ae9a89"))+reeds(760,255,16);
  const [,,hill,ground,light]=t;
  const sky=ell(819,52,68,31,light,'opacity=".13"')+
   ell(819,52,23,22,light,'opacity=".74"')+
   path("M0 132Q144 51 310 126T590 109Q734 78 792 114T1200 81V260H0Z",hill)+
   path("M0 160Q146 97 312 153T578 132Q795 106 923 157T1200 143V260H0Z",ground)+
-  seq(10,i=>house(413+i*54,122+(i*9)%21,36,23,i%2?"#555057":"#62555e"));
- if(p==="ferry")return sky+water(ground,148)+
-   path("M0 177 328 171 378 260H0Z","#4f4b51")+path("M281 190l284-17 35 14-181 20Z","#80665d",ink,3)+
-   at(466,193,path("M-55 0 141 0 113 32H-41Z","#714e4a",ink,4)+path("M-50 7h183","none","#d6ae88",2)+rect(26,-29,55,30,"#5a4d50")+windowPane(36,-23,14,12)+path("M20-30h71","none",ink,4))+
+  path("M0 169Q267 145 502 160t698-25","none","#c2a596",1.5,'opacity=".17"');
+ if(p==="ferry")return reservoirValley(t)+
+   path("M0 177 328 171 378 260H0Z","#4f4b51")+
+   path("M272 194L393 173 641 190 684 242H336Z","#69665f","#8d847c",1.5)+
+   path("M313 205 651 213M330 226l330 6","none","#939087",1.4)+
+   (key==="landing"?"":path("M427 225h60l-9 9h-68ZM534 225h62l-8 9h-73Z","#372c35","#a88265",2)+
+   at(466,193,path("M-55 0 141 0 113 32H-41Z","#714e4a",ink,4)+path("M-50 7h183","none","#d6ae88",2)+rect(26,-29,55,30,"#5a4d50")+windowPane(36,-23,14,12)+path("M20-30h71","none",ink,4)))+
    reeds(680,263,33);
- if(p==="mill")return sky+water(ground,188)+at(343,45,rect(0,53,507,132,"#5e4d59")+path("M-27 56 160 0 517 39 547 67Z",ink,"#756272",3)+
+ if(p==="mill")return sky+water(ground,188)+
+   path("M0 222 318 194 654 202 703 226 645 244 0 251Z","#64635d","#8c8173",2)+
+   path("M319 226h359m-350 9h151m16 0h165","none","#a29883",2)+
+   at(343,45,rect(0,53,507,132,"#5e4d59")+path("M-27 56 160 0 517 39 547 67Z",ink,"#756272",3)+
    windowPane(80,87,46,53)+windowPane(262,92,55,48)+rect(170,103,54,93,ink)+
    ell(390,155,60,60,"#27313a",'stroke="#a4826d" stroke-width="9"')+
    seq(12,i=>`<path d="M390 156v-61" stroke="#b48b69" stroke-width="4" transform="rotate(${i*30} 390 156)"/>`)+ell(390,155,9,9,"#b48b69"))+
@@ -166,7 +185,7 @@ function outside(p,t){
    (p==="depot"?bus(258,167,"COUNTY"):p==="warehouse"?at(413,173,counter(0,10,110,33)):stair());
  }
  const street=sky+rect(0,209,1200,51,"#4d444f")+roadLines()+
-   seq(9,i=>house(i*146-33,96+(i*17)%42,126,97-(i*11)%24,["#5b4b55","#68565e","#796069","#504954"][i%4]));
+   seq(9,i=>{const h=97-(i*11)%24;return house(i*146-33,209-h,126,h,["#5b4b55","#68565e","#796069","#504954"][i%4]);});
  if(p==="market")return street+seq(3,i=>at(288+i*171,156,path("M0 24 12 0h124l17 24Z","#c58e76",ink,2)+
    seq(5,j=>path(`M${14+j*24} 1h12l${4+j} 23h-14Z`,"#765466"))+
    path("M8 25v55m131-55v55","none",ink,3)+counter(11,55,128,24)));
@@ -199,7 +218,7 @@ function inside(p,t){
    counter(243,156,582,80)+lamp(424,93)+lamp(670,76)+
    (p==="repair"?radio(312,108)+radio(505,94,1.3)+radio(692,117,.75)+
    seq(7,i=>ell(407+i*18,148+i%2*4,5,2,"#d1a98a")):
-   at(492,109,path("M-16 0 54-3 81 17 10 24Z","#aa756c",ink,2)+papers(26,3))+
+   at(492,149,path("M-16 0 54-3 81 9 10 14Z","#aa756c",ink,2))+
    path("M206 25v145m0-67h90v54","none","#928384",7)+papers(375,149));
  if(p==="room")return room+windowPane(461,22,222,102)+ell(544,100,195,114,light,'opacity=".12"')+
    path("M271 205 391 142H651l-18 83H271Z","#846675",ink,3)+
@@ -241,11 +260,11 @@ function sceneDetails(key){
  if(key==="culvert")return seq(10,i=>at(213+i*19,67,path("M0 0v10q7 8 9-1","none","#b29a8c",2)))+at(322,84,path("M0 16l8-6 6 4 18-1 12 11-6 27-9-3v26H8l1-23-8 4Z","#576772",ink,2)+path("M30 33l8 3","none","#d3a66c",3));
  if(key==="church"||key==="bread:0")return seq(14,i=>bag(331+i%7*34+Math.floor(i/7)*11,195+Math.floor(i/7)*13+i%2*3,.7));
  if(key==="lenore"||key==="ledger")return book(626,146)+path("M533 158l41 5m-32-3-1 6m16-4-1 6","none","#d6ab72",3);
- if(key==="plan")return van(457,159,.78)+envelope(653,155);
+ if(key==="plan")return van(457,159,.78);
  if(key==="press")return seq(3,i=>bag(615+i*35,168,.85));
- if(key==="cross")return at(412,176,rect(-23,0,46,15,"#465772",'rx="3"')+path("M-25 3q0-12 12-10h28q13 0 12 9","none","#7291ac",6)+path("M22 13q32 0 31 17","none",ink,2));
- if(key==="escape"||key==="scar")return van(365,174,.77)+lantern(677,200);
- if(key==="shelter")return van(362,166,.78);
+ if(key==="cross")return at(412,218,rect(-23,0,46,15,"#465772",'rx="3"')+path("M-25 3q0-12 12-10h28q13 0 12 9","none","#7291ac",6)+path("M22 13q32 0 31 17","none",ink,2));
+ if(key==="escape"||key==="scar")return van(365,151,.77)+lantern(677,200);
+ if(key==="shelter")return van(591,111,.78);
  if(key==="deposit:10")return coffin(556,186)+lantern(484,193);
  if(key==="deposit:11")return coffin(623,155)+book(501,172);
  if(key==="deposit:0"||key==="deposit:13")return envelope(608,164);
@@ -260,7 +279,7 @@ function backdrop(place,light,key){
  <defs><linearGradient id="scene-wash-${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
  <pattern id="scene-grain-${id}" x="0" y="0" width="13" height="9" patternUnits="userSpaceOnUse"><path d="M1 2h2m5 4h1m1-5h1M2 8h1" fill="none" stroke="#f8d3ad" stroke-width=".55" opacity=".27"/></pattern></defs>
  ${rect(0,0,1200,260,`url(#scene-wash-${id})`)}
- ${outdoors.has(place)?outside(place,t):inside(place,t)}${sceneDetails(key)}
+ ${outdoors.has(place)?outside(place,t,key):inside(place,t)}${sceneDetails(key)}
  ${rect(0,0,1200,260,`url(#scene-grain-${id})`)}
  </svg>`;
 }
@@ -337,11 +356,35 @@ function portrait(id,alias){
  ${path("M33 87l16 16-8 12H21l8-21Zm33-1-16 17 7 12h21l-7-21Z","#212432","none",1,'opacity=".6"')}
  ${face}</svg><span>${esc(alias||name)}</span></span>`;
 }
+// Aliases are what the returning character can tell before learning a name.
+const undisclosed={
+ lewis:"Council worker",mara:"Radio repairer",nell:"Innkeeper",lenore:"Woman with umbrella",
+ owen:"Archive volunteer",colm:"Church caretaker",vale:"Man in the grey coat",june:"Woman at the table",
+ miriam:"Woman in a painter’s smock",elsie:"Market stallholder",beth:"Woman with the letters",
+ vittoria:"Woman behind the counter",wen:"Person winding the clock",iona:"Woman at the piano",
+ beatrice:"Bank visitor",safiya:"Woman on the parapet",rook:"Woman by the road",
+ hester:"Candle keeper",anca:"Woman with the glove",isidore:"Man in the coffin"
+};
+const leadIntroductions={
+ bread:[["colm"],["lewis","beth"],["nell","beth"],[]],
+ radio:[["mara"],["lewis"],["lenore"],[]],
+ archive:[["owen"],["elsie"],["nell"],[]],
+ winter:[["lewis"],["elsie"],["lenore"],[]],
+ deposit:[[],["vittoria"],["wen"],["iona"],["beatrice"],["safiya","rook"],[],["hester"],["anca"],["anca"],[],["isidore"],[],[]]
+};
+function portraitLabel(id,key,known){
+ if(id==="stranger")return known.has("lenore")?cast.lenore[0]:key==="inn"?"Woman in the snug":"Woman with umbrella";
+ return known.has(id)?cast[id]?.[0]:undisclosed[id]||cast[id]?.[0];
+}
+function namesFromLeads(seen){
+ return Object.entries(leadIntroductions).flatMap(([id,steps])=>steps.flatMap((names,i)=>seen?.[id]?.[i]===true?names:[]));
+}
 const townCast={market:"elsie",inn:"nell",bridge:"lewis",repair:"mara",church:"colm",archive:"owen",mill:"lenore"};
-function figure(place,light,people=[],compact=false,key="") {
+function figure(place,light,people=[],compact=false,key="",known=new Set(["ada"])) {
  if(!placeNames[place])place="street";
- const faces=people.map(id=>id==="stranger"?portrait("lenore",key==="inn"?"Woman in the snug":"Woman with umbrella"):cast[id]?portrait(id,id==="owen"&&place==="archive"&&!compact?"Archive volunteer":""):"").join("");
- const visibleNames=people.map(id=>id==="stranger"?(key==="inn"?"woman in the snug":"woman with umbrella"):id==="owen"&&place==="archive"&&!compact?"archive volunteer":cast[id]?.[0]).filter(Boolean);
+ const identified=people.map(id=>[id==="stranger"?"lenore":id,portraitLabel(id,key,known)]).filter(([id,label])=>cast[id]&&label);
+ const faces=identified.map(([id,label])=>portrait(id,label)).join("");
+ const visibleNames=identified.map(([,label])=>label);
  const label=place==="road"?"County Road 6: a bus stops before a stone bridge over the reservoir; valley slopes cradle the distant village":placeNames[place];
  return `<figure class="scene-art${compact?" scene-art-inline":""}" data-place="${place}" data-light="${light}" role="img" aria-label="${esc(label+(visibleNames.length?" · "+visibleNames.join(", "):""))}">${backdrop(place,light,key)}
  <figcaption class="scene-art-label">${esc(placeNames[place])}</figcaption>
@@ -353,20 +396,20 @@ function paint(el,key,figureMarkup){
  el.dataset.artKey=key;
 }
 return {
- scenes,endings,leads,placeNames,cast,
- story(el,node,ending,beat){
+ scenes,endings,leads,placeNames,cast,portraitLabel,namesFromLeads,
+ story(el,node,ending,beat,known=new Set(["ada"])){
   const companion=node==="landing"&&beat?.from==="knock"?["lenore","mara"][beat.index]:null;
   const key=node==="end"?"end:"+ending:companion?node+":"+companion:node;
   const [place,light,...people]=(node==="end"?endings[ending]:scenes[node])||scenes.start;
   if(companion)people.push(companion);
-  paint(el,key,()=>figure(place,light,people,false,node==="end"?ending:node));
+  paint(el,key+":"+[...known].sort().join(","),()=>figure(place,light,people,false,node==="end"?ending:node,known));
  },
- town(el,mode,location,night){
+ town(el,mode,location,night,known=new Set(["ada"])){
   const place=(mode==="shop"||mode==="inventory"?"shop":location)||"shop";
   const people=(mode==="town"||mode==="contacts")&&townCast[place]?[townCast[place]]:[];
   const light=night?"night":"day";
-  paint(el,"town:"+mode+":"+place+":"+light,()=>figure(place,light,people));
+  paint(el,"town:"+mode+":"+place+":"+light+":"+[...known].sort().join(","),()=>figure(place,light,people,false,"",known));
  },
- lead(id,index,place){return figure(place,id==="deposit"?(index===13?"dawn":"night"):"dusk",leads[id]?.[index]||[],true,id+":"+index);}
+ lead(id,index,place,known=new Set(["ada"])){return figure(place,id==="deposit"?(index===13?"dawn":"night"):"dusk",leads[id]?.[index]||[],true,id+":"+index,known);}
 };
 })();

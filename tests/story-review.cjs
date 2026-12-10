@@ -28,6 +28,11 @@ vm.runInContext(scripts.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
  const ask=advance(initial,0),walk=advance(initial,1);
  assert.match(storyPayoff(ask),/list of everyone on my bus/);
  assert.equal(ask.flags.driverTiming,true);
+ assert(!storyNames(ask).includes("lewis"));
+ const metLewis=advance(ask,0);
+ assert(storyNames(metLewis).includes("lewis"));
+ assert(storyNames({...metLewis,knownPeople:undefined}).includes("lewis"));
+ assert(!storyNames({...ask,knownPeople:undefined}).includes("lewis"));
  assert.match(storyPayoff(walk),/maintenance path/);
  assert.equal(walk.flags.maintenancePath,true);
  assert.equal(settings({...ask,node:"landing"},SCENES.landing.options[0]).warning,1);

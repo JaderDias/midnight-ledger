@@ -52,7 +52,22 @@ function profileFromForm(data){
     ...Object.fromEntries(IDENTITY_FIELDS.map(field=>[field,data.get(field)===CUSTOM_IDENTITY?data.get(field+"-custom"):data.get(field)]))
   });
 }
-function init(){return {profile:cleanProfile(),background:{},backgroundLocked:false,node:"start",notice:2,ties:2,resolve:2,proof:0,pressure:0,turned:false,hunger:0,humanity:5,visits:[],flags:{},logs:[],roll:null,turns:0,ending:null};}
+const STORY_INTRODUCTIONS={
+  road:["lewis"],street:["mara"],inn:["nell"],repair:["mara"],morning:["mara"],
+  church:["colm"],cafe:["nell"],supper:["nell","lewis","mara"],knock:["lenore"],
+  witness:["vale","june"],mill:["miriam"]
+};
+function storyNames(s){
+  if(Array.isArray(s.knownPeople))return [...new Set(["ada",...s.knownPeople.filter(x=>typeof x==="string")])];
+  // Recover names already revealed in an older save, without guessing from its chapter.
+  const seen=new Set((s.logs||[]).filter(x=>typeof x==="string").map(x=>x.split(" · ")[0]));
+  const known=["ada"];
+  for(const [id,names] of Object.entries(STORY_INTRODUCTIONS)){
+    if(SCENES[id].options.some(o=>seen.has(o.label)))known.push(...names);
+  }
+  return [...new Set(known)];
+}
+function init(){return {profile:cleanProfile(),background:{},backgroundLocked:false,knownPeople:["ada"],node:"start",notice:2,ties:2,resolve:2,proof:0,pressure:0,turned:false,hunger:0,humanity:5,visits:[],flags:{},logs:[],roll:null,turns:0,ending:null};}
 function options(s){return SCENES[s.node]?.options.filter(({changes:c})=>(!c.unvisited||!s.visits.includes(c.visit))&&(!c.minVisits||s.visits.length>=c.minVisits))||[];}
 function settings(s,o){
   const final=o.to==="end";
@@ -85,13 +100,14 @@ function advance(s,index,rng=Math.random){
   if(c.ending){
     n.ending=n.roll&&!n.roll.ok?c.failEnding:c.ending;
   }
+  n.knownPeople=[...new Set([...storyNames(s),...(STORY_INTRODUCTIONS[s.node]||[])])];
   n.beat={from:s.node,index:SCENES[s.node].options.indexOf(o),ok:n.roll?.ok??null};
   n.node=o.to;
   n.backgroundLocked=backgroundLocked(s)||s.node===LOCK_SCENE;
   n.logs.unshift(o.label+(n.roll?(n.roll.ok?" · Passed check":n.roll.beast?" · Bestial failure":" · Complication"):""));
   return n;
 }
-function restore(){try{const x=JSON.parse(localStorage.getItem(KEY));if(!x||!Array.isArray(x.visits)||!Array.isArray(x.logs)||!x.flags||!Number.isInteger(x.turns))return null;if(!Object.hasOwn(SCENES,x.node)&&(x.node!=="end"||!Object.hasOwn(ENDINGS,x.ending)))return null;x.profile=cleanProfile(x.profile);x.background=cleanBackground(x.background);x.backgroundLocked=backgroundLocked(x);return x;}catch{return null;}}
+function restore(){try{const x=JSON.parse(localStorage.getItem(KEY));if(!x||!Array.isArray(x.visits)||!Array.isArray(x.logs)||!x.flags||!Number.isInteger(x.turns))return null;if(!Object.hasOwn(SCENES,x.node)&&(x.node!=="end"||!Object.hasOwn(ENDINGS,x.ending)))return null;x.profile=cleanProfile(x.profile);x.background=cleanBackground(x.background);x.backgroundLocked=backgroundLocked(x);x.knownPeople=storyNames(x);return x;}catch{return null;}}
 function boot(){
   const story=document.querySelector("#story"), sheet=document.querySelector("#sheet"), restart=document.querySelector("#restart"), help=document.querySelector("#help");
   const restored=restore(), character=document.querySelector("#character-dialog"), profileForm=document.querySelector("#character-form"), edit=document.querySelector("#edit-character"), skip=document.querySelector("#skip-character");
@@ -166,7 +182,7 @@ function boot(){
   const numbers=(label,value,total,css)=>'<div class="stat"><dt>'+label+'<span>'+value+' / '+total+'</span></dt><dd class="pips" aria-hidden="true">'+Array.from({length:total},(_,i)=>'<span class="'+(i<value?'filled '+css:'')+'"></span>').join("")+'</dd></div>';
   function render(move=false){
     town.sync(s);s.townSupport=town.support();
-    BellwickArt.story(sceneArt,s.node,s.ending,s.beat);
+    BellwickArt.story(sceneArt,s.node,s.ending,s.beat,town.knownCast());
     const end=s.node==="end", sc=end?null:SCENES[s.node], title=end?ENDINGS[s.ending][0]:sc.title, ch=end?5:sc.ch;
     let body=end?ENDINGS[s.ending][1]:sc.body;
     if(s.node==="return1"&&s.visits.length>1)body="You have two accounts now, and the places where they disagree are as useful as the places where they line up. Mara gathers the papers before the waitress has to ask. “Let’s put these where we can look at them together,” she says. You let yourself finish the coffee before you go.\n\n"+body.replace(/The sound of the noon bell[\s\S]*$/,"At the café window, the waitress has put a small stone on the missing man’s newspaper to keep it from blowing away. The stone is wet underneath. You tell Mara what you meant to ask at the first stop but didn’t yet know how to put into words. She says she has a question like that too. She will tell you inside.");
@@ -181,7 +197,7 @@ function boot(){
     const roll=s.roll?'<div class="notice" role="status"><strong>'+(s.roll.beast?'Bestial failure':s.roll.ok?'Check passed':'Complication')+'</strong> · '+escape(s.roll.name)+' · '+s.roll.successes+' / '+s.roll.dc+' successes<div class="dice" aria-label="Dice results">'+s.roll.faces.map(d=>'<span class="die '+(d.blood?'blood ':'')+(d.face>=6?'win':'')+'" title="'+(d.blood?'Hunger die':'Regular die')+'">'+d.face+'</span>').join("")+'</div></div>':'';
     const question=end?null:MEMORIES.find(m=>m.node===s.node);
     restart.hidden=!s.turns;
-    story.innerHTML='<div class="scene-label">'+(end?'AFTERMATH':escape(sc.when))+'</div><p class="eyebrow">CHAPTER '+(ch+1)+' / '+escape(CHAPTERS[ch])+'</p><h1 id="scene-title" tabindex="-1">'+escape(title)+'</h1>'+(payoff?'<div class="story-payoff"><p class="eyebrow">What happened</p>'+prose(payoff)+'</div>':'')+roll+'<div class="prose">'+prose(body)+'</div>'+(question?memoryCard(question,true):'')+
+    story.innerHTML='<div class="scene-label">'+(end?'AFTERMATH':escape(sc.when))+'</div><p class="eyebrow">CHAPTER '+(ch+1)+' / '+escape(CHAPTERS[ch])+'</p><h1 id="scene-title" tabindex="-1">'+escape(title)+'</h1>'+roll+'<div class="prose">'+prose(payoff?payoff+"\n\n"+body:body)+'</div>'+(question?memoryCard(question,true):'')+
     (s.node===LOCK_SCENE&&!backgroundLocked(s)?'<div class="notice"><strong>Last chance to revise your backstory</strong><p>Leaving this scene locks your answers. Unanswered questions stay blank, and your attributes and skills start counting toward late-game rolls.</p><button class="smallbtn" type="button" data-review-background>Review your backstory</button></div>':backgroundLocked(s)&&!end?'<p class="hint">Backstory locked · Character sheet bonuses active</p>':'')+
     (end?'<p class="notice">First weekend resolved · '+s.turns+' decisions · '+(s.turned?'Embraced':'Remained human')+'</p><div class="row"><button class="filledbtn" data-town="leads">Continue in Bellwick</button><button class="smallbtn" data-town="shop">Run your shop</button></div><footer>Unofficial Vampire: The Masquerade fan chronicle · Original story and rules</footer>':'<div class="prompt">What do you do?</div><div class="choices">'+options(s).map((o,i)=>{const d=o.test?settings(s,o):null;return '<button class="choice" data-choice="'+i+'"><span class="key" aria-hidden="true">'+(i+1)+'</span><span><b>'+escape(o.label)+'</b>'+(d?'<small>'+NAMES[o.test]+' check · '+d.dice+' dice · Difficulty '+d.dc+(d.warning?' · Driver’s warning +1 die':'')+(d.sheet?.bonus?' · +'+d.sheet.bonus+' from sheet ('+escape(d.sheet.parts.join(' + '))+')':'')+'</small>':'')+'</span></button>';}).join("")+'</div>');
     if(!end&&canTown(s))story.insertAdjacentHTML('beforeend','<div class="story-open-town"><p>Want to take a different route? You can leave this scene and pick up here later.</p><div class="row"><button class="smallbtn" data-town="town">Explore Bellwick</button><button class="smallbtn" data-town="shop">Run Ada’s shop</button><button class="smallbtn" data-town="leads">Check your leads</button></div></div>');

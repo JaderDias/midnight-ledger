@@ -21,7 +21,18 @@ vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
    assert(el.innerHTML.includes('data-place="'+entry[0]+'"'));
  }
  BellwickArt.story(el,"inn");assert(el.innerHTML.includes("Woman in the snug"));assert(!el.innerHTML.includes("Lenore"));
- BellwickArt.story(el,"knock");assert(el.innerHTML.includes("Lenore"));
+
+ BellwickArt.story(el,"knock");assert(el.innerHTML.includes("Woman with umbrella"));assert(!el.innerHTML.includes("Lenore"));
+ BellwickArt.story(el,"knock",null,null,new Set(["lenore"]));assert(el.innerHTML.includes('data-person="Lenore"'));
+ BellwickArt.story(el,"road");assert(el.innerHTML.includes('data-person="Council worker"'));assert(!el.innerHTML.includes("Lewis"));
+ BellwickArt.story(el,"road",null,null,new Set(["lewis"]));assert(el.innerHTML.includes('data-person="Lewis"'));
+ assert(el.innerHTML.includes('data-feature="pear-tree-on-bank"'));assert(el.innerHTML.includes('data-feature="cottages-on-dry-bank"'));
+ assert(BellwickArt.lead("deposit",1,"bank").includes('data-person="Woman behind the counter"'));
+ assert(!BellwickArt.lead("deposit",1,"bank").includes("Vittoria"));
+ assert(BellwickArt.lead("deposit",1,"bank",new Set(["vittoria"])).includes('data-person="Vittoria"'));
+ assert.deepEqual(BellwickArt.namesFromLeads({deposit:{1:true,5:true}}),["vittoria","safiya","rook"]);
+ assert(BellwickArt.portraitLabel("driver","start",new Set())==="Bus driver");
+
  BellwickArt.story(el,"house");assert(!el.innerHTML.includes("data-person"));
  for(const [id,arc] of Object.entries(ARCS)){
    assert.equal(BellwickArt.leads[id].length,arc.steps.length,id);
@@ -37,8 +48,8 @@ vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
    assert(el.innerHTML.includes('data-place="'+id+'"'));
  }
  BellwickArt.story(el,"start");assert(el.innerHTML.includes("stone bridge over the reservoir"));
- BellwickArt.story(el,"landing",null,{from:"knock",index:0});assert(el.innerHTML.includes('data-person="Lenore"'));
- BellwickArt.story(el,"landing",null,{from:"knock",index:1});assert(el.innerHTML.includes('data-person="Mara"'));assert(!el.innerHTML.includes('data-person="Lenore"'));
+ BellwickArt.story(el,"landing",null,{from:"knock",index:0},new Set(["lenore","mara"]));assert(el.innerHTML.includes('data-person="Lenore"'));
+ BellwickArt.story(el,"landing",null,{from:"knock",index:1},new Set(["lenore","mara"]));assert(el.innerHTML.includes('data-person="Mara"'));assert(!el.innerHTML.includes('data-person="Lenore"'));
  BellwickArt.story(el,"road");const day=el.innerHTML;
  BellwickArt.story(el,"bridge");assert(el.innerHTML.includes('data-place="bridge"'));assert.notEqual(el.innerHTML,day);
 `,context);
