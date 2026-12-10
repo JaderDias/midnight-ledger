@@ -6,6 +6,10 @@ A text adventure and shop-management game set in Bellwick.
 
 Use **Light mode** in the game header to switch to a parchment theme. Dark is the default, and your choice is saved in this browser independently of your game progress.
 
+## Backstory and checks
+
+In Chapter 5, leaving the planning scene locks the six backstory questions for that playthrough. Late story checks use the sheet: a relevant attribute of 3+ and a relevant skill of 2+ each contribute one die, on top of the story pool. The choice label shows when the sheet adds dice. Identity details remain editable and do not affect rolls.
+
 ## Host it yourself
 
 Publish the contents of `dist/` on any static web server. The entry point is `index.html`. No build step, backend, dependencies, API keys, or ChatGPT login are required. The GitHub visibility setting and the visibility of the hosted site are separate.

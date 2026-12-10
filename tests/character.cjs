@@ -39,6 +39,32 @@ vm.runInContext(["story.js","story-middle.js","story-end.js","game.js"].map(x=>f
   assert.equal(s.profile.name,"Éloïse");
   localStorage.getItem=()=>JSON.stringify(s);
   assert.equal(restore().profile.orientation,"Bi"); assert.equal(restore().background.past,"medic");
+  for(const turned of [false,true]){
+    const planning={...init(),node:LOCK_SCENE,turned,background:{past:"medic",instinct:"look"}};
+    assert.equal(backgroundLocked(planning),false);
+    assert.equal(answerMemory(planning,"future","home"),true);
+    for(let i=0;i<options(planning).length;i++){
+      const crossed=advance(planning,i);
+      assert.equal(backgroundLocked(crossed),true);
+      assert.equal(answerMemory(crossed,"past","driver"),false);
+      assert.equal(answerMemory(crossed,"anchor","ruth"),false);
+      assert.equal(crossed.background.past,"medic");
+      assert.equal(crossed.background.future,"home");
+      localStorage.getItem=()=>JSON.stringify(crossed);
+      assert.equal(backgroundLocked(restore()),true);
+    }
+    assert.equal(sheetCheck(planning,"notice").bonus,2);
+    const trained={...planning,node:"public",background:{past:"repairer",instinct:"look"}};
+    assert.equal(sheetCheck(trained,"notice").bonus,2);
+    const option=options(trained)[0];
+    assert.equal(settings(trained,option).dice,trained.notice+2);
+    assert.equal(advance(trained,0,()=>0.8).roll.faces.length,trained.notice+2);
+    assert.equal(settings({...trained,background:{}},option).dice,trained.notice);
+    assert.equal(settings({...trained,node:"landing"},option).sheet,null);
+    localStorage.getItem=()=>JSON.stringify(trained);
+    assert.equal(restore().backgroundLocked,true);
+  }
+  localStorage.getItem=()=>JSON.stringify(s);
   const old=JSON.parse(JSON.stringify(s));delete old.profile;
   localStorage.getItem=()=>JSON.stringify(old);
   const migrated=restore();

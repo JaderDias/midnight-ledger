@@ -7,9 +7,27 @@ const MEMORIES=[{"id":"past","node":"letter","ch":0,"title":"What did you do aft
 const ATTR_GROUPS=[["Physical","Strength","Dexterity","Stamina"],["Social","Charisma","Manipulation","Composure"],["Mental","Intelligence","Wits","Resolve"]];
 function cleanBackground(value){return Object.fromEntries(MEMORIES.flatMap(m=>m.options.some(o=>o[0]===value?.[m.id])?[[m.id,value[m.id]]]:[]));}
 function memoryChoice(s,id){const m=MEMORIES.find(x=>x.id===id);return m?.options.find(o=>o[0]===s.background?.[id]);}
-function answerMemory(s,id,answer){const m=MEMORIES.find(x=>x.id===id);if(!m?.options.some(o=>o[0]===answer))return false;s.background=cleanBackground({...s.background,[id]:answer});return true;}
+const LOCK_SCENE="plan";
+const LEGACY_LOCKED_NODES=new Set(["porches","press","bridge","cross","public","court","escape","end"]);
+function backgroundLocked(s){return s.backgroundLocked===true||LEGACY_LOCKED_NODES.has(s.node);}
+function answerMemory(s,id,answer){if(backgroundLocked(s))return false;const m=MEMORIES.find(x=>x.id===id);if(!m?.options.some(o=>o[0]===answer))return false;s.background=cleanBackground({...s.background,[id]:answer});return true;}
 function unlockedMemory(s,m){return !!memoryChoice(s,m.id)||s.node==="end"||s.node===m.node||(SCENES[s.node]?.ch??0)>m.ch;}
 function backgroundBonus(s,check){return check&&[memoryChoice(s,"past")?.[5],memoryChoice(s,"instinct")?.[3]].includes(check)?1:0;}
+const SHEET_CHECKS={
+  notice:["Wits",["Awareness","Investigation","Insight","Craft"]],
+  ties:["Charisma",["Persuasion","Politics","Insight"]],
+  resolve:["Resolve",["Athletics","Survival","Drive","Medicine","Technology"]]
+};
+function sheetCheck(s,check){
+  const mapping=SHEET_CHECKS[check];
+  if(!mapping)return {bonus:0,parts:[]};
+  const [attribute,relevant]=mapping,{attributes,skills}=sheetValues(s);
+  const parts=[];
+  if(attributes[attribute]>=3)parts.push(attribute);
+  const skill=relevant.find(k=>skills[k]>=2);
+  if(skill)parts.push(skill);
+  return {bonus:parts.length,parts};
+}
 function sheetValues(s){
   const origin=memoryChoice(s,"past"),instinct=memoryChoice(s,"instinct"), attributes=Object.fromEntries(ATTR_GROUPS.flatMap(g=>g.slice(1).map(k=>[k,2])));
   if(origin){const order=[...origin[3],...Object.keys(attributes).filter(a=>!origin[3].includes(a))];order.forEach((key,i)=>{attributes[key]=[4,3,3,3,2,2,2,2,1][i];});}
@@ -34,7 +52,7 @@ function profileFromForm(data){
     ...Object.fromEntries(IDENTITY_FIELDS.map(field=>[field,data.get(field)===CUSTOM_IDENTITY?data.get(field+"-custom"):data.get(field)]))
   });
 }
-function init(){return {profile:cleanProfile(),background:{},node:"start",notice:2,ties:2,resolve:2,proof:0,pressure:0,turned:false,hunger:0,humanity:5,visits:[],flags:{},logs:[],roll:null,turns:0,ending:null};}
+function init(){return {profile:cleanProfile(),background:{},backgroundLocked:false,node:"start",notice:2,ties:2,resolve:2,proof:0,pressure:0,turned:false,hunger:0,humanity:5,visits:[],flags:{},logs:[],roll:null,turns:0,ending:null};}
 function options(s){return SCENES[s.node]?.options.filter(({changes:c})=>(!c.unvisited||!s.visits.includes(c.visit))&&(!c.minVisits||s.visits.length>=c.minVisits))||[];}
 function settings(s,o){
   const final=o.to==="end";
@@ -42,7 +60,8 @@ function settings(s,o){
   const route=final&&s.node==="escape"&&(s.flags.exit||s.flags.rope||s.townSupport?.road)?1:0;
   const community=final&&(s.flags.warned||s.flags.june||s.townSupport?.community)&&o.test==="ties"?1:0;
   const discipline=final&&s.turned&&o.test==="resolve"?1:0;
-  return {dice:clamp(s[o.test]+backgroundBonus(s,o.test)+evidence+route+community+discipline,2,8),dc:final?3:2};
+  const locked=backgroundLocked(s), sheet=locked?sheetCheck(s,o.test):null;
+  return {dice:clamp(s[o.test]+(sheet?.bonus??backgroundBonus(s,o.test))+evidence+route+community+discipline,2,locked?11:8),dc:final?3:2,sheet};
 }
 function advance(s,index,rng=Math.random){
   const o=options(s)[index];if(!o)return s;
@@ -66,14 +85,16 @@ function advance(s,index,rng=Math.random){
     n.ending=n.roll&&!n.roll.ok?c.failEnding:c.ending;
   }
   n.node=o.to;
+  n.backgroundLocked=backgroundLocked(s)||s.node===LOCK_SCENE;
   n.logs.unshift(o.label+(n.roll?(n.roll.ok?" · Passed check":n.roll.beast?" · Bestial failure":" · Complication"):""));
   return n;
 }
-function restore(){try{const x=JSON.parse(localStorage.getItem(KEY));if(!x||!Array.isArray(x.visits)||!Array.isArray(x.logs)||!x.flags||!Number.isInteger(x.turns))return null;if(!Object.hasOwn(SCENES,x.node)&&(x.node!=="end"||!Object.hasOwn(ENDINGS,x.ending)))return null;x.profile=cleanProfile(x.profile);x.background=cleanBackground(x.background);return x;}catch{return null;}}
+function restore(){try{const x=JSON.parse(localStorage.getItem(KEY));if(!x||!Array.isArray(x.visits)||!Array.isArray(x.logs)||!x.flags||!Number.isInteger(x.turns))return null;if(!Object.hasOwn(SCENES,x.node)&&(x.node!=="end"||!Object.hasOwn(ENDINGS,x.ending)))return null;x.profile=cleanProfile(x.profile);x.background=cleanBackground(x.background);x.backgroundLocked=backgroundLocked(x);return x;}catch{return null;}}
 function boot(){
   const story=document.querySelector("#story"), sheet=document.querySelector("#sheet"), restart=document.querySelector("#restart"), help=document.querySelector("#help");
   const restored=restore(), character=document.querySelector("#character-dialog"), profileForm=document.querySelector("#character-form"), edit=document.querySelector("#edit-character"), skip=document.querySelector("#skip-character");
-  let s=restored||init(),local=true,creating=false;
+  let s=restored||init(),local=true,creating=false,pendingChoice=null;
+  const lockDialog=document.querySelector("#lock-dialog");
   const storyLayout=document.querySelector("#story-layout"), town=createTownUI({getStory:()=>s,onStory:(hide)=>{storyLayout.hidden=!!hide;if(!hide)render();},shell:document.querySelector("#town-shell"),nav:document.querySelector("#view-nav")});
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s));}catch{local=false;}};
   const escape=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -87,7 +108,7 @@ function boot(){
   for(const field of IDENTITY_FIELDS){
     profileForm.elements.namedItem(field).addEventListener("change",()=>syncIdentityField(field));
   }
-  function openCharacter(first=false){
+  function openCharacter(first=false,review=false){
     creating=first;
     character.querySelector("h2").textContent=first?"Who’s coming back to Bellwick?":"Edit your character";
     skip.textContent=first?"Skip for now":"Cancel";
@@ -103,6 +124,7 @@ function boot(){
     sheetBox.hidden=first;
     if(!first){sheetBox.innerHTML=renderTabletop();}
     character.showModal();
+    if(review){const details=sheetBox.querySelector("details");if(details){details.open=true;details.querySelector("summary").focus();}}
   }
   function finishCharacter(keep){
     const wasCreating=creating;
@@ -118,6 +140,7 @@ function boot(){
   profileForm.addEventListener("submit",ev=>{ev.preventDefault();finishCharacter(true);});
   function memoryCard(m,inline){
     const picked=memoryChoice(s,m.id);
+    if(backgroundLocked(s))return '<div class="memory-card"><p class="eyebrow">'+escape(m.title)+'</p><p>'+escape(picked?.[1]||"Left unanswered")+'</p></div>';
     if(inline&&picked)return '<section class="memory-card" tabindex="-1"><p class="eyebrow">BACKSTORY</p><p><strong>'+escape(picked[1])+'</strong>'+(m.id==="past"?' '+escape(picked[6]):'')+'</p><p class="hint">Recorded on your character sheet. You can rehearse a different answer under Character.</p></section>';
     return '<fieldset class="memory-card"><legend>'+escape(m.title)+'</legend>'+(inline?'<p>'+escape(m.lead)+'</p><p class="hint">Optional. Answer now, or keep going.</p>':'')+'<div class="memory-options">'+m.options.map(o=>'<button type="button" class="smallbtn" data-memory="'+m.id+'" data-answer="'+o[0]+'" aria-pressed="'+(o[0]===picked?.[0])+'">'+escape(o[1])+'</button>').join("")+'</div></fieldset>';
   }
@@ -126,7 +149,7 @@ function boot(){
     const dots=(label,value,total=5)=>'<div class="sheet-dots"><dt>'+escape(label)+'</dt><dd aria-label="'+value+' out of '+total+'"><span aria-hidden="true">'+'●'.repeat(value)+'○'.repeat(total-value)+'</span><span class="dot-number">'+value+'</span></dd></div>';
     const info=[["Background",origin?.[2]],["Touchstone",memoryChoice(s,"anchor")?.[2]],["Conviction",memoryChoice(s,"line")?.[2]],["Desire",memoryChoice(s,"need")?.[2]],["Ambition",memoryChoice(s,"future")?.[2]]];
     if(s.turned)info.unshift(["Clan","Brujah"],["Hunger",s.hunger+"/5"],["Humanity",s.humanity+"/6 (Bellwick scale)"]);else info.unshift(["State","Human"]);
-    return '<hr class="rule"><h3>Character sheet</h3><p class="hint">Inspired by Vampire: The Masquerade V5. Bellwick uses its own checks: a relevant background or instinct can add one bonus die; they don’t stack.</p><dl class="profile-summary">'+info.map(([k,v])=>'<div><dt>'+escape(k)+'</dt><dd>'+escape(v||"Not yet defined")+'</dd></div>').join("")+'</dl><div class="attributes">'+ATTR_GROUPS.map(([group,...keys])=>'<section><h4>'+group+'</h4><dl>'+keys.map(k=>dots(k,attributes[k])).join("")+'</dl></section>').join("")+'</div><p class="hint">Health capacity '+health+' · Willpower capacity '+willpower+' · reference values, not separate combat tracks.</p><h4>Skills</h4>'+(Object.keys(skills).length?'<dl>'+Object.entries(skills).map(([k,v])=>dots(k,v)).join("")+'</dl>':'<p class="hint">Your skills take shape as you answer questions in the story.</p>')+
+    return '<hr class="rule"><h3>Character sheet</h3><p class="hint">Inspired by Vampire: The Masquerade V5.</p><p class="hint">'+(backgroundLocked(s)?'Backstory locked for this playthrough. Late checks add one die for a relevant attribute rated 3+ and one for a relevant skill rated 2+.':'Backstory editable until you leave the planning scene in Chapter 5. Early checks can gain one die from a relevant background or instinct.')+'</p><p class="hint"><strong>Late-game dice:</strong> '+escape(latePools)+'</p><dl class="profile-summary">'+info.map(([k,v])=>'<div><dt>'+escape(k)+'</dt><dd>'+escape(v||"Not yet defined")+'</dd></div>').join("")+'</dl><div class="attributes">'+ATTR_GROUPS.map(([group,...keys])=>'<section><h4>'+group+'</h4><dl>'+keys.map(k=>dots(k,attributes[k])).join("")+'</dl></section>').join("")+'</div><p class="hint">Health capacity '+health+' · Willpower capacity '+willpower+' · reference values, not separate combat tracks.</p><h4>Skills</h4>'+(Object.keys(skills).length?'<dl>'+Object.entries(skills).map(([k,v])=>dots(k,v)).join("")+'</dl>':'<p class="hint">Your skills take shape as you answer questions in the story.</p>')+
     (MEMORIES.some(m=>unlockedMemory(s,m))?'<details><summary>Review your backstory</summary><div class="sheet-memories">'+MEMORIES.filter(m=>unlockedMemory(s,m)).map(m=>memoryCard(m,false)).join("")+'</div></details>':'');
   }
   function setMemory(b){
@@ -149,7 +172,8 @@ function boot(){
     const question=end?null:MEMORIES.find(m=>m.node===s.node);
     restart.hidden=!s.turns;
     story.innerHTML='<div class="scene-label">'+(end?'AFTERMATH':escape(sc.when))+'</div><p class="eyebrow">CHAPTER '+(ch+1)+' / '+escape(CHAPTERS[ch])+'</p><h1 id="scene-title" tabindex="-1">'+escape(title)+'</h1>'+roll+'<div class="prose">'+prose(body)+'</div>'+(question?memoryCard(question,true):'')+
-    (end?'<p class="notice">First weekend resolved · '+s.turns+' decisions · '+(s.turned?'Embraced':'Remained human')+'</p><div class="row"><button class="filledbtn" data-town="leads">Continue in Bellwick</button><button class="smallbtn" data-town="shop">Run your shop</button></div><footer>Unofficial Vampire: The Masquerade fan chronicle · Original story and rules</footer>':'<div class="prompt">What do you do?</div><div class="choices">'+options(s).map((o,i)=>{const d=o.test?settings(s,o):null;return '<button class="choice" data-choice="'+i+'"><span class="key" aria-hidden="true">'+(i+1)+'</span><span><b>'+escape(o.label)+'</b>'+(d?'<small>'+NAMES[o.test]+' check · '+d.dice+' dice · Difficulty '+d.dc+'</small>':'')+'</span></button>';}).join("")+'</div>');
+    (s.node===LOCK_SCENE&&!backgroundLocked(s)?'<div class="notice"><strong>Last chance to revise your backstory</strong><p>Leaving this scene locks your answers. Unanswered questions stay blank, and your attributes and skills start counting toward late-game rolls.</p><button class="smallbtn" type="button" data-review-background>Review your backstory</button></div>':backgroundLocked(s)&&!end?'<p class="hint">Backstory locked · Character sheet bonuses active</p>':'')+
+    (end?'<p class="notice">First weekend resolved · '+s.turns+' decisions · '+(s.turned?'Embraced':'Remained human')+'</p><div class="row"><button class="filledbtn" data-town="leads">Continue in Bellwick</button><button class="smallbtn" data-town="shop">Run your shop</button></div><footer>Unofficial Vampire: The Masquerade fan chronicle · Original story and rules</footer>':'<div class="prompt">What do you do?</div><div class="choices">'+options(s).map((o,i)=>{const d=o.test?settings(s,o):null;return '<button class="choice" data-choice="'+i+'"><span class="key" aria-hidden="true">'+(i+1)+'</span><span><b>'+escape(o.label)+'</b>'+(d?'<small>'+NAMES[o.test]+' check · '+d.dice+' dice · Difficulty '+d.dc+(d.sheet?.bonus?' · +'+d.sheet.bonus+' from sheet ('+escape(d.sheet.parts.join(' + '))+')':'')+'</small>':'')+'</span></button>';}).join("")+'</div>');
     if(!end&&canTown(s))story.insertAdjacentHTML('beforeend','<div class="story-open-town"><p>Want to take a different route? You can leave this scene and pick up here later.</p><div class="row"><button class="smallbtn" data-town="town">Explore Bellwick</button><button class="smallbtn" data-town="shop">Run Ada’s shop</button><button class="smallbtn" data-town="leads">Check your leads</button></div></div>');
     const clues=Object.keys(CLUES).filter(k=>s.flags[k]).map(k=>'<li>'+CLUES[k]+'</li>').join("");
     const identity=[["Gender",s.profile.gender],["Orientation",s.profile.orientation]].filter(([,v])=>v).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+escape(v)+'</dd></div>').join("");
@@ -158,11 +182,22 @@ function boot(){
     '<p class="save">'+(local?'Saves in this browser':'Browser storage unavailable')+'</p>';
     if(move){document.querySelector("#scene-title").focus({preventScroll:true});story.scrollIntoView({block:"start"});}
   }
-  function select(i){const n=advance(s,i);if(n===s)return;s=n;save();render(true);}
-  story.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if(b.dataset.memory){setMemory(b);return;}if(b.hasAttribute("data-new")){s={...init(),profile:s.profile,background:s.background};save();render(true);}else if(b.hasAttribute("data-town")){town.show(b.dataset.town);}else if(b.hasAttribute("data-choice")){select(Number(b.dataset.choice));}});
-  restart.addEventListener("click",()=>{if(confirm("Restart the first weekend? Shop stock, contacts, and town leads will be kept.")){s={...init(),profile:s.profile,background:s.background};save();render(true);}});
+  function select(i,confirmed=false){
+    if(!options(s)[i])return;
+    if(s.node===LOCK_SCENE&&!backgroundLocked(s)&&!confirmed){
+      pendingChoice=i;lockDialog.showModal();return;
+    }
+    const n=advance(s,i);if(n===s)return;s=n;save();render(true);
+  }
+  lockDialog.addEventListener("close",()=>{
+    const choice=pendingChoice;pendingChoice=null;
+    if(lockDialog.returnValue==="lock"&&choice!==null)select(choice,true);
+    lockDialog.returnValue="";
+  });
+  story.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if(b.hasAttribute("data-review-background")){openCharacter(false,true);return;}if(b.dataset.memory){setMemory(b);return;}if(b.hasAttribute("data-new")){s={...init(),profile:s.profile,background:s.background};save();render(true);}else if(b.hasAttribute("data-town")){town.show(b.dataset.town);}else if(b.hasAttribute("data-choice")){select(Number(b.dataset.choice));}});
+  restart.addEventListener("click",()=>{if(confirm("Restart the first weekend? Backstory answers carry over and can be edited in the new playthrough. Shop stock, contacts, and town leads will be kept.")){s={...init(),profile:s.profile,background:s.background};save();render(true);}});
   document.querySelector("#rules").addEventListener("click",()=>help.showModal());
-  document.addEventListener("keydown",ev=>{if(storyLayout.hidden||help.open||character.open||ev.repeat||ev.altKey||ev.ctrlKey||ev.metaKey||!["1","2","3","4"].includes(ev.key))return;select(Number(ev.key)-1);});
+  document.addEventListener("keydown",ev=>{if(storyLayout.hidden||help.open||character.open||lockDialog.open||ev.repeat||ev.altKey||ev.ctrlKey||ev.metaKey||!["1","2","3","4"].includes(ev.key))return;select(Number(ev.key)-1);});
   render();
   if(!restored)openCharacter(true);
 }
