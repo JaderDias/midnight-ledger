@@ -8,6 +8,8 @@ Use **Light mode** in the game header to switch to a parchment theme. Dark is th
 
 ## Choice consequences
 
+The main story gives Bellwick’s geography, factions, and loyalties time to come into focus. Vale’s guards react to mistakes and can make later checks harder. The Embrace is an optional, informed choice; staying human remains a complete route. Existing browser saves continue to work.
+
 Every main-story and lead decision gets an in-world response. Checks can change that response, and some things you learn or arrange on the way help in later scenes.
 
 ## Scene illustrations
@@ -31,5 +33,5 @@ To play locally on a desktop, open `dist/index.html` in your browser and keep th
 ## Tests
 
 ```sh
-node tests/check.cjs && node tests/town.cjs && node tests/character.cjs && node tests/deposit.cjs && node tests/art.cjs && node tests/story-review.cjs && node tests/lead-review.cjs
+node tests/check.cjs && node tests/town.cjs && node tests/character.cjs && node tests/deposit.cjs && node tests/art.cjs && node tests/story-review.cjs && node tests/lead-review.cjs && node tests/pacing.cjs
 ```

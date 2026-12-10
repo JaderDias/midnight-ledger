@@ -12,9 +12,9 @@ const scenes={
   supper:["house","warm","nell","lewis","mara"],tape:["house","night","mara"],
   knock:["porch","night","lenore"],landing:["ferry","night"],culvert:["culvert","night"],
   witness:["witness","night","vale","june"],ada:["room","warm","ada"],lenore:["pump","night","lenore"],
-  ledger:["pump","warm"],gatehouse:["gate","night","june","ada"],
+  ledger:["pump","warm"],lockdown:["pump","night","vale","ada"],gatehouse:["gate","night","june","ada"],
   mill:["mill","night","miriam","lenore","mara"],human:["shed","warm","mara","june","ada"],
-  offer:["mill","night","miriam"],embrace:["cellar","night","miriam"],plan:["warehouse","night","lewis","mara"],
+  vigil:["mill","night","miriam","mara"],offer:["mill","night","miriam"],consent:["cellar","night","miriam"],embrace:["cellar","night","miriam"],plan:["warehouse","night","lewis","mara"],
   porches:["ward","night","june"],press:["inn","night","mara","june","nell"],bridge:["bridge","night","lewis"],
   cross:["warehouse","dawn","vale","lewis"],public:["depot","dawn","investigator","mara","june"],
   court:["court","dawn","officer","lenore","vale"],escape:["service","dawn","ada"]
@@ -256,10 +256,15 @@ function sceneDetails(key){
  if(key==="repair"||key==="tape")return cassette(key==="repair"?511:640,117);
  if(key==="supper")return seq(4,i=>ell(484+i*22,163+i%2*4,9,8,"#a75f57",'stroke="#503342"'));
  if(key==="knock")return at(567,195,path("M-16-2q21-29 51-6-28-3-51 6Z","#70384f",ink,2)+path("M11-17l17 20v17q-2 8-8 3","none","#c3977d",2));
- if(key==="landing")return path("M198 153 494 142 695 232 620 248 451 177 175 179Z","#69626b",ink,2)+path("M214 166 480 156 590 212","none","#d8c7aa",2,'stroke-dasharray="14 12" opacity=".8"')+lantern(528,172);
+ if(key==="landing")return at(525,102,
+   path("M0 123V28L14 0h210l26 28v95Z","#53505b",ink,4)+stoneArch(96,22,121,96)+
+   rect(104,46,99,68,"#302a37")+seq(7,i=>rect(108+i*14,44,3,70,"#a18c7c"))+
+   path("M104 84h99","none","#a18c7c",3)+
+   path("M0 123h105l-37 25H0Z","#77727a",ink,2)+seq(5,i=>path(`M${7+i*13} ${127+i*3}h47`,"none","#a1958a",1.3))+
+   path("M152 36l7-9 7 9Z","#c99e6e",ink,1))+lantern(715,217);
  if(key==="culvert")return seq(10,i=>at(213+i*19,67,path("M0 0v10q7 8 9-1","none","#b29a8c",2)))+at(322,84,path("M0 16l8-6 6 4 18-1 12 11-6 27-9-3v26H8l1-23-8 4Z","#576772",ink,2)+path("M30 33l8 3","none","#d3a66c",3));
  if(key==="church"||key==="bread:0")return seq(14,i=>bag(331+i%7*34+Math.floor(i/7)*11,195+Math.floor(i/7)*13+i%2*3,.7));
- if(key==="lenore"||key==="ledger")return book(626,146)+path("M533 158l41 5m-32-3-1 6m16-4-1 6","none","#d6ab72",3);
+ if(key==="lenore"||key==="ledger"||key==="lockdown")return book(626,146)+path("M533 158l41 5m-32-3-1 6m16-4-1 6","none","#d6ab72",3);
  if(key==="plan")return van(457,159,.78);
  if(key==="press")return seq(3,i=>bag(615+i*35,168,.85));
  if(key==="cross")return at(412,218,rect(-23,0,46,15,"#465772",'rx="3"')+path("M-25 3q0-12 12-10h28q13 0 12 9","none","#7291ac",6)+path("M22 13q32 0 31 17","none",ink,2));

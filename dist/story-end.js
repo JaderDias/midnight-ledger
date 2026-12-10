@@ -8,25 +8,34 @@ You find Tom. He left the place below the reservoir with a nurse and took the no
 In the next room somebody opens and closes a drawer. You take a painful breath and let it go very slowly. Tom is not here for you to rescue. He survived being taken, and he had to survive being ignored when he asked why. You can avoid making another story about him in which the living person disappears behind the evidence.
 
 You lift the tape with the initials on it and leave his address where it was.
-`,[O("Take the ledger and shield the addresses","gatehouse",{proof:1,flag:"redacted"}),O("Memorize the list and prioritize getting people clear","gatehouse",{ties:1,flag:"all"})]),
+`,[O("Take the ledger and shield the addresses","lockdown",{proof:1,flag:"redacted"}),O("Memorize the list and prioritize getting people clear","lockdown",{ties:1,flag:"all"})]),
+lockdown:S(3,"SUNDAY · THE PUMP OFFICE","The first locked door",`
+The latch drops as you reach the passage. Through the wired glass Vale holds up the keys without jingling them. Upstairs, the phone beside the coat hooks starts to ring. He tells you someone is checking the people in the lower ward against the book. If the names and the papers leave this room together, he says, the city will send somebody who won't trouble to learn the difference between a witness and a leak.
+
+He unlocks Ada’s door. She takes precisely one step before he puts a hand on the frame. Everybody can see how much effort he is not making. He tells her to go home, if she will leave the ledger. She asks whether June can come too. He answers by putting the keys back in his pocket.
+
+You could go after the book later, in the ordinary daylight when men like him are asleep. Vale knows that, and knows you know. There is a fire grate in his office. The paper inside it is still white around the edges.
+
+The service corridor runs behind the office wall. You can try to make Vale hesitate by proving how much has been read, or go after the night porter before he chains the last way out. Neither will make him change his mind about what the town belongs to. You need him to look somewhere else for half a minute.
+`,[O("Show Vale which ledger entry could bring the court down on him","gatehouse",{onPass:"valeDistracted",onFail:"valeTrail"},"resolve"),O("Get the porter to move June before Vale issues a new order","gatehouse",{onPass:"porterHelps",onFail:"valeTrail"},"ties")]),
 gatehouse:S(3,"SUNDAY · THE SERVICE GATE","A way out for more than one",`
-You come upon two men arguing over a pulley whose chain has twisted. Neither of them looks like they were paid to do anything sinister. One has a child’s plaster over his thumb. This doesn't make them innocent. It makes them people for whom a door can be opened or closed, who will go home after work and wake up some years from now able to say they didn't know what the door was keeping shut.
+At the end of the dry gallery there is a separate exit for equipment: a wire-mesh gate on a chain track, looking onto the mill tailrace. It is not the reservoir entrance you came in by. Through the mesh you can see the track that goes round the mill yard. The small personnel door in the gate is open a foot. One worker has his boot in the gap; the other is trying to straighten a twisted pulley chain.
 
-June puts her shoulder to the smaller of the two doors. She knows which way it opens. Ada wraps a blanket around the handle so the latch doesn't ring, and what was a plan three minutes ago becomes a line of people following each other's feet.
+June knows the worker with his boot in the door. She once repaired the pockets on his coat. For a moment he looks as if he might say her name. Then the wall telephone rings. Vale tells him to let Ada out, nobody else, and to write down the name of anyone who argues. You hear both sides because the worker has been instructed to repeat orders aloud.
 
-Behind you Vale is not shouting to stop. He is quietly giving the order in other words. On a wall telephone you hear him tell somebody to make sure nothing happens to the houses at the foot of the hill. In your childhood that is what grown-ups said when they were afraid a child might hide under the bed.
+Ada doesn't take the pass. She waits by the frame, holding a blanket around the handle so it won't ring if it moves. The other people stand behind her in stocking feet. Some of them have been told this is a drill. June walks the length of the line and tells them what she’s doing, so nobody has to follow without knowing where.
 
-You see a place to hit the breaker and put the hall in darkness. You can also talk to the man with the plaster. He is looking at June, and she is looking back.
-`,[O("Get the gate worker to let you all pass","mill",{ties:1},"ties"),O("Put the lights out and guide everyone by touch","mill",{flag:"exit"},"notice")]),
+The breaker is near enough to reach. So is the worker with the boot in the door. If he sees your reasons, he can open the wide gate. If he refuses, you still have June and the small opening. But someone getting a clear look at you here gives Vale a way to find the people you take out.
+`,[O("Ask the worker to disobey Vale and open the wide gate","mill",{ties:1,onPass:"serviceClear",onFail:"valeTrail"},"ties"),O("Black out the corridor and take the smaller door","mill",{onPass:"exit",onFail:"valeTrail"},"notice")]),
 mill:S(4,"SUNDAY · THE OLD MILL","Where the river runs free",`
-Outside the reservoir gate, the mill wheel turns a quarter turn whenever the water gathers enough force, then seems to think better of it. A woman in a painter’s smock is sitting on a sack of lime. She calls herself Miriam. Lenore gives her the signal she had in the drawer; Miriam turns the strip of cloth over, exposing a repair so small that it must have taken a long time. “I assumed you’d forgotten,” she says. “I would have.”
+The mill wheel stands above the tailrace, well below the road. It turns a little when the water gathers against it. Someone has left a lamp low in a window, out of sight of the road. Lenore offers the split-pearl cloth to a woman mending a tear in the window screen. The woman checks the reverse for a row of stitches before she opens the door. “Miriam,” she says to you. “You're Ada’s, then.”
 
-Miriam wants the night’s names out of Vale’s hands. She can tell other Kindred about the ledger, which might cost Vale his place without protecting any witnesses if the court decides to close ranks. The town can instead bring its own evidence to a regional investigator at daylight. Vale’s friends will press hard to make that look like the customary quarrel between a council and the people downstream from it.
+Years ago the court sent Miriam here to find a runaway. She found him and handed him over, and when she went to look for him again she was told there was no record of his arrival. That was the last commission she took. Now she runs a night route through the mill with other Anarchs. She wants people out of Vale's hands and proof of what he's done. She makes the distinction clearly: some of her allies want the mill to be theirs when Vale is gone. That isn't why June should trust her.
 
-Mara has parked a delivery van across the yard. By the time you are sure you can make it there, a closed iron gate has cut off your last line of sight to the town. Nobody you trust says you need to be heroic. They explain, in different words, what they can do if you give them time.
+June tries to stand and has to sit back down. Miriam opens the door to the yard instead of offering an arm June hasn't asked for. Mara is already setting blankets on the van floor. She tells you that the key is in the ignition and that they can take Ada and June without a single favor from the people indoors.
 
-In the shed stands a set of boots in your size. Ada packed them. There is a tag on one with a sketch of a pear.
-`,[O("Get everyone into the van and stay human","human",{resolve:1}),O("Ask Miriam what joining her would cost","offer")]),
+Miriam asks what you want done with the addresses in the book. You explain why you won't use them as a price for safe passage. She looks at Lenore before she answers. “Good. I’ve had a long time to learn what people will trade when they think there's only one way out.” She takes a pencil out of the window catch and draws two roads on the back of a receipt. One will take you where the others are going. You can leave now, or stay to ask her what she does here after the engines have gone quiet.
+`,[O("Help Mara get everyone into the van","human",{resolve:1}),O("Stay long enough to ask what Miriam wants from a partner","vigil")]),
 human:S(4,"SUNDAY · THE DRY SHED","What your heart already knows",`
 You change into the new boots and sit still until your pulse slows. The heartbeat is not evidence that you are brave. It's something you have simply not lost. You think of the man at the table, who can buy an extraordinary number of years and has chosen to spend them maintaining a system in which a woman has to hold her arm still.
 
@@ -36,15 +45,33 @@ You spread the copies out in the van. Nobody can make the record safe by making 
 
 By the time you close the cargo door, the group no longer looks like a collection of people you got out of a difficult place. It looks like people deciding where to go next.
 `,[O("Let June decide which evidence travels with her","plan",{ties:1,flag:"june"}),O("Make separate copies for each destination","plan",{proof:1,flag:"copies"})]),
+vigil:S(4,"SUNDAY · THE MILL YARD","Someone has to go back",`
+Miriam brings an old radio out to the yard and sets it on the wall between you. She checks on two people you haven’t met. One is stuck on a late shift. The other wants to know whether the county bus depot has toilets that stay open after midnight. Miriam has the answer to the second question. For the first person she tells Mara which road to try, and has her repeat it. None of this looks like the way Vale runs his rooms.
+
+“Every season I get someone as far as the road and have nobody left to go back with,” she says. “I could do with a partner who knows where their home is. I don't need one who agrees with me when they're hungry.” She saw you leave people a choice about their names when people with a great deal more experience don't. But she would ask you to work with her whether or not you ever wanted her blood.
+
+The radio crackles again. She writes the time beside a name and draws a box around it. You think about how many days you could spend doing this while still able to catch the morning bus. It occurs to you that she'd have to make the opposite calculation, every day, for as long as she kept doing it.
+
+You can help from the daylight side. You can also ask what would happen if you chose to live by her hours. She keeps checking the radio while you decide what question you actually mean.
+`,[O("Keep my life in daylight and help from there","human",{ties:1}),O("Ask whether she would turn you, and what it would cost","offer")]),
 offer:S(4,"SUNDAY · BY THE MILL WHEEL","The terms of Miriam’s offer",`
-Miriam doesn't make a speech about immortality. She walks you to a window where your face and hers occupy the same narrow pane. Her skin is the color of skin. That is one of the ways the world has been able to carry on as if none of this is happening.
+“I would consider it,” Miriam says. “That’s different from saying you ought to let me.” She lays a piece of white cloth on the mill wall and puts a key on top. The key opens a room where the shutters have been bricked up. She has slept in worse places. If you say yes, she would start by teaching you how to tell which rooms you can safely enter before the sun comes up.
 
-She can Embrace you. She describes it in language plain enough to be unkind. You would die and wake owing your body something that cannot be found in the kitchen. You would belong to her blood, to an uninvited place in a whole network of obligation, even if you never let her tell you how to spend a night. You would not be able to take the bus in the morning. “You can still do some good,” she says. “You just don’t get to do it by being good.”
+She calls the act the Embrace. First you die. You wake needing human blood, and need it on days when the thought of taking it revolts you as much as it does now. Sunlight can destroy you. She would be your sire, responsible for you to other vampires whether or not you let her set rules for you. Vale could use the court to punish an unauthorized Embrace. She’s willing to answer for it because she wants a partner, not because she thinks her appetite would make you a better person.
 
-Across the yard, through the glass, someone in the van moves a bottle of water out of the way to make room for a bag of papers. Ada has not come over to tell you what she thinks. It occurs to you that her greatest kindness might be to leave you alone with the decision and be there to meet you after it.
+You ask what would happen if you said yes for the sake of getting Ada out. “I’d tell you to look outside.” Ada is in the van, wrapped in a blanket and disagreeing with June about whether to open the window. Mara is in the driver’s seat. A cup of tea is cooling on the step for you. The work goes ahead either way.
 
-There is a way out as you are. There is also this. Miriam takes her hand away from the door to let you go first.
-`,[O("Refuse and join the others in the van","human",{resolve:1}),O("Choose the Embrace, knowing you can’t undo it","embrace",{turn:true})]),
+Miriam takes the key off the cloth. “If you want to go, go. If you want to think, I’ll wait. You don't owe me your answer standing in my doorway.”
+`,[O("Refuse and join the others in the van","human",{resolve:1}),O("Ask her to wait while you think it through","consent")]),
+consent:S(4,"SUNDAY · THE MILL CELLAR","What you want to keep",`
+You sit on the bottom stair. Miriam stays on the far side of the room, where you could walk up the steps without brushing against her. There is a clock on a crate that runs slow. You watch it long enough to see the minute hand move twice. Nobody calls down to tell you what time it is.
+
+Through the boards you hear Mara close one van door and someone else open another. It is still possible to be one of the people in the van. There will be another morning in which you can carry groceries into Ada’s shop, squint at a price on a piece of paper and be irritated by the sun. You hadn't thought of those things as possessions until you had a real way to give them away.
+
+You ask Miriam what happens if you stop trusting her. “Then I teach you how to get through the first night without me standing over you,” she says. “That way you have somewhere to put that feeling when it comes.” She says she'll hear the word no from here. If you want the Embrace, you'll have to tell her that, too, without making it a promise about what you’ll become afterward.
+
+The smallest sound in the cellar is your own heart. You can go upstairs and keep it. You can choose not to.
+`,[O("Walk back upstairs and remain human","human",{resolve:1}),O("Tell Miriam you freely choose the Embrace","embrace",{turn:true})]),
 embrace:S(4,"SUNDAY · THE MILL CELLAR","The missing beat",`
 The room doesn't go dark in the order you expected. It becomes a list of things you can no longer reach. The smell of sawdust. The sound of Ada trying to open a jar when you were eight. The ache in the toes of the new boots. Then Miriam’s hand pulls you back into a world that sounds as though all its doors have opened at the same time.
 
@@ -89,14 +116,14 @@ When you have found the route you make him go back once without you. In the fain
 At the crest of the hill a headlight blinks off. Lewis says they usually leave the lights on when they want people to see them arrive.
 `,[O("Set markers the van can follow without headlights","cross",{flag:"exit",notice:1}),O("Ask Lewis to ferry the people while you take the records","cross",{flag:"exit",ties:1})]),
 cross:S(4,"SUNDAY · 04:32 A.M.","When the phones start ringing",`
-The line at the warehouse gate was meant to be three people long. It is nearer to nine now. Somebody has heard about June. Somebody else has come because Nell pointed at a chair without asking whose side they were on. In front of a faded sign for the apple harvest, five people argue in whispers about whether it is safer to stay visible or be allowed to disappear.
+The line at the warehouse gate was meant to be three people long. It is nearer to nine now. Somebody has heard about June. Somebody else has come because Nell pointed at a chair without asking whose side they were on. Lewis sticks his head out of the loading office, the blue telephone’s cord stretched taut: the company has taken the depot off the route for the rest of the night. Someone will have to persuade the depot to open from the inside.
 
-At the edge of the yard waits Vale. He has changed his coat. In the light from the loading bay he looks like a person you could have walked past in a station. He says the court in the city is sending one of its officers. He can surrender some of the agreement and still keep enough power to make the lower ward safe. He offers this not as something you are supposed to like, but as a business proposition he thinks you will recognize.
+Vale has changed his coat. He stands by an idling council car with a new emergency order in a plastic sleeve. Two men are trying to persuade Mara to hand over the van keys on the strength of the signature at the bottom. Vale tells you privately that he'll withdraw the order for the ledger. He can still make the lower ward safe, he says. It is the same offer he made below the reservoir, with the people you managed to reach now standing close enough to hear the price.
 
-Then the blue telephone rings in Lewis’s hand. It isn't plugged into anything. He reaches to answer it by reflex; then he puts it down on the asphalt. It rings three more times. On the fourth, it stops as if the person on the other end understood that they had lost an ordinary human privilege.
+Then June says, “He means the addresses as well.” Vale corrects her too quickly: only the names they need to confirm who was present. A few people near the gate hear exactly what they were supposed to be protected from. Lewis hangs the handset back on its hook so it won't keep knocking against the wall.
 
-You can still choose how to move the evidence. There is no longer time to choose a course that costs nothing.
-`,[O("Take the witnesses and records to the county depot","public"),O("Make the Kindred court answer in front of witnesses","court"),O("Get the people out first, through the old service road","escape")]),
+The depot will need a witness who won't be put off by an official sheet. The old courthouse will need someone to make Vale's own people hear a charge they can't ignore. Or you can put the papers aside and get these people onto the service road, before someone closes the last gate too. Vale signals to the driver, who turns the engine off. He knows which of the three he would choose for you.
+`,[O("Get a witness past the depot closure","public",{onPass:"valeCountered",onFail:"valeTrail"},"ties"),O("Serve the charge where Vale’s own court can hear it","court",{onPass:"valeCountered",onFail:"valeTrail"},"resolve"),O("Find the way around Vale’s roadblock before the van moves","escape",{onPass:"valeCountered",onFail:"valeTrail"},"notice")]),
 public:S(5,"SUNDAY · COUNTY BUS DEPOT","What a record is for",`
 The bus depot has been repainted in a color that can only have been chosen by committee. A small woman with a thermos waits behind the glass. She tells you she needs a beginning, something that will give her jurisdiction to ask for the next document. You understand, unexpectedly, that the thing you can give her is not your belief in what happened. It is a date, an address, and evidence that several different people were there.
 
@@ -118,12 +145,12 @@ You can ask for terms backed by a second audience, or negotiate safe passage and
 escape:S(5,"SUNDAY · THE SERVICE ROAD","The weight of a passenger",`
 The van crawls down the grade without headlights. In back, a child counts things that are still in the world. Fence. Grass. Sheep. Her mother repeats each word to make a conversation of it. There are people outside who would have you believe you are carrying contraband. All you feel in the suspension is the weight of the people in the van making it across a bad road.
 
-At the culvert the driver stops. From here one vehicle can go through before the old gate drops back into its guides. You can use the time to get the whole group through, or send them ahead while you find a way to split the pursuit. If you have become what Miriam is, the rising daylight has begun to make the second idea more costly than it sounds.
+At the last bend Lewis stops. Where the private service track meets the county road, a cattle gate swings on two iron hinges. The post has tilted into the mud. The gate will swing back across the road unless someone gets out and holds it. On the other side of the rise, you hear a car slow and start again. You can use the time to get the whole group through, or send them ahead while you find a way to split the pursuit. If you have become what Miriam is, the rising daylight has begun to make the second idea more costly than it sounds.
 
 Ada unclips her seat belt to look out. “I can go with the others,” she says, meaning you needn't choose her at the cost of everybody else. If there is a reliable way to send the proof after you leave, it isn't obvious from here. There is, however, a reliable way to help the person beside you get over a concrete lip without falling.
 
 On the far side of the water someone has put a lantern down at ground level. You can see with your own eyes that it is real.
-`,[O("Guide the van across before the gate drops","end",{ending:"shelter",failEnding:"keep"},"notice"),O("Stay at the gate until the last person is through","end",{ending:"shelter",failEnding:"scar"},"resolve")])
+`,[O("Guide the van past the sagging gate","end",{ending:"shelter",failEnding:"keep"},"notice"),O("Stay at the gate until the last person is through","end",{ending:"shelter",failEnding:"scar"},"resolve")])
 });
 const ENDINGS={
 daylight:["A record in daylight",`By afternoon, the regional paper reports a county inquiry into missing-person records and the purchase of land. It does not report anything about a man who feeds in borrowed rooms. You had thought this omission would feel like a surrender. Instead you see June’s coat hanging in a municipal waiting room and think about how much of the truth it was possible to bring past a door without giving that door everything.
@@ -155,5 +182,5 @@ scar:["A place on the other shore",`You reach the other shore after the van and 
 
 Later a person will tell you that they saw the van get across and decided to open their front door. You won't quite remember which corner of the road they were standing on. You will remember that the person who helped you did not ask for a reason before they stopped.
 
-There is still a dark way through Bellwick. Tomorrow, somebody who knows it will be doing something other than closing a gate.`]
+There is still a road out of Bellwick that Vale cannot close by himself. Tomorrow, somebody who knows it will be doing something other than closing a gate.`]
 };

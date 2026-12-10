@@ -19,7 +19,7 @@ function sample(seed,face,how){
     let i=(n>>>0)%os.length;
     if(how==='human'&&s.node==='offer')i=0;
     if(how==='turned'&&s.node==='mill')i=1;
-    if(how==='turned'&&s.node==='offer')i=1;
+    if(how==='turned'&&['vigil','offer','consent'].includes(s.node))i=1;
     s=advance(s,i,()=>face);
   }
   assert(s.node==='end'); assert(firstReveal>=14); assert(s.turns>=23);

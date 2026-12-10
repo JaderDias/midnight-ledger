@@ -19,7 +19,9 @@ Across the water a man in a council jacket picks litter from the verge. He stops
 
 “Didn’t think you’d come back,” he says. It would be kinder if he said you looked well. He takes your suitcase and puts it down on the dry side of the barrier. A chalk mark on the stone beside his boot has been refreshed so recently that the dust comes off on his cuff. It is not a warning sign you recognize. It is a row of four strokes, like days crossed off a calendar, with your aunt’s house number beside them.
 
-Lewis rubs it out with his sleeve before he asks where you're staying.
+You can see two ways through from here. The striped arm across the road stops vehicles, not pedestrians. Beyond it is a brick hut in which someone has left a cardigan over a chair. Below the parapet, steps lead down to a separate barred door set high in the reservoir wall. A sign, half lost in the ivy, reads INSPECTION WALKWAY. You ask what the door is for. Lewis looks at the steps before he says he never called it a gate.
+
+He rubs the chalk out with his sleeve. Only then does he ask where you're staying.
 `,[O("Ask Lewis what Ada was like these last few years","street",{ties:1,flag:"lewis"}),O("Ask about the chalk instead","street",{notice:1,flag:"chalk"})]),
 street:S(0,"FRIDAY · HIGH STREET","The things still open",`
 The high street smells of wet wool and bread cooling behind glass. There is a charity shop where the butcher stood, and the butcher’s old white tiles are still visible between the racks. In a window painted with the words A. BELL, RADIO & REPAIR, Lewis’s daughter Mara is winding copper around a spool. She holds it up to the light and judges it with the patience of someone who has owned a great many badly made things.
@@ -71,7 +73,7 @@ You sleep for perhaps two hours, in your clothes, and wake to a sheepdog announc
 
 Mara arrives with two rolls and a printout of Ada’s last repair ticket. If you have not met her properly yet, she introduces herself and gives you the roll with more butter. On the ticket Ada wrote a second contact number. It belongs to the old council exchange, which was disconnected before Mara was born. The ticket also has the name Mr. Vale in the billing box. Nobody here calls a customer mister unless the man gives them a reason.
 
-“Did you get the key?” Mara asks. “Then you can get into the archive. Every outside lock on the old council buildings takes that key. She wouldn't have left it unless there was something she wanted you to look at.”
+“Did you get a brass key?” Mara asks. Ada had her cut two just like it for the old council locks. She sets hers beside the one from your doorstep. They match down to a chipped tooth. “The archive has a side door. The room below the reservoir probably does too. After the flood the council was supposed to change the locks. People send a surprising number of invoices for things they haven’t done.”
 
 The dog has moved on to the postwoman. Across the lane a child in a yellow raincoat stamps water out of a loose paving stone. You are relieved to find that it makes exactly the sound you expect. Mara offers to show you around. She knows which people will talk as long as you aren’t seen listening. First, though, she has something for you at the provisions shop.
 `,[O("Let Mara in on Ada’s letter","shopfront",{ties:1,flag:"mara"}),O("Show her the key but keep the letter private","shopfront",{resolve:1})]),
@@ -87,7 +89,7 @@ You can take over without opening this minute. People are already setting up acr
 square:S(1,"SATURDAY · MARKET SQUARE","The Saturday market",`
 Under the striped awning, a man cuts a wheel of cheese with a wire. The wire makes a sound like a plucked string. Beyond him, a girl counts change into a man's open hands while he reads the prices back to her slowly for practice. Every small place says it is dying. The market goes on furnishing evidence to the contrary.
 
-Mara pinches the bridge of her nose while she thinks. Ada was asking about the old reservoir maps and the roster at St. Orison’s church. She was also the last person known to have spoken to the ferry tender, a man who sold a perfectly good business in the middle of the summer and left his lunch in the boat. Mara has made copies of three street plans with three different names for the same stretch of hillside.
+Mara pinches the bridge of her nose while she thinks. Ada was asking about the old reservoir maps and the roster at St. Orison’s church. She was also the last person known to have spoken to the ferry tender, a man who sold a perfectly good business in the middle of the summer and left his lunch in the boat. Mara unfolds three street plans over an empty crate. The lower lane used to run straight through the orchard; when they flooded it, they built the causeway for traffic and kept the old pump gallery for maintenance. On one plan a rectangle marked LOWER ACCESS sits beneath the bridge. On the newest plan the rectangle has vanished, though yesterday you saw a barred door in exactly that spot.
 
 Across the square stands a woman with a straight back and the stillness of somebody waiting for an appointment. At this distance her dress looks black, but where the light gets through the awning you can see it is the color of dried cherries. She carries a closed umbrella in one hand. There is a crowd between you, and it takes remarkably little time for the crowd to forget where she is.
 
@@ -132,11 +134,11 @@ The sound of the noon bell has begun to lift over the roofs. There is time for o
 cafe:S(1,"SATURDAY · THE SQUARE AFTER NOON","A table by the window",`
 Mara spreads your findings out beside the cutlery. They look smaller in daylight than they did where you found them. That is disappointing, then reassuring. If you can live with the facts being ordinary for a while longer, they might be allowed to add up to something true.
 
-She knows the surname Vale. There is a charitable trust with that name on the newer extension of the school and on the diesel generator behind the surgery. There is also a blue emergency phone that doesn't go through to the switchboard. Her father was once taken off the police force for refusing to hand the blue phone to a customer, though he still claims he left because the boots hurt his knee.
+She knows the surname Vale. There is a charitable trust with that name on the newer extension of the school and on the diesel generator behind the surgery. Last winter, when the boiler failed, Vale paid for a new one overnight. Two weeks later he sent the surgery a list of people the nurse was to move to the end of the queue. Mara knows because she was fixing the boiler timer when the nurse opened it. The nurse kept the list. She also kept the boiler. “If I tell you which part she could afford to turn down,” Mara says, “I’d have to make it up.”
 
 The woman with the closed umbrella opens the café door. At noon she seemed to avoid sunlight; here she steps through a band of it like anyone else. For that you find yourself absurdly grateful. She pays Nell for a delivery to Ada’s house and gives Mara an envelope with no address. All she says to you is, “Your aunt measured that wall every year. She liked having some proof time went forward.”
 
-The envelope contains a return bus ticket and a voucher for a boat crossing at 11:10. It would be prudent to use the first. Its date is the morning after you were supposed to come home as a child, when none of the buses through Bellwick were running.
+The envelope contains a return bus ticket you could use tomorrow and an old crew pass for the ferry. Somebody has drawn a line through the boat and sketched stairs under the bridge next to 11:10. The pass is clipped to a ticket stub from the summer you were sent away. You set the current ticket face down. It feels important, for now, to be the one who turns it back over.
 `,[O("Ask Mara to meet you after supper","supper",{ties:1}),O("Give Mara the vouchers and tell her where you’ll be","supper",{resolve:1,flag:"vouchers"})]),
 };
 
