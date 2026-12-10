@@ -15,6 +15,19 @@ vm.runInContext(["story.js","story-middle.js","story-end.js","game.js"].map(x=>f
   assert.equal(updated.gender,"Two-spirit");
   assert.equal(updated.orientation,"Bisexual");
   assert.equal(profileFromForm(new Map([["orientation",CUSTOM_IDENTITY]])).orientation,"");
+  const market={...init(),node:"square",profile:cleanProfile({orientation:"Queer"})};
+  for(const answer of Object.keys(CHILDHOOD_CRUSHES)){
+    assert.equal(answerCrush(market,answer),true);
+    const next=advance(market,0);
+    assert.equal(next.childhoodCrush,answer);
+    assert.equal(next.profile.orientation,"Queer");
+    localStorage.getItem=()=>JSON.stringify(next);
+    assert.equal(restore().childhoodCrush,answer);
+    assert.equal(restartStory(next).childhoodCrush,"");
+    assert.equal(answerCrush(next,"elin"),false);
+  }
+  assert.equal(cleanCrush("constructor"),"");
+  assert.equal(answerCrush({...market,backgroundLocked:true},"both"),false);
   assert.equal(MEMORIES.length,6);
   assert(MEMORIES.every(m=>Object.hasOwn(SCENES,m.node)));
   assert.equal(answerMemory(s,"past","invalid"),false);

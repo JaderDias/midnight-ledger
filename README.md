@@ -16,9 +16,11 @@ The story, town, and open leads have original vector illustrations. Locations ke
 
 ## Backstory and checks
 
+The game opens on the road, not with a form. Name your character at Ada’s envelope, remember an old crush at the market if you want, and optionally describe your orientation later. The crush changes a memory in the next scene, not your orientation or dice. The Character panel remains available for editing name, gender, and orientation.
+
 In Chapter 5, leaving the planning scene locks the six backstory questions for that playthrough. Late story checks use the sheet: a relevant attribute of 3+ and a relevant skill of 2+ each contribute one die, on top of the story pool. The choice label shows when the sheet adds dice. Identity details remain editable and do not affect rolls.
 
-**Restart** clears story progress and backstory answers. It keeps your character identity and town progress.
+**Restart** clears story progress, the childhood crush, and backstory answers. It keeps your character identity and town progress.
 
 ## Host it yourself
 
