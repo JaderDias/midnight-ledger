@@ -65,7 +65,7 @@ const STORY_PAYOFFS={
     "Mara separates the vouchers and puts the return ticket in her wallet. “Then we have the original if anyone asks where it came from,” she says quietly. She writes 11:10 on the back of her notebook so you can compare it with the tape later."
   ],
   supper:[
-    "Lewis turns the fourth apple in his hand. “I promised I wouldn’t tell you the boy was dead because it made the rest of the story easier,” he says. He sets it in the middle of the table. “I should have told you his name years ago.”",
+    "Lewis turns the fourth apple in his hand. “I promised I wouldn’t tell you the boy was dead because it made the rest of the story easier,” he says. He sets it in the middle of the table. “I should have told you what happened years ago.”",
     "You remember the boy saving his best apple for the walk back down, and the sound his shoes made on the metal ladder. You say those things instead of trying to remember a face. Lewis puts down the fourth apple when you’ve finished."
   ],
   tape:[
@@ -95,14 +95,14 @@ const STORY_PAYOFFS={
     "Ada shows you the corner of the cover where she wrote the order of the missing pages. “Keep a copy away from me too,” she says. “If only one of us has it, he only has to stop one of us.”"
   ],
   lenore:[
-    {ok:"You hold the book flat and copy both sides of the red tab. Lenore checks the page numbers before she slides the original out from under your hand.",
+    {ok:"You hold the book flat and copy both sides of the red tab. Lenore checks the page numbers and sets the original on the table beside the carbon copies.",
      fail:"The wet corner tears as you turn it. You save the lines beside the red tab, but the sound makes the person at the file cabinet in the next room stop what they’re doing."},
     {ok:"Lenore draws a short route across the desk with her finger, stopping at two rooms and the service gate. She marks the turn on a scrap of paper for you before going to fetch the people she’s named.",
      fail:"Lenore gets as far as the first room and comes back. Somebody has moved the people without writing it down. She leaves you the ledger and goes to check the second door herself."}
   ],
   ledger:[
-    "You put a clean sheet over the address column before folding the pages into your coat. The numbers that prove the arrangement can still be read; someone glancing over your shoulder won’t learn where June sleeps.",
-    "You repeat the names until you can say them without looking down. Lenore slips the book under her coat so your hands are free. She moves toward the mill door while you listen for the people still in the hall."
+    "You put a clean sheet over the address column of the carbon copies and tuck them into your coat. Lenore wraps Vale’s original ledger and puts it in her satchel for safekeeping.",
+    "You repeat the names until you can say them without looking down. Lenore slips the book under her coat so your hands are free. She moves toward the service corridor while you listen for the people still in the hall."
   ],
   lockdown:[
     {ok:"You recite the line countersigned by Vale, then the one in which he changed the date. He recognizes both. He goes to the phone to get the corresponding register removed before you can name it to anyone else. For as long as that call lasts, the service corridor is out of his sight.",
@@ -191,15 +191,15 @@ Object.assign(STORY_PAYOFFS,{
   ],
   "valevisit": [
     "Vale says the appointments are a matter for the council. He does not seem surprised that you know about them. He leaves his card, pays for the preserves and tells you to call if you change your mind.",
-    "He permits you to keep the form. Mara puts it in a folder with Beth's notice as soon as the door closes. Both documents carry the same office reference."
+    "He lets you keep the form. Once the door closes, Mara writes the office reference on a folder and puts the document inside."
   ],
   "tomsearch": [
     "Mara makes a copy of the transfer list. She writes the archive box number in the margin so another person could find it without knowing either of you.",
     "Nell puts the photographs back in their envelope. “I'll bring him round,” she says. “He'll talk more easily if we're all there.”"
   ],
   "refuge": [
-    "June asks for a phone, a few hours of sleep and a copy of the page with her own name. You write the requests down and make sure she knows which room can be locked from inside.",
-    "Mara drives the first group to the farm, and Lenore takes a sealed envelope to a different address. You agree on a time to meet again that doesn't depend on Vale's timetable."
+    "June asks for a phone and a few hours of sleep. Mara drives her to the farm, then takes Ada to the village room. You leave a note with the owner so June can call you when she wakes.",
+    "Mara drives June to the farm and Ada to the village room. Lenore takes the sealed evidence packet elsewhere. You agree to meet at the mill on Thursday evening if June wants to come."
   ],
   "nightwork": [
     "Miriam gives you a number that can be used during daylight. You agree that a customer asking for a private word can be put in touch with the right person without being entered on another list.",

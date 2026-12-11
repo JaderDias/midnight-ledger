@@ -8,7 +8,7 @@ const scenes={
   inn:["inn","warm","nell","stranger"],repair:["repair","warm","mara"],house:["house","warm"],
   letter:["house","night"],morning:["house","day","mara"],shopfront:["shop","day","mara"],square:["market","day","mara","stranger"],
   archive:["archive","day","owen"],church:["church","day","colm"],ferry:["ferry","day","mara"],
-  return1:["cafe","day","mara"],cafe:["cafe","day","mara","nell","stranger"],
+  return1:["cafe","day","mara"],cafe:["cafe","day","mara","stranger"],
   supper:["house","warm","nell","lewis","mara"],tape:["house","night","mara"],
   knock:["porch","night","lenore"],landing:["ferry","night"],culvert:["culvert","night"],
   witness:["witness","night","vale","june"],ada:["room","warm","ada"],lenore:["pump","night","lenore"],
