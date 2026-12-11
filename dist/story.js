@@ -201,6 +201,6 @@ The tall woman with the umbrella enters the café. She steps through the sunligh
 Inside are a return bus ticket and an old crew pass for the ferry. Somebody has drawn stairs beneath the bridge and written 11:10 beside them. The pass is clipped to a ticket stub from the summer you were sent away.
 
 Mara looks from the stub to you. “We should ask Lewis about this. But first let's get the shop open tomorrow. Ada knew everybody who came through that door. Somebody there might remember something that isn't in a file.”
-`,[O("Ask Mara to meet you after supper","shopday",{ties:1}),O("Give Mara the vouchers and tell her where you’ll be","shopday",{resolve:1,flag:"vouchers"})]),
+`,[O("Ask Mara to help open the shop tomorrow","shopday",{ties:1}),O("Give Mara the vouchers for safekeeping","shopday",{resolve:1,flag:"vouchers"})]),
 };
 

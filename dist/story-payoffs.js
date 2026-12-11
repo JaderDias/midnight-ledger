@@ -62,7 +62,7 @@ const STORY_PAYOFFS={
   ],
   cafe:[
     "Mara checks the time against the clock above the counter. “I’ll help you at the shop tomorrow,” she says. “Then we can get Lewis and Nell together and ask them about that ticket.”",
-    "Mara separates the vouchers and puts the return ticket in her wallet. “Then we have the original if anyone asks where it came from,” she says quietly. She repeats the crossing time to make sure you heard the same one."
+    "Mara separates the vouchers and puts the return ticket in her wallet. “Then we have the original if anyone asks where it came from,” she says quietly. She writes 11:10 on the back of her notebook so you can compare it with the tape later."
   ],
   supper:[
     "Lewis turns the fourth apple in his hand. “I promised I wouldn’t tell you the boy was dead because it made the rest of the story easier,” he says. He sets it in the middle of the table. “I should have told you his name years ago.”",

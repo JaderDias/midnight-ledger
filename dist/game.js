@@ -78,6 +78,7 @@ function storyNames(s){
   for(const [id,names] of Object.entries(STORY_INTRODUCTIONS)){
     if(SCENES[id].options.some(o=>seen.has(o.label)))known.push(...names);
   }
+  if(seen.has("Ask Mara to meet you after supper")||seen.has("Give Mara the vouchers and tell her where you’ll be"))known.push("nell");
   if(seen.has("Get everyone into the van and stay human")||seen.has("Ask Miriam what joining her would cost"))known.push("miriam");
   return [...new Set(known)];
 }
@@ -222,6 +223,7 @@ function boot(){
     if(s.node==="knock"&&!s.logs.some(l=>l.startsWith("Thank Nell without asking")||l.startsWith("Remember the date on the photograph")))body=body.replace("She mentions the old photograph on the inn wall before you ask. “I was there. I'll explain when we have time.”","You recognize her from the square. She notices you looking at her. “I'll explain when we have time.”");
     if(s.node==="witness"&&s.flags.valeRefused)body=body.replace("“Elias Vale,” he says.","You recognize Elias Vale, the man who offered to take over Ada’s shop.");
     if(s.node==="witness"&&s.flags.valeOffer)body=body.replace("“Elias Vale,” he says.","It is Elias Vale. His polite offer at the shop suddenly makes sense.");
+    if(s.node==="mill"&&!s.flags.dayContact&&!s.flags.nightNetwork)body=body.replace("On Thursday evening you return to the mill.","At the mill, you are welcomed by a woman who introduces herself as Miriam.").replace("You remember watching her at work on the night route. ","");
     if(s.node==="counterplan"&&s.turned)body+="\n\nAda hands you the spare key to the shuttered storeroom. She and Mara agree to handle the daylight hours while you work after sunset. You will need to decide how to run the shop together.";
     if(s.node==="counterplan"&&s.flags.appointment)body+="\n\nYou compare Beth’s copy with the new notice. The office reference matches. With her permission, you can show the investigator how the same process was used before.";
     if(s.node==="counterplan"&&s.flags.bethTrust)body+="\n\nYou leave Beth a message at the number she gave you. She calls back to ask whether her neighbors can meet June without going through the council.";

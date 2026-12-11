@@ -7,7 +7,7 @@ You put the old bus ticket in front of Lewis. “Why did Ada send me away?”
 
 He recognizes the date. For a while he concentrates on cutting an apple into quarters.
 
-“You found Tom’s name,” he says at last. “His family lived down by the old lane.”
+“Tom Rell,” he says at last. “His family lived down by the old lane.”
 
 Lewis tells you a chalk mark appeared on the Rells' step one afternoon. The next day he was told Tom had been sent away. Ada put you on a bus before anybody could explain what had happened.
 
