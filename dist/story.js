@@ -20,7 +20,7 @@ The driver sets your suitcase beside the road. “Someone expecting you?”
 
 He recognizes the name. “Ada from the provisions shop?”
 
-You nod. The letter says her bills are paid, but nobody has seen her in weeks. The solicitor has asked you to look after her affairs until the police have something more definite to tell you. He enclosed a strip from an old yellow measuring tape, which Ada apparently left with her papers. It makes you think of the kitchen doorway, where she recorded your height every summer.
+You nod. The letter says her bills are paid, but nobody has seen her in weeks. The solicitor has asked you to look after her affairs until the police have something more definite to tell you. He enclosed a strip from an old yellow measuring tape, which Ada had left with her papers. It makes you think of the kitchen doorway, where she recorded your height every summer.
 
 The driver glances down at the causeway. “You'd better get there before dark.” He hasn't closed the doors yet. An old footpath beside the bus stop offers another way down.
 `,[O("Ask the driver why he won’t cross the bridge","road",{notice:1,flag:"driverTiming"}),O("Take the old footpath and see what survived","road",{resolve:1,flag:"maintenancePath"})]),
@@ -29,7 +29,7 @@ A pear tree leans into the railing at the approach to the bridge. You recognize 
 
 “Didn't expect to see you again.”
 
-A man in a council jacket stands beside the striped barrier. It takes a moment before you recognize Lewis Bell. He used to hide his spelling tests beneath the bridge. Now he has reading glasses on a string and a bad knee.
+A man in a council jacket stands beside the striped barrier. It takes a moment before you recognize Lewis Bell. He was already working for the council during your last summer here; sometimes he let you and the other children shelter in the hut when it rained. Now he has reading glasses on a string and a bad knee.
 
 He asks about your journey and offers to take your suitcase. You ask about Ada.
 
@@ -87,9 +87,9 @@ The kitchen table has been moved to make room for a second chair. Beside your ol
 
 Upstairs, her bed is stripped. Her suitcase is still in the wardrobe. A carton of milk in the refrigerator expired two weeks ago. Whatever happened, it doesn't look like somebody preparing for a long trip.
 
-In the pantry you discover a camp cot and a string running from its frame to the handle of the back door. Ada apparently wanted to know if anyone came in while she slept. You take a moment to check the window latches.
+In the pantry you discover a camp cot and a string running from its frame to the handle of the back door. When you pull the handle, the string scrapes against the metal frame. You take a moment to check the window latches.
 
-Back in the kitchen, you notice an envelope behind the clock. It is an envelope with your name and a date from three days after Ada was reported missing. Someone has folded the flap down without sealing it.
+Back in the kitchen, you find an envelope with your name and a date from three days after Ada was reported missing, tucked behind the clock. Someone has folded the flap down without sealing it.
 
 You sit at the table. For the first time since receiving the solicitor's letter, you consider that Ada might still be alive.
 `,[O("Open Ada’s envelope at the kitchen table","letter",{resolve:1}),O("Check the house and then read it by the stove","letter",{notice:1})]),
@@ -112,7 +112,7 @@ You check the clock. At eleven, footsteps stop outside. Nobody knocks. From the 
 
 By the time you reach the front door, the visitor has gone. A folded tea towel lies on the step. In it is a warm brass key.
 
-You bring it inside. Whoever left it apparently knew you were coming.
+You bring it inside and leave the porch light on.
 `,[O("Keep the key and leave the chain on","morning",{flag:"key",resolve:1}),O("Write down the time and what you saw","morning",{flag:"key",notice:1})]),
 morning:S(1,"SATURDAY · FIRST LIGHT","What daylight allows",`
 You sleep for perhaps two hours, in your clothes, and wake to a sheepdog announcing the bakery van. Outside, Ada’s chrysanthemums have caught rain in their centers. For a little while the house feels only untended. You change your shirt and open the curtains in all the rooms, including the front bedroom, to make up for having been afraid of it.
@@ -196,7 +196,7 @@ She tells you the Vale trust paid for a new boiler at the surgery last winter. A
 
 “Kept the letter. Kept the boiler, too. There aren't many people in Bellwick who can afford to say no to that kind of money.”
 
-The tall woman with the umbrella enters the café. She steps through the sunlight to pay Nell for a delivery to Ada's house. Then she gives Mara an envelope and leaves without ordering anything.
+The tall woman with the umbrella enters the café. She steps through the sunlight, asks the waitress for a glass of water and leaves an envelope beside Mara’s cup. “For Ada’s visitor,” she says. Then she goes out.
 
 Inside are a return bus ticket and an old crew pass for the ferry. Somebody has drawn stairs beneath the bridge and written 11:10 beside them. The pass is clipped to a ticket stub from the summer you were sent away.
 

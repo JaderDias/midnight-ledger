@@ -26,7 +26,7 @@ Ada is explaining what goes in the record. Names. Addresses. Dates on which a de
 
 At the end, Ada doesn't say goodbye. She says, “You were never the price, even if I took too long to tell you.” The tape runs out through a series of bumps that sound like tins being put away. Mara reaches to stop it. She leaves it running one turn longer than she needs to.
 
-Outside, there are footsteps much like the pair you heard last night. This time a person knocks.
+Footsteps stop on the back step, just as they did on Friday. This time someone knocks.
 `,[O("Have Mara keep a copy before opening the door","knock",{proof:1,flag:"recording"}),O("Tell Mara why Ada’s last words matter to you","knock",{ties:1,flag:"promise"})]),
 knock:S(3,"TUESDAY · THE BACK STEP","A woman named Lenore",`
 The woman with the umbrella takes off her hat. “My name is Lenore,” she says. “I've been helping Ada.”
@@ -74,7 +74,7 @@ You can smell strong coffee ahead, and underneath it a sweet iron odor you have 
 witness:S(4,"WEDNESDAY · JUST AFTER MIDNIGHT","An unsuitable witness",`
 It isn't a coffin you find. It is a man in a grey coat eating nothing from a dinner plate. Opposite him sits a woman with a clean white dressing over her wrist. He speaks to her with the patience of a physician. When she turns her arm away, he moves faster than a body is made to move. She looks at the ceiling while he drinks.
 
-You look for a transfusion tube, a needle, a trick of the light. The woman sees you in the doorway and tells you to go. The man lifts his head. “Elias Vale,” he says. It is the same voice that made the guard repeat himself. You ask the woman her name instead. “June,” she says. Only then do you let yourself think the plain word: vampire. It sounds childish in your head. The blood on his cuff does not.
+You look for a transfusion tube, a needle, a trick of the light. The woman sees you in the doorway and tells you to go. The man lifts his head. It is Elias Vale, the man who stood at Ada’s counter on Sunday. He dabs his mouth with a napkin. “I take it you’ve reconsidered my offer.” The voice is the same one you heard from the gallery. You ask the woman her name instead. “June,” she says. Only then do you let yourself think the plain word: vampire. It sounds childish in your head. The blood on his cuff does not.
 
 Vale lifts the receiver of the wall phone. The inner doors click shut, one after another. He tells the guard you are a visitor to one room only, and asks whether you want to see your aunt alive. He doesn't raise his voice. The offer is designed to make it sound as if you asked him to lock everything else.
 
@@ -87,13 +87,13 @@ Ada is sitting on a small bed beside a fake window, a light behind translucent g
 
 “All that traveling,” she says, and draws you down by the seam of your coat.
 
-You tell her what you saw in the next room. She nods. She has been trying to find a way to tell you since you were a child.
+You tell her what you saw in the next room. She nods. “I should have told you years ago,” she says.
 
 During the flood, the council made an agreement with Vale. He offered money and protection from other vampires. In return, certain households would provide blood. At first people supposedly volunteered. Over the years, families began nominating other people, and the council kept a list of the names. The chalk marks tell Vale's staff which household is due next.
 
 “Tom was on it,” Ada says. “So were you. I got you on that bus before they came.”
 
-She gives you two halves of a notebook cover. She compiled the original ledger from the old agreements and the names of people who never consented. Vale locked it in the pump office when he caught her helping June.
+Ada takes a scrap of paper from under her pillow. It lists page numbers and dates. “Vale keeps the original ledger in the pump office. Lenore showed it to me last winter. I was making my own index of the people who never consented when he caught me helping June. He took my notes. His book is still there.”
 
 “I came here to get somebody out. Now look at me.”
 

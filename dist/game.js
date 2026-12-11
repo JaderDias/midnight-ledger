@@ -67,7 +67,7 @@ function profileFromForm(data){
 }
 const STORY_INTRODUCTIONS={
   road:["lewis"],street:["mara"],inn:["nell"],repair:["mara"],morning:["mara"],
-  church:["colm"],cafe:["nell"],shopday:["beth"],valevisit:["vale"],refuge:["miriam"],supper:["nell","lewis","mara"],knock:["lenore"],
+  church:["colm"],cafe:[],shopday:["beth"],valevisit:["vale"],refuge:["miriam"],supper:["nell","lewis","mara"],knock:["lenore"],
   witness:["vale","june"],mill:["miriam"]
 };
 function storyNames(s){
@@ -78,7 +78,6 @@ function storyNames(s){
   for(const [id,names] of Object.entries(STORY_INTRODUCTIONS)){
     if(SCENES[id].options.some(o=>seen.has(o.label)))known.push(...names);
   }
-  if(seen.has("Ask Mara to meet you after supper")||seen.has("Give Mara the vouchers and tell her where you’ll be"))known.push("nell");
   if(seen.has("Get everyone into the van and stay human")||seen.has("Ask Miriam what joining her would cost"))known.push("miriam");
   return [...new Set(known)];
 }
@@ -221,9 +220,9 @@ function boot(){
     if(s.node==="bridge"&&s.flags.maintenancePath)body+="\n\nFrom the bridge you can see where the old footpath joins the maintenance lane. That is one way back that doesn’t depend on the barrier being open.";
     if(s.node==="public"&&s.flags.archivist)body+="\n\nThe archive volunteer is already inside. This time he puts his name on the cabinet reference and tells the investigator which copy he filed first.";
     if(s.node==="knock"&&!s.logs.some(l=>l.startsWith("Thank Nell without asking")||l.startsWith("Remember the date on the photograph")))body=body.replace("She mentions the old photograph on the inn wall before you ask. “I was there. I'll explain when we have time.”","You recognize her from the square. She notices you looking at her. “I'll explain when we have time.”");
-    if(s.node==="witness"&&s.flags.valeRefused)body=body.replace("“Elias Vale,” he says.","You recognize Elias Vale, the man who offered to take over Ada’s shop.");
-    if(s.node==="witness"&&s.flags.valeOffer)body=body.replace("“Elias Vale,” he says.","It is Elias Vale. His polite offer at the shop suddenly makes sense.");
-    if(s.node==="mill"&&!s.flags.dayContact&&!s.flags.nightNetwork)body=body.replace("On Thursday evening you return to the mill.","At the mill, you are welcomed by a woman who introduces herself as Miriam.").replace("You remember watching her at work on the night route. ","");
+    if(s.node==="witness"&&!s.flags.valeRefused&&!s.flags.valeOffer)body=body.replace("It is Elias Vale, the man who stood at Ada’s counter on Sunday. He dabs his mouth with a napkin. “I take it you’ve reconsidered my offer.”","He dabs his mouth with a napkin. “Elias Vale,” he says.");
+    if(s.node==="mill"&&!s.flags.dayContact&&!s.flags.nightNetwork)body=body.replace("Back at the mill on Thursday evening, you find Miriam mending a tear in the window screen.","At the mill, a woman introduces herself as Miriam.").replace("She has picked Ada up from the village and June from the farm for an agreed meeting at the mill.","Ada and June are waiting beside it.");
+    if(s.node==="vigil"&&!s.flags.dayContact&&!s.flags.nightNetwork)body=body.replace("She remembers the woman you met by the inn, and how you waited while she made up her mind.","She asks how you managed to get June out of the reservoir.");
     if(s.node==="counterplan"&&s.turned)body+="\n\nAda hands you the spare key to the shuttered storeroom. She and Mara agree to handle the daylight hours while you work after sunset. You will need to decide how to run the shop together.";
     if(s.node==="counterplan"&&s.flags.appointment)body+="\n\nYou compare Beth’s copy with the new notice. The office reference matches. With her permission, you can show the investigator how the same process was used before.";
     if(s.node==="counterplan"&&s.flags.bethTrust)body+="\n\nYou leave Beth a message at the number she gave you. She calls back to ask whether her neighbors can meet June without going through the council.";
@@ -233,7 +232,7 @@ function boot(){
     if(s.node==="cross"&&s.flags.valeTrail)body=body.replace("Then June says,", "The man holding the order tells Mara where he saw her leave the mill. Neither of you needs him to explain how he knew to look.\n\nThen June says,");
     if(s.node==="cross"&&s.flags.serviceClear&&!s.flags.valeTrail)body=body.replace("Then June says,", "The men at the gate keep asking which way you came. The worker who opened the service gate didn’t make the report Vale was counting on.\n\nThen June says,");
     if(s.node==="cross"&&s.flags.recording)body+="\n\nMara pats her coat. She made sure one copy of Ada’s voice stayed behind in town. Whatever goes missing from here, it won’t be the only copy.";
-    if(s.node==="house"&&s.profile.name)body=body.replace("an envelope with your name and a date",()=>`an envelope. Ada has written ${s.profile.name} on the front, beside a date`);
+    if(s.node==="house"&&s.profile.name)body=body.replace("an envelope with your name and a date",()=>`an envelope with ${s.profile.name} written on it and a date`);
     if(s.node==="square")body+="\n\nThe plinth by the pump is still chipped where the three of you used to sit after school. Elin always brought something to share and pretended she’d bought too much. Jamie could make you laugh in the middle of a row and knew exactly when he shouldn’t try. You’d spent so much time with the two of them that summer that Ada had started setting out three glasses without asking.";
     const crush=s.beat?.from==="square"?CHILDHOOD_CRUSHES[cleanCrush(s.childhoodCrush)]:null;
     const payoff=typeof storyPayoff==="function"?storyPayoff(s):"";
