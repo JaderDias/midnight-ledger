@@ -8,7 +8,7 @@ Use **Light mode** in the game header to switch to a parchment theme. Dark is th
 
 ## Choice consequences
 
-The main story gives Bellwick’s geography, factions, and loyalties time to come into focus. Vale’s guards react to mistakes and can make later checks harder. The Embrace is an optional, informed choice; staying human remains a complete route. Existing browser saves continue to work.
+The main story spans nine chapters and eight days (Friday to the following Saturday). The shop becomes a source of testimony, Vale is introduced before the supernatural reveal, and the rescue leads to a quieter recovery and a chance to work with Miriam before deciding whether to accept the Embrace. Vale’s guards react to mistakes and can make later checks harder. The Embrace is an optional, informed choice; staying human remains a complete route. Existing browser saves continue to work.
 
 Every main-story and lead decision gets an in-world response. Checks can change that response, and some things you learn or arrange on the way help in later scenes.
 
@@ -20,7 +20,7 @@ The story, town, and open leads have original vector illustrations. Locations ke
 
 The game opens on the road, not with a form. Name your character at Ada’s envelope, remember an old crush at the market if you want, and optionally describe your orientation later. The crush changes a memory in the next scene, not your orientation or dice. The Character panel remains available for editing name, gender, and orientation.
 
-In Chapter 5, leaving the planning scene locks the six backstory questions for that playthrough. Late story checks use the sheet: a relevant attribute of 3+ and a relevant skill of 2+ each contribute one die, on top of the story pool. The choice label shows when the sheet adds dice. Identity details remain editable and do not affect rolls.
+In Chapter 8, leaving the planning scene locks the six backstory questions for that playthrough. Late story checks use the sheet: a relevant attribute of 3+ and a relevant skill of 2+ each contribute one die, on top of the story pool. The choice label shows when the sheet adds dice. Identity details remain editable and do not affect rolls.
 
 **Restart** clears story progress, the childhood crush, and backstory answers. It keeps your character identity and town progress.
 

@@ -7,9 +7,9 @@ You put the old bus ticket in front of Lewis. “Why did Ada send me away?”
 
 He recognizes the date. For a while he concentrates on cutting an apple into quarters.
 
-“The boy you used to climb that pear tree with wasn't me,” he says at last. “It was Tom Rell. His family lived down by the old lane.”
+“You found Tom’s name,” he says at last. “His family lived down by the old lane.”
 
-You remember the name as soon as he says it. Lewis tells you a chalk mark appeared on the Rells' step one afternoon. The next day he was told Tom had been sent away. Ada put you on a bus before anybody could explain what had happened.
+Lewis tells you a chalk mark appeared on the Rells' step one afternoon. The next day he was told Tom had been sent away. Ada put you on a bus before anybody could explain what had happened.
 
 Nell saw lights at the Rells' house that night. Lewis saw a car on the lower road. Mara finds the family in a directory printed after that date, at an address that was later submerged. None of them knows where Tom was taken.
 

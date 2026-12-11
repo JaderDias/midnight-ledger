@@ -16,6 +16,8 @@ const scenes={
   mill:["mill","night","miriam","lenore","mara"],human:["shed","warm","mara","june","ada"],
   vigil:["mill","night","miriam","mara"],offer:["mill","night","miriam"],consent:["cellar","night","miriam"],embrace:["cellar","night","miriam"],plan:["warehouse","night","lewis","mara"],
   porches:["ward","night","june"],press:["inn","night","mara","june","nell"],bridge:["bridge","night","lewis"],
+  shopday:["shop","day","beth","mara"],valevisit:["shop","warm","vale","mara"],tomsearch:["street","day","mara","nell"],
+  refuge:["shed","night","ada","june","miriam"],nightwork:["inn","night","miriam"],counterplan:["shop","night","ada","mara","june"],
   cross:["warehouse","dawn","vale","lewis"],public:["depot","dawn","investigator","mara","june"],
   court:["court","dawn","officer","lenore","vale"],escape:["service","dawn","ada"]
 };
