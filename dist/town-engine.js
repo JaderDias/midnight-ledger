@@ -6,7 +6,8 @@ const initialTown=()=>({version:1,day:1,ap:TOWNLIMIT,cash:38,buffer:0,rep:1,plac
 function readTown(){
   try{const x=JSON.parse(localStorage.getItem(TOWNKEY));return x?.version===1&&x.items&&x.contacts&&Array.isArray(x.log)?x:initialTown();}catch{return initialTown();}
 }
-function townBeat(s){return s.node==="end"?6:(SCENES[s.node]?.ch??0);}
+// Town milestones retain their original meaning and saved numbers across the expanded chapters.
+function townBeat(s){return s.node==="end"?6:([0,1,1,2,3,3,4,4,5][SCENES[s.node]?.ch??0]??0);}
 function canTown(s){
   // Existing saves already beyond the handover keep their town access.
   return s.flags?.shopTaken===true||s.node==="end"||(townBeat(s)>=1&&s.node!=="morning"&&s.node!=="shopfront");

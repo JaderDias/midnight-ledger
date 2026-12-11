@@ -2,14 +2,16 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
 const context=vm.createContext({assert});
 vm.runInContext(['story.js','story-middle.js','story-end.js','game.js'].map(x=>fs.readFileSync('dist/'+x,'utf8')).join('\n')+`
 const visited=new Set(),ends=new Set(),checkRuns=[];
+assert.equal(CHAPTERS.length,9);
+assert.equal(Object.keys(SCENES).length,46);
 for(const [id,scene] of Object.entries(SCENES)){
   assert(scene.body.split(/\\s+/).length>=146,id+' too short');
   assert(scene.options.every(o=>o.to==='end'||Object.hasOwn(SCENES,o.to)));
-  if(scene.ch<3)assert(!/\\bvampires?\\b|\\bclan\\b|\\bBrujah\\b/i.test([scene.title,scene.body,...scene.options.map(o=>o.label)].join(' ')),id+' spoils the reveal');
+  if(scene.ch<4)assert(!/\\bvampires?\\b|\\bclan\\b|\\bBrujah\\b/i.test([scene.title,scene.body,...scene.options.map(o=>o.label)].join(' ')),id+' spoils the reveal');
 }
 function sample(seed,face,how){
   let s=init(), firstReveal=0,words=0, n=seed+1;
-  while(s.node!=='end'&&s.turns<36){
+  while(s.node!=='end'&&s.turns<60){
     visited.add(s.node); words+=SCENES[s.node].body.split(/\\s+/).length;
     if(s.node==='witness')firstReveal=s.turns;
     if(!firstReveal)assert(!s.turned);
@@ -22,7 +24,7 @@ function sample(seed,face,how){
     if(how==='turned'&&['vigil','offer','consent'].includes(s.node))i=1;
     s=advance(s,i,()=>face);
   }
-  assert(s.node==='end'); assert(firstReveal>=14); assert(s.turns>=23);
+  assert(s.node==='end'); assert(firstReveal>=17); assert(s.turns>=29);
   assert(ENDINGS[s.ending]); assert(s.visits.length>=2);
   assert.equal(s.logs.length,s.turns);
   if(how)assert.equal(s.turned,how==='turned');

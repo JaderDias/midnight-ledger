@@ -11,7 +11,7 @@ const LOCK_SCENE="plan";
 const LEGACY_LOCKED_NODES=new Set(["porches","press","bridge","cross","public","court","escape","end"]);
 function backgroundLocked(s){return s.backgroundLocked===true||LEGACY_LOCKED_NODES.has(s.node);}
 function answerMemory(s,id,answer){if(backgroundLocked(s))return false;const m=MEMORIES.find(x=>x.id===id);if(!m?.options.some(o=>o[0]===answer))return false;s.background=cleanBackground({...s.background,[id]:answer});return true;}
-function unlockedMemory(s,m){return !!memoryChoice(s,m.id)||s.node==="end"||s.node===m.node||(SCENES[s.node]?.ch??0)>m.ch;}
+function unlockedMemory(s,m){return !!memoryChoice(s,m.id)||s.node==="end"||s.node===m.node||(SCENES[s.node]?.ch??0)>(SCENES[m.node]?.ch??m.ch);}
 function backgroundBonus(s,check){return check&&[memoryChoice(s,"past")?.[5],memoryChoice(s,"instinct")?.[3]].includes(check)?1:0;}
 const SHEET_CHECKS={
   notice:["Wits",["Awareness","Investigation","Insight","Craft"]],
@@ -67,7 +67,7 @@ function profileFromForm(data){
 }
 const STORY_INTRODUCTIONS={
   road:["lewis"],street:["mara"],inn:["nell"],repair:["mara"],morning:["mara"],
-  church:["colm"],cafe:["nell"],supper:["nell","lewis","mara"],knock:["lenore"],
+  church:["colm"],cafe:["nell"],shopday:["beth"],valevisit:["vale"],refuge:["miriam"],supper:["nell","lewis","mara"],knock:["lenore"],
   witness:["vale","june"],mill:["miriam"]
 };
 function storyNames(s){
@@ -78,6 +78,7 @@ function storyNames(s){
   for(const [id,names] of Object.entries(STORY_INTRODUCTIONS)){
     if(SCENES[id].options.some(o=>seen.has(o.label)))known.push(...names);
   }
+  if(seen.has("Ask Mara to meet you after supper")||seen.has("Give Mara the vouchers and tell her where you’ll be"))known.push("nell");
   if(seen.has("Get everyone into the van and stay human")||seen.has("Ask Miriam what joining her would cost"))known.push("miriam");
   return [...new Set(known)];
 }
@@ -86,10 +87,10 @@ function restartStory(s){return {...init(),profile:cleanProfile(s.profile)};}
 function options(s){return SCENES[s.node]?.options.filter(({changes:c})=>(!c.unvisited||!s.visits.includes(c.visit))&&(!c.minVisits||s.visits.length>=c.minVisits))||[];}
 function settings(s,o){
   const final=o.to==="end";
-  const evidence=final&&(s.proof>=3||s.townSupport?.proof)?1:0;
-  const route=final&&s.node==="escape"&&(s.flags.exit||s.flags.rope||s.flags.maintenancePath||s.townSupport?.road)?1:0;
+  const evidence=final&&(s.proof>=3||s.townSupport?.proof||s.flags.investigatorReady&&s.node==="public")?1:0;
+  const route=final&&s.node==="escape"&&(s.flags.exit||s.flags.rope||s.flags.maintenancePath||s.flags.nightNetwork||s.townSupport?.road)?1:0;
   const warning=s.node==="landing"&&o.test==="notice"&&s.flags.driverTiming?1:0;
-  const community=final&&(s.flags.warned||s.flags.june||s.townSupport?.community)&&o.test==="ties"?1:0;
+  const community=final&&(s.flags.warned||s.flags.june||s.flags.shopNetwork||s.flags.dayContact||s.townSupport?.community)&&o.test==="ties"?1:0;
   const discipline=final&&s.turned&&o.test==="resolve"?1:0;
   const locked=backgroundLocked(s), sheet=locked?sheetCheck(s,o.test):null;
   const pursued=(s.node==="cross"||final)&&s.flags.valeTrail&&!s.flags.valeCountered;
@@ -196,7 +197,7 @@ function boot(){
     const crush=CHILDHOOD_CRUSHES[cleanCrush(s.childhoodCrush)];
     if(crush&&s.childhoodCrush!=="private")info.push(["Childhood crush",crush[0]]);
     if(s.turned)info.unshift(["Clan","Brujah"],["Hunger",s.hunger+"/5"],["Humanity",s.humanity+"/6 (Bellwick scale)"]);else info.unshift(["State","Human"]);
-    return '<hr class="rule"><h3>Character sheet</h3><p class="hint">Inspired by Vampire: The Masquerade V5.</p><p class="hint">'+(backgroundLocked(s)?'Backstory locked for this playthrough. Late checks add one die for a relevant attribute rated 3+ and one for a relevant skill rated 2+.':'Backstory editable until you leave the planning scene in Chapter 5. Early checks can gain one die from a relevant background or instinct.')+'</p><p class="hint"><strong>Late-game dice:</strong> '+escape(latePools)+'</p><dl class="profile-summary">'+info.map(([k,v])=>'<div><dt>'+escape(k)+'</dt><dd>'+escape(v||"Not yet defined")+'</dd></div>').join("")+'</dl><div class="attributes">'+ATTR_GROUPS.map(([group,...keys])=>'<section><h4>'+group+'</h4><dl>'+keys.map(k=>dots(k,attributes[k])).join("")+'</dl></section>').join("")+'</div><p class="hint">Health capacity '+health+' · Willpower capacity '+willpower+' · reference values, not separate combat tracks.</p><h4>Skills</h4>'+(Object.keys(skills).length?'<dl>'+Object.entries(skills).map(([k,v])=>dots(k,v)).join("")+'</dl>':'<p class="hint">Your skills take shape as you answer questions in the story.</p>')+
+    return '<hr class="rule"><h3>Character sheet</h3><p class="hint">Inspired by Vampire: The Masquerade V5.</p><p class="hint">'+(backgroundLocked(s)?'Backstory locked for this playthrough. Late checks add one die for a relevant attribute rated 3+ and one for a relevant skill rated 2+.':'Backstory editable until you leave the planning scene in Chapter 8. Early checks can gain one die from a relevant background or instinct.')+'</p><p class="hint"><strong>Late-game dice:</strong> '+escape(latePools)+'</p><dl class="profile-summary">'+info.map(([k,v])=>'<div><dt>'+escape(k)+'</dt><dd>'+escape(v||"Not yet defined")+'</dd></div>').join("")+'</dl><div class="attributes">'+ATTR_GROUPS.map(([group,...keys])=>'<section><h4>'+group+'</h4><dl>'+keys.map(k=>dots(k,attributes[k])).join("")+'</dl></section>').join("")+'</div><p class="hint">Health capacity '+health+' · Willpower capacity '+willpower+' · reference values, not separate combat tracks.</p><h4>Skills</h4>'+(Object.keys(skills).length?'<dl>'+Object.entries(skills).map(([k,v])=>dots(k,v)).join("")+'</dl>':'<p class="hint">Your skills take shape as you answer questions in the story.</p>')+
     (MEMORIES.some(m=>unlockedMemory(s,m))?'<details><summary>Review your backstory</summary><div class="sheet-memories">'+MEMORIES.filter(m=>unlockedMemory(s,m)).map(m=>memoryCard(m,false)).join("")+'</div></details>':'');
   }
   function setMemory(b){
@@ -211,7 +212,7 @@ function boot(){
   function render(move=false){
     town.sync(s);s.townSupport=town.support();
     BellwickArt.story(sceneArt,s.node,s.ending,s.beat,town.knownCast());
-    const end=s.node==="end", sc=end?null:SCENES[s.node], title=end?ENDINGS[s.ending][0]:sc.title, ch=end?5:sc.ch;
+    const end=s.node==="end", sc=end?null:SCENES[s.node], title=end?ENDINGS[s.ending][0]:sc.title, ch=end?CHAPTERS.length-1:sc.ch;
     let body=end?ENDINGS[s.ending][1]:sc.body;
     if(s.node==="return1"&&s.visits.length>1)body="You have two accounts now, and the places where they disagree are as useful as the places where they line up. Mara gathers the papers before the waitress has to ask. “Let’s put these where we can look at them together,” she says. You let yourself finish the coffee before you go.\n\n"+body.replace(/The sound of the noon bell[\s\S]*$/,"At the café window, the waitress has put a small stone on the missing man’s newspaper to keep it from blowing away. The stone is wet underneath. You tell Mara what you meant to ask at the first stop but didn’t yet know how to put into words. She says she has a question like that too. She will tell you inside.");
     if(s.node==="morning")body=body.replace("If you have not met her properly yet, she introduces herself and gives you the roll with more butter.",s.flags.mara||s.flags.recording?"She gives you the roll with more butter and asks if you slept.":"She introduces herself properly and gives you the roll with more butter.");
@@ -219,6 +220,15 @@ function boot(){
     if(s.node==="landing"&&s.flags.driverTiming)body=body.replace("The gate opens.","The gate opens. You remember what the driver said: watch the gate, not the road.");
     if(s.node==="bridge"&&s.flags.maintenancePath)body+="\n\nFrom the bridge you can see where the old footpath joins the maintenance lane. That is one way back that doesn’t depend on the barrier being open.";
     if(s.node==="public"&&s.flags.archivist)body+="\n\nThe archive volunteer is already inside. This time he puts his name on the cabinet reference and tells the investigator which copy he filed first.";
+    if(s.node==="knock"&&!s.logs.some(l=>l.startsWith("Thank Nell without asking")||l.startsWith("Remember the date on the photograph")))body=body.replace("She mentions the old photograph on the inn wall before you ask. “I was there. I'll explain when we have time.”","You recognize her from the square. She notices you looking at her. “I'll explain when we have time.”");
+    if(s.node==="witness"&&s.flags.valeRefused)body=body.replace("“Elias Vale,” he says.","You recognize Elias Vale, the man who offered to take over Ada’s shop.");
+    if(s.node==="witness"&&s.flags.valeOffer)body=body.replace("“Elias Vale,” he says.","It is Elias Vale. His polite offer at the shop suddenly makes sense.");
+    if(s.node==="mill"&&!s.flags.dayContact&&!s.flags.nightNetwork)body=body.replace("On Thursday evening you return to the mill.","At the mill, you are welcomed by a woman who introduces herself as Miriam.").replace("You remember watching her at work on the night route. ","");
+    if(s.node==="counterplan"&&s.turned)body+="\n\nAda hands you the spare key to the shuttered storeroom. She and Mara agree to handle the daylight hours while you work after sunset. You will need to decide how to run the shop together.";
+    if(s.node==="counterplan"&&s.flags.appointment)body+="\n\nYou compare Beth’s copy with the new notice. The office reference matches. With her permission, you can show the investigator how the same process was used before.";
+    if(s.node==="counterplan"&&s.flags.bethTrust)body+="\n\nYou leave Beth a message at the number she gave you. She calls back to ask whether her neighbors can meet June without going through the council.";
+    if(s.node==="public"&&s.flags.investigatorReady)body+="\n\nThe investigator has already prepared a blank case file from Mara’s call. She asks you to confirm the dates and which witnesses want to be contacted.";
+    if(s.node==="cross"&&s.flags.shopNetwork)body+="\n\nNell’s phone tree has brought several households to the warehouse without putting their addresses on a public list.";
     if(s.node==="knock"&&s.flags.photo)body=body.replace("before you ask.", "before you ask. The ring on the hand holding her hat has the same dark stone.");
     if(s.node==="cross"&&s.flags.valeTrail)body=body.replace("Then June says,", "The man holding the order tells Mara where he saw her leave the mill. Neither of you needs him to explain how he knew to look.\n\nThen June says,");
     if(s.node==="cross"&&s.flags.serviceClear&&!s.flags.valeTrail)body=body.replace("Then June says,", "The men at the gate keep asking which way you came. The worker who opened the service gate didn’t make the report Vale was counting on.\n\nThen June says,");
@@ -232,12 +242,12 @@ function boot(){
     restart.hidden=!s.turns&&Object.keys(s.background).length===0;
     story.innerHTML='<div class="scene-label">'+(end?'AFTERMATH':escape(sc.when))+'</div><p class="eyebrow">CHAPTER '+(ch+1)+' / '+escape(CHAPTERS[ch])+'</p><h1 id="scene-title" tabindex="-1">'+escape(title)+'</h1>'+roll+'<div class="prose">'+prose([crush?.[1],payoff,body].filter(Boolean).join("\n\n"))+'</div>'+storyIdentity()+(question?memoryCard(question,true):'')+
     (s.node===LOCK_SCENE&&!backgroundLocked(s)?'<div class="notice"><strong>Last chance to revise your backstory</strong><p>Leaving this scene locks your answers. Unanswered questions stay blank, and your attributes and skills start counting toward late-game rolls.</p><button class="smallbtn" type="button" data-review-background>Review your backstory</button></div>':backgroundLocked(s)&&!end?'<p class="hint">Backstory locked · Character sheet bonuses active</p>':'')+
-    (end?'<p class="notice">First weekend resolved · '+s.turns+' decisions · '+(s.turned?'Embraced':'Remained human')+'</p><div class="row"><button class="filledbtn" data-town="leads">Continue in Bellwick</button><button class="smallbtn" data-town="shop">Run your shop</button></div><footer>Unofficial Vampire: The Masquerade fan chronicle · Original story and rules</footer>':'<div class="prompt">What do you do?</div><div class="choices">'+options(s).map((o,i)=>{const d=o.test?settings(s,o):null;return '<button class="choice" data-choice="'+i+'"><span class="key" aria-hidden="true">'+(i+1)+'</span><span><b>'+escape(o.label)+'</b>'+(d?'<small>'+NAMES[o.test]+' check · '+d.dice+' dice · Difficulty '+d.dc+(d.warning?' · Driver’s warning +1 die':'')+(d.advantage?' · Earlier choice +1 die':'')+(d.pursued?' · Vale’s men are on your trail':'')+(d.sheet?.bonus?' · +'+d.sheet.bonus+' from sheet ('+escape(d.sheet.parts.join(' + '))+')':'')+'</small>':'')+'</span></button>';}).join("")+'</div>');
+    (end?'<p class="notice">Main story resolved · '+s.turns+' decisions · '+(s.turned?'Embraced':'Remained human')+'</p><div class="row"><button class="filledbtn" data-town="leads">Continue in Bellwick</button><button class="smallbtn" data-town="shop">Run your shop</button></div><footer>Unofficial Vampire: The Masquerade fan chronicle · Original story and rules</footer>':'<div class="prompt">What do you do?</div><div class="choices">'+options(s).map((o,i)=>{const d=o.test?settings(s,o):null;return '<button class="choice" data-choice="'+i+'"><span class="key" aria-hidden="true">'+(i+1)+'</span><span><b>'+escape(o.label)+'</b>'+(d?'<small>'+NAMES[o.test]+' check · '+d.dice+' dice · Difficulty '+d.dc+(d.warning?' · Driver’s warning +1 die':'')+(d.advantage?' · Earlier choice +1 die':'')+(d.pursued?' · Vale’s men are on your trail':'')+(d.sheet?.bonus?' · +'+d.sheet.bonus+' from sheet ('+escape(d.sheet.parts.join(' + '))+')':'')+'</small>':'')+'</span></button>';}).join("")+'</div>');
     if(s.beat?.from==="shopfront")story.insertAdjacentHTML("beforeend",'<div class="story-open-town"><p>The shop is yours to run. Count the shelves or open the ledger when you’re ready.</p><div class="row"><button class="smallbtn" data-town="inventory">Count the shelves</button><button class="smallbtn" data-town="shop">Open Ada’s ledger</button></div></div>');
     else if(!end&&canTown(s))story.insertAdjacentHTML('beforeend','<div class="story-open-town"><p>Want to take a different route? You can leave this scene and pick up here later.</p><div class="row"><button class="smallbtn" data-town="town">Explore Bellwick</button><button class="smallbtn" data-town="shop">Run Ada’s shop</button><button class="smallbtn" data-town="leads">Check your leads</button></div></div>');
     const clues=Object.keys(CLUES).filter(k=>s.flags[k]).map(k=>'<li>'+CLUES[k]+'</li>').join("");
     const identity=[["Gender",s.profile.gender],["Orientation",s.profile.orientation]].filter(([,v])=>v).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+escape(v)+'</dd></div>').join("");
-    sheet.innerHTML='<p class="eyebrow">FIELD NOTES</p><h2 class="profile-name">'+escape(s.profile.name||"Bellwick")+'</h2>'+(identity?'<dl class="profile-summary">'+identity+'</dl>':'')+'<ol class="progress" aria-label="Chapter '+(ch+1)+' of six">'+CHAPTERS.map((_,i)=>'<li class="'+(i===ch?'current':i<ch?'done':'')+'"></li>').join("")+'</ol><div class="scene-label">'+(s.turned?'BRUJAH · FLEDGLING':'HUMAN')+'</div><dl>'+numbers("Observation",s.notice,6,"human")+numbers("Rapport",s.ties,6,"human")+numbers("Resolve",s.resolve,6,"expose")+(s.turned?numbers("Hunger",s.hunger,5,"")+numbers("Humanity",s.humanity,6,"human"):"")+'</dl>'+
+    sheet.innerHTML='<p class="eyebrow">FIELD NOTES</p><h2 class="profile-name">'+escape(s.profile.name||"Bellwick")+'</h2>'+(identity?'<dl class="profile-summary">'+identity+'</dl>':'')+'<ol class="progress" aria-label="Chapter '+(ch+1)+' of '+CHAPTERS.length+'">'+CHAPTERS.map((_,i)=>'<li class="'+(i===ch?'current':i<ch?'done':'')+'"></li>').join("")+'</ol><div class="scene-label">'+(s.turned?'BRUJAH · FLEDGLING':'HUMAN')+'</div><dl>'+numbers("Observation",s.notice,6,"human")+numbers("Rapport",s.ties,6,"human")+numbers("Resolve",s.resolve,6,"expose")+(s.turned?numbers("Hunger",s.hunger,5,"")+numbers("Humanity",s.humanity,6,"human"):"")+'</dl>'+
     (clues?'<hr class="rule"><h3>Collected clues</h3><ul class="clues">'+clues+'</ul>':'')+(s.logs.length?'<hr class="rule"><details><summary>Journal · '+s.turns+'</summary><ol class="journal">'+s.logs.map(x=>'<li>'+escape(x)+'</li>').join("")+'</ol></details>':'<p class="intro">You haven’t been back in twenty-seven years.</p>')+
     '<p class="save">'+(local?'Saves in this browser':'Browser storage unavailable')+'</p>';
     if(move){document.querySelector("#scene-title").focus({preventScroll:true});sceneArt.scrollIntoView({block:"start"});}
@@ -272,7 +282,7 @@ function boot(){
     s.profile=next;save();render();
     document.querySelector("#scene-title").focus({preventScroll:true});
   });
-  restart.addEventListener("click",()=>{if(confirm("Restart the first weekend? Your story progress and backstory answers will be cleared, including your childhood crush. Your name, gender, orientation, and town progress will be kept.")){s=restartStory(s);save();render(true);}});
+  restart.addEventListener("click",()=>{if(confirm("Restart the main story? Your story progress and backstory answers will be cleared, including your childhood crush. Your name, gender, orientation, and town progress will be kept.")){s=restartStory(s);save();render(true);}});
   document.querySelector("#rules").addEventListener("click",()=>help.showModal());
   document.addEventListener("keydown",ev=>{if(storyLayout.hidden||help.open||character.open||lockDialog.open||ev.target?.closest?.("input,select,textarea,[contenteditable]")||ev.repeat||ev.altKey||ev.ctrlKey||ev.metaKey||!["1","2","3","4"].includes(ev.key))return;select(Number(ev.key)-1);});
   render();
