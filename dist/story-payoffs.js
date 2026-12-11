@@ -61,8 +61,8 @@ const STORY_PAYOFFS={
     "Mara clears a space on the table and sets down a clean sheet. “Tell me what you saw first, then what you think it means.” You put the accounts where you can look at them together."
   ],
   cafe:[
-    "Mara checks the time against the clock above the counter. “I’ll come by after supper,” she says. “If the others are still there, I can wait until they’re ready to talk.”",
-    "Mara separates the vouchers and puts the return ticket in her wallet. “Then I know where to look if you’re not back,” she says quietly. She repeats the crossing time to make sure you heard the same one."
+    "Mara checks the time against the clock above the counter. “I’ll help you at the shop tomorrow,” she says. “Then we can get Lewis and Nell together and ask them about that ticket.”",
+    "Mara separates the vouchers and puts the return ticket in her wallet. “Then we have the original if anyone asks where it came from,” she says quietly. She repeats the crossing time to make sure you heard the same one."
   ],
   supper:[
     "Lewis turns the fourth apple in his hand. “I promised I wouldn’t tell you the boy was dead because it made the rest of the story easier,” he says. He sets it in the middle of the table. “I should have told you his name years ago.”",
@@ -184,6 +184,32 @@ const STORY_PAYOFFS={
      fail:"Your grip slips as June reaches the far side. You get one arm over the concrete lip, and her hand closes around it before you can try again."}
   ]
 };
+Object.assign(STORY_PAYOFFS,{
+  "shopday": [
+    "Beth lets you copy the letter after covering the address with her hand. You mark the date and the reference number, then give her the original to take home.",
+    "Beth writes a number on the back of a receipt. She asks you to leave a message rather than ring her house, and you agree to do exactly that."
+  ],
+  "valevisit": [
+    "Vale says the appointments are a matter for the council. He does not seem surprised that you know about them. He leaves his card, pays for the preserves and tells you to call if you change your mind.",
+    "He permits you to keep the form. Mara puts it in a folder with Beth's notice as soon as the door closes. Both documents carry the same office reference."
+  ],
+  "tomsearch": [
+    "Mara makes a copy of the transfer list. She writes the archive box number in the margin so another person could find it without knowing either of you.",
+    "Nell puts the photographs back in their envelope. “I'll bring him round,” she says. “He'll talk more easily if we're all there.”"
+  ],
+  "refuge": [
+    "June asks for a phone, a few hours of sleep and a copy of the page with her own name. You write the requests down and make sure she knows which room can be locked from inside.",
+    "Mara drives the first group to the farm, and Lenore takes a sealed envelope to a different address. You agree on a time to meet again that doesn't depend on Vale's timetable."
+  ],
+  "nightwork": [
+    "Miriam gives you a number that can be used during daylight. You agree that a customer asking for a private word can be put in touch with the right person without being entered on another list.",
+    "You arrange the reports by time and location, leaving the names in a separate envelope. Miriam notices a gap in the route and asks you to help her check it tomorrow."
+  ],
+  "counterplan": [
+    "Mara calls the investigator from a separate telephone and arranges a meeting at the depot. She asks what paperwork will be needed before anyone leaves the shop.",
+    "Ada draws a line through the usual opening hours on the sign. Nell agrees to stay by the telephone and relay requests without asking people to give their names in public."
+  ]
+});
 function storyPayoff(s){
   const beat=s.beat;
   if(!beat||!Object.hasOwn(STORY_PAYOFFS,beat.from)||!Number.isInteger(beat.index))return "";
