@@ -115,3 +115,120 @@ Lenore says she can walk in daylight. Vale’s blood slowed her aging, and for a
 A red tab marks the current night. One of the names belongs to June, one to Ada. The third is yours, carried forward from a line marked declined by guardian. Lenore puts down two keys. One opens the record cabinet and one leads to the service corridor. Out in the hall the guard has arrived at the next door.
 `,[O("Make a copy of the entries before moving the book","ledger",{proof:1,flag:"copied"},"notice"),O("Let Lenore guide you to the people still on the list","ledger",{ties:1,flag:"lenore"},"ties")]),
 });
+Object.assign(SCENES,{
+underwell:S(6,"THURSDAY · THE CELLAR UNDER THE MILL","What the drains carry",`
+The tapping Miriam told you about comes from below the floor, three clear notes. You find the ladder behind the bins. At the bottom a woman in an old water-board coat has set a dead telephone beside a working one. The cord from the dead set runs into the ceiling and ends in a loose knot.
+
+“People feel better when they see two lines,” she says. “I’m Ruth Nairn. Tell me which one you think they cut first.”
+
+The shape of her face is wrong for the shadow it throws. She sees you look and sets the lamp down instead of turning it away. “Nosferatu,” she says. “The word means my blood, not where I stand with the Prince. Vale paid me to tell him when somebody talked. Then he started asking me to tell him from which house. I stopped taking his money.”
+
+She opens a tin of keys. Each is tagged with a place, not a person. NELL’S BACK STEP. OLD FUSE ROOM. MILL, DRY. The radio upstairs had sounded like the work of one woman. Down here you see all the people Miriam was listening for.
+
+Ruth wants a second keeper for the line. She asks you to leave one key in the tin: the person who comes after you ought to have a way in, too.
+`,[O("Take Ruth’s spare key and keep the daytime line open","human",{ties:1,flag:"drainKey"}),O("Ask what keeping the line with her after dark would mean","underterms")]),
+underterms:S(6,"THURSDAY · THE CELLAR UNDER THE MILL","The key and the bargain",`
+“I meant the telephone,” says Ruth. She puts one hand over the keys as if to stop them answering for her.
+
+You could still go upstairs. You decide to ask the other question plainly. Ruth listens without trying to guess which answer you came for. “I can turn you. If I do, your face won’t let you keep being the person the woman at the post office thinks she knows.” She draws a coin out of her sleeve and lays it on the table. “I learned to get a stranger to look at this instead of at me. It takes practice. It doesn’t stop a camera from being a camera.”
+
+She tells you what daylight would do, and how quietly a person can die while trying not to hurt somebody. The Prince has given her no right to sire. If the Sheriff comes, Ruth will name herself and stand with you; she cannot promise they’ll accept only one of you at the hearing.
+
+She plugs the working telephone into the wall. It rings on the first try. “Human or otherwise, you can have that key. Don’t confuse a job with a debt.”
+`,[O("Keep the key, refuse the Embrace and go back upstairs","human",{ties:1,flag:"drainKey"}),O("Ask Ruth to sire you, knowing the cost and the risk","underwake",{turn:"Nosferatu",flag:"drainKey"})]),
+underwake:S(6,"FRIDAY · THE CELLAR UNDER THE MILL","The face in the kettle",`
+There was a point at which Ruth asked you to speak, and you could not form the sound. That is the last thing you remember before the kettle begins to ring. It isn't boiling. Rain is dripping through the boards onto its lid, and you can hear the water making the whole length of the trip.
+
+Ruth pushes a wrapped pouch across the table and waits while you drink. She keeps her sleeve over her wrist, away from you. “Good,” she says. “You stopped when you meant to stop.”
+
+You pick up the kettle because you used to tip it to see if it was full. In the bent metal is a face that seems to be looking past you. When you put it down, you make a deliberate effort not to put it down too hard. Ruth does not tell you it doesn’t matter.
+
+Upstairs, Mara knocks twice. She has been keeping Ada company, and there is a clean coat folded over her arm. Ruth tells you the cellar has a second staircase. You don’t have to use it. You do have to decide who gets to see you before you’ve decided how you feel about being seen.
+`,[O("Ask Mara to come down alone and tell her what you chose","counterplan",{ties:1,flag:"truth"}),O("Leave by Ruth’s covered stair and meet the others after dusk","counterplan",{notice:1,flag:"discipline"})]),
+trap:S(6,"THURSDAY · THE LOWER LANDING","A voice on a borrowed line",`
+The message said Beth’s brother would be waiting by the old landing. From the path you can see a light against the boards, exactly where you’d set one for a person coming by water. There is a second light inside the boat shed. It goes out when you stop walking.
+
+The radio says your name. Not the way Mara says it. Somebody is reading it from the appointment sheet, carefully, as if they have never spoken to you. You ask for Beth’s brother and hear the answering voice come from the shed, not the radio.
+
+Miriam’s contact warned her about the man who took the lower landing. He was seen carrying the key to a room that had belonged to his family before the reservoir. He has been buying names off Vale’s men since Vale started losing hold of them. With a name, he knows which missing person will get you to walk the last twenty yards.
+
+The way back to the mill is still open. If someone really is inside, going for help will cost time. But you can see enough of the shed now to know the message didn’t come from a friend.
+`,[O("Back away and raise the alarm from the mill","human",{ties:1,flag:"trapEscaped"}),O("Go as far as the window to look for a prisoner","human",{onPass:"trapEscaped",onFail:"sireTrap",failTo:"trapwake",failTurn:"Tzimisce"},"notice")]),
+trapwake:S(6,"FRIDAY · THE LOWER LANDING","Something you did not agree to",`
+You come back to yourself under the slant of the boat ramp. There is a pressed leaf stuck to the inside of your sleeve. Dawn has not broken, though you could swear it has been hours. The last thing you remember saying is no.
+
+“Silas Venn,” the man in the shed had said, before telling you what he would do. He called himself Tzimisce. You remember his claim more clearly than his face: a childe of his blood could carry a claim to the riverside properties when he could not cross the Prince’s boundary himself. He had called that an inheritance. You remember telling him you didn't want it.
+
+There is no prisoner waiting in the shed. There is only a bundle of coats where the light went out. You make it as far as the door with two hands and a shoulder, and that is where the person coming down the embankment finds you.
+
+Mara says your name once. She doesn't touch you until you take her hand. The other woman introduces herself as Ruth, the drain keeper who heard the false dispatch. She shows you the shadow beneath the ramp and says you can wait there until you're ready for the van. Nobody asks you to call what happened a choice.
+`,[O("Tell Mara what Silas did and ask her to stay","counterplan",{ties:1,flag:"truth"}),O("Ask Ruth to help you keep his claim out of the shop","counterplan",{resolve:1,flag:"discipline"})]),
+firstDusk:S(9,"SUNDAY · AFTER DARK · ADA’S SHOP","The first hour is yours",`
+The shop bell sounds different when you can hear the spring move before it rings. Ada lets the door close against a mat. She has put a chair on the far side of the counter for herself. You know why she's done it when she takes a splinter out of one finger and you forget what she was saying.
+
+There are two bags on the counter. In one is the little bit of what Ada and Mara managed to bring out from the reservoir. In the other are sandwiches, because Ada packed them by habit and won't pretend she didn't. Beyond the glass a bus rocks on its springs. The passengers still have the ordinary Friday problem of not being home yet. For a moment you envy that more than you envy being alive.
+
+Mara left a note about the rooms above the repair shop. Under it is a message signed Ruth Nairn, the drain keeper. Ruth asks you to ring if you need a second ration. Someone has been looking at the windows before first light. You don't know if it was the Sheriff’s people, Vale’s, or the landlord, but you will need to spend the day somewhere you can defend with a closed door rather than an argument.
+
+Ada asks whether you want her to go. The answer is easier to give if you decide first what you mean to do about the hunger.
+`,[O("Drink the blood Ruth put aside and keep Ada company","hungerAid",{hunger:-2,flag:"ration"}),O("Save the ration and get the shop clear before you feed","nightHunt",{resolve:1})]),
+hungerAid:S(9,"SUNDAY · THE BREAM INN","A kindness you can repay",`
+The ration is enough to get you through the door without counting heartbeats. It isn't enough to make you forget whose name was on the carton Ruth took it out of. She said the next consignment might not come through. The people who sent the first one have their own mouths to feed.
+
+Nell has put the inn ledger away. She doesn't ask where you got the envelope, only whether you mean to return the favor to the mill. You find an old coal token in her saucer. She uses it to mark the back stair as safe. It disappears when the room above is occupied. No money changes hands while the token is out.
+
+A young man has been sleeping behind the boiler and asked whether he could earn money by giving blood. Nell tells you his name only after he says you can know it. He is old enough to make up his own mind, she says. She is also going to tell him there’s a bed whether he agrees or not.
+
+You can help Nell replace the ration without asking him for anything. Or you can see if he still wants to give after you’ve made sure he has another way to get what he needs.
+`,[O("Put the bed in his name and arrange a supply without him","haven",{humanity:1,flag:"gaveBed"}),O("Give him the key first, then let him offer on his terms","haven",{hunger:-1,ties:1,flag:"trustedDonor"})]),
+nightHunt:S(9,"SUNDAY · THE LOWER WARD","An empty seat at closing",`
+At the closed shelter, the two benches closest to the window are still warm from the people who waited there. On the dark side of the glass, a woman calls around to find a cab for her brother. He has fallen asleep in his coat. They don't know you’re standing there. The gap between knowing that and finding it useful turns out to be smaller than you had hoped.
+
+June comes from the yard with a ring of keys. She doesn't ask you what you were thinking. A volunteer at the inn offered to meet someone with a controlled appetite, and June can vouch for a room where either of you can leave. It is nearly a mile away. Walking there means passing all the houses you know, one at a time.
+
+The repair-shop light blinks twice. Mara has found a sheltered way around the houses and left a small supply behind, not enough to bring you all the way back but enough to make another walk possible. It will cost the group something on the next night. You could take it anyway. There is no prize for not asking for help.
+`,[O("Walk to June’s meeting and let the volunteer set the limit","haven",{onPass:"trustedDonor",onFail:"walkedAway",passHunger:-2},"resolve"),O("Take Mara’s emergency ration instead of hunting tonight","haven",{hunger:-1,flag:"oweMara"})]),
+haven:S(10,"MONDAY · BEFORE DAWN · THE OLD MILL","Where to put the day",`
+Rain collects in the wheel pit. Someone has tucked an old postcard into the cover of the mill book: the wheel turning in full sun and children leaning over a fence that isn't there anymore. You can't remember the tune you used to sing about the wheel. You remember the feeling of turning your face up to see the sky through the spray.
+
+Ruth takes you through the north room. There is brick where the window was, and a bolt on the inside. In the floor under the cot is a long tray you can lift without a tool. Across the stream, farther from the road, the wheel house has a crawlspace. One of the ground-floor doors sticks where the river rose last winter. If you stay there, nobody has to know which room you picked. You also won't hear the bell in time to help if someone comes to the mill.
+
+Ruth says she can tell the network where you settle. She doesn't mean tell everybody. She means one person at a time, beginning with someone you name yourself. You look at the two keys on her palm and think about how often Bellwick’s trouble began with somebody choosing who was allowed to know where a person slept.
+`,[O("Keep the north room and give Ada the emergency key","caller",{ties:1,flag:"sharedHaven"}),O("Keep your refuge private in the wheel house","caller",{notice:1,flag:"hiddenHaven"})]),
+caller:S(10,"MONDAY · AFTER DARK · THE OLD MILL","A visitor on the other side",`
+At dusk the front bell rings. The cord isn't attached. You go to the stairs and find a court messenger has tapped the bell from the underside with a pen.
+
+She has a sealed statement for you and an unsealed statement about you. The Prince hasn't withdrawn the charge of unauthorized siring. You check the name on the summons, in case you’re being called as a witness rather than as the evidence. The written offer is narrower than pardon: testify about Vale’s records under the protection of one night’s safe conduct. The unsealed statement is for the mill if it refuses to give you up. It says the court makes no promise not to enter.
+
+There is a second visitor by the yard wall. June saw the messenger take the turn at the bridge and followed. She says a driver from Vale’s trust has been buying back appointment notices from the families. He is not threatening them. He doesn't need to. Some of them can buy next week's groceries with the money.
+
+The messenger will wait long enough for an answer. She looks at June and asks whether she is part of the arrangement. You tell her June makes her own arrangements. June doesn't thank you for answering a question she was perfectly capable of answering herself.
+`,[O("Reply with a demand for a witnessed hearing, not a private bargain","darkCourt",{flag:"soughtHearing",ties:1}),O("Turn down the summons and help June keep the witness network open","darkNetwork",{flag:"keptNetwork",notice:1})]),
+darkCourt:S(11,"TUESDAY · THE OLD COURTHOUSE","A name in a separate file",`
+The court has turned off the outside light and left the lamps behind the blinds burning. You can see the outline of June’s head where she is sitting beside the door. She brought her own papers. The officer asks to see them only after June holds them up herself.
+
+The hearing about Vale is meant to end before yours begins. It doesn't. His advocate reads the line on the notice that allowed a household representative to give consent. When June asks for the original signature, he changes the subject to the unlawful presence of a fledgling in the room. You can hear one of the people on the far bench stop breathing when he says fledgling, and another start, deliberately, when she notices she has stopped.
+
+Nobody has asked you to forgive Vale. They are asking whether a deal on paper can protect the people who testified, and whether you will accept the court’s right to make it. You can press for a copy that goes home with June. Or you can keep the secret parts of the ledger out of this court entirely, even if keeping them means leaving before your own case is heard.
+
+The officer puts the two files side by side. June puts her hand on only one.
+`,[O("Win written protection for June without bargaining away her statement","nightFinish",{onPass:"bindingTerms",onFail:"limitedTerms"},"ties"),O("Name the records they can verify without taking your only copy","nightFinish",{onPass:"bindingTerms",onFail:"limitedTerms"},"notice")]),
+darkNetwork:S(11,"TUESDAY · THE LOWER WARD","A line that doesn’t go through him",`
+The receiver rings in the repaired shop twice before it rings in the room below the mill. Ruth has put a blank card above the instrument for the night’s first caller. June says the driver bought eleven appointment notices, but three households would rather bring the money back than lose the only piece of paper with a date on it.
+
+You wait beside the back entrance while they come in one at a time. Some recognize the shop but don't recognize you. In that respect you have something in common with the room. It used to be a place to buy things nobody would remember buying. Now people are going to remember precisely how long you made them stand outside.
+
+A car idles beyond the corner. Through the wall you hear Mara ask the first witness which name it is safe to use. You can try to make the driver follow you and leave the meeting alone. Or you can stay inside and make sure the right people hear what is being said before someone decides there was never a meeting.
+
+June has set out four empty chairs. None of them was there for appearances.
+`,[O("Keep the watcher occupied until the witnesses leave","nightFinish",{onPass:"networkSafe",onFail:"networkTracked"},"notice"),O("Stay and keep the voices from being crowded out","nightFinish",{onPass:"networkSafe",onFail:"networkTracked"},"resolve")]),
+nightFinish:S(11,"WEDNESDAY · ADA’S SHOP","Who gets the spare key",`
+Ada is counting the register because it is a task one person can finish in an evening. She pushes the tray back until it clicks home. Next to it is the spare key. You used to suppose a person who gave you a key didn't want to get up when you came to the door. Now you think about how often leaving someone a key has been the only way they could stop themselves deciding whether that person should be allowed in.
+
+There are people to call back and people who don't want to be called yet. June made you write down which was which. It is hard to keep to the difference after midnight. You want the silence at one end of the line to mean you chose right, and at the other end to mean somebody needs you. It almost never means either.
+
+Mara says she can take the mornings if that is what you want. Ruth can put you in touch with somebody who will keep watch where you sleep. There's also a bus that leaves the county long before dark and returns after the lights go on. It used to be an easy thing to get on.
+
+Ada picks up the key once, then puts it back. She isn't waiting to hear to whom you belong.
+`,[O("Stay and keep the night line open from Bellwick","end",{nightsDone:"stay"}),O("Move your refuge out of town but keep your promise to call","end",{nightsDone:"leave"})])
+});

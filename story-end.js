@@ -45,7 +45,9 @@ Before you go, she asks how you intend to use the evidence. You tell her that th
 “Good. I could use somebody who understands that.”
 
 Mara calls from the yard to ask whether you need a lift. Miriam puts down her tea. “I’ll be here tomorrow night as well, if you want to help with the calls.”
-`,[O("Help Mara get everyone into the van","human",{resolve:1}),O("Stay long enough to ask what Miriam wants from a partner","vigil")]),
+
+Three taps come from under the floor. “That’s my friend keeping the drain line,” Miriam says. “She heard about a man buying appointment names down by the landing.” The radio cuts in with a message about a late pickup for Beth’s brother. Miriam reaches for it too late to ask who sent the message.
+`,[O("Help Mara get everyone into the van","human",{resolve:1}),O("Stay long enough to ask what Miriam wants from a partner","vigil"),O("Follow Miriam’s three taps to the drain keeper","underwell"),O("Check the suspicious pickup message at the landing","trap")]),
 human:S(6,"FRIDAY · THE DRY SHED","What your heart already knows",`
 Mara has parked beside the shed. You pull on the spare socks from the bench and put your own shoes back on. Outside, June is asking where the driver will drop her off. You open the van door to join her.
 
@@ -89,7 +91,7 @@ Through the boards you hear Mara close one van door and someone else open anothe
 You ask Miriam what happens if you stop trusting her. “Then I teach you how to get through the first night without me standing over you,” she says. “That way you have somewhere to put that feeling when it comes.” She says she'll hear the word no from here. If you want the Embrace, you'll have to tell her that, too, without making it a promise about what you’ll become afterward.
 
 The smallest sound in the cellar is your own heart. You can go upstairs and keep it. You can choose not to.
-`,[O("Walk back upstairs and remain human","human",{resolve:1}),O("Choose the Embrace without the Prince’s permission","embrace",{turn:true})]),
+`,[O("Walk back upstairs and remain human","human",{resolve:1}),O("Choose the Embrace without the Prince’s permission","embrace",{turn:"Brujah"})]),
 embrace:S(6,"FRIDAY · THE MILL CELLAR","The missing beat",`
 The room doesn't go dark in the order you expected. It becomes a list of things you can no longer reach. The smell of sawdust. The sound of Ada trying to open a jar when you were eight. The ache in your feet. Then Miriam’s hand pulls you back into a world that sounds as though all its doors have opened at the same time.
 

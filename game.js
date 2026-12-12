@@ -65,10 +65,16 @@ function profileFromForm(data){
     ...Object.fromEntries(IDENTITY_FIELDS.map(field=>[field,data.get(field)===CUSTOM_IDENTITY?data.get(field+"-custom"):data.get(field)]))
   });
 }
+const SIRE={
+  Brujah:["Miriam","Dangerous temper"],
+  Nosferatu:["Ruth Nairn","Recognizably inhuman appearance"],
+  Tzimisce:["Silas Venn","Daysleep needs a chosen charge"]
+};
+const clanOf=s=>s.turned?(Object.hasOwn(SIRE,s.clan)?s.clan:"Brujah"):null;
 const STORY_INTRODUCTIONS={
   road:["lewis"],street:["mara"],inn:["nell"],repair:["mara"],morning:["mara"],
   church:["colm"],cafe:[],shopday:["beth"],valevisit:["vale"],refuge:["miriam"],supper:["nell","lewis","mara"],knock:["lenore"],
-  witness:["vale","june"],mill:["miriam"]
+  witness:["vale","june"],mill:["miriam"],underwell:["ruth"],underterms:["ruth"],trapwake:["silas","ruth"],firstDusk:["ruth"]
 };
 function storyNames(s){
   if(Array.isArray(s.knownPeople))return [...new Set(["ada",...s.knownPeople.filter(x=>typeof x==="string")])];
@@ -81,14 +87,38 @@ function storyNames(s){
   if(seen.has("Get everyone into the van and stay human")||seen.has("Ask Miriam what joining her would cost"))known.push("miriam");
   return [...new Set(known)];
 }
-function init(){return {profile:cleanProfile(),background:{},childhoodCrush:"",backgroundLocked:false,knownPeople:["ada"],node:"start",notice:2,ties:2,resolve:2,proof:0,pressure:0,turned:false,hunger:0,humanity:5,visits:[],flags:{},logs:[],roll:null,turns:0,ending:null};}
+function init(){return {profile:cleanProfile(),background:{},childhoodCrush:"",backgroundLocked:false,knownPeople:["ada"],node:"start",notice:2,ties:2,resolve:2,proof:0,pressure:0,turned:false,clan:null,hunger:0,humanity:5,visits:[],flags:{},logs:[],roll:null,turns:0,ending:null};}
 function restartStory(s){return {...init(),profile:cleanProfile(s.profile)};}
 function options(s){return SCENES[s.node]?.options.filter(({changes:c})=>(!c.unvisited||!s.visits.includes(c.visit))&&(!c.minVisits||s.visits.length>=c.minVisits))||[];}
 function progenyConsequence(s){
-  if(!s.turned)return "";
-  if(s.node==="court")return "The officer asks who sired you. Miriam gives her own name. The officer asks for the Prince’s leave in writing, and Miriam says there wasn’t any. A second clerk opens a fresh sheet. Vale’s hearing will go ahead, but it no longer gets you out of the building on your word alone.";
-  if(s.node==="end"&&s.ending==="truce")return "The court gives you and Miriam until next sunset to leave the domain. The reprieve is written on a different sheet from Vale’s suspension. Neither word of it recognizes you as one of the Prince’s Kindred.";
-  if(s.node==="end")return "Miriam puts the upriver key in your hand. The court hasn’t given leave or settled what she did, and until she knows what the Sheriff has heard, the two of you will sleep beyond the Prince’s boundary. Ada asks where she can leave a note that won’t lead anyone to the door.";
+  const clan=clanOf(s);
+  if(!clan||s.flags.nightsDone)return "";
+  if(s.node==="court")return "The officer asks who sired you. "+(clan==="Brujah"?"Miriam gives her own name. The officer asks for the Prince’s leave in writing, and Miriam says there wasn’t any.":clan==="Nosferatu"?"You name Ruth. There is no permission on file. The officer asks how long Ruth has been working under the mill. You don’t answer.":"You tell her Silas Venn turned you against your will. The officer marks his name, then yours. The Prince’s law doesn’t distinguish your consent from his permission.")+" A second clerk opens a fresh sheet. Vale’s hearing will go ahead, but it won’t clear the charge against you.";
+  if((s.node==="end"||s.node==="firstDusk")&&s.ending==="truce")return "The officer writes a short reprieve covering the mill while the next hearing is arranged. It comes on a different sheet from Vale’s suspension. Neither word of it recognizes you as one of the Prince’s Kindred.";
+  if(s.node==="end"||s.node==="firstDusk")return "Ada asks where she can leave a note without leading somebody to your door. The Sheriff’s office hasn’t cleared the Embrace. You agree to wait for the word from the mill before you bet a daylight address on their silence.";
+  return "";
+}
+function canBeginNights(s){return s.node==="end"&&s.turned&&!s.flags.nightsDone;}
+function beginNights(s){return canBeginNights(s)?{...s,node:"firstDusk",roll:null,beat:null}:s;}
+function nightFiction(s){
+  const c=clanOf(s);
+  if(!c)return "";
+  if(s.node==="firstDusk")return ({
+    Brujah:"Miriam comes by with a sheet of bent tin. One corner is folded between her fingers. ‘I did that when I meant to knock,’ she says. She puts it by the door, where you will see it before the next person rings.",
+    Nosferatu:"Ruth left a coat with a high collar and an old radio. The radio is for work. The coat is for the walk from the window to the door, until you decide whose face you want these people to remember.",
+    Tzimisce:"Silas’s messenger left a folded deed with your name pencilled in. You ask Ada to put it in the stove. If the blood is going to teach you to call anything yours, you’d rather choose what it is."
+  })[c];
+  if(s.node==="haven"&&c==="Tzimisce")return "Ada lets you take the stockroom things she saved from the flood: a counter drawer, six wooden crates, and the long board on which she used to tally orders. You choose the collection as your charge and put it around the cot in the north room. You can still sleep in the wheel house, but you will wake shaken if you spend the day away from the things in your care.";
+  if(s.node==="caller"&&c==="Tzimisce"&&s.flags.hiddenHaven)return "You wake in the wheel house with the feeling that somebody has unfastened a part of you. The collection is still in the north room. It takes two tries to say your name when Ruth calls from below.";
+  if(s.node==="darkNetwork"&&c==="Nosferatu")return "Ruth taught you to let a watcher lose the thread of where you are. There’s a blind corner beyond the car. Go that way and you can make his attention slip without walking past the inn’s camera.";
+  if(s.node==="darkNetwork"&&c==="Brujah")return "You can feel what Miriam meant about mistaking certainty for strength. Used carefully, that force might get the room to listen before the loudest man decides who can speak.";
+  if(s.node==="nightFinish"){
+    if(s.flags.bindingTerms)return "June sets her copy of the protective terms on Ada’s counter. Your own reprieve is temporary, but the Sheriff’s office has to record a breach of those terms.";
+    if(s.flags.limitedTerms)return "June kept her statement. The officer would only promise one night’s passage, so Ruth has found a covered room up the river until the court answers again.";
+    if(s.flags.networkSafe)return "The last witness has gone home by the back stair. Three households have asked June to keep the line open. Nobody signed the court’s blank sheet.";
+    if(s.flags.networkTracked)return "The watcher saw which door the witnesses used. June has moved the meeting across the river and will call each person herself.";
+  }
+  if(s.node==="end"&&s.flags.nightsDone)return s.flags.nightsDone==="stay"?"You take the night shift. At midnight the phone rings once, then twice. The caller asks if this is still the shop. You look at Ada’s coat on its own hook and say that it is.":"Ada keeps a key. At the new refuge you dial her number before you unpack. No one can order you to make that call, and no one says you have to stop making it.";
   return "";
 }
 function settings(s,o){
@@ -97,13 +127,17 @@ function settings(s,o){
   const route=final&&s.node==="escape"&&(s.flags.exit||s.flags.rope||s.flags.maintenancePath||s.flags.nightNetwork||s.townSupport?.road)?1:0;
   const warning=s.node==="landing"&&o.test==="notice"&&s.flags.driverTiming?1:0;
   const community=final&&(s.flags.warned||s.flags.june||s.flags.shopNetwork||s.flags.dayContact||s.townSupport?.community)&&o.test==="ties"?1:0;
-  const discipline=final&&s.turned&&o.test==="resolve"?1:0;
+  const discipline=final&&clanOf(s)==="Brujah"&&o.test==="resolve"?1:0;
   const locked=backgroundLocked(s), sheet=locked?sheetCheck(s,o.test):null;
   const pursued=(s.node==="cross"||final)&&s.flags.valeTrail&&!s.flags.valeCountered;
   const advantage=s.node==="gatehouse"&&((o.test==="ties"&&s.flags.porterHelps)||(o.test==="notice"&&s.flags.valeDistracted))?1:0;
   const progeny=final&&s.node==="court"&&s.turned;
-  const dc=(final?3:2)+(pursued?1:0)+(progeny?1:0);
-  return {dice:clamp(s[o.test]+(sheet?.bonus??backgroundBonus(s,o.test))+evidence+route+community+discipline+warning+advantage,s.node==="cross"?dc:2,locked?11:8),dc,sheet,warning,advantage,pursued,progeny};
+  const clan=clanOf(s);
+  const night=SCENES[s.node]?.ch>=9;
+  const gift=s.node==="darkNetwork"&&((clan==="Nosferatu"&&o.test==="notice")||(clan==="Brujah"&&o.test==="resolve"));
+  const bane=night&&((clan==="Tzimisce"&&s.flags.hiddenHaven)||(clan==="Nosferatu"&&s.node==="darkCourt"&&o.test==="ties")||(clan==="Brujah"&&s.hunger>=4&&s.node==="darkCourt"));
+  const dc=((final||s.node==="darkCourt"||s.node==="darkNetwork")?3:2)+(pursued?1:0)+(progeny?1:0)+(bane?1:0);
+  return {dice:clamp(s[o.test]+(sheet?.bonus??backgroundBonus(s,o.test))+evidence+route+community+discipline+warning+advantage+(gift?1:0),s.node==="cross"?dc:2,locked?11:8),dc,sheet,warning,advantage,pursued,progeny,gift,bane};
 }
 function advance(s,index,rng=Math.random){
   const o=options(s)[index];if(!o)return s;
@@ -124,18 +158,22 @@ function advance(s,index,rng=Math.random){
   if(c.flag)n.flags[c.flag]=true;
   const outcomeFlag=n.roll?(n.roll.ok?c.onPass:c.onFail):null;
   if(outcomeFlag)n.flags[outcomeFlag]=true;
-  if(c.turn){n.turned=true;n.hunger=2;}
+  const turn=c.turn||(n.roll?.ok===false?c.failTurn:null);
+  if(turn){n.turned=true;n.clan=turn===true?"Brujah":turn;n.hunger=2;}
+  if(n.turned&&(c.hunger||n.roll?.ok&&c.passHunger))n.hunger=clamp(n.hunger+(c.hunger||0)+(n.roll?.ok?c.passHunger||0:0),1,5);
+  if(c.nightsDone)n.flags.nightsDone=c.nightsDone;
+  if(s.node==="trap"&&n.turned&&!s.turned)n.knownPeople=[...storyNames(s),"silas","ruth"];
   if(c.ending){
     n.ending=n.roll&&!n.roll.ok?c.failEnding:c.ending;
   }
-  n.knownPeople=[...new Set([...storyNames(s),...(STORY_INTRODUCTIONS[s.node]||[])])];
+  n.knownPeople=[...new Set([...storyNames(n),...(STORY_INTRODUCTIONS[s.node]||[])])];
   n.beat={from:s.node,index:SCENES[s.node].options.indexOf(o),ok:n.roll?.ok??null};
-  n.node=o.to;
+  n.node=c.ending&&n.turned?"firstDusk":n.roll?.ok===false&&c.failTo?c.failTo:o.to;
   n.backgroundLocked=backgroundLocked(s)||s.node===LOCK_SCENE;
   n.logs.unshift(o.label+(n.roll?(n.roll.ok?" · Passed check":n.roll.beast?" · Bestial failure":" · Complication"):""));
   return n;
 }
-function restore(){try{const x=JSON.parse(localStorage.getItem(KEY));if(!x||!Array.isArray(x.visits)||!Array.isArray(x.logs)||!x.flags||!Number.isInteger(x.turns))return null;if(!Object.hasOwn(SCENES,x.node)&&(x.node!=="end"||!Object.hasOwn(ENDINGS,x.ending)))return null;x.profile=cleanProfile(x.profile);x.background=cleanBackground(x.background);x.childhoodCrush=cleanCrush(x.childhoodCrush);x.backgroundLocked=backgroundLocked(x);x.knownPeople=storyNames(x);return x;}catch{return null;}}
+function restore(){try{const x=JSON.parse(localStorage.getItem(KEY));if(!x||!Array.isArray(x.visits)||!Array.isArray(x.logs)||!x.flags||!Number.isInteger(x.turns))return null;if(!Object.hasOwn(SCENES,x.node)&&(x.node!=="end"||!Object.hasOwn(ENDINGS,x.ending)))return null;x.clan=clanOf(x);x.profile=cleanProfile(x.profile);x.background=cleanBackground(x.background);x.childhoodCrush=cleanCrush(x.childhoodCrush);x.backgroundLocked=backgroundLocked(x);x.knownPeople=storyNames(x);return x;}catch{return null;}}
 function boot(){
   const story=document.querySelector("#story"), sheet=document.querySelector("#sheet"), restart=document.querySelector("#restart"), help=document.querySelector("#help");
   const restored=restore(), character=document.querySelector("#character-dialog"), profileForm=document.querySelector("#character-form"), edit=document.querySelector("#edit-character"), skip=document.querySelector("#skip-character");
@@ -203,7 +241,7 @@ function boot(){
     const info=[["Background",origin?.[2]],["Touchstone",memoryChoice(s,"anchor")?.[2]],["Conviction",memoryChoice(s,"line")?.[2]],["Desire",memoryChoice(s,"need")?.[2]],["Ambition",memoryChoice(s,"future")?.[2]]];
     const crush=CHILDHOOD_CRUSHES[cleanCrush(s.childhoodCrush)];
     if(crush&&s.childhoodCrush!=="private")info.push(["Childhood crush",crush[0]]);
-    if(s.turned)info.unshift(["Clan","Brujah"],["Hunger",s.hunger+"/5"],["Humanity",s.humanity+"/6 (Bellwick scale)"]);else info.unshift(["State","Human"]);
+    if(s.turned)info.unshift(["Clan",clanOf(s)],["Sire",SIRE[clanOf(s)][0]],["Clan bane",SIRE[clanOf(s)][1]],["Hunger",s.hunger+"/5"],["Humanity",s.humanity+"/6 (Bellwick scale)"]);else info.unshift(["State","Human"]);
     return '<hr class="rule"><h3>Character sheet</h3><p class="hint">Inspired by Vampire: The Masquerade V5.</p><p class="hint">'+(backgroundLocked(s)?'Backstory locked for this playthrough. Late checks add one die for a relevant attribute rated 3+ and one for a relevant skill rated 2+.':'Backstory editable until you leave the planning scene in Chapter 8. Early checks can gain one die from a relevant background or instinct.')+'</p><p class="hint"><strong>Late-game dice:</strong> '+escape(latePools)+'</p><dl class="profile-summary">'+info.map(([k,v])=>'<div><dt>'+escape(k)+'</dt><dd>'+escape(v||"Not yet defined")+'</dd></div>').join("")+'</dl><div class="attributes">'+ATTR_GROUPS.map(([group,...keys])=>'<section><h4>'+group+'</h4><dl>'+keys.map(k=>dots(k,attributes[k])).join("")+'</dl></section>').join("")+'</div><p class="hint">Health capacity '+health+' · Willpower capacity '+willpower+' · reference values, not separate combat tracks.</p><h4>Skills</h4>'+(Object.keys(skills).length?'<dl>'+Object.entries(skills).map(([k,v])=>dots(k,v)).join("")+'</dl>':'<p class="hint">Your skills take shape as you answer questions in the story.</p>')+
     (MEMORIES.some(m=>unlockedMemory(s,m))?'<details><summary>Review your backstory</summary><div class="sheet-memories">'+MEMORIES.filter(m=>unlockedMemory(s,m)).map(m=>memoryCard(m,false)).join("")+'</div></details>':'');
   }
@@ -219,11 +257,12 @@ function boot(){
   function render(move=false){
     town.sync(s);s.townSupport=town.support();
     BellwickArt.story(sceneArt,s.node,s.ending,s.beat,town.knownCast());
-    const end=s.node==="end", sc=end?null:SCENES[s.node], title=end?ENDINGS[s.ending][0]:sc.title, ch=end?CHAPTERS.length-1:sc.ch;
-    let body=end?ENDINGS[s.ending][1]:sc.body;
+    const end=s.node==="end", sc=end?null:SCENES[s.node], title=end?(s.flags.nightsDone?"A key of your own":ENDINGS[s.ending][0]):sc.title, ch=end?(s.flags.nightsDone?11:8):sc.ch;
+    let body=end?(s.flags.nightsDone?"You sign your own name in the ledger. Not as a household representative, or a claim on anybody else. Just so the person who comes in tomorrow knows who closed.":ENDINGS[s.ending][1]):sc.body;
+    if(s.node==="firstDusk"&&ENDINGS[s.ending])body=ENDINGS[s.ending][1]+"\n\n"+body;
     if(s.node==="return1"&&s.visits.length>1)body="You have two accounts now, and the places where they disagree are as useful as the places where they line up. Mara gathers the papers before the waitress has to ask. “Let’s put these where we can look at them together,” she says. You let yourself finish the coffee before you go.\n\n"+body.replace(/The sound of the noon bell[\s\S]*$/,"At the café window, the waitress has put a small stone on the missing man’s newspaper to keep it from blowing away. The stone is wet underneath. You tell Mara what you meant to ask at the first stop but didn’t yet know how to put into words. She says she has a question like that too. She will tell you inside.");
     if(s.node==="morning")body=body.replace("If you have not met her properly yet, she introduces herself and gives you the roll with more butter.",s.flags.mara||s.flags.recording?"She gives you the roll with more butter and asks if you slept.":"She introduces herself properly and gives you the roll with more butter.");
-    if(end)body+="\n\n"+(s.turned?"You wait for the next dusk behind the pantry door. Ada leaves a chair on the other side. You hear it scrape when she sits down. For a while neither of you tries to make an ordinary conversation out of what has happened.":"When you finally stand in the sun, you feel your pulse in the place where your thumb presses the suitcase handle. Twenty-seven years ago you left without choosing to. This time you can decide when you go, and whether you come back.");
+    if(end&&!s.flags.nightsDone)body+="\n\n"+(s.turned?"You wait for the next dusk behind the pantry door. Ada leaves a chair on the other side. You hear it scrape when she sits down. For a while neither of you tries to make an ordinary conversation out of what has happened.":"When you finally stand in the sun, you feel your pulse in the place where your thumb presses the suitcase handle. Twenty-seven years ago you left without choosing to. This time you can decide when you go, and whether you come back.");
     if(s.node==="landing"&&s.flags.driverTiming)body=body.replace("The gate opens.","The gate opens. You remember what the driver said: watch the gate, not the road.");
     if(s.node==="bridge"&&s.flags.maintenancePath)body+="\n\nFrom the bridge you can see where the old footpath joins the maintenance lane. That is one way back that doesn’t depend on the barrier being open.";
     if(s.node==="public"&&s.flags.archivist)body+="\n\nThe archive volunteer is already inside. This time he puts his name on the cabinet reference and tells the investigator which copy he filed first.";
@@ -242,8 +281,9 @@ function boot(){
     if(s.node==="cross"&&s.flags.recording)body+="\n\nMara pats her coat. She made sure one copy of Ada’s voice stayed behind in town. Whatever goes missing from here, it won’t be the only copy.";
     if(s.node==="house"&&s.profile.name)body=body.replace("an envelope with your name and a date",()=>`an envelope with ${s.profile.name} written on it and a date`);
     if(s.node==="square")body+="\n\nThe plinth by the pump is still chipped where the three of you used to sit after school. Elin always brought something to share and pretended she’d bought too much. Jamie could make you laugh in the middle of a row and knew exactly when he shouldn’t try. You’d spent so much time with the two of them that summer that Ada had started setting out three glasses without asking.";
-    const consequence=progenyConsequence(s);
+    const consequence=progenyConsequence(s)||nightFiction(s);
     if(consequence)body+="\n\n"+consequence;
+    if(s.node==="firstDusk")body+="\n\n"+nightFiction(s);
     const crush=s.beat?.from==="square"?CHILDHOOD_CRUSHES[cleanCrush(s.childhoodCrush)]:null;
     const payoff=typeof storyPayoff==="function"?storyPayoff(s):"";
     const roll=s.roll?'<div class="notice" role="status"><strong>'+(s.roll.beast?'Bestial failure':s.roll.ok?'Check passed':'Complication')+'</strong> · '+escape(s.roll.name)+' · '+s.roll.successes+' / '+s.roll.dc+' successes<div class="dice" aria-label="Dice results">'+s.roll.faces.map(d=>'<span class="die '+(d.blood?'blood ':'')+(d.face>=6?'win':'')+'" title="'+(d.blood?'Hunger die':'Regular die')+'">'+d.face+'</span>').join("")+'</div></div>':'';
@@ -251,12 +291,12 @@ function boot(){
     restart.hidden=!s.turns&&Object.keys(s.background).length===0;
     story.innerHTML='<div class="scene-label">'+(end?'AFTERMATH':escape(sc.when))+'</div><p class="eyebrow">CHAPTER '+(ch+1)+' / '+escape(CHAPTERS[ch])+'</p><h1 id="scene-title" tabindex="-1">'+escape(title)+'</h1>'+roll+'<div class="prose">'+prose([crush?.[1],payoff,body].filter(Boolean).join("\n\n"))+'</div>'+storyIdentity()+(question?memoryCard(question,true):'')+
     (s.node===LOCK_SCENE&&!backgroundLocked(s)?'<div class="notice"><strong>Last chance to revise your backstory</strong><p>Leaving this scene locks your answers. Unanswered questions stay blank, and your attributes and skills start counting toward late-game rolls.</p><button class="smallbtn" type="button" data-review-background>Review your backstory</button></div>':backgroundLocked(s)&&!end?'<p class="hint">Backstory locked · Character sheet bonuses active</p>':'')+
-    (end?'<p class="notice">Main story resolved · '+s.turns+' decisions · '+(s.turned?'Embraced':'Remained human')+'</p><div class="row"><button class="filledbtn" data-town="leads">Continue in Bellwick</button><button class="smallbtn" data-town="shop">Run your shop</button></div><footer>Unofficial Vampire: The Masquerade fan chronicle · Original story and rules</footer>':'<div class="prompt">What do you do?</div><div class="choices">'+options(s).map((o,i)=>{const d=o.test?settings(s,o):null;return '<button class="choice" data-choice="'+i+'"><span class="key" aria-hidden="true">'+(i+1)+'</span><span><b>'+escape(o.label)+'</b>'+(d?'<small>'+NAMES[o.test]+' check · '+d.dice+' dice · Difficulty '+d.dc+(d.warning?' · Driver’s warning +1 die':'')+(d.advantage?' · Earlier choice +1 die':'')+(d.pursued?' · Vale’s men are on your trail':'')+(d.progeny?' · Unauthorized Embrace raises difficulty':'')+(d.sheet?.bonus?' · +'+d.sheet.bonus+' from sheet ('+escape(d.sheet.parts.join(' + '))+')':'')+'</small>':'')+'</span></button>';}).join("")+'</div>');
+    (end?'<p class="notice">Main story resolved · '+s.turns+' decisions · '+(s.turned?escape(clanOf(s)):'Remained human')+'</p><div class="row">'+(canBeginNights(s)?'<button class="filledbtn" data-afterdark>Continue into the vampire chapters</button>':'')+'<button class="filledbtn" data-town="leads">Continue in Bellwick</button><button class="smallbtn" data-town="shop">Run your shop</button></div><footer>Unofficial Vampire: The Masquerade fan chronicle · Original story and rules</footer>':'<div class="prompt">What do you do?</div><div class="choices">'+options(s).map((o,i)=>{const d=o.test?settings(s,o):null;return '<button class="choice" data-choice="'+i+'"><span class="key" aria-hidden="true">'+(i+1)+'</span><span><b>'+escape(o.label)+'</b>'+(d?'<small>'+NAMES[o.test]+' check · '+d.dice+' dice · Difficulty '+d.dc+(d.warning?' · Driver’s warning +1 die':'')+(d.advantage?' · Earlier choice +1 die':'')+(d.pursued?' · Vale’s men are on your trail':'')+(d.progeny?' · Unauthorized Embrace raises difficulty':'')+(d.gift?' · Clan gift +1 die':'')+(d.bane?' · Clan bane raises difficulty':'')+(d.sheet?.bonus?' · +'+d.sheet.bonus+' from sheet ('+escape(d.sheet.parts.join(' + '))+')':'')+'</small>':'')+'</span></button>';}).join("")+'</div>');
     if(s.beat?.from==="shopfront")story.insertAdjacentHTML("beforeend",'<div class="story-open-town"><p>The shop is yours to run. Count the shelves or open the ledger when you’re ready.</p><div class="row"><button class="smallbtn" data-town="inventory">Count the shelves</button><button class="smallbtn" data-town="shop">Open Ada’s ledger</button></div></div>');
     else if(!end&&canTown(s))story.insertAdjacentHTML('beforeend','<div class="story-open-town"><p>Want to take a different route? You can leave this scene and pick up here later.</p><div class="row"><button class="smallbtn" data-town="town">Explore Bellwick</button><button class="smallbtn" data-town="shop">Run Ada’s shop</button><button class="smallbtn" data-town="leads">Check your leads</button></div></div>');
     const clues=Object.keys(CLUES).filter(k=>s.flags[k]).map(k=>'<li>'+CLUES[k]+'</li>').join("");
     const identity=[["Gender",s.profile.gender],["Orientation",s.profile.orientation]].filter(([,v])=>v).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+escape(v)+'</dd></div>').join("");
-    sheet.innerHTML='<p class="eyebrow">FIELD NOTES</p><h2 class="profile-name">'+escape(s.profile.name||"Bellwick")+'</h2>'+(identity?'<dl class="profile-summary">'+identity+'</dl>':'')+'<ol class="progress" aria-label="Chapter '+(ch+1)+' of '+CHAPTERS.length+'">'+CHAPTERS.map((_,i)=>'<li class="'+(i===ch?'current':i<ch?'done':'')+'"></li>').join("")+'</ol><div class="scene-label">'+(s.turned?'BRUJAH · FLEDGLING':'HUMAN')+'</div><dl>'+numbers("Observation",s.notice,6,"human")+numbers("Rapport",s.ties,6,"human")+numbers("Resolve",s.resolve,6,"expose")+(s.turned?numbers("Hunger",s.hunger,5,"")+numbers("Humanity",s.humanity,6,"human"):"")+'</dl>'+
+    sheet.innerHTML='<p class="eyebrow">FIELD NOTES</p><h2 class="profile-name">'+escape(s.profile.name||"Bellwick")+'</h2>'+(identity?'<dl class="profile-summary">'+identity+'</dl>':'')+'<ol class="progress" aria-label="Chapter '+(ch+1)+' of '+CHAPTERS.length+'">'+CHAPTERS.map((_,i)=>'<li class="'+(i===ch?'current':i<ch?'done':'')+'"></li>').join("")+'</ol><div class="scene-label">'+(s.turned?escape(clanOf(s).toUpperCase())+' · FLEDGLING':'HUMAN')+'</div><dl>'+numbers("Observation",s.notice,6,"human")+numbers("Rapport",s.ties,6,"human")+numbers("Resolve",s.resolve,6,"expose")+(s.turned?numbers("Hunger",s.hunger,5,"")+numbers("Humanity",s.humanity,6,"human"):"")+'</dl>'+
     (clues?'<hr class="rule"><h3>Collected clues</h3><ul class="clues">'+clues+'</ul>':'')+(s.logs.length?'<hr class="rule"><details><summary>Journal · '+s.turns+'</summary><ol class="journal">'+s.logs.map(x=>'<li>'+escape(x)+'</li>').join("")+'</ol></details>':'<p class="intro">You haven’t been back in twenty-seven years.</p>')+
     '<p class="save">'+(local?'Saves in this browser':'Browser storage unavailable')+'</p>';
     if(move){document.querySelector("#scene-title").focus({preventScroll:true});sceneArt.scrollIntoView({block:"start"});}
@@ -273,7 +313,7 @@ function boot(){
     if(lockDialog.returnValue==="lock"&&choice!==null)select(choice,true);
     lockDialog.returnValue="";
   });
-  story.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if(b.hasAttribute("data-review-background")){openCharacter(true);return;}if(b.dataset.memory){setMemory(b);return;}if(b.dataset.crush){if(answerCrush(s,b.dataset.crush)){save();render();story.querySelector('[data-crush][aria-pressed="true"]')?.focus({preventScroll:true});}return;}if(b.hasAttribute("data-new")){s=restartStory(s);save();render(true);}else if(b.hasAttribute("data-town")){town.show(b.dataset.town);}else if(b.hasAttribute("data-choice")){select(Number(b.dataset.choice));}});
+  story.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if(b.hasAttribute("data-afterdark")){s=beginNights(s);save();render(true);return;}if(b.hasAttribute("data-review-background")){openCharacter(true);return;}if(b.dataset.memory){setMemory(b);return;}if(b.dataset.crush){if(answerCrush(s,b.dataset.crush)){save();render();story.querySelector('[data-crush][aria-pressed="true"]')?.focus({preventScroll:true});}return;}if(b.hasAttribute("data-new")){s=restartStory(s);save();render(true);}else if(b.hasAttribute("data-town")){town.show(b.dataset.town);}else if(b.hasAttribute("data-choice")){select(Number(b.dataset.choice));}});
   story.addEventListener("change",ev=>{
     if(ev.target.id!=="story-orientation")return;
     const input=ev.target.form.elements.namedItem("orientation-custom");

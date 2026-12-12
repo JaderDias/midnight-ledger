@@ -217,3 +217,68 @@ function storyPayoff(s){
   const p=STORY_PAYOFFS[beat.from][beat.index];
   return typeof p==="string"?p:(p?(beat.ok?p.ok:p.fail):"");
 }
+
+STORY_PAYOFFS.mill.push(
+  "Miriam gives the floor three taps back. A hand below slides a bolt. The trapdoor opens far enough for you to take the top rung.",
+  "You ask Miriam to repeat the address. She says nobody at the mill made that call. You tell her where you’re going so someone else knows which silence to listen for."
+);
+Object.assign(STORY_PAYOFFS,{
+  underwell:[
+    "Ruth puts the small square key on your own ring. She asks you to leave it where you’ll think of it as a key to work, not a way of owing her.",
+    "The phone rings twice. Ruth finishes taking the message before she turns back and asks you to say what you meant by after dark."
+  ],
+  underterms:[
+    "Ruth closes the tin without taking back the key. As you reach the last rung she asks whether you want the Sunday morning shift. Her voice does not change.",
+    "Ruth asks if you still mean yes now that the room is quiet. You answer without looking at the phone. Only then does she turn off the light."
+  ],
+  underwake:[
+    "Mara sits below the last stair, where you don't have to turn into the light. She lets you tell the hard part without helping you finish it.",
+    "Ruth opens the stair that comes up behind the millrace. She carries the first lantern while you learn to tell which of the noises outside used to sound quiet."
+  ],
+  trap:[
+    "You take the old path up instead of crossing the lit patch. When Mara comes out with the keys, you stop her making the same trip alone.",
+    {ok:"At the window you see the coats and the lamp aimed at them. There is nobody to rescue. You take a step back before the floorboard can give you away.",
+     fail:"There is no face behind the lamp. Someone has hung a coat on the chair. By the time you hear the door move, the man from the landing has already stepped between it and you."}
+  ],
+  trapwake:[
+    "You tell Mara why you said no, then realize you don't have to tell her why. She sets the flask on the ground between you and says she'll wait.",
+    "Ruth takes Silas’s slip out of the envelope and leaves the shop papers untouched. You bring only the envelope upstairs and tell Ada who it came from."
+  ],
+  firstDusk:[
+    "Ada turns a saucer upside down over the other pouch. She keeps talking about bus timetables while you drink and only then asks what name she should tell people to use.",
+    "You leave the ration in the cold drawer and keep the shop lights on until the last customer has gone. Ada puts the closing sign up herself so you can leave by the back."
+  ],
+  hungerAid:[
+    "You hear the key turn over in his hand before he puts it in his pocket. Nell sends you a receipt for the next ration, without a line for what he owes.",
+    "He tries the lock himself before he comes back. When he says stop, you stop. He keeps the key and asks Nell for another blanket."
+  ],
+  nightHunt:[
+    {ok:"June waits at the landing while you talk. You come out when you said you would. The volunteer is still sitting where he can see the door open.",
+     fail:"You can't get the taste out of your mind long enough to make a promise you trust. You tell June so before the volunteer arrives. The walk back does not make you less hungry."},
+    "You find the ration in Mara’s bag. In the morning you will have to tell her you took it and ask what the mill needs in its place."
+  ],
+  haven:[
+    "Ada puts your key on the inside of her own ring so it won’t hang where the shop customers can see it. She asks what a safe knock sounds like.",
+    "You bring the cot away from the rising line on the wall. Ruth leaves you to turn the bolt without naming the room to anyone else."
+  ],
+  caller:[
+    "The messenger tries to collect the reply without reading it. June keeps her hand on the envelope until the woman has both read it and said what she is taking back.",
+    "You give June the list of people still willing to meet. She leaves it folded on the counter while you decide together what each one has given you permission to say."
+  ],
+  darkCourt:[
+    {ok:"You wait for the officer to sign June’s page before you put yours on the table. The next witness sees the signature and chooses to come inside.",
+     fail:"The officer refuses to guarantee tomorrow. June leaves with the original statement rather than accepting a favor with no name on it."},
+    {ok:"You lead the clerk to an entry she can check against her own files. The court cannot call it a rumor without calling its own clerk a liar.",
+     fail:"They can’t find the shelf you name. You keep the copy. The clerk records who was present, not what the missing records prove."}
+  ],
+  darkNetwork:[
+    {ok:"The driver goes to look for you down by the yards. Ruth turns the inn’s light off when the last person has crossed the lane.",
+     fail:"He loses sight of you and sees the last visitor instead. You tell June which door he turned toward, so she can move the meeting before the next night."},
+    {ok:"The woman at the end of the bench finishes giving her own account. Nobody interrupts. June takes names only from the people who raise their hands.",
+     fail:"The argument spills into the yard. You get the people back inside, but the driver has seen the door and June can’t use this room again."}
+  ],
+  nightFinish:[
+    "Ada lifts her hand off the key. You take it without writing anybody else’s name into the space beside yours.",
+    "You leave the blue receiver on the hook so Ada can hear it when you ring. She gives you a paper bag with something ordinary inside."
+  ]
+});
