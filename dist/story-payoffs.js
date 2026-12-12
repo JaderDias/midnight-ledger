@@ -160,7 +160,7 @@ const STORY_PAYOFFS={
   cross:[
     {ok:"June asks the depot clerk to come out and read her statement rather than make her say it through the glass. The clerk sees that she signed it before the closure order arrived. She opens the staff entrance and records who was there to see it.",
      fail:"The depot clerk won't give you the usual witness room with the closure order on his desk. He lets the investigator see you by the bus washers, off the schedule, with less time to get a case number before he has to account for the building."},
-    {ok:"Lenore reads the charge in the courthouse foyer before Vale can get it heard in a side room. The officer has to acknowledge it with the cleaner and the two drivers still close enough to hear. Vale stops calling this a closed matter.",
+    {ok:"Lenore reads the charge in the courthouse foyer before Vale can get it heard in a side room. The officer dismisses the cleaner, then acknowledges the sealed complaint in front of two court witnesses. Vale stops calling this a closed matter.",
      fail:"Vale gets to the officer first and tells her you have taken a private record. She gives you a hearing anyway, but on his terms: she asks whom you can name as a witness before she will ask him a single question."},
     {ok:"You show Lewis the council car’s reflection in a siding window and agree to leave by the lane that bends behind the warehouse. By the time the watcher notices the empty loading bay, the van is already beyond the barrier he was told to watch.",
      fail:"You find a way around the car, but the watcher sees the van turn into the lane. He calls the service gate ahead. The van still has a head start, but the clean crossing you were counting on is gone."}
@@ -172,7 +172,7 @@ const STORY_PAYOFFS={
      fail:"The investigator can keep the names sealed, but she can’t take testimony on the terms you need this morning. June leaves with her envelope and you keep the second copy."}
   ],
   court:[
-    {ok:"The officer writes the next audience into the agreement and names who must attend. Lenore asks her to read that clause out twice before anybody signs.",
+    {ok:"The officer agrees to keep the reservoir closed to Vale until the Prince hears the charge. Lenore makes her write June’s right to speak into the terms, then read it back.",
      fail:"The officer refuses a second audience. She offers safe passage for tonight and reaches for the ledger before you’ve decided whether her promise is worth it."},
     {ok:"You name the people holding copies without giving her their addresses. The officer stops asking for the original and starts asking what the people on the list would accept.",
      fail:"The officer asks which of your copies can actually be authenticated. In the silence she makes safe passage the only thing she’s willing to put in writing tonight."}

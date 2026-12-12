@@ -8,7 +8,7 @@ Use **Light mode** in the game header to switch to a parchment theme. Dark is th
 
 ## Choice consequences
 
-The main story spans nine chapters and eight days (Friday to the following Saturday). The shop becomes a source of testimony, Vale is introduced before the supernatural reveal, and the rescue leads to a quieter recovery and a chance to work with Miriam before deciding whether to accept the Embrace. Vale’s guards react to mistakes and can make later checks harder. The Embrace is an optional, informed choice; staying human remains a complete route. Existing browser saves continue to work.
+The main story spans nine chapters and eight days (Friday to the following Saturday). The shop becomes a source of testimony, Vale is introduced before the supernatural reveal, and the rescue leads to a quieter recovery and a chance to work with Miriam before deciding whether to accept the Embrace. Vale’s guards react to mistakes and can make later checks harder. Vale’s feeding rota is an abuse he hides from the Camarilla, not an accepted practice. The optional Embrace is an Anarch’s deliberate breach of the Third Tradition in Camarilla territory; it affects the court route. Staying human remains a complete route. Existing browser saves continue to work.
 
 Every main-story and lead decision gets an in-world response. Checks can change that response, and some things you learn or arrange on the way help in later scenes.
 
