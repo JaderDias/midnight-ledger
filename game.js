@@ -89,7 +89,7 @@ function storyNames(s){
 }
 function init(){return {profile:cleanProfile(),background:{},childhoodCrush:"",backgroundLocked:false,knownPeople:["ada"],node:"start",notice:2,ties:2,resolve:2,proof:0,pressure:0,turned:false,clan:null,hunger:0,humanity:5,visits:[],flags:{},logs:[],roll:null,turns:0,ending:null};}
 function restartStory(s){return {...init(),profile:cleanProfile(s.profile)};}
-function options(s){return SCENES[s.node]?.options.filter(({changes:c})=>(!c.unvisited||!s.visits.includes(c.visit))&&(!c.minVisits||s.visits.length>=c.minVisits))||[];}
+function options(s){return SCENES[s.node]?.options.filter(({changes:c})=>(!c.unvisited||!s.visits.includes(c.visit))&&(!c.minVisits||s.visits.length>=c.minVisits)&&(!c.warAsset||!warAssets(s).includes(c.warAsset)))||[];}
 function progenyConsequence(s){
   const clan=clanOf(s);
   if(!clan||s.flags.nightsDone)return "";
@@ -102,6 +102,34 @@ function canBeginNights(s){return s.node==="end"&&s.turned&&!s.flags.nightsDone;
 function beginNights(s){return canBeginNights(s)?{...s,node:"firstDusk",roll:null,beat:null}:s;}
 function canBeginHunters(s){return s.node==="end"&&s.turned&&!!s.flags.nightsDone&&!s.flags.hunterDone;}
 function beginHunters(s){return canBeginHunters(s)?{...s,node:"hunterLetter",roll:null,beat:null}:s;}
+const WAR_ASSETS={
+  security:["Private security",["road"],"The firm keeps the evacuation open without ever seeing the Kindred sleepers. Its contract expires at dawn."],
+  ghouls:["Ghoul company",["road","mill"],"The ghoul company kept working after the other Kindred withdrew. In the shop doorway one of them asks if you’ll still give him vitae now that you don’t need him."],
+  szlachta:["Anca’s szlachta",["mill"],"Anca kept her szlachta inside the mill, out of sight of mortal witnesses. He wants a name on a room of his own, not a place on the next muster."],
+  allies:["Valley allies",["mill","court"],"Your allies send back the signed pact. They’ve left your name on it so there’ll be no question who to ask for when their own homes need help."]
+};
+function warAssets(s){return Array.isArray(s.flags.warAssets)?[...new Set(s.flags.warAssets.filter(x=>Object.hasOwn(WAR_ASSETS,x)))]:[];}
+function canBeginWar(s){return s.node==="end"&&s.turned&&!!s.flags.hunterDone&&!s.flags.warDone;}
+function beginWar(s){return canBeginWar(s)?{...s,node:"warCouncil",roll:null,beat:null}:s;}
+function warBlocked(s,o){return Number.isFinite(s.townSupport?.cash)&&!!o.changes.warCost&&s.townSupport.cash<o.changes.warCost;}
+function warFiction(s){
+  if(s.node==="warPrep"&&warAssets(s).length)return "One night has gone. Ada puts the first agreement in an envelope. You can make one more commitment.";
+  if(s.node==="warDeployment")return "You look at the agreements laid out in front of you: "+warAssets(s).map(x=>WAR_ASSETS[x][0]).join(" and ")+". Others have made their own arrangements. These are the people you can ask for help.";
+  if(s.node==="warAfter"){
+    const aim=s.flags.warAim, held=s.flags.warHeld;
+    const outcome=({
+      road:[ "The last group crosses the bridge before anyone can make its passage conditional. The mill has to be cleared, but the rival never gets the people she asked for.", "The crossing stays open long enough for the families, not for their belongings. The rival claims the empty mill for the night. June writes the names of people who still need somewhere to go."],
+      mill:[ "You keep the mill and the people inside it. The rival leaves without the prisoners she asked for. She doesn’t sign anything that says she’ll stay away.", "The people who can walk carry the others into the dry shed. You lose the mill, but not the sleepers. The rival finds their empty rooms and no agreement."],
+      court:[ "Witnesses from three parts of the valley sign a temporary compact. The rival leaves without the mill. Neither side gets a permanent claim to the refugees.", "The rival walks out of the hearing before she can be made to agree. Your witnesses arrange safe passage anyway. Hales says the court will have to try again."]
+    })[aim];
+    const matched=warAssets(s).filter(id=>WAR_ASSETS[id][1].includes(aim));
+    const other=warAssets(s).filter(id=>!matched.includes(id));
+    const unused={security:"The firm spent its contract keeping the depot open, even though you weren’t at the bridge.",ghouls:"The ghouls looked after the displaced at the inn. They still need you to answer for the promise you made.",szlachta:"Anca kept her ward and the sleepers out of sight at the mill. He asks for a room where he can put his own name on the door.",allies:"The valley pact gave the displaced somewhere to go after tonight. Your name is still on the copy your allies take home."};
+    return [outcome?.[held?0:1],...matched.map(id=>WAR_ASSETS[id][2]),...other.map(id=>unused[id])].filter(Boolean).join(" ");
+  }
+  if(s.node==="end"&&s.flags.warDone)return s.flags.warDone==="rebuild"?"You come back to the shop the next night with an ordinary screwdriver. Ada asks if you’re going to start with the lock or the hinge. You ask her to show you what sticks.":"Your key stays with Ada. The addresses you take with you are the ones people said you could keep. You owe more than a goodbye now, and you know whom to ring first.";
+  return "";
+}
 function hunterFiction(s){
   if(s.node==="hunterLetter"){
     const home=s.flags.nightsDone==="leave"?"You came back to the shop for the promised call. Ada says she hasn't written down where you moved.":"You were meant to be at the shop until closing. Ada leaves the spare key beside the till.";
@@ -142,7 +170,7 @@ function nightFiction(s){
   return "";
 }
 function settings(s,o){
-  const final=o.to==="end";
+  const final=!!o.changes.ending;
   const evidence=final&&(s.proof>=3||s.townSupport?.proof||s.flags.investigatorReady&&s.node==="public")?1:0;
   const route=final&&s.node==="escape"&&(s.flags.exit||s.flags.rope||s.flags.maintenancePath||s.flags.nightNetwork||s.townSupport?.road)?1:0;
   const warning=s.node==="landing"&&o.test==="notice"&&s.flags.driverTiming?1:0;
@@ -156,11 +184,13 @@ function settings(s,o){
   const night=SCENES[s.node]?.ch>=9;
   const gift=s.node==="darkNetwork"&&((clan==="Nosferatu"&&o.test==="notice")||(clan==="Brujah"&&o.test==="resolve"));
   const bane=night&&((clan==="Tzimisce"&&s.flags.hiddenHaven)||(clan==="Nosferatu"&&s.node==="darkCourt"&&o.test==="ties")||(clan==="Brujah"&&s.hunger>=4&&s.node==="darkCourt"));
-  const dc=((final||s.node==="darkCourt"||s.node==="darkNetwork")?3:2)+(pursued?1:0)+(progeny?1:0)+(bane?1:0);
-  return {dice:clamp(s[o.test]+(sheet?.bonus??backgroundBonus(s,o.test))+evidence+route+community+discipline+warning+advantage+(gift?1:0),s.node==="cross"?dc:2,locked?11:8),dc,sheet,warning,advantage,pursued,progeny,gift,bane};
+  const prepared=o.changes.warAim?warAssets(s).filter(id=>WAR_ASSETS[id][1].includes(o.changes.warAim)).length:0;
+  const mandate=o.changes.warAim==="court"&&s.flags.warCharter||o.changes.warAim==="road"&&s.flags.warCompact?1:0;
+  const dc=((final||s.node==="darkCourt"||s.node==="darkNetwork"||s.node==="warDeployment")?3:2)+(pursued?1:0)+(progeny?1:0)+(bane?1:0);
+  return {dice:clamp(s[o.test]+(sheet?.bonus??backgroundBonus(s,o.test))+evidence+route+community+discipline+warning+advantage+prepared+mandate+(gift?1:0),s.node==="cross"?dc:2,locked?11:8),dc,sheet,warning,advantage,pursued,progeny,gift,bane,prepared,mandate};
 }
 function advance(s,index,rng=Math.random){
-  const o=options(s)[index];if(!o)return s;
+  const o=options(s)[index];if(!o||warBlocked(s,o))return s;
   const n=JSON.parse(JSON.stringify(s)), c=o.changes;
   n.turns++;n.roll=null;
   if(o.test){
@@ -183,13 +213,16 @@ function advance(s,index,rng=Math.random){
   if(n.turned&&(c.hunger||n.roll?.ok&&c.passHunger))n.hunger=clamp(n.hunger+(c.hunger||0)+(n.roll?.ok?c.passHunger||0:0),1,5);
   if(c.nightsDone)n.flags.nightsDone=c.nightsDone;
   if(c.hunterDone)n.flags.hunterDone=c.hunterDone;
+  if(c.warAsset)n.flags.warAssets=[...warAssets(s),c.warAsset];
+  if(c.warAim)n.flags.warAim=c.warAim;
+  if(c.warDone)n.flags.warDone=c.warDone;
   if(s.node==="trap"&&n.turned&&!s.turned)n.knownPeople=[...storyNames(s),"silas","ruth"];
   if(c.ending){
     n.ending=n.roll&&!n.roll.ok?c.failEnding:c.ending;
   }
   n.knownPeople=[...new Set([...storyNames(n),...(STORY_INTRODUCTIONS[s.node]||[])])];
   n.beat={from:s.node,index:SCENES[s.node].options.indexOf(o),ok:n.roll?.ok??null};
-  n.node=c.ending&&n.turned?"firstDusk":n.roll?.ok===false&&c.failTo?c.failTo:o.to;
+  n.node=s.turned&&c.warAsset&&warAssets(n).length<2?"warPrep":c.ending&&n.turned?"firstDusk":n.roll?.ok===false&&c.failTo?c.failTo:o.to;
   n.backgroundLocked=backgroundLocked(s)||s.node===LOCK_SCENE;
   n.logs.unshift(o.label+(n.roll?(n.roll.ok?" · Passed check":n.roll.beast?" · Bestial failure":" · Complication"):""));
   return n;
@@ -277,9 +310,9 @@ function boot(){
   const numbers=(label,value,total,css)=>'<div class="stat"><dt>'+label+'<span>'+value+' / '+total+'</span></dt><dd class="pips" aria-hidden="true">'+Array.from({length:total},(_,i)=>'<span class="'+(i<value?'filled '+css:'')+'"></span>').join("")+'</dd></div>';
   function render(move=false){
     town.sync(s);s.townSupport=town.support();
-    BellwickArt.story(sceneArt,s.node,s.ending,s.beat,town.knownCast(),s.flags.hunterDone?"hunter":s.flags.nightsDone?"nights":null);
-    const end=s.node==="end", sc=end?null:SCENES[s.node], title=end?(s.flags.hunterDone?"A place after dark":s.flags.nightsDone?"A key of your own":ENDINGS[s.ending][0]):sc.title, ch=end?(s.flags.hunterDone?12:s.flags.nightsDone?11:8):sc.ch;
-    let body=end?(s.flags.hunterDone?"June keeps the witness statements. The investigator keeps the case. None of the papers tells the reviewer where you will be tomorrow.":s.flags.nightsDone?"You sign your own name in the ledger. Not as a household representative, or a claim on anybody else. Just so the person who comes in tomorrow knows who closed.":ENDINGS[s.ending][1]):sc.body;
+    BellwickArt.story(sceneArt,s.node,s.ending,s.beat,town.knownCast(),s.flags.warDone?"war":s.flags.hunterDone?"hunter":s.flags.nightsDone?"nights":null);
+    const end=s.node==="end", sc=end?null:SCENES[s.node], title=end?(s.flags.warDone?"The book of things lent":s.flags.hunterDone?"A place after dark":s.flags.nightsDone?"A key of your own":ENDINGS[s.ending][0]):sc.title, ch=end?(s.flags.warDone?13:s.flags.hunterDone?12:s.flags.nightsDone?11:8):sc.ch;
+    let body=end?(s.flags.warDone?"At dawn not everyone is home, but you know who has been asked and who is still owed a room. Ada sets the new notebook beside the till.":s.flags.hunterDone?"June keeps the witness statements. The investigator keeps the case. None of the papers tells the reviewer where you will be tomorrow.":s.flags.nightsDone?"You sign your own name in the ledger. Not as a household representative, or a claim on anybody else. Just so the person who comes in tomorrow knows who closed.":ENDINGS[s.ending][1]):sc.body;
     if(s.node==="firstDusk"&&ENDINGS[s.ending])body=ENDINGS[s.ending][1]+"\n\n"+body;
     if(s.node==="return1"&&s.visits.length>1)body="You have two accounts now, and the places where they disagree are as useful as the places where they line up. Mara gathers the papers before the waitress has to ask. “Let’s put these where we can look at them together,” she says. You let yourself finish the coffee before you go.\n\n"+body.replace(/The sound of the noon bell[\s\S]*$/,"At the café window, the waitress has put a small stone on the missing man’s newspaper to keep it from blowing away. The stone is wet underneath. You tell Mara what you meant to ask at the first stop but didn’t yet know how to put into words. She says she has a question like that too. She will tell you inside.");
     if(s.node==="morning")body=body.replace("If you have not met her properly yet, she introduces herself and gives you the roll with more butter.",s.flags.mara||s.flags.recording?"She gives you the roll with more butter and asks if you slept.":"She introduces herself properly and gives you the roll with more butter.");
@@ -302,17 +335,18 @@ function boot(){
     if(s.node==="cross"&&s.flags.recording)body+="\n\nMara pats her coat. She made sure one copy of Ada’s voice stayed behind in town. Whatever goes missing from here, it won’t be the only copy.";
     if(s.node==="house"&&s.profile.name)body=body.replace("an envelope with your name and a date",()=>`an envelope with ${s.profile.name} written on it and a date`);
     if(s.node==="square")body+="\n\nThe plinth by the pump is still chipped where the three of you used to sit after school. Elin always brought something to share and pretended she’d bought too much. Jamie could make you laugh in the middle of a row and knew exactly when he shouldn’t try. You’d spent so much time with the two of them that summer that Ada had started setting out three glasses without asking.";
-    const consequence=hunterFiction(s)||progenyConsequence(s)||nightFiction(s);
-    if(consequence)body+="\n\n"+consequence;
+    const consequence=warFiction(s)||hunterFiction(s)||progenyConsequence(s)||nightFiction(s);
+    if(consequence)body=s.node==="warAfter"?consequence+"\n\n"+body:body+"\n\n"+consequence;
     if(s.node==="firstDusk")body+="\n\n"+nightFiction(s);
     const crush=s.beat?.from==="square"?CHILDHOOD_CRUSHES[cleanCrush(s.childhoodCrush)]:null;
     const payoff=typeof storyPayoff==="function"?storyPayoff(s):"";
     const roll=s.roll?'<div class="notice" role="status"><strong>'+(s.roll.beast?'Bestial failure':s.roll.ok?'Check passed':'Complication')+'</strong> · '+escape(s.roll.name)+' · '+s.roll.successes+' / '+s.roll.dc+' successes<div class="dice" aria-label="Dice results">'+s.roll.faces.map(d=>'<span class="die '+(d.blood?'blood ':'')+(d.face>=6?'win':'')+'" title="'+(d.blood?'Hunger die':'Regular die')+'">'+d.face+'</span>').join("")+'</div></div>':'';
+    const prep=s.node==="warPrep"?'<p class="notice"><strong>Preparations '+warAssets(s).length+' / 2</strong> · Shop cash £'+escape(s.townSupport.cash)+' · '+escape(warAssets(s).map(id=>WAR_ASSETS[id][0]).join(", ")||"None committed")+'</p><p class="hint">Earn more cash in the Shop or at the Market before committing. Ghouls cost +2 Hunger (up to 5) and 1 Humanity; Anca’s undertaking costs 1 Humanity. Allies expect a favor in return.</p><p class="hint">Bridge: security or ghouls. Mill: ghouls, szlachta, or allies. Courthouse: allies.</p>':'';
     const question=end?null:MEMORIES.find(m=>m.node===s.node);
     restart.hidden=!s.turns&&Object.keys(s.background).length===0;
-    story.innerHTML='<div class="scene-label">'+(end?'AFTERMATH':escape(sc.when))+'</div><p class="eyebrow">CHAPTER '+(ch+1)+' / '+escape(CHAPTERS[ch])+'</p><h1 id="scene-title" tabindex="-1">'+escape(title)+'</h1>'+roll+'<div class="prose">'+prose([crush?.[1],payoff,body].filter(Boolean).join("\n\n"))+'</div>'+storyIdentity()+(question?memoryCard(question,true):'')+
+    story.innerHTML='<div class="scene-label">'+(end?'AFTERMATH':escape(sc.when))+'</div><p class="eyebrow">CHAPTER '+(ch+1)+' / '+escape(CHAPTERS[ch])+'</p><h1 id="scene-title" tabindex="-1">'+escape(title)+'</h1>'+roll+'<div class="prose">'+prose([crush?.[1],payoff,body].filter(Boolean).join("\n\n"))+'</div>'+storyIdentity()+prep+(question?memoryCard(question,true):'')+
     (s.node===LOCK_SCENE&&!backgroundLocked(s)?'<div class="notice"><strong>Last chance to revise your backstory</strong><p>Leaving this scene locks your answers. Unanswered questions stay blank, and your attributes and skills start counting toward late-game rolls.</p><button class="smallbtn" type="button" data-review-background>Review your backstory</button></div>':backgroundLocked(s)&&!end?'<p class="hint">Backstory locked · Character sheet bonuses active</p>':'')+
-    (end?'<p class="notice">Main story resolved · '+s.turns+' decisions · '+(s.turned?escape(clanOf(s)):'Remained human')+'</p><div class="row">'+(canBeginNights(s)?'<button class="filledbtn" data-afterdark>Continue into the vampire chapters</button>':canBeginHunters(s)?'<button class="filledbtn" data-hunters>Continue into the Second Inquisition chapter</button>':'')+'<button class="filledbtn" data-town="leads">Continue in Bellwick</button><button class="smallbtn" data-town="shop">Run your shop</button></div><footer>Unofficial Vampire: The Masquerade fan chronicle · Original story and rules</footer>':'<div class="prompt">What do you do?</div><div class="choices">'+options(s).map((o,i)=>{const d=o.test?settings(s,o):null;return '<button class="choice" data-choice="'+i+'"><span class="key" aria-hidden="true">'+(i+1)+'</span><span><b>'+escape(o.label)+'</b>'+(d?'<small>'+NAMES[o.test]+' check · '+d.dice+' dice · Difficulty '+d.dc+(d.warning?' · Driver’s warning +1 die':'')+(d.advantage?' · Earlier choice +1 die':'')+(d.pursued?' · Vale’s men are on your trail':'')+(d.progeny?' · Unauthorized Embrace raises difficulty':'')+(d.gift?' · Clan gift +1 die':'')+(d.bane?' · Clan bane raises difficulty':'')+(d.sheet?.bonus?' · +'+d.sheet.bonus+' from sheet ('+escape(d.sheet.parts.join(' + '))+')':'')+'</small>':'')+'</span></button>';}).join("")+'</div>');
+    (end?'<p class="notice">Main story resolved · '+s.turns+' decisions · '+(s.turned?escape(clanOf(s)):'Remained human')+'</p><div class="row">'+(canBeginNights(s)?'<button class="filledbtn" data-afterdark>Continue into the vampire chapters</button>':canBeginHunters(s)?'<button class="filledbtn" data-hunters>Continue into the Second Inquisition chapter</button>':canBeginWar(s)?'<button class="filledbtn" data-war>Continue into The War for Bellwick</button>':'')+'<button class="filledbtn" data-town="leads">Continue in Bellwick</button><button class="smallbtn" data-town="shop">Run your shop</button></div><footer>Unofficial Vampire: The Masquerade fan chronicle · Original story and rules</footer>':'<div class="prompt">What do you do?</div><div class="choices">'+options(s).map((o,i)=>{const d=o.test?settings(s,o):null, blocked=warBlocked(s,o);return '<button class="choice" data-choice="'+i+'"'+(blocked?' disabled':'')+'><span class="key" aria-hidden="true">'+(i+1)+'</span><span><b>'+escape(o.label)+'</b>'+(blocked?'<small>Not enough shop cash</small>':'')+(d?'<small>'+NAMES[o.test]+' check · '+d.dice+' dice · Difficulty '+d.dc+(d.prepared?' · Preparations +'+d.prepared+' dice':'')+(d.mandate?' · Earlier pledge +1 die':'')+(d.warning?' · Driver’s warning +1 die':'')+(d.advantage?' · Earlier choice +1 die':'')+(d.pursued?' · Vale’s men are on your trail':'')+(d.progeny?' · Unauthorized Embrace raises difficulty':'')+(d.gift?' · Clan gift +1 die':'')+(d.bane?' · Clan bane raises difficulty':'')+(d.sheet?.bonus?' · +'+d.sheet.bonus+' from sheet ('+escape(d.sheet.parts.join(' + '))+')':'')+'</small>':'')+'</span></button>';}).join("")+'</div>');
     if(s.beat?.from==="shopfront")story.insertAdjacentHTML("beforeend",'<div class="story-open-town"><p>The shop is yours to run. Count the shelves or open the ledger when you’re ready.</p><div class="row"><button class="smallbtn" data-town="inventory">Count the shelves</button><button class="smallbtn" data-town="shop">Open Ada’s ledger</button></div></div>');
     else if(!end&&canTown(s))story.insertAdjacentHTML('beforeend','<div class="story-open-town"><p>Want to take a different route? You can leave this scene and pick up here later.</p><div class="row"><button class="smallbtn" data-town="town">Explore Bellwick</button><button class="smallbtn" data-town="shop">Run Ada’s shop</button><button class="smallbtn" data-town="leads">Check your leads</button></div></div>');
     const clues=Object.keys(CLUES).filter(k=>s.flags[k]).map(k=>'<li>'+CLUES[k]+'</li>').join("");
@@ -323,18 +357,18 @@ function boot(){
     if(move){document.querySelector("#scene-title").focus({preventScroll:true});sceneArt.scrollIntoView({block:"start"});}
   }
   function select(i,confirmed=false){
-    if(!options(s)[i])return;
+    const o=options(s)[i];if(!o||warBlocked(s,o))return;
     if(s.node===LOCK_SCENE&&!backgroundLocked(s)&&!confirmed){
       pendingChoice=i;lockDialog.showModal();return;
     }
-    const n=advance(s,i);if(n===s)return;s=n;save();render(true);
+    const n=advance(s,i);if(n===s||o.changes.warCost&&!town.fundWar(o.changes.warCost))return;s=n;save();render(true);
   }
   lockDialog.addEventListener("close",()=>{
     const choice=pendingChoice;pendingChoice=null;
     if(lockDialog.returnValue==="lock"&&choice!==null)select(choice,true);
     lockDialog.returnValue="";
   });
-  story.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if(b.hasAttribute("data-hunters")){s=beginHunters(s);save();render(true);return;}if(b.hasAttribute("data-afterdark")){s=beginNights(s);save();render(true);return;}if(b.hasAttribute("data-review-background")){openCharacter(true);return;}if(b.dataset.memory){setMemory(b);return;}if(b.dataset.crush){if(answerCrush(s,b.dataset.crush)){save();render();story.querySelector('[data-crush][aria-pressed="true"]')?.focus({preventScroll:true});}return;}if(b.hasAttribute("data-new")){s=restartStory(s);save();render(true);}else if(b.hasAttribute("data-town")){town.show(b.dataset.town);}else if(b.hasAttribute("data-choice")){select(Number(b.dataset.choice));}});
+  story.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if(b.hasAttribute("data-war")){s=beginWar(s);save();render(true);return;}if(b.hasAttribute("data-hunters")){s=beginHunters(s);save();render(true);return;}if(b.hasAttribute("data-afterdark")){s=beginNights(s);save();render(true);return;}if(b.hasAttribute("data-review-background")){openCharacter(true);return;}if(b.dataset.memory){setMemory(b);return;}if(b.dataset.crush){if(answerCrush(s,b.dataset.crush)){save();render();story.querySelector('[data-crush][aria-pressed="true"]')?.focus({preventScroll:true});}return;}if(b.hasAttribute("data-new")){s=restartStory(s);save();render(true);}else if(b.hasAttribute("data-town")){town.show(b.dataset.town);}else if(b.hasAttribute("data-choice")){select(Number(b.dataset.choice));}});
   story.addEventListener("change",ev=>{
     if(ev.target.id!=="story-orientation")return;
     const input=ev.target.form.elements.namedItem("orientation-custom");

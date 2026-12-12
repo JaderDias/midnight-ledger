@@ -303,3 +303,27 @@ Object.assign(STORY_PAYOFFS,{
     "Ada sets the telephone closer to her chair. She doesn’t make you name a night. You watch her leave the receiver facing out so she can find it in the dark."
   ]
 });
+Object.assign(STORY_PAYOFFS,{
+  warCouncil:[
+    "June watches the Prince put an expiry on the mandate. Hales hands you the seal with the paper rather than asking you to bring it back unsigned.",
+    "June leaves enough room beside her name for people who aren’t at the meeting. The Prince keeps her seal. Two members of her court stay to hear the terms anyway."
+  ],
+  warPrep:[
+    "Ada takes thirty-two pounds out of the shop account. The company signs for the evacuation only. Nobody at the counter is asked to pretend it’s a contract to police Bellwick.",
+    "The ghouls ask to hear the terms before they drink. You can hear one of them take a breath afterward, as if he was listening to discover whose relief it was.",
+    "Anca asks you to leave the room while she works. When her ward joins you later, he has brought his old coat and asks where you can leave it for him.",
+    "Three independent Kindred sign, each on a separate line. The one farthest upriver asks what you’ll do when it’s her town that needs a room."
+  ],
+  warDeployment:[
+    {ok:"At the bridge June calls out that the last passengers are through. Only then does Lewis turn the sign around to let the people waiting behind know there is no one else to bring.",
+     fail:"The crossing holds, but the people behind you have to leave their bags to fit on the second bus. Nell stays long enough to make sure they know where it’s going."},
+    {ok:"From inside the mill someone lifts the latch. A woman who has been hiding below the stairs asks where to put the kettle. Nobody tells her it has to wait.",
+     fail:"Mara comes out of the mill last, with the old man’s blanket over one arm. The yard is no longer yours to stand in."},
+    {ok:"June reads the conditions one at a time until the rival understands that the witnesses will hear any answer she gives. In the end she asks for a pen.",
+     fail:"The rival leaves her copy unsigned. The people from Harrowby remain seated while June asks who will witness a narrower agreement about safe passage."}
+  ],
+  warAfter:[
+    "Ada slides the notebook your way. You leave your name under an empty line, in case the next person wants to write theirs without asking.",
+    "The notebook stays in the shop. Ada gives you a different scrap of paper, big enough for a telephone number and nothing else."
+  ]
+});

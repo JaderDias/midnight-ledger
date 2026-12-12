@@ -7,7 +7,7 @@ function readTown(){
   try{const x=JSON.parse(localStorage.getItem(TOWNKEY));return x?.version===1&&x.items&&x.contacts&&Array.isArray(x.log)?x:initialTown();}catch{return initialTown();}
 }
 // Town milestones retain their original meaning and saved numbers across the expanded chapters.
-function townBeat(s){return s.node==="end"?6:([0,1,1,2,3,3,4,4,5][SCENES[s.node]?.ch??0]??0);}
+function townBeat(s){const ch=SCENES[s.node]?.ch??0;return s.node==="end"||ch>=9?6:([0,1,1,2,3,3,4,4,5][ch]??0);}
 function canTown(s){
   // Existing saves already beyond the handover keep their town access.
   return s.flags?.shopTaken===true||s.node==="end"||(townBeat(s)>=1&&s.node!=="morning"&&s.node!=="shopfront");
@@ -52,6 +52,10 @@ function townPerform(t,type,a,b){
  const pass=msg=>({ok:true,msg});
  const spend=amount=>{t.cash-=amount;t.totals.spent+=amount;};
  const earn=amount=>{t.cash+=amount;t.totals.sales+=amount;};
+ if(type==="fundWar"){
+   if(a!==32||t.cash<a)return deny("Not enough shop cash for the security contract.");
+   spend(a);return done("Paid "+fmt(a)+" for the Bellwick evacuation security contract.");
+ }
  if(type==="travel"){
    if(!townPlaces(t).includes(a))return deny("That part of town isn’t open yet.");
    t.place=a;t.movement++;return pass("You’re at "+PLACES[a].name+".");
