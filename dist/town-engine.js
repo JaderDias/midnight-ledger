@@ -356,6 +356,15 @@ function tradeBranch(t,key){
  h.opened=t.day;
  return recordTrade(t,key,sold*price,supply,firm.rent,wage,{sold,price});
 }
+// Run the same shift calculations as an owner, isolated from the player's till,
+// receipts and temporary story events. The weekly overhead belongs to Ada's.
+function managedWeeklyProfit(t,key){
+ const week=initialTown();
+ week.rep=t.rep;
+ week.holdings[key]={managed:true,stock:FIRMS[key].stock,rate:FIRMS[key].rate};
+ for(;week.day<=DAYS.length;week.day++)tradeBranch(week,key);
+ return week.totals.sales-week.totals.spent;
+}
 function managedShop(t){
  const lines=[],customer=regular(t),labour=t.upgrades.clerk?6:FIRMS.shop.wage;
  let revenue=0,supply=0,sold=0;

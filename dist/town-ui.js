@@ -117,6 +117,7 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
    if(!h){
      const short=f.price-t.cash;
      return '<section class="town-card">'+head+'<p>'+f.description+'</p><p>Includes '+f.stock+' '+f.good+'. Standard price '+fmt(f.rate)+' per lot, supplies '+fmt(f.cost)+'. Costs '+fmt(f.rent)+' rent and '+fmt(f.wage)+' for '+f.manager+' per shift.</p>'+
+       '<p><strong>Estimated weekly profit · '+fmt(managedWeeklyProfit(t,key))+'</strong></p>'+
        btn("Buy with manager · "+fmt(f.price)+(short>0?" · Need "+fmt(short)+" more":""),"acquire",key,"",short>0,"accent")+'</section>';
    }
    const last=t.receipts.find(r=>r.key===key&&!r.reason);
@@ -147,7 +148,7 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
      '<p class="town-foot">Managers use no actions. Manual restocking or trading at an additional shop costs one action. Take back the keys at any time. Rent and wages apply only when a business trades. Ada’s weekly overhead is '+fmt(overhead(t))+'.</p>'+
      (t.managerReport&&!flash.includes(t.managerReport)?'<p class="town-message">'+word(t.managerReport)+'</p>':'')+
      '<div class="town-grid">'+owned.map(businessCard).join("")+'</div>'+
-     (sale.length?'<h2 class="town-h2">Premises for sale</h2><div class="town-grid">'+sale.map(businessCard).join("")+'</div>':'')+
+     (sale.length?'<h2 class="town-h2">Premises for sale</h2><p class="town-foot">Estimates use your current reputation and a normal week of managed trade, after supplies, rent and wages.</p><div class="town-grid">'+sale.map(businessCard).join("")+'</div>':'')+
      '<h2 class="town-h2">Accounts</h2><p>Receipts '+fmt(t.totals.sales)+' · Spending including purchases and overhead '+fmt(t.totals.spent)+'</p>'+
      (reports?'<details><summary>Recent shifts</summary><p class="town-foot">Shift costs exclude separate purchases, manual restocking and weekly overhead.</p><ul class="clues">'+reports+'</ul></details>':'<p>Shift reports will appear here.</p>');
  }

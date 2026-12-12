@@ -74,15 +74,16 @@ Object.assign(GEAR,{"bankReceipt":["Bellwick Mutual receipt","Ada’s signature 
 
 // Inventory at the other premises is separate from Ada's shelves. Each lot
 // represents one sale and includes its materials. Fees apply on trading days.
+// Asking prices are about five weeks of managed profit at starting reputation.
 const FIRMS={
   shop:{name:"Ada’s Provisions",manager:"Jo Marchant",wage:8},
-  bakery:{name:"Orchard Lane Bakery",manager:"Peg Fenwick",price:42,stock:4,
+  bakery:{name:"Orchard Lane Bakery",manager:"Peg Fenwick",price:180,stock:4,
     good:"loaves",cost:2,rate:4,rent:2,wage:3,demand:[5,4,5,4,3,6,3],
     description:"At the top of Orchard Lane. The Saturday queue reaches the pear tree."},
-  laundry:{name:"Bridge Street Laundry",manager:"David Ashe",price:72,stock:3,
+  laundry:{name:"Bridge Street Laundry",manager:"David Ashe",price:350,stock:3,
     good:"bundles",cost:2,rate:7,rent:3,wage:4,demand:[3,5,3,4,2,3,2],
     description:"In the lower ward. Wet weather fills the drying racks. Refugees bring extra work during the evacuation."},
-  press:{name:"The County Print Shop",manager:"Kitty Short",price:115,stock:3,
+  press:{name:"The County Print Shop",manager:"Kitty Short",price:475,stock:3,
     good:"print runs",cost:4,rate:10,rent:4,wage:5,demand:[4,3,4,5,0,4,2],
     description:"Programmes and county circulars on Old School Road. Extra work at the inspection, no printing during a power cut."}
 };

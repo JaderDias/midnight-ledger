@@ -17,6 +17,29 @@ townSyncStory(migrated,scene("square"));townSyncStory(migrated,scene("shopday"))
 assert.equal(migrated.day,1);
 assert.equal(migrated.cash,94);
 
+const premises=["bakery","laundry","press"];
+for(const key of premises){
+ const firm=FIRMS[key], buyer=initialTown();
+ buyer.cash=firm.price-1;
+ const before=JSON.stringify(buyer);
+ const net=managedWeeklyProfit(buyer,key);
+ assert(firm.price>=5*net&&firm.price<=6*net,key+" asking price relative to managed profit");
+ assert(!townPerform(buyer,"acquire",key).ok);
+ assert.equal(JSON.stringify(buyer),before,"Preview and declined purchase must leave the till and holdings alone");
+ buyer.cash++;
+ run(buyer,"acquire",key);
+ assert.equal(buyer.cash,0);
+ assert.equal(buyer.totals.spent,firm.price);
+ assert(buyer.holdings[key].managed);
+ assert(!townPerform(buyer,"acquire",key).ok);
+ for(const rep of [1,10,20]){
+   buyer.rep=rep;
+   const forecast=managedWeeklyProfit(buyer,key), cash=buyer.cash;
+   for(let i=0;i<7;i++)run(buyer,"day");
+   assert.equal(buyer.cash-cash+overhead(buyer),forecast,key+" net forecast at reputation "+rep);
+ }
+}
+
 let t=initialTown();
 townSyncStory(t,scene("square"));
 assert(!townPerform(t,"acquire","bakery").ok);
@@ -37,12 +60,14 @@ run(t,"day");
 const second=t.cash;assert(second>first);
 townSyncStory(t,scene("tomsearch"));assert.equal(t.cash,second);assert.equal(t.day,3);
 assert(townSupport(t).managerReport.includes("Managers"));
-run(t,"acquire","bakery");assert(!townPerform(t,"acquire","bakery").ok);
-assert.equal(townSupport(t).managedCount,2);
-let days=0;
-for(const key of ["laundry","press"]){
- while(t.cash<FIRMS[key].price&&days++<60)run(t,"day");
+// Buying in order with Jo alone should take weeks, without requiring manual work.
+assert(!townPerform(t,"acquire","bakery").ok);
+for(const key of premises){
+ const start=t.day;
+ while(t.cash<FIRMS[key].price&&t.day-start<42)run(t,"day");
+ assert(t.day-start>=14,key+" is affordable too quickly");
  run(t,"acquire",key);
+ assert.equal(townSupport(t).managedCount,premises.indexOf(key)+2);
 }
 assert.equal(townSupport(t).managedCount,4);
 assert.equal(townSupport(t).businessCount,4);

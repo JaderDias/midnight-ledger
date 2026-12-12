@@ -68,6 +68,10 @@ function visitBusinesses(){
   p.story("town",{town:"businesses"});
   assert.equal(p.get("#story-layout").hidden,true);
   assert.match(p.html("town-shell"),/Premises for sale/);
+  for(const [price,profit] of [[180,35],[350,68],[475,86]]){
+    assert(p.html("town-shell").includes("Estimated weekly profit · £"+profit));
+    assert(p.html("town-shell").includes("Buy with manager · £"+price+" · Need £"+(price-20)+" more"));
+  }
   p.town("appoint","shop");
   assert.match(p.html("town-shell"),/MANAGED BY JO/);
   p.view("town");
