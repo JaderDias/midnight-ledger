@@ -3,14 +3,15 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
  let t=readTown(), mode="story", flash="", leadReply=null, storage=true;
  const word=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function save(){try{localStorage.setItem(TOWNKEY,JSON.stringify(t));}catch{storage=false;}}
- const views={story:"Story",town:"Town",shop:"Shop",inventory:"Inventory",contacts:"Contacts",leads:"Leads"};
- const btn=(label,type,arg="",n="",disabled=false,extra="")=>'<button class="town-btn '+extra+'" data-action="'+type+'" data-arg="'+word(arg)+'" data-n="'+word(n)+'"'+(disabled?' disabled':'')+'>'+word(label)+'</button>';
+ const views={story:"Story",town:"Town",shop:"Shop",businesses:"Businesses",inventory:"Inventory",contacts:"Contacts",leads:"Leads"};
+ const btn=(label,type,arg="",n="",disabled=false,extra="")=>'<button class="town-btn '+extra+'" '+(["acquire","shift","branchStock","branchPrice"].includes(type)?'aria-label="'+word(FIRMS[arg].name+" · "+label)+'" ':"")+'data-action="'+type+'" data-arg="'+word(arg)+'" data-n="'+word(n)+'"'+(disabled?' disabled':'')+'>'+word(label)+'</button>';
  const go=(label,id)=>btn(label,"travel",id);
  const tab=(label,view,extra="")=>btn(label,"view",view,"",false,extra);
  const head=(cap,title,copy)=>'<p class="eyebrow">'+cap+'</p><h1 id="town-title" tabindex="-1">'+title+'</h1>'+(copy?'<p class="intro">'+copy+'</p>':'');
  const para=body=>'<div class="prose">'+body.trim().split(/\n\s*\n/).map(x=>'<p>'+word(x)+'</p>').join("")+'</div>';
  function unlock(s){
-   const old=t.maxChapter, beat=townBeat(s);
+   const old=JSON.stringify(t),beat=townBeat(s);
+   townSyncStory(t,s);
    if(beat>t.maxChapter)t.maxChapter=beat;
    if(canTown(s)){
      if(s.flags?.lewis&&!t.contacts.lewis)t.contacts.lewis=1;
@@ -18,7 +19,7 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
      if(s.flags?.nell&&!t.contacts.nell)t.contacts.nell=1;
      if(beat>=4&&!t.contacts.lenore)t.contacts.lenore=1;
    }
-   if(old!==t.maxChapter)save();
+   if(old!==JSON.stringify(t))save();
    return canTown(s);
  }
  function navState(){
@@ -28,8 +29,21 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
  }
  const footer=()=>'<p class="town-foot">'+(storage?'Progress saves on this device.':'Browser storage not available.')+' Story scenes stay where you left them.</p>';
  function status(){
-   const f=townForecast(t);
-   return '<div class="town-strip"><div><small>SHOP DAY</small><strong>'+t.day+'</strong></div><div><small>ACTIONS</small><strong>'+t.ap+' / '+TOWNLIMIT+'</strong></div><div><small>CASH</small><strong>'+fmt(t.cash)+'</strong></div><div><small>REPUTATION</small><strong>'+t.rep+' / 20</strong></div></div><div class="forecast"><span><strong>'+f.name+'</strong> · '+f.desc+'</span>'+btn("Start next day","day","","",false,"accent")+'</div>'+(t.buffer?'<p class="town-message">Overhead due: '+fmt(t.buffer)+'; putting in a market shift can help cover it.</p>':'');
+   const f=townForecast(t),clock=t.deadline;
+   const deadline=clock?'<p class="town-message"><strong>'+clock.title+'</strong> · '+(lastShopDay(t)?'Final shop day. Return to the story when your actions run out.':'One more shop day available.')+'</p>':'';
+   const closed=t.reviewHold===t.day?'<p class="town-message">Inspection today. The shop cannot trade until tomorrow. Deliveries and market work are still possible.</p>':'';
+   return '<div class="town-strip"><div><small>SHOP DAY</small><strong>'+t.day+'</strong></div><div><small>ACTIONS</small><strong>'+t.ap+' / '+TOWNLIMIT+'</strong></div><div><small>CASH</small><strong>'+fmt(t.cash)+'</strong></div><div><small>REPUTATION</small><strong>'+t.rep+' / 20</strong></div></div>'+
+     '<div class="forecast"><span><strong>'+f.name+'</strong> · '+f.desc+'</span>'+(lastShopDay(t)?tab("Return to story","story","accent"):btn("Start next day","day","","",false,"accent"))+'</div>'+deadline+closed+
+     (t.buffer?'<p class="town-message">Overhead due £'+t.buffer+'. Market shifts can help cover it.</p>':'');
+ }
+ // Returning to an unfinished scene should put the decision first. Save what
+ // was presented separately from completed beats used by the character art.
+ function firstRead(key,copy,label,illustration=""){
+   const text=illustration+para(copy);
+   if(t.visits[key])return '<details class="spaced"><summary>'+word(label)+'</summary>'+text+'</details>';
+   t.visits[key]=true;
+   save();
+   return text;
  }
  const anonymousPlace={
   market:"The stallholder sets out jars in order of hue, not price. It makes the lighter ones look like morning. At the cheese stall a loose stone rocks under a board.",
@@ -49,27 +63,117 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
    let out=head("FREE ROAM",p.name,p.when);
    const names=knownCast();
    if(leadReply)out+='<div class="town-narration" tabindex="-1">'+para(leadReply.narration)+'<p class="hint">'+word(leadReply.progress)+'</p></div>';
-   out+=para(c&&!names.has(id)?(anonymousPlace[t.place]||p.copy):p.copy);
+   out+=firstRead("place-"+t.place,c&&!names.has(id)?(anonymousPlace[t.place]||p.copy):p.copy,"Look around again");
    if(c){const known=names.has(id), trust=townTrust(t,id), contract=CONTRACTS[id], accepted=t.accepted[id];
      out+='<div class="town-card contact-spot"><div><h2>'+(known?c.name:c.role)+'</h2><p>'+(known?c.role+' · Rapport '+trust+'/6':'Not yet introduced')+'</p></div><div class="row">'+btn(known?"Talk to "+c.name.split(" ")[0]:"Introduce yourself","talk",id,"",!t.ap||!!t.used[id])+btn("Bring "+STOCK[c.gift].name.toLowerCase(),"gift",id,"",!t.ap||!!t.used[id]||!t.items[c.gift])+'</div>'+
      (accepted?'<p><strong>'+contract.title+'</strong> · '+contract.qty+' × '+STOCK[contract.item].name+' · '+fmt(contract.reward)+'</p>'+btn("Deliver order","fulfill",id,"",!t.ap||t.items[contract.item]<contract.qty,"accent"):contractAvailable(t,id)?'<p><strong>'+contract.title+'</strong> · '+contract.qty+' × '+STOCK[contract.item].name+' · '+fmt(contract.reward)+'</p>'+btn("Accept order","accept",id):"")+'</div>';
    }
    if(t.place==="shop")out+='<div class="row">'+tab("Open the shop ledger","shop","accent")+tab("Check stock and supplies","inventory")+'</div>';
-   if(t.place==="market")out+='<div class="row">'+btn("Unload a delivery · Earn £8","work","","",!t.ap,"accent")+tab("Check supplier prices","shop")+'</div>';
-   out+=pending.map(([id,a])=>{const index=t.stages[id]||0,step=a.steps[index];return '<section class="lead-scene"><p class="eyebrow">LEAD · '+a.title+(a.afterHours?' · AFTER HOURS':'')+'</p><h2>'+step.title+'</h2>'+BellwickArt.lead(id,index,step.place,names)+para(arcText(t,id,step))+'<div class="row">'+step.choices.map((o,i)=>{const e=o.e;const available=arcChoiceAllowed(t,e);return btn(o.label+(!available?" · Needs a witness or evidence":""),"arc",id,i,!available||(!a.afterHours&&!t.ap)||(e.pay&&t.cash<e.pay)||(e.stock&&t.items[e.stock[0]]<e.stock[1]));}).join("")+'</div></section>'}).join("");
-   out+='<h2 class="town-h2">Where next?</h2><p class="town-foot">Travel is free. Trading, conversations and following leads use actions.</p><div class="town-grid">'+townPlaces(t).map(k=>'<div class="town-card map-card '+(k===t.place?"selected":"")+'"><p class="eyebrow">'+PLACES[k].when+'</p><h3>'+PLACES[k].name+'</h3>'+(k!==t.place?go("Visit "+PLACES[k].name,k):'<p class="here">You are here</p>')+'</div>').join("")+'</div>';
+   if(t.place==="market")out+='<div class="row">'+btn(t.used.shift?"Today’s delivery unloaded":"Unload a delivery · £8 once a day","work","","",!t.ap||t.used.shift,"accent")+tab("Check supplier prices","shop")+'</div>';
+   out+=pending.map(([id,a])=>{
+     const index=t.stages[id]||0,step=a.steps[index];
+     const scene=firstRead("lead-"+id+"-"+index,arcText(t,id,step),"Reread this scene",BellwickArt.lead(id,index,step.place,names));
+     const hint=id==="deposit"&&index<12?'<p class="hint">'+(depositNeeds(t)?'Joint custody still needs '+depositNeeds(t)+'.':'You have both the witness and the documents for joint custody.')+'</p>':'';
+     const choices=step.choices.map((o,i)=>{
+       const e=o.e, why=!arcChoiceAllowed(t,e)?"Needs "+depositNeeds(t):!a.afterHours&&!t.ap?"Needs 1 action":e.pay&&t.cash<e.pay?"Needs "+fmt(e.pay):e.stock&&t.items[e.stock[0]]<e.stock[1]?"Needs "+e.stock[1]+" × "+STOCK[e.stock[0]].name:"";
+       return btn(o.label+(why?" · "+why:""),"arc",id,i,!!why);
+     });
+     return '<section class="lead-scene"><p class="eyebrow">LEAD · '+a.title+(a.afterHours?' · AFTER HOURS':'')+'</p><h2>'+step.title+'</h2>'+scene+hint+'<div class="row">'+choices.join("")+'</div></section>';
+   }).join("");
+   out+='<h2 class="town-h2">Where next?</h2><p class="town-foot">Travel is free. Trade, conversations and daytime leads use actions. After-hours leads are free.</p><div class="town-grid">'+townPlaces(t).map(k=>'<div class="town-card map-card '+(k===t.place?"selected":"")+'"><p class="eyebrow">'+PLACES[k].when+'</p><h3>'+PLACES[k].name+'</h3>'+(k!==t.place?go("Visit "+PLACES[k].name,k):'<p class="here">You are here</p>')+'</div>').join("")+'</div>';
    return out;
  }
- function availability(id,n){return allowedStock(t,id)&&t.ap>0&&t.cash>=unitCost(t,id)*n&&t.items[id]+reserve(t,id)+n<=maxStock(t);}
+ function availability(id,n,rush){
+   return allowedStock(t,id)&&!shortage(t,id)&&t.ap>0&&t.cash>=(unitCost(t,id)+(rush?1:0))*n&&t.items[id]+reserve(t,id)+n<=maxStock(t);
+ }
+ function upstairs(){
+   if(!t.turned)return "";
+   if(t.room)return '<p class="town-message"><strong>'+NIGHT_ROOMS[t.room][0]+'</strong> · '+NIGHT_ROOMS[t.room][1]+'</p>';
+   if(t.aftermath)return "";
+   return '<h2 class="town-h2" id="upstairs">Above the shop</h2><p>Use one action and £12 to fit out the spare room. Choose once for this story.</p><div class="town-grid">'+
+    Object.entries(NIGHT_ROOMS).map(([key,[name,desc]])=>'<section class="town-card"><h3>'+name+'</h3><p>'+desc+'</p>'+btn("Fit out "+name.toLowerCase(),"room",key,"",!t.ap||t.cash<12)+'</section>').join("")+'</div>';
+ }
+ function emergencyBeds(){
+   if(!t.preparing)return "";
+   if(t.relief)return '<p class="town-message">The attic at the inn is ready for evacuees. Nell has the key.</p>';
+   return '<section class="town-card spaced"><h2>Beds for Harrowby</h2><p>Nell can open the attic at the inn. Cover her costs or send supplies. Spend one action for an extra ally, +2 reputation and room for a family if the mill falls.</p><div class="row">'+
+    btn("Pay £18 for beds","relief","beds","",!t.ap||t.cash<18)+btn("Send 3 candles and 2 jars","relief","stock","",!t.ap||t.items.candles<3||t.items.preserves<2)+'</div></section>';
+ }
+ function shelf(id,k){
+   const stock=unitCost(t,id),delay=shortage(t,id);
+   return '<section class="town-card"><p class="eyebrow">SHELF STOCK · '+t.items[id]+' / '+maxStock(t)+'</p><h3>'+k.name+'</h3><p>'+k.note+'</p>'+
+   '<div class="price-row"><span><small>SELLING PRICE</small><strong>'+fmt(t.prices[id])+'</strong></span><div class="row">'+btn("Lower "+k.name.toLowerCase()+" by £1","price",id,-1,t.prices[id]<=k.min)+btn("Raise "+k.name.toLowerCase()+" by £1","price",id,1,t.prices[id]>=k.max)+'</div></div>'+
+   '<p class="town-foot">Demand '+demand(t,id)+' · Supplier '+fmt(stock)+'/unit</p>'+
+   (delay?'<p class="hint">'+delay+'. Existing orders stand.</p>':'<div class="row">'+btn("Restock 3 now · "+fmt((stock+1)*3),"buy",id,3,!availability(id,3,true))+btn("Order 8 for tomorrow · "+fmt(stock*8),"order",id,8,!availability(id,8,false))+'</div>')+'</section>';
+ }
+ function managerButton(key){
+   const h=t.holdings[key],firm=FIRMS[key],fee=key==="shop"&&t.upgrades.clerk?6:firm.wage;
+   return h.managed?btn("Take back the keys from "+firm.manager,"dismiss",key):
+      btn("Appoint "+firm.manager+" · "+fmt(fee)+"/shift","appoint",key,"",false,"accent");
+ }
+ function businessCard(key){
+   const f=FIRMS[key],h=t.holdings[key];
+   const head='<p class="eyebrow">'+(h?h.managed?'MANAGED BY '+f.manager.toUpperCase():'IN YOUR HANDS':'FOR SALE')+'</p><h3>'+f.name+'</h3>';
+   if(!h){
+     const short=f.price-t.cash;
+     return '<section class="town-card">'+head+'<p>'+f.description+'</p><p>Includes '+f.stock+' '+f.good+'. Standard price '+fmt(f.rate)+' per lot, supplies '+fmt(f.cost)+'. Costs '+fmt(f.rent)+' rent and '+fmt(f.wage)+' for '+f.manager+' per shift.</p>'+
+       btn("Buy with manager · "+fmt(f.price)+(short>0?" · Need "+fmt(short)+" more":""),"acquire",key,"",short>0,"accent")+'</section>';
+   }
+   const last=t.receipts.find(r=>r.key===key&&!r.reason);
+   let out=head+(last?'<p>Last trade · Day '+last.day+' · '+fmt(last.net)+' after shift costs</p>':'');
+   if(key==="shop"){
+     out+='<p>Provisions, supplies and customer orders. '+(h.managed?'Jo protects orders, adjusts prices and replaces sold stock. Up to '+(t.upgrades.shelves?'4':'2')+' of each product per shift. Wages '+fmt(t.upgrades.clerk?6:f.wage)+' per shift.':'Run the counter or let Jo trade at closing time.')+'</p><div class="row">'+managerButton(key)+tab("Shop ledger","shop")+'</div>';
+   }else{
+     const rate=branchQuote(t,key), demand=branchDemand(t,key,rate);
+     const sold=h.managed?demand:Math.min(demand,h.stock);
+     const costs=f.rent+(h.managed?f.wage+sold*f.cost:0);
+     const forecast=rate*sold-costs;
+     out+='<p>'+f.description+'</p><p>'+h.stock+' '+f.good+' in stock · Demand '+demand+' · '+fmt(rate)+' per lot</p>'+
+      '<p>Rent '+fmt(f.rent)+(h.managed?' · Wages '+fmt(f.wage)+' · Supplies '+fmt(f.cost)+' per sale':' · Supplies paid on restock')+'</p>'+
+      '<p><strong>'+(h.opened===t.day?'Already traded today':forecast>0?'Estimated cash gain '+fmt(forecast):!demand?'No demand today':!h.stock&&!h.managed?'Restock to trade':'Sales would not cover costs')+'</strong></p>';
+     if(!h.managed)out+='<div class="row">'+btn("− £1","branchPrice",key,-1,h.rate<=f.rate-1)+btn("+ £1","branchPrice",key,1,h.rate>=f.rate+2)+
+       btn("Restock 4 · "+fmt(4*f.cost),"branchStock",key,"",!t.ap||t.cash<f.cost*4||h.stock>12)+
+       btn("Trade · 1 action","shift",key,"",!t.ap||h.opened===t.day||forecast<=0,"accent")+'</div>';
+     out+='<div class="row spaced">'+managerButton(key)+'</div>';
+   }
+   return '<section class="town-card">'+out+'</section>';
+ }
+ function businessView(){
+   const owned=Object.keys(t.holdings),sale=Object.keys(FIRMS).filter(k=>!t.holdings[k]);
+   const reports=t.receipts.map(r=>'<li><strong>Day '+r.day+' · '+FIRMS[r.key].name+'</strong> · '+(r.managed?'Manager':'Owner')+
+     (r.reason?' · '+r.reason:' · '+r.sold+' sold'+(r.price?' at '+fmt(r.price):'')+' · In '+fmt(r.revenue)+' · Stock '+fmt(r.supply)+' · Rent '+fmt(r.rent)+' · Wages '+fmt(r.pay)+' · Net '+fmt(r.net))+'</li>').join("");
+   return head("BUSINESSES","Your businesses",owned.length+" owned · "+managerCount(t)+" managed · One shared till")+
+     '<p>Managers set prices, trade and replenish stock from the day’s sales. They work when a shop day ends or the story moves to another date. Advancing the shop yourself covers the next story change.</p>'+
+     '<p class="town-foot">Managers use no actions. Manual restocking or trading at an additional shop costs one action. Take back the keys at any time. Rent and wages apply only when a business trades. Ada’s weekly overhead is '+fmt(overhead(t))+'.</p>'+
+     (t.managerReport&&!flash.includes(t.managerReport)?'<p class="town-message">'+word(t.managerReport)+'</p>':'')+
+     '<div class="town-grid">'+owned.map(businessCard).join("")+'</div>'+
+     (sale.length?'<h2 class="town-h2">Premises for sale</h2><div class="town-grid">'+sale.map(businessCard).join("")+'</div>':'')+
+     '<h2 class="town-h2">Accounts</h2><p>Receipts '+fmt(t.totals.sales)+' · Spending including purchases and overhead '+fmt(t.totals.spent)+'</p>'+
+     (reports?'<details><summary>Recent shifts</summary><p class="town-foot">Shift costs exclude separate purchases, manual restocking and weekly overhead.</p><ul class="clues">'+reports+'</ul></details>':'<p>Shift reports will appear here.</p>');
+ }
  function shopView(){
-   const active=getStory().turned, estimate=Object.keys(STOCK).filter(k=>allowedStock(t,k)).reduce((total,k)=>total+Math.min(t.items[k],demand(t,k))*t.prices[k],0);
-   let out=head("BUSINESS LEDGER","Ada’s provisions",active?"Trade at dusk, when the lights across the high street come on.":"Buy stock, set prices, and keep enough cash for the next order.");
-   if(t.day===1&&!t.daysOpened)out+=para("Ada’s pencil is still by the till. You can start with the stock already on the shelves. Check your inventory, adjust a price if you want, then open for trade. The till receipt will show what sold.")+'<div class="row">'+tab("Count what’s on the shelves","inventory")+'</div>';
-   out+='<section class="town-card shop-open"><div><h2>'+ (t.opened?'Till closed for today':'Open for trade')+'</h2><p>'+(t.opened?'Trade again tomorrow. You can still deliver orders or restock.':'Spend '+openingCost(t)+(openingCost(t)===1?' action':' actions')+(wages(t)?' and '+fmt(wages(t))+' on wages':'')+'. At current prices and stock, estimated sales: '+fmt(estimate)+'.')+'</p></div>'+btn(active?"Trade after dusk":"Open for trade","open","","",t.opened||t.ap<openingCost(t)||t.cash<wages(t)||!Object.keys(STOCK).some(k=>allowedStock(t,k)&&t.items[k]),"accent")+'</section>';
-   out+='<p class="town-foot">Weekly overhead: '+fmt(t.policy==="cooperative"?12:18)+' every seven days. Supplier orders arrive next day; quick restocks are available immediately. Higher prices usually sell fewer units.</p>';
-   out+='<div class="town-grid shelves">'+Object.entries(STOCK).filter(([id])=>allowedStock(t,id)).map(([id,k])=>'<section class="town-card"><p class="eyebrow">SHELF STOCK · '+t.items[id]+' / '+maxStock(t)+'</p><h3>'+k.name+'</h3><p>'+k.note+'</p><div class="price-row"><span><small>SELLING PRICE</small><strong>'+fmt(t.prices[id])+'</strong></span><div class="row">'+btn("Lower "+k.name.toLowerCase()+" by £1","price",id,-1,t.prices[id]<=k.min)+btn("Raise "+k.name.toLowerCase()+" by £1","price",id,1,t.prices[id]>=k.max)+'</div></div><p class="town-foot">Estimated demand: '+demand(t,id)+' · Supplier: '+fmt(unitCost(t,id))+'/unit</p><div class="row">'+btn("Restock 3 · "+fmt(unitCost(t,id)*3),"buy",id,3,!availability(id,3))+btn("Order 8 · "+fmt(unitCost(t,id)*8),"order",id,8,!availability(id,8))+'</div></section>').join("")+'</div>';
-   if(t.lastSale){const m=t.lastSale;out+='<section class="town-card spaced"><p class="eyebrow">TILL RECEIPT · DAY '+m.day+'</p><h2>'+fmt(m.revenue)+' revenue</h2><ul class="clues">'+m.lines.map(x=>'<li>'+x.units+' × '+STOCK[x.id].name+' · '+fmt(x.rev)+'</li>').join("")+'</ul><p>Wages: '+fmt(m.labour)+' · Sales after wages: '+fmt(m.revenue-m.labour)+'</p></section>';}
-   out+='<h2 class="town-h2">Improvements</h2><div class="town-grid">'+Object.entries(UPGRADES).map(([id,u])=>'<section class="town-card"><h3>'+u.name+'</h3><p>'+u.desc+(id==="counter"?' Talk to Mara until Rapport 2.':id==="clerk"?' Open twice to unlock.':'')+'</p>'+btn(t.upgrades[id]?"Active":"Install · "+fmt(u.cost),"upgrade",id,"",!!t.upgrades[id]||!t.ap||t.cash<u.cost||(id==="counter"&&townTrust(t,"mara")<2)||(id==="clerk"&&t.daysOpened<2))+'</section>').join("")+'</div><div class="town-card spaced"><strong>To date</strong> · '+fmt(t.totals.sales)+' receipts · '+fmt(t.totals.spent)+' business expenses · '+t.daysOpened+' trading days '+(t.policy?'· '+({"cooperative":"Community shop",independent:"Independent shop",refuge:"Refuge"}[t.policy]):'')+'</div>';
+   const active=getStory().turned, closed=t.reviewHold===t.day;
+   const estimate=Object.keys(STOCK).filter(k=>allowedStock(t,k)).reduce((total,k)=>total+Math.min(t.items[k],demand(t,k))*t.prices[k],0);
+   let out=head("BUSINESS LEDGER","Ada’s provisions",t.aftermath?.remote?"Direct the business by letter.":active?"Trade at dusk, when the lights across the high street come on.":"Buy stock, set prices, and keep enough cash for the next order.");
+   const delegated=t.holdings.shop.managed;
+   out+='<section class="town-card"><h2>'+(delegated?'Jo has the keys':'Run it yourself or hire a manager')+'</h2><p>'+(delegated?'Jo trades and replenishes stock at the end of each day. You can still fill personal orders and make improvements.':'Managers set prices, restock and trade while you follow the story. Wages come out of receipts. You can own other businesses too.')+'</p><div class="row">'+managerButton("shop")+tab("Your businesses","businesses")+'</div></section>';
+   if(!delegated&&t.day===1&&!t.daysOpened)out+=firstRead("shop-intro","Ada’s pencil is still by the till. You can start with the stock already on the shelves. Check your inventory, adjust a price if you want, then open for trade. The till receipt will show what sold.","Review trading instructions")+'<div class="row">'+tab("Count what’s on the shelves","inventory")+'</div>';
+   if(t.aftermath?.effects?.length)out+='<details class="spaced"><summary>Changes after the war</summary><ul class="clues">'+t.aftermath.effects.map(msg=>'<li>'+word(msg)+'</li>').join("")+'</ul></details>';
+   const c=regular(t);
+   if(t.turned&&!t.aftermath&&!t.room)out+='<p class="town-foot">A spare room upstairs could become a haven, phone line or meeting room. <a style="color:var(--accent)" href="#upstairs">See the options</a></p>';
+   if(!delegated&&!closed&&!t.opened)out+='<p class="town-message">'+c.name+' wants '+STOCK[c.item].name.toLowerCase()+' at '+fmt(c.limit)+' or less.'+(c.history?(c.history.happy?' A neighbor has come too. Demand +1.':' Their last visit cost you a customer. Demand −1.'):"")+' Unmet requests cost 1 reputation.</p>';
+   const requirements='Spend '+openingCost(t)+(openingCost(t)===1?' action':' actions')+(wages(t)?' and '+fmt(wages(t))+' on wages':'')+'. Estimated sales '+fmt(estimate)+'.';
+   if(!delegated)out+='<section class="town-card shop-open"><div><h2>'+ (t.opened||closed?'Till closed for today':'Open for trade')+'</h2><p>'+(t.opened||closed?'You can still deliver orders or restock.':requirements)+'</p></div>'+btn(active?"Trade after dusk":"Open for trade","open","","",closed||t.opened||t.ap<openingCost(t)||t.cash<wages(t)||!Object.keys(STOCK).some(k=>allowedStock(t,k)&&t.items[k]),"accent")+'</section>';
+   out+=emergencyBeds();
+   if(t.preparing){
+     const support=townSupport(t);
+     out+='<p class="town-foot">Allies '+support.allies+' · Reach 3 to help at the bridge. A contact at Rapport 3 counts as an ally. Reputation 8 helps at the mill. The witnesses’ accord helps at court.</p>';
+   }
+   if(!delegated)out+='<p class="town-foot">Weekly overhead '+fmt(overhead(t))+' every seven days. Restock now for an extra £1 per unit or order in advance. Higher prices reduce demand.</p>';
+   if(!delegated)out+='<div class="town-grid shelves">'+Object.entries(STOCK).filter(([id])=>allowedStock(t,id)).map(([id,k])=>shelf(id,k)).join("")+'</div>';
+   if(t.lastSale){const m=t.lastSale;out+='<section class="town-card spaced"><p class="eyebrow">TILL RECEIPT · DAY '+m.day+'</p><h2>'+fmt(m.revenue)+' revenue</h2><ul class="clues">'+m.lines.map(x=>'<li>'+x.units+' × '+STOCK[x.id].name+' · '+fmt(x.rev)+'</li>').join("")+'</ul><p>Wages '+fmt(m.labour)+' · Restocking '+fmt(m.supply||0)+' · Shift net '+fmt(m.revenue-m.labour-(m.supply||0))+'</p></section>';}
+   out+=upstairs();
+   out+='<h2 class="town-h2">Improvements</h2><div class="town-grid">'+Object.entries(UPGRADES).map(([id,u])=>'<section class="town-card"><h3>'+u.name+'</h3><p>'+u.desc+(id==="counter"?' Talk to Mara until Rapport 2.':id==="clerk"?' Open twice to unlock.':'')+'</p>'+btn(t.upgrades[id]?"Active":"Install · "+fmt(u.cost),"upgrade",id,"",!!t.upgrades[id]||!t.ap||t.cash<u.cost||(id==="counter"&&townTrust(t,"mara")<2)||(id==="clerk"&&t.daysOpened<2))+'</section>').join("")+'</div><div class="town-card spaced"><strong>To date</strong> · '+fmt(t.totals.sales)+' receipts · '+fmt(t.totals.spent)+' expenses across all businesses · '+t.daysOpened+' trading days '+(t.policy?'· '+({"cooperative":"Community shop",independent:"Independent shop",refuge:"Refuge"}[t.policy]):'')+'</div>';
    return out;
  }
  function inventoryView(){
@@ -87,15 +191,15 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
  function leadsView(){
    const end=getStory().node==="end";
    return head("BELLWICK JOURNAL","Leads","Follow leads in any order. The shop and the town stay open after the main story.")+
-   '<div class="town-grid"><section class="town-card"><p class="eyebrow">'+(end?"RESOLVED":"MAIN STORY")+'</p><h2>The return to Bellwick</h2><p>'+ (end?"The original investigation has a conclusion. Your life in town goes on.":"Find out what happened to Ada. Return to this story whenever you’re ready.")+'</p>'+tab(end?"Reread the aftermath":"Continue the story","story","accent")+'</section>'+Object.entries(ARCS).filter(([id,a])=>a.chapter<=t.maxChapter).map(([id,a])=>{const state=arcStatus(t,id), n=t.stages[id]||0, next=a.steps[n];return '<section class="town-card"><p class="eyebrow">'+({ready:"AVAILABLE",active:"IN PROGRESS",done:"RESOLVED",locked:"NOT YET AVAILABLE"}[state])+(n?' · '+n+'/'+a.steps.length:'')+'</p><h2>'+a.title+'</h2><p>'+a.desc+'</p>'+ (state==="done"&&arcOutcome(t,id)?'<h3>'+word(arcOutcome(t,id)[0])+'</h3>'+para(arcOutcome(t,id)[1]):"")+ (state==="ready"||state==="active"?'<p>Next: '+PLACES[next.place].name+'</p>'+go("Follow this lead",next.place):state==="locked"?'<p>Opens on shop day '+a.day+(a.needs?' once '+a.needs+' other leads are resolved.':'.')+'</p>':'')+'</section>';}).join("")+'</div>'+
-    (t.log.length?'<h2 class="town-h2">Recent activity</h2><details open class="town-card"><summary>Town ledger</summary><ol class="journal">'+t.log.map(x=>'<li>Day '+x.day+' · '+word(x.msg)+'</li>').join("")+'</ol></details>':'');
+   '<div class="town-grid"><section class="town-card"><p class="eyebrow">'+(end?"RESOLVED":"MAIN STORY")+'</p><h2>The return to Bellwick</h2><p>'+ (end?"The investigation has a conclusion. Your life in town goes on.":"Return to your current decisions whenever you’re ready.")+'</p>'+tab(end?"Reread the aftermath":"Continue the story","story","accent")+'</section>'+Object.entries(ARCS).filter(([id,a])=>a.chapter<=t.maxChapter).map(([id,a])=>{const state=arcStatus(t,id), n=t.stages[id]||0, next=a.steps[n];return '<section class="town-card"><p class="eyebrow">'+({ready:"AVAILABLE",active:"IN PROGRESS",done:"RESOLVED",locked:"NOT YET AVAILABLE"}[state])+(n?' · '+n+'/'+a.steps.length:'')+'</p><h2>'+a.title+'</h2><p>'+a.desc+'</p>'+ (state==="done"&&arcOutcome(t,id)?'<h3>'+word(arcOutcome(t,id)[0])+'</h3>'+'<details><summary>Reread the outcome</summary>'+para(arcOutcome(t,id)[1])+'</details>':"")+ (state==="ready"||state==="active"?'<p>Next: '+PLACES[next.place].name+'</p>'+go("Follow this lead",next.place):state==="locked"?'<p>Opens on shop day '+a.day+(a.needs?' once '+a.needs+' other leads are resolved.':'.')+'</p>':'')+'</section>';}).join("")+'</div>'+
+    (t.log.length?'<h2 class="town-h2">Recent activity</h2><details class="town-card"><summary>Town ledger</summary><ol class="journal">'+t.log.map(x=>'<li>Day '+x.day+' · '+word(x.msg)+'</li>').join("")+'</ol></details>':'');
  }
  function render(focus=false){
    navState();
-   if(mode==="story"){shell.hidden=true;onStory();return;}
+   if(mode==="story"){shell.hidden=true;onStory(false);return;}
    shell.hidden=false;onStory(true);
-   BellwickArt.town(sceneArt,mode,t.place,Object.entries(ARCS).some(([id,a])=>mode==="town"&&a.afterHours&&["ready","active"].includes(arcStatus(t,id))&&a.steps[t.stages[id]||0]?.place===t.place),knownCast());
-   const v={town:townView,shop:shopView,inventory:inventoryView,contacts:contactsView,leads:leadsView};
+   BellwickArt.town(sceneArt,mode==="businesses"?"shop":mode,t.place,Object.entries(ARCS).some(([id,a])=>mode==="town"&&a.afterHours&&["ready","active"].includes(arcStatus(t,id))&&a.steps[t.stages[id]||0]?.place===t.place),knownCast());
+   const v={town:townView,shop:shopView,businesses:businessView,inventory:inventoryView,contacts:contactsView,leads:leadsView};
    shell.innerHTML=status()+'<section class="town-stage">'+(flash?'<p class="town-message" role="status" tabindex="-1">'+word(flash)+'</p>':'')+(v[mode]||v.town)()+footer()+'</section>';
    if(focus){shell.querySelector("#town-title").focus({preventScroll:true});sceneArt.scrollIntoView({block:"start"});}
  }
@@ -119,5 +223,5 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
      else if(action!=="price"&&action!=="day"&&action!=="buy"&&action!=="order"&&action!=="upgrade"&&action!=="open")shell.querySelector(".town-message")?.scrollIntoView({block:"nearest"});
    }
  });
- return {knownCast,sync(s){unlock(s);navState();},show,fundWar(cost){const r=townPerform(t,"fundWar",cost);if(r.ok)save();return r.ok;},support(){return {cash:t.cash,proof:t.gear.includes("transcript"),community:t.marks.communityShelf||t.rep>=7,road:t.gear.includes("torch")||t.marks.publicRoutes};}};
+ return {knownCast,sync(s){unlock(s);navState();},show,fundWar(cost){const r=townPerform(t,"fundWar",cost);if(r.ok)save();return r.ok;},support(){return townSupport(t);}};
 }

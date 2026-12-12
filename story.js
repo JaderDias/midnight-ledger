@@ -2,6 +2,7 @@
 const CHAPTERS=["The Road Back","A Shop to Keep","The Missing","The Second Bell","Below the Waterline","The Midnight Ledger","The Price of Power","The Last Night","What Remains","The First Thirst","A Place Before Dawn","Names After Midnight","The Second Inquisition","The War for Bellwick"];
 const S=(ch,when,title,body,options)=>({ch,when,title,body:body.trim(),options});
 const O=(label,to,changes={},test=null)=>({label,to,changes,test});
+const ADA_NOTE="If I’m still away on Saturday, mind the shop until I can turn the sign myself.\nThe change tin is for stock. Don’t spend it twice.";
 const SCENES={
 start:S(0,"FRIDAY · COUNTY ROAD 6","The road into Bellwick",`
 “End of the line.”
@@ -39,7 +40,7 @@ He asks about your journey and offers to take your suitcase. You ask about Ada.
 
 “Course I did. They told me to wait.”
 
-A fresh chalk mark on the stone beside his boot consists of four strokes and Ada’s house number. He notices you looking at it.
+Beside his boot someone has chalked four strokes on the stone. Underneath, in smaller letters, is Ada’s address, 14 Old School Road. Lewis notices you looking at it.
 
 The arm across the road stops vehicles, not pedestrians. Beyond it is a brick hut with a council jacket hanging over a chair. Below the parapet, steps lead to a separate barred door marked INSPECTION WALKWAY.
 
@@ -50,7 +51,7 @@ The arm across the road stops vehicles, not pedestrians. Beyond it is a brick hu
 You have time for one more question before he returns to work.
 `,[O("Ask Lewis what Ada was like these last few years","street",{ties:1,flag:"lewis"}),O("Ask about the chalk instead","street",{notice:1,flag:"chalk"})]),
 street:S(0,"FRIDAY · HIGH STREET","The things still open",`
-The high street smells of wet wool and bread cooling behind glass. There is a charity shop where the butcher stood, and the butcher’s old white tiles are still visible between the racks. In a window painted with the words A. BELL, RADIO & REPAIR, Lewis’s daughter Mara is winding copper around a spool. She holds it up to the light and judges it with the patience of someone who has owned a great many badly made things.
+High Street smells of wet wool and bread cooling behind glass. There is a charity shop where the butcher stood, and the butcher’s old white tiles are still visible between the racks. In a window painted with the words A. BELL, RADIO & REPAIR, Lewis’s daughter Mara is winding copper around a spool. She holds it up to the light and judges it with the patience of someone who has owned a great many badly made things.
 
 On the opposite side of the street, the Bream Inn has kept the same door handle. Its brass fish fits into the palm of your hand. You had to reach up to touch it once. There is a grocery delivery half inside the doorway and a blackboard that reads Rooms, hot meals, no questions after ten. The last part is written in a different hand.
 
@@ -76,7 +77,7 @@ Mara presses stop. She could have told you it was nothing, but she puts the mach
 
 You can’t tell her. But it is the first question anyone here has asked you that doesn't have an answer already loaded into it.
 `,[O("Promise you’ll tell her what you find","house",{ties:1,flag:"mara"}),O("Ask her to label and keep the tape safe","house",{proof:1,flag:"recording"})]),
-house:S(0,"FRIDAY · ADA’S HOUSE","The kitchen wall",`
+house:S(0,"FRIDAY · ADA’S HOUSE · OLD SCHOOL ROAD","The kitchen wall",`
 The key sticks in the lock. You lift the handle a little and try again. The door opens.
 
 “Ada?”
@@ -91,8 +92,8 @@ In the pantry you discover a camp cot and a string running from its frame to the
 
 Back in the kitchen, you find an envelope with your name and a date from three days after Ada was reported missing, tucked behind the clock. Someone has folded the flap down without sealing it.
 
-You sit at the table. For the first time since receiving the solicitor's letter, you consider that Ada might still be alive.
-`,[O("Open Ada’s envelope at the kitchen table","letter",{resolve:1}),O("Check the house and then read it by the stove","letter",{notice:1})]),
+There’s a face at the kitchen window. A man in a council cap, on his toes to see over the sill. You can sit under the lamp and make a show of opening an ordinary household bill, or find a blind spot in the kitchen before you unfold the paper. If he sees Ada’s handwriting, he’ll have something to report.
+`,[O("Pass the envelope off as a bill under the kitchen lamp","letter",{resolve:1,onPass:"hidLetter",onFail:"letterSeen"},"resolve"),O("Find a place to read it out of sight by the stove","letter",{notice:1,onPass:"hidLetter",onFail:"letterSeen"},"notice")]),
 letter:S(0,"FRIDAY · AFTER DARK","Instructions for breakfast",`
 My dear,
 
@@ -106,7 +107,7 @@ I had hoped you would never need to know why I sent you away.
 
 Love, Ada
 
-Folded inside the letter is her recipe for oat bread and a scrap of paper with the name of the old lower road, now beneath the reservoir. Beside it she has written 11:10 and drawn a little teacup. She used to draw one when she wanted you to bring her something hot while she worked.
+Folded inside the letter is her recipe for oat bread and a scrap of paper marked ORCHARD LANE. The lower end of that road is under the reservoir now. Beside it she has written 11:10 and drawn a little teacup. She used to draw one when she wanted you to bring her something hot while she worked.
 
 You check the clock. At eleven, footsteps stop outside. Nobody knocks. From the hall window you can see polished shoes and the wet hem of a coat.
 
@@ -121,12 +122,16 @@ Mara arrives with two rolls and a printout of Ada’s last repair ticket. If you
 
 “Did you get a brass key?” Mara asks. Ada had her cut two just like it for the old council locks. She sets hers beside the one from your doorstep. They match down to a chipped tooth. “The archive has a side door. The room below the reservoir probably does too. After the flood the council was supposed to change the locks. People send a surprising number of invoices for things they haven’t done.”
 
-The dog has moved on to the postwoman. Across the lane a child in a yellow raincoat stamps water out of a loose paving stone. You are relieved to find that it makes exactly the sound you expect. Mara offers to show you around. She knows which people will talk as long as you aren’t seen listening. First, though, she has something for you at the provisions shop.
+The dog has moved on to the postwoman. Across Old School Road a child in a yellow raincoat stamps water out of a loose paving stone. You are relieved to find that it makes exactly the sound you expect. Mara offers to show you around. She knows which people will talk as long as you aren’t seen listening. First, though, she has something for you at the provisions shop.
 `,[O("Let Mara in on Ada’s letter","shopfront",{ties:1,flag:"mara"}),O("Show her the key but keep the letter private","shopfront",{resolve:1})]),
-shopfront:S(1,"SATURDAY · ADA’S PROVISIONS","The first tally",`
+shopfront:S(1,"SATURDAY · ADA’S PROVISIONS · 18 HIGH STREET","The first tally",`
 The gilt lettering has lost the bottom of its P. Behind the glass, three jars of preserves stand in the kind of perfect line that makes you think someone was called away in the middle of setting out the rest. Mara takes a little steel key from the lining of her coat. This one, she says, is for the shop, not the council buildings.
 
-She lifts a loose corner of the till mat. Under it is a note Ada dated the week she disappeared. If she was gone by Saturday, she wanted you to take over until she could turn the sign herself. Below that, in slightly smaller handwriting: The change tin is for stock. Don’t spend it twice. You take a moment to get past the word “until.”
+Mara lifts a loose corner of the till mat. Underneath is a note in Ada’s hand, dated the week she disappeared. The last two sentences are squeezed in along the bottom.
+
+${ADA_NOTE}
+
+You go back to the word “until” and trace the groove her pen left in the paper.
 
 The ledger is open at the first page of the week. Ada ruled a column for what was on the shelf, one for what she paid, and one for the price on the tag. A local restock can go straight on the shelf; a larger supplier order arrives the next shop day. “And the tags are yours to change,” Mara says. “Just remember people can walk past a price as easily as they can walk past a closed door.”
 
@@ -141,13 +146,13 @@ Mara brings three old street plans and spreads them over an empty crate. “Befo
 
 “He stopped turning up for work. The council says he sold his boat and left.”
 
-You compare the plans. The lower lane used to run through the orchard. The causeway was built after the flood, with a maintenance gallery underneath. One plan shows an entrance marked LOWER ACCESS. The newer plan leaves it out, although you saw a barred door in exactly that spot.
+You compare the plans. On the oldest plan, Orchard Lane runs all the way down to the river. The causeway was built after the flood, with a maintenance gallery underneath. One plan shows an entrance marked LOWER ACCESS. The newer plan leaves it out, although you saw a barred door in exactly that spot.
 
 Across the square a tall woman with a closed umbrella watches the stalls. When she sees Mara look up, she walks away.
 
 Mara folds the plans. “Let's not chase her. We know where Ada was looking. If we find out why, we might be able to work out where she went.”
 
-The archive, church and ferry landing are all within walking distance. Mara offers to come with you where she can. You decide which part of Ada's investigation to start with.
+The clerk at the café has promised to put the council’s date stamp on whatever you bring back by noon. You have time for two stops. A third will cost you the stamp.
 `,[O("Start at the public archive","archive",{visit:"archive"}),O("Start with the names at St. Orison’s","church",{visit:"church"}),O("Start with the abandoned ferry","ferry",{visit:"ferry"})]),
 archive:S(2,"SATURDAY · PUBLIC ARCHIVE","The books that don't match",`
 The brass key opens the archive side door. Inside, a volunteer is eating rye crackers over a wastebasket. He puts the lid on his tin and asks a question Ada taught you to answer in childhood: who had the last slice? “Whoever cut the loaf,” you say. You have no idea why that was the right answer, but he gives you a pair of cotton gloves and shows you the right cabinet.
@@ -157,8 +162,8 @@ Bellwick has two official copies of the grant that made the reservoir possible. 
 The volunteer has penciled “same hand” on a slip he uses as a bookmark. When he sees you notice it, he turns his own hand over as though he might find an explanation there. He says Ada asked him to compare the two and then took the key to the overflow building.
 
 You turn the parcel number over in your head before giving him back his gloves. He puts the crackers away with such deliberation that you nearly miss him telling you to look beneath the crosswalk when the water goes down.
-`,[O("Take a close copy of the exception and the signature","return1",{proof:1,flag:"parcel"}),O("Ask the volunteer to testify if you find Ada","return1",{ties:1,flag:"archivist"})]),
-church:S(2,"SATURDAY · ST. ORISON’S","Bread for the absent",`
+`,[O("Copy the exception and signature before the ink smears","return1",{onPass:"parcel",onFail:"spoiledCopy"},"notice"),O("Ask the volunteer to testify if you find Ada","return1",{ties:1,flag:"archivist"})]),
+church:S(2,"SATURDAY · ST. ORISON’S · CHURCH LANE","Bread for the absent",`
 The church smells of damp candles and the orange peel somebody tucked under a radiator to sweeten the air. Fourteen paper grocery bags stand behind the last pew. Each has a name, a preferred kind of bread, and a small drawing so a volunteer who can’t read can still get it right. Ada’s bag has a teacup. It hasn’t been collected.
 
 Father Colm is not a priest anymore, he tells you, only the person who knows where to shut off the water. He takes you down through a room of stacked chairs to a shelf of narrow registers. He cannot explain why the same names turn up at such regular intervals. He can show you the changes he made, when his handwriting was newer, at other people’s request. There are whole families who appear in the book first as living and afterward as absent, never dead. Their bags can be made up, but nobody is permitted to move their names to the other list.
@@ -166,8 +171,8 @@ Father Colm is not a priest anymore, he tells you, only the person who knows whe
 Colm has a method for getting through this conversation. He lays his palms flat, leaves them there, and counts a few seconds silently before he speaks again. “She thought the empty line would protect you,” he says. He shows it to you. You have known the exact length of Ada’s handwriting since you could spell. There is just enough room.
 
 On the way out, you notice he has put your aunt’s bread into your hands.
-`,[O("Ask Colm who told him not to write your name","return1",{proof:1,flag:"register"}),O("Ask him to keep the bags ready for anyone who returns","return1",{ties:1,flag:"colm"})]),
-ferry:S(2,"SATURDAY · LOWER LANDING","What the boat kept",`
+`,[O("Ask Colm who gave the order and get the date in writing","return1",{onPass:"register",onFail:"closedBook"},"ties"),O("Ask him to keep the bags ready for anyone who returns","return1",{ties:1,flag:"colm"})]),
+ferry:S(2,"SATURDAY · LOWER LANDING · ORCHARD LANE","What the boat kept",`
 The ferry has been run up on sleepers. It lists slightly to port so rain drains out of a hole made for the purpose. Someone has removed the good cushions, but a float with a split seam still waits under one seat. The tender’s lunch has made a small, almost scientific rectangle of mold on the ticket booth’s countertop. Nothing here looks like a man making arrangements to leave town.
 
 Under the tide chart, Mara finds a board salvaged from an old sign. On its underside the tender drew the lights he could see from the water at night: houses, pump buildings, the small high window in the chapel. You recognize the arrangement from the hill, except for one light he drew beneath water level. He tried the idea twice, erasing the first drawing with the side of his thumb. In the second one he included a room number.
@@ -175,18 +180,18 @@ Under the tide chart, Mara finds a board salvaged from an old sign. On its under
 Lewis has left a maintenance plank across the ditch. It takes you into the reed beds behind the landing. The water is still, but three strips of white cloth on the far railway bridge stream outward as though there is a hard wind. Mara counts them as if there should be four. When you ask what they are, she says, “I grew up with those.” As an answer it explains a great many things and tells you almost nothing.
 
 You memorize the landmarks that would let you find the landing in the dark, when the inhabited part of town would be impossible to see from here.
-`,[O("Mark the light and room number on your map","return1",{proof:1,flag:"watermap"}),O("Practice the crossing with Mara before you leave","return1",{ties:1,flag:"rope"})]),
-return1:S(2,"SATURDAY · BEFORE NOON","Two things make a pattern",`
+`,[O("Brace the splintered board and trace the light and room number","return1",{onPass:"watermap",onFail:"tornMap"},"resolve"),O("Practice the crossing with Mara before you leave","return1",{ties:1,flag:"rope"})]),
+return1:S(2,"SATURDAY · MIDMORNING","A seat by the window",`
 A café has set its tables in intervals so small that it is possible to reach for the wrong cup. You and Mara sit where you can see both sides of the square. Whatever you learned could, by itself, be paperwork or grief. You have had enough time away from Bellwick to discover how often family secrets are only the names people give to money.
 
 Mara turns a sugar packet until its seam is parallel to the edge of the table. The other accounts matter, she says, because Ada refused to let any one person tell the whole story. She paid for ferry crossings she didn't take and volunteered for laundry at the church so she could listen to people whose own names didn't appear on stationery.
 
 On another table somebody leaves a folded newspaper open to a report of a missing man. A waitress dries the newspaper as carefully as if the photograph is a person. Across the top of the printed date someone has written “Not again.” You watch the waitress decide not to throw it away.
 
-The sound of the noon bell has begun to lift over the roofs. There is time for one more stop. You agree to make it an ordinary human errand as far as anyone watching is concerned, and bring something back that won't change merely because another person tells you it did.
-`,[O("Compare the records at the archive","archive",{visit:"archive",unvisited:true}),O("Read the names at St. Orison’s","church",{visit:"church",unvisited:true}),O("Look for physical evidence at the ferry","ferry",{visit:"ferry",unvisited:true}),O("Meet Mara at the café with what you found","cafe",{minVisits:2})]),
+The council clerk sits near the door with her stamp in a little velvet pouch. The ink pad is still wrapped in yesterday’s newspaper. She holds up one finger as you pass. One more stop before she has to catch her bus.
+`,[O("Compare the records at the archive","archive",{visit:"archive",unvisited:true}),O("Read the names at St. Orison’s","church",{visit:"church",unvisited:true}),O("Look for physical evidence at the ferry","ferry",{visit:"ferry",unvisited:true}),O("Finish the search and compare notes at the café","cafe",{minVisits:2})]),
 cafe:S(2,"SATURDAY · THE SQUARE AFTER NOON","A table by the window",`
-Mara spreads your findings out beside the cutlery. You compare the dates and the places people have mentioned. The connection is not yet a complete answer, but it is enough to justify keeping Ada's investigation going.
+The waitress brings over a sugar bowl. On the back is a blue imprint of the school crest. When you tip it for a better look, the spoon drops onto the table.
 
 “Vale,” Mara says. “You've probably seen his name on the school extension.”
 

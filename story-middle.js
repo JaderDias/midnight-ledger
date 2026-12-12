@@ -7,11 +7,11 @@ You put the old bus ticket in front of Lewis. “Why did Ada send me away?”
 
 He recognizes the date. For a while he concentrates on cutting an apple into quarters.
 
-“Tom Rell,” he says at last. “His family lived down by the old lane.”
+“Tom Rell,” he says at last. “His family lived at the bottom of Orchard Lane.”
 
 Lewis tells you a chalk mark appeared on the Rells' step one afternoon. The next day he was told Tom had been sent away. Ada put you on a bus before anybody could explain what had happened.
 
-Nell saw lights at the Rells' house that night. Lewis saw a car on the lower road. Mara finds the family in a directory printed after that date, at an address that was later submerged. None of them knows where Tom was taken.
+Nell saw lights at the Rells' house that night. Lewis saw a car on the lane. Mara finds the family in the next year’s directory, still listed at 13 Orchard Lane. The house is under water now. None of them knows where Tom was taken.
 
 “Did Ada know?” you ask.
 
@@ -54,7 +54,7 @@ Lenore tells you the man holding Ada wants her papers as well as her signature. 
 Mara has already fetched her coat.
 `,[O("Ask Lenore to take the lead at the crossing","landing",{flag:"lenore",ties:1}),O("Take Mara and follow Ada’s instructions rather than Lenore’s","landing",{flag:"mara",resolve:1})]),
 landing:S(3,"TUESDAY · 11:04 P.M.","Where the lane disappears",`
-Beyond the ferry landing the old lane runs straight into the reservoir. White lines show beneath the water for six feet and then stop. Here there is no bridge to cross. The stone causeway is above you, and a flight of narrow maintenance steps takes you to the face of the retaining wall beneath it. Each step has a yellow number on the riser. The bottom two are wet.
+Beyond the ferry landing, the old stretch of Orchard Lane runs straight into the reservoir. White lines show beneath the water for six feet and then stop. Here there is no bridge to cross. The stone causeway is above you, and a flight of narrow maintenance steps takes you to the face of the retaining wall beneath it. Each step has a yellow number on the riser. The bottom two are wet.
 
 At the foot of the steps is the lower gate: an iron grille rising vertically in guides on either side of a brick arch. Behind it runs a dry gallery into the pump rooms. You can see the floor by the light of a lamp on the other side. The grille keeps people out; the steel valves that hold the water back are somewhere deeper in the works. There is a place for a key on the jamb, above a plate that says RELEASE FROM INSIDE ONLY. Ada's key will open the rooms beyond; it won't move this thing.
 
@@ -146,14 +146,14 @@ You pick up the kettle because you used to tip it to see if it was full. In the 
 Upstairs, Mara knocks twice. She has been keeping Ada company, and there is a clean coat folded over her arm. Ruth tells you the cellar has a second staircase. You don’t have to use it. You do have to decide who gets to see you before you’ve decided how you feel about being seen.
 `,[O("Ask Mara to come down alone and tell her what you chose","counterplan",{ties:1,flag:"truth"}),O("Leave by Ruth’s covered stair and meet the others after dusk","counterplan",{notice:1,flag:"discipline"})]),
 trap:S(6,"THURSDAY · THE LOWER LANDING","A voice on a borrowed line",`
-The message said Beth’s brother would be waiting by the old landing. From the path you can see a light against the boards, exactly where you’d set one for a person coming by water. There is a second light inside the boat shed. It goes out when you stop walking.
+The message said Beth’s brother would be waiting at the lower landing on Orchard Lane. From the path you can see a light against the boards, exactly where you’d set one for a person coming by water. There is a second light inside the boat shed. It goes out when you stop walking.
 
 The radio says your name. Not the way Mara says it. Somebody is reading it from the appointment sheet, carefully, as if they have never spoken to you. You ask for Beth’s brother and hear the answering voice come from the shed, not the radio.
 
 Miriam’s contact warned her about the man who took the lower landing. He was seen carrying the key to a room that had belonged to his family before the reservoir. He has been buying names off Vale’s men since Vale started losing hold of them. With a name, he knows which missing person will get you to walk the last twenty yards.
 
-The way back to the mill is still open. If someone really is inside, going for help will cost time. But you can see enough of the shed now to know the message didn’t come from a friend.
-`,[O("Back away and raise the alarm from the mill","human",{ties:1,flag:"trapEscaped"}),O("Go as far as the window to look for a prisoner","human",{onPass:"trapEscaped",onFail:"sireTrap",failTo:"trapwake",failTurn:"Tzimisce"},"notice")]),
+Miriam breaks through the noise. “His name’s Silas. He’s looking for someone to turn. If he gets you inside he won’t ask.” There’s a cough behind the boards. The way back to the mill is still open.
+`,[O("Back away and raise the alarm from the mill","human",{ties:1,flag:"trapEscaped"}),O("Look through the window for a prisoner · Failure forces a permanent Tzimisce Embrace","human",{onPass:"trapEscaped",onFail:"sireTrap",failTo:"trapwake",failTurn:"Tzimisce"},"notice")]),
 trapwake:S(6,"FRIDAY · THE LOWER LANDING","Something you did not agree to",`
 You come back to yourself under the slant of the boat ramp. There is a pressed leaf stuck to the inside of your sleeve. Dawn has not broken, though you could swear it has been hours. The last thing you remember saying is no.
 
@@ -166,7 +166,7 @@ Mara says your name once. She doesn't touch you until you take her hand. The oth
 firstDusk:S(9,"SUNDAY · AFTER DARK · ADA’S SHOP","The first hour is yours",`
 The shop bell sounds different when you can hear the spring move before it rings. Ada lets the door close against a mat. She has put a chair on the far side of the counter for herself. You know why she's done it when she takes a splinter out of one finger and you forget what she was saying.
 
-There are two bags on the counter. In one is the little bit of what Ada and Mara managed to bring out from the reservoir. In the other are sandwiches, because Ada packed them by habit and won't pretend she didn't. Beyond the glass a bus rocks on its springs. The passengers still have the ordinary Friday problem of not being home yet. For a moment you envy that more than you envy being alive.
+There are two bags on the counter. In one is the little bit of what Ada and Mara managed to bring out from the reservoir. In the other are sandwiches, because Ada packed them by habit and won't pretend she didn't. Beyond the glass a bus rocks on its springs. A passenger has fallen asleep against the window. When the driver eases off the brake, the man’s cheek leaves a warm oval on the glass.
 
 Mara left a note about the rooms above the repair shop. Under it is a message signed Ruth Nairn, the drain keeper. Ruth asks you to ring if you need a second ration. Someone has been looking at the windows before first light. You don't know if it was the Sheriff’s people, Vale’s, or the landlord, but you will need to spend the day somewhere you can defend with a closed door rather than an argument.
 
@@ -175,18 +175,18 @@ Ada asks whether you want her to go. The answer is easier to give if you decide 
 hungerAid:S(9,"SUNDAY · THE BREAM INN","A kindness you can repay",`
 The ration is enough to get you through the door without counting heartbeats. It isn't enough to make you forget whose name was on the carton Ruth took it out of. She said the next consignment might not come through. The people who sent the first one have their own mouths to feed.
 
-Nell has put the inn ledger away. She doesn't ask where you got the envelope, only whether you mean to return the favor to the mill. You find an old coal token in her saucer. She uses it to mark the back stair as safe. It disappears when the room above is occupied. No money changes hands while the token is out.
+Nell has put the inn ledger away. She doesn't ask where you got the ration, only whether you mean to return the favor to the mill. You find an old coal token in her saucer. She uses it to mark the back stair as safe. It disappears when the room above is occupied. No money changes hands while the token is out.
 
 A young man has been sleeping behind the boiler and asked whether he could earn money by giving blood. Nell tells you his name only after he says you can know it. He is old enough to make up his own mind, she says. She is also going to tell him there’s a bed whether he agrees or not.
 
 You can help Nell replace the ration without asking him for anything. Or you can see if he still wants to give after you’ve made sure he has another way to get what he needs.
 `,[O("Put the bed in his name and arrange a supply without him","haven",{humanity:1,flag:"gaveBed"}),O("Give him the key first, then let him offer on his terms","haven",{hunger:-1,ties:1,flag:"trustedDonor"})]),
-nightHunt:S(9,"SUNDAY · THE LOWER WARD","An empty seat at closing",`
+nightHunt:S(9,"SUNDAY · BRIDGE STREET · LOWER WARD","An empty seat at closing",`
 At the closed shelter, the two benches closest to the window are still warm from the people who waited there. On the dark side of the glass, a woman calls around to find a cab for her brother. He has fallen asleep in his coat. They don't know you’re standing there. The gap between knowing that and finding it useful turns out to be smaller than you had hoped.
 
 June comes from the yard with a ring of keys. She doesn't ask you what you were thinking. A volunteer at the inn offered to meet someone with a controlled appetite, and June can vouch for a room where either of you can leave. It is nearly a mile away. Walking there means passing all the houses you know, one at a time.
 
-The repair-shop light blinks twice. Mara has found a sheltered way around the houses and left a small supply behind, not enough to bring you all the way back but enough to make another walk possible. It will cost the group something on the next night. You could take it anyway. There is no prize for not asking for help.
+The repair-shop light blinks twice. Mara has found a sheltered way around the houses and left a small supply behind, not enough to bring you all the way back but enough to make another walk possible. The bag has a delivery time written on it in pencil. Ten past eleven. You check the clock over the shelter door.
 `,[O("Walk to June’s meeting and let the volunteer set the limit","haven",{onPass:"trustedDonor",onFail:"walkedAway",passHunger:-2},"resolve"),O("Take Mara’s emergency ration instead of hunting tonight","haven",{hunger:-1,flag:"oweMara"})]),
 haven:S(10,"MONDAY · BEFORE DAWN · THE OLD MILL","Where to put the day",`
 Rain collects in the wheel pit. Someone has tucked an old postcard into the cover of the mill book: the wheel turning in full sun and children leaning over a fence that isn't there anymore. You can't remember the tune you used to sing about the wheel. You remember the feeling of turning your face up to see the sky through the spray.
@@ -213,8 +213,8 @@ Nobody has asked you to forgive Vale. They are asking whether a deal on paper ca
 
 The officer puts the two files side by side. June puts her hand on only one.
 `,[O("Win written protection for June without bargaining away her statement","nightFinish",{onPass:"bindingTerms",onFail:"limitedTerms"},"ties"),O("Name the records they can verify without taking your only copy","nightFinish",{onPass:"bindingTerms",onFail:"limitedTerms"},"notice")]),
-darkNetwork:S(11,"TUESDAY · THE LOWER WARD","A line that doesn’t go through him",`
-The receiver rings in the repaired shop twice before it rings in the room below the mill. Ruth has put a blank card above the instrument for the night’s first caller. June says the driver bought eleven appointment notices, but three households would rather bring the money back than lose the only piece of paper with a date on it.
+darkNetwork:S(11,"TUESDAY · HIGH STREET · LOWER WARD","A line that doesn’t go through him",`
+The receiver at Ada’s shop on High Street rings twice before it rings in the room below the mill. Ruth has put a blank card above the instrument for the night’s first caller. June says the driver bought eleven appointment notices, but three households would rather bring the money back than lose the only piece of paper with a date on it.
 
 You wait beside the back entrance while they come in one at a time. Some recognize the shop but don't recognize you. In that respect you have something in common with the room. It used to be a place to buy things nobody would remember buying. Now people are going to remember precisely how long you made them stand outside.
 
@@ -265,34 +265,4 @@ Then comes a clink in the street. Ada sees you turn and points to the bottles by
 
 She folds the paper twice over the third loaf. “I don’t need to know where you sleep,” she says. “I’d just like to know when to set another place.”
 `,[O("Ask Ada to keep a place for you after dark","end",{hunterDone:"return"}),O("Promise to call before you come back to Bellwick","end",{hunterDone:"call"})])
-});
-Object.assign(SCENES,{
-warCouncil:S(13,"SIX WEEKS LATER · THE OLD COURTHOUSE","A town is not a border",`
-The first refugees come from Harrowby. One of them wears a hospital dressing gown under his good coat. He tells June he had time to find the coat, but he didn't have time to put on his shoes. The second night, the mill runs out of blankets. On the third, Prince Hales opens the courthouse on a night ordinarily reserved for filing things no one will be allowed to read.
-
-The hunter who came to Bellwick brought back enough names to trigger inquiries all along the valley. The Second Inquisition has made Harrowby too dangerous for its Kindred. Some fled here. Others followed a rival who has decided Bellwick owes her a home, her own feeding territory, and the people who keep the mill running. She has sent the court an expiry date for its authority. Ada says she sounds like somebody who has never had to leave a key with a neighbor.
-
-Hales offers her seal, not a spare army. June offers to bring the households together, not to speak for them. The Prince and June both want the doors open when the refugees arrive. They disagree about who ought to be holding the keys.
-`,[O("Take a limited mandate from Hales, with June as witness","warPrep",{flag:"warCharter"}),O("Form a local compact that answers to the households","warPrep",{flag:"warCompact"})]),
-warPrep:S(13,"TWO NIGHTS TO PREPARE · ADA’S SHOP","What it will cost to hold",`
-Ada clears half the counter. On one side is the ledger for the shop; on the other is paper you bought for this meeting, because there was no clean page anywhere else. Mara says the town has time for two commitments before the rival faction arrives. You won't be able to pay everyone who makes an offer, and not everyone is asking for money.
-
-A private security firm will take a short contract to protect the people leaving town. They will be told about the evacuation, not the Kindred. Miriam knows a group of ghouls whose patron fled Harrowby. They can still walk in daylight, but they will need vampire blood, and once you start giving it they may come to depend on you for more than strength. The valley’s independent Kindred will help if you agree to carry your part of the burden when this is over.
-
-Anca Voss comes last. One of her ghouls, already remade, asks if she will finish the work so he can stand beside her at the mill. “A szlachta,” she says, using a word she dislikes. “If you ask me to do this, you answer for him afterward as well.” She waits for you to look at him before you answer her.
-`,[O("Pay £32 from shop cash for private security","warDeployment",{warAsset:"security",warCost:32}),O("Give vitae to the ghouls and bring their company under your protection","warDeployment",{warAsset:"ghouls",hunger:2,humanity:-1}),O("Back Anca’s fleshcrafted szlachta at the mill","warDeployment",{warAsset:"szlachta",humanity:-1}),O("Make a reciprocal pact with the valley’s independent Kindred","warDeployment",{warAsset:"allies"})]),
-warDeployment:S(13,"SATURDAY · THE OLD MILL","Where you will stand",`
-The bell sounds once. June is carrying a stack of blankets and has to put them down before she can answer it. A messenger brings the rival’s last offer: turn over the mill and its sleepers, and everybody else can cross the bridge. Before anyone asks who counts as everybody else, the messenger asks if there is anywhere his mother could sit. The answer comes from June, who has put the blankets down on a bench just high enough to be a chair.
-
-You can't protect every door yourself. People are waiting at the depot for somebody to say they can leave. At the mill an old man has slept through two attempts to wake him. At the courthouse a French window that used to open onto the garden has been painted shut. Ada puts the papers on a chair instead of on the table. “That's where they'll look first,” she says, and it's the papers she means.
-
-Mara says one of the first Harrowby families is already at the bridge. The daughter has her father’s coat and he has her suitcase. They've left everything else at the mill. You'll need to tell June where you are going, and who you intend to bring with you.
-`,[O("Take responsibility for getting the evacuees across the bridge","warAfter",{warAim:"road",onPass:"warHeld",onFail:"warCostly"},"notice"),O("Stand with the people sheltering at the mill","warAfter",{warAim:"mill",onPass:"warHeld",onFail:"warCostly"},"resolve"),O("Bring the valley’s witnesses together and force terms at the courthouse","warAfter",{warAim:"court",onPass:"warHeld",onFail:"warCostly"},"ties")]),
-warAfter:S(13,"SUNDAY · BEFORE DAWN · ADA’S SHOP","What we owe the morning",`
-The shop door sticks where someone used a borrowed key and left a little brass in the lock. You and Ada agree not to pull it free until morning. She can still get out through the back; she shows you twice, because the first time you are looking at the floor.
-
-The rival has not withdrawn her claim to Harrowby, and the people asking the daytime questions haven’t forgotten Bellwick. But the offer that arrived with a deadline has expired without making every decision it meant to make. Ada opens the ledger to a clean page. She writes the names of the people who have asked to be contacted. A few have asked to be left alone until they call. She doesn't write those down.
-
-“The old shop used to keep a book for things lent out,” Ada says. “Not things owed. Things you'd like to see again.” She looks for it in the bottom drawer and finds a receipt from the summer you left, and the spare bulb from a torch nobody has owned for years. In the end she gets a new notebook. She leaves it open between you.
-`,[O("Accept a place in Bellwick’s recovery","end",{warDone:"rebuild"}),O("Leave a promise to honor what you owe, even away from town","end",{warDone:"depart"})])
 });
