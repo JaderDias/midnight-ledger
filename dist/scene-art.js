@@ -26,7 +26,9 @@ const scenes={
   haven:["mill","dawn","ruth"],caller:["mill","dusk","june"],darkCourt:["court","night","officer","june"],
   darkNetwork:["ward","night","june","mara"],nightFinish:["shop","warm","ada"],
   hunterLetter:["shop","night","ada","investigator"],hunterDepot:["depot","night","investigator"],
-  hunterInn:["inn","warm","june","ruth"],hunterDawn:["shop","dawn","ada"]
+  hunterInn:["inn","warm","june","ruth"],hunterDawn:["shop","dawn","ada"],
+  warCouncil:["court","night","beatrice","june"],warPrep:["shop","warm","ada","mara","anca"],
+  warDeployment:["mill","night","june","mara","ada"],warAfter:["shop","dawn","ada"]
 };
 const endings={
   daylight:["house","day","ada"],truce:["gate","night","june"],shelter:["bridge","dawn","june","mara","ada"],
@@ -415,7 +417,7 @@ return {
  story(el,node,ending,beat,known=new Set(["ada"]),phase=null){
   const companion=node==="landing"&&beat?.from==="knock"?["lenore","mara"][beat.index]:null;
   const key=node==="end"?"end:"+(phase||ending):companion?node+":"+companion:node;
-  const [place,light,...people]=(node==="end"?(phase?(phase==="hunter"?scenes.hunterDawn:scenes.nightFinish):endings[ending]):scenes[node])||scenes.start;
+  const [place,light,...people]=(node==="end"?(phase?(phase==="war"?scenes.warAfter:phase==="hunter"?scenes.hunterDawn:scenes.nightFinish):endings[ending]):scenes[node])||scenes.start;
   if(companion)people.push(companion);
   paint(el,key+":"+[...known].sort().join(","),()=>figure(place,light,people,false,node==="end"?ending:node,known));
  },

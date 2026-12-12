@@ -266,3 +266,33 @@ Then comes a clink in the street. Ada sees you turn and points to the bottles by
 She folds the paper twice over the third loaf. “I don’t need to know where you sleep,” she says. “I’d just like to know when to set another place.”
 `,[O("Ask Ada to keep a place for you after dark","end",{hunterDone:"return"}),O("Promise to call before you come back to Bellwick","end",{hunterDone:"call"})])
 });
+Object.assign(SCENES,{
+warCouncil:S(13,"SIX WEEKS LATER · THE OLD COURTHOUSE","A town is not a border",`
+The first refugees come from Harrowby. One of them wears a hospital dressing gown under his good coat. He tells June he had time to find the coat, but he didn't have time to put on his shoes. The second night, the mill runs out of blankets. On the third, Prince Hales opens the courthouse on a night ordinarily reserved for filing things no one will be allowed to read.
+
+The hunter who came to Bellwick brought back enough names to trigger inquiries all along the valley. The Second Inquisition has made Harrowby too dangerous for its Kindred. Some fled here. Others followed a rival who has decided Bellwick owes her a home, her own feeding territory, and the people who keep the mill running. She has sent the court an expiry date for its authority. Ada says she sounds like somebody who has never had to leave a key with a neighbor.
+
+Hales offers her seal, not a spare army. June offers to bring the households together, not to speak for them. The Prince and June both want the doors open when the refugees arrive. They disagree about who ought to be holding the keys.
+`,[O("Take a limited mandate from Hales, with June as witness","warPrep",{flag:"warCharter"}),O("Form a local compact that answers to the households","warPrep",{flag:"warCompact"})]),
+warPrep:S(13,"TWO NIGHTS TO PREPARE · ADA’S SHOP","What it will cost to hold",`
+Ada clears half the counter. On one side is the ledger for the shop; on the other is paper you bought for this meeting, because there was no clean page anywhere else. Mara says the town has time for two commitments before the rival faction arrives. You won't be able to pay everyone who makes an offer, and not everyone is asking for money.
+
+A private security firm will take a short contract to protect the people leaving town. They will be told about the evacuation, not the Kindred. Miriam knows a group of ghouls whose patron fled Harrowby. They can still walk in daylight, but they will need vampire blood, and once you start giving it they may come to depend on you for more than strength. The valley’s independent Kindred will help if you agree to carry your part of the burden when this is over.
+
+Anca Voss comes last. One of her ghouls, already remade, asks if she will finish the work so he can stand beside her at the mill. “A szlachta,” she says, using a word she dislikes. “If you ask me to do this, you answer for him afterward as well.” She waits for you to look at him before you answer her.
+`,[O("Pay £32 from shop cash for private security","warDeployment",{warAsset:"security",warCost:32}),O("Give vitae to the ghouls and bring their company under your protection","warDeployment",{warAsset:"ghouls",hunger:2,humanity:-1}),O("Back Anca’s fleshcrafted szlachta at the mill","warDeployment",{warAsset:"szlachta",humanity:-1}),O("Make a reciprocal pact with the valley’s independent Kindred","warDeployment",{warAsset:"allies"})]),
+warDeployment:S(13,"SATURDAY · THE OLD MILL","Where you will stand",`
+The bell sounds once. June is carrying a stack of blankets and has to put them down before she can answer it. A messenger brings the rival’s last offer: turn over the mill and its sleepers, and everybody else can cross the bridge. Before anyone asks who counts as everybody else, the messenger asks if there is anywhere his mother could sit. The answer comes from June, who has put the blankets down on a bench just high enough to be a chair.
+
+You can't protect every door yourself. People are waiting at the depot for somebody to say they can leave. At the mill an old man has slept through two attempts to wake him. At the courthouse a French window that used to open onto the garden has been painted shut. Ada puts the papers on a chair instead of on the table. “That's where they'll look first,” she says, and it's the papers she means.
+
+Mara says one of the first Harrowby families is already at the bridge. The daughter has her father’s coat and he has her suitcase. They've left everything else at the mill. You'll need to tell June where you are going, and who you intend to bring with you.
+`,[O("Take responsibility for getting the evacuees across the bridge","warAfter",{warAim:"road",onPass:"warHeld",onFail:"warCostly"},"notice"),O("Stand with the people sheltering at the mill","warAfter",{warAim:"mill",onPass:"warHeld",onFail:"warCostly"},"resolve"),O("Bring the valley’s witnesses together and force terms at the courthouse","warAfter",{warAim:"court",onPass:"warHeld",onFail:"warCostly"},"ties")]),
+warAfter:S(13,"SUNDAY · BEFORE DAWN · ADA’S SHOP","What we owe the morning",`
+The shop door sticks where someone used a borrowed key and left a little brass in the lock. You and Ada agree not to pull it free until morning. She can still get out through the back; she shows you twice, because the first time you are looking at the floor.
+
+The rival has not withdrawn her claim to Harrowby, and the people asking the daytime questions haven’t forgotten Bellwick. But the offer that arrived with a deadline has expired without making every decision it meant to make. Ada opens the ledger to a clean page. She writes the names of the people who have asked to be contacted. A few have asked to be left alone until they call. She doesn't write those down.
+
+“The old shop used to keep a book for things lent out,” Ada says. “Not things owed. Things you'd like to see again.” She looks for it in the bottom drawer and finds a receipt from the summer you left, and the spare bulb from a torch nobody has owned for years. In the end she gets a new notebook. She leaves it open between you.
+`,[O("Accept a place in Bellwick’s recovery","end",{warDone:"rebuild"}),O("Leave a promise to honor what you owe, even away from town","end",{warDone:"depart"})])
+});

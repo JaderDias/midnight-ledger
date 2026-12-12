@@ -161,3 +161,6 @@ h1{font-size:clamp(2.2rem,4.7vw,4.25rem);max-width:18ch;letter-spacing:-.043em}
 .town-narration:focus { outline: none; }
 
 .story-identity{margin:1.2rem 0}.story-identity form,.story-identity .custom-identity:not([hidden]){display:grid;gap:.45rem}.story-identity :is(label,summary){font-weight:bold}.story-identity .row{margin-top:.45rem}.story-identity .row input{flex:1 1 11rem;width:auto}.story-identity button{min-height:44px}.story-identity form>button{justify-self:start}
+
+.choice:disabled { opacity: .63; cursor: not-allowed; }
+.choice:disabled:hover { transform: none; }

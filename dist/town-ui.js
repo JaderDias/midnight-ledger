@@ -119,5 +119,5 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
      else if(action!=="price"&&action!=="day"&&action!=="buy"&&action!=="order"&&action!=="upgrade"&&action!=="open")shell.querySelector(".town-message")?.scrollIntoView({block:"nearest"});
    }
  });
- return {knownCast,sync(s){unlock(s);navState();},show,support(){return {proof:t.gear.includes("transcript"),community:t.marks.communityShelf||t.rep>=7,road:t.gear.includes("torch")||t.marks.publicRoutes};}};
+ return {knownCast,sync(s){unlock(s);navState();},show,fundWar(cost){const r=townPerform(t,"fundWar",cost);if(r.ok)save();return r.ok;},support(){return {cash:t.cash,proof:t.gear.includes("transcript"),community:t.marks.communityShelf||t.rep>=7,road:t.gear.includes("torch")||t.marks.publicRoutes};}};
 }

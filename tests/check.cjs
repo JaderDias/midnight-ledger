@@ -2,8 +2,8 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
 const context=vm.createContext({assert});
 vm.runInContext(['story.js','story-middle.js','story-end.js','game.js'].map(x=>fs.readFileSync('dist/'+x,'utf8')).join('\n')+`
 const visited=new Set(),ends=new Set(),checkRuns=[];
-assert.equal(CHAPTERS.length,13);
-assert.equal(Object.keys(SCENES).length,63);
+assert.equal(CHAPTERS.length,14);
+assert.equal(Object.keys(SCENES).length,67);
 for(const [id,scene] of Object.entries(SCENES)){
   assert(scene.body.split(/\\s+/).length>=146,id+' too short');
   assert(scene.options.every(o=>o.to==='end'||Object.hasOwn(SCENES,o.to)));
@@ -11,7 +11,8 @@ for(const [id,scene] of Object.entries(SCENES)){
 }
 function sample(seed,face,how){
   let s=init(), firstReveal=0,words=0, n=seed+1;
-  while(s.node!=='end'&&s.turns<60){
+  while(s.turns<65){
+    if(s.node==='end'){if(!canBeginWar(s))break;s=beginWar(s);}
     visited.add(s.node); words+=SCENES[s.node].body.split(/\\s+/).length;
     if(s.node==='witness')firstReveal=s.turns;
     if(!firstReveal)assert(!s.turned);
