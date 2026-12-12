@@ -173,6 +173,9 @@ h1{font-size:clamp(2.2rem,4.7vw,4.25rem);max-width:18ch;letter-spacing:-.043em}
 .town-narration:focus { outline: none; }
 
 .story-identity{margin:1.2rem 0}.story-identity form,.story-identity .custom-identity:not([hidden]){display:grid;gap:.45rem}.story-identity :is(label,summary){font-weight:bold}.story-identity .row{margin-top:.45rem}.story-identity .row input{flex:1 1 11rem;width:auto}.story-identity button{min-height:44px}.story-identity form>button{justify-self:start}
+fieldset.story-identity{min-width:0}
+.story-identity [data-name]{flex:1;font:italic 1.2rem var(--serif)}
+.story-identity [data-profile-field="name"]{margin:.9rem 0;gap:0}
 
 .choice:disabled { opacity: .63; cursor: not-allowed; }
 .choice:disabled:hover { transform: none; }
@@ -285,3 +288,10 @@ dialog{width:min(515px,calc(100% - 28px));max-width:calc(100% - 28px)}
   .scene-portraits:has(.scene-portrait:nth-child(3)) .scene-portrait svg{width:48px;border:none}
   .attributes{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Keep the cost of advancing time visible next to its controls. */
+.forecast .row{flex:0 0 auto}
+.forecast .town-btn{text-align:center}
+.delivery p{margin:.4em 0 .75em}
+.town-strip strong{overflow-wrap:anywhere}
+@media(max-width:850px){.forecast{flex-wrap:wrap}.forecast .row{flex:1 1 100%}}

@@ -3,7 +3,7 @@ const context=vm.createContext({assert});
 vm.runInContext(require("./load.cjs")({town:true})+`
 const t=initialTown();
 function go(type,a,b){const r=townPerform(t,type,a,b);assert(r.ok,r.msg);return r;}
-assert.equal(t.cash,20);assert.equal(canTown(init()),false);
+assert.equal(t.cash,200);assert.equal(canTown(init()),false);
 for(const id of ["house","letter","morning","shopfront"])assert.equal(canTown({...init(),node:id,turns:9}),false);
 for(let i=0;i<SCENES.morning.options.length;i++){
   const arrival=advance({...init(),node:"morning"},i);
@@ -22,8 +22,8 @@ assert.equal(arcStatus(t,"radio"),"locked");
 assert(!townPerform(t,"buy","repair",3).ok);
 const previous=demand(t,"tea");
 go("price","tea",1);assert(demand(t,"tea")<previous);go("price","tea",-1);
-go("order","tea",8);assert.equal(t.items.tea,4);assert.equal(t.orders.length,1);assert.equal(t.cash,4);
-go("open");assert(t.lastSale.revenue>0);assert(t.items.tea<4);assert(!townPerform(t,"open").ok);
+go("order","tea",8);assert.equal(t.items.tea,20);assert.equal(t.orders.length,1);assert.equal(t.cash,184);
+go("open");assert.equal(t.lastSale.revenue,510);assert.equal(t.items.tea,9);assert(!townPerform(t,"open").ok);
 const stored=t.items.tea;go("day");assert.equal(t.items.tea,stored+8);assert.equal(t.ap,5);assert.equal(t.orders.length,0);
 go("travel","inn");go("talk","nell");assert.equal(townTrust(t,"nell"),1);
 assert(!townPerform(t,"gift","nell").ok);

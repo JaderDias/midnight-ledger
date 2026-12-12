@@ -90,7 +90,7 @@ Upstairs, her bed is stripped. Her suitcase is still in the wardrobe. A carton o
 
 In the pantry you discover a camp cot and a string running from its frame to the handle of the back door. When you pull the handle, the string scrapes against the metal frame. You take a moment to check the window latches.
 
-Back in the kitchen, you find an envelope with your name and a date from three days after Ada was reported missing, tucked behind the clock. Someone has folded the flap down without sealing it.
+Behind the kitchen clock you find an envelope. Ada has written your name on the front. The date underneath is three days after she was reported missing. Someone has folded the flap down without sealing it.
 
 There’s a face at the kitchen window. A man in a council cap, on his toes to see over the sill. You can sit under the lamp and make a show of opening an ordinary household bill, or find a blind spot in the kitchen before you unfold the paper. If he sees Ada’s handwriting, he’ll have something to report.
 `,[O("Pass the envelope off as a bill under the kitchen lamp","letter",{resolve:1,onPass:"hidLetter",onFail:"letterSeen"},"resolve"),O("Find a place to read it out of sight by the stove","letter",{notice:1,onPass:"hidLetter",onFail:"letterSeen"},"notice")]),

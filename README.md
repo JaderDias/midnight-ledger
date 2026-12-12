@@ -6,7 +6,7 @@ After twenty-seven years away, you return to Bellwick with a letter from a solic
 
 ## Playing
 
-Choose an action by clicking, tapping, or pressing its number. The **Character** panel lets you name the protagonist or change their identity at any time. Your memories affect your character sheet and lock in Chapter 8. Light mode uses a parchment background. Both themes use the same original SVG illustrations, which reflect the time, location, people and evidence in the scene.
+Choose an action by clicking, tapping, or pressing its number. At Ada’s house, pick Robin or Alex for the name on her envelope, write your own, or keep reading. Change it any time under **Character**, where gender and orientation also stay available. Your memories affect your character sheet and lock in Chapter 8. Light mode uses a parchment background. Both themes use the same original SVG illustrations, which reflect the time, location, people and evidence in the scene.
 
 The opening investigation spans nine chapters. The order you visit witnesses matters. A third stop costs time. Coming back to a conversation lets you pick up the remaining decisions, with earlier text available to reread.
 
@@ -17,6 +17,14 @@ Checks show the odds before a reroll. A die showing 6 or higher counts as a succ
 Saturday’s handover unlocks the map, contacts, leads and trading. Open **Businesses** to appoint Jo Marchant at Ada’s Provisions. You can buy Orchard Lane Bakery, Bridge Street Laundry and the county print shop, each with its own manager. All four businesses share a cash balance.
 
 Managers handle pricing, trade and replenishment without using your actions. They settle when you start the next shop day or the story advances to another date. A time jump counts as a single transition. **Recent shifts** shows receipts and costs. Take the keys back whenever you want manual control. Weather, inspections, weekly overhead and local emergencies affect trade.
+
+Ada’s shelves include everyday groceries. A normal shift runs for eight hours. Counter staff and market helpers earn £10 per hour. Jo, Peg and David earn £12 per hour and Kitty earns £14. An assistant can split Jo’s shift. The tills distinguish revenue, wages, stock purchases and weekly expenses. New games start with £200. Older ledgers convert cash, outstanding bills and cumulative totals at ten to one, preserving ownership and the original amounts on dated receipts.
+
+## Time in Bellwick
+
+Every new story date can settle a shift. **Trade ahead** takes that settlement early and gives you fresh actions. You can do this once per story date while the window is open. Each use makes a specific upcoming check one point harder. The town shows the cost before you commit, and the story shows the changed odds. Following the story incurs no delay. The search for Ada gives way to the inspection, then later threats if you continue into the night chapters.
+
+After the last chapter on your route, every third day brings a delivery round. Hire a driver for each business or close all tills the following day and spend three actions covering the routes. Closing is always available, even with no cash or actions left today.
 
 ## Later chapters
 

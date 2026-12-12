@@ -28,13 +28,31 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
    nav.innerHTML=Object.entries(views).map(([k,v])=>'<button type="button" class="view-tab" data-view="'+k+'" '+(mode===k?'aria-current="page"':'')+'>'+v+'</button>').join("");
  }
  const footer=()=>'<p class="town-foot">'+(storage?'Progress saves on this device.':'Browser storage not available.')+' Story scenes stay where you left them.</p>';
+ function dayControls(){
+   const round=deliveryRound(t);
+   if(round){
+     const drivers=round.drivers+" "+(round.drivers===1?"driver":"drivers");
+     const covered=t.deliveryDay===t.day?'Trade is suspended today for deliveries. ':'';
+     if(round.remaining>0)return '<div class="forecast"><span><strong>Delivery rota</strong> · '+covered+'Next round in '+(round.remaining+1)+' days · Budget '+fmt(round.price)+' or close for a day.</span>'+btn("Start next day","day","","",false,"accent")+'</div>';
+     return '<section class="town-message delivery"><strong>Delivery rota · Due tomorrow</strong><p>'+round.request+' Each shop covers one route. Hire '+drivers+' for '+round.hours+' hours at '+fmt(STAFF_RATE)+'/h plus £40 fuel each, or close all tills for a day. Organising the rounds yourself takes three of tomorrow’s actions.</p><div class="row">'+
+       btn("Hire "+drivers+" · "+fmt(round.price)+" and advance","day","cover","",t.cash<round.price,"accent")+
+       btn("Close tomorrow and cover the routes · 3 actions","day","deliver")+'</div></section>';
+   }
+   const label=pressureLabel(t),risk=timeRisk(t);
+   const locked=lastShopDay(t),clock=t.deadline;
+   const title=[label,clock?.title!==TIME_PRESSURE[t.phase]?.title&&clock?.title].filter(Boolean).join(" · ");
+   const reason=t.advanced?"You’ve used the next shop day. Continue the story before trading ahead again.":"No time for another shop day. You can still use today’s actions.";
+   const detail=locked?reason:risk?"If you trade ahead, you lose preparation time. "+risk[0]+" +1 difficulty.":"";
+   return '<div class="forecast"><span><strong>'+word(title)+'</strong><br>'+word(detail)+'</span><div class="row">'+
+     tab("Return to story","story",locked?"accent":"")+
+     (locked?"":btn(risk?"Trade ahead · +1 difficulty":"Start next day","day","","",false,"accent"))+'</div></div>';
+ }
  function status(){
-   const f=townForecast(t),clock=t.deadline;
-   const deadline=clock?'<p class="town-message"><strong>'+clock.title+'</strong> · '+(lastShopDay(t)?'Final shop day. Return to the story when your actions run out.':'One more shop day available.')+'</p>':'';
+   const f=townForecast(t);
    const closed=t.reviewHold===t.day?'<p class="town-message">Inspection today. The shop cannot trade until tomorrow. Deliveries and market work are still possible.</p>':'';
    return '<div class="town-strip"><div><small>SHOP DAY</small><strong>'+t.day+'</strong></div><div><small>ACTIONS</small><strong>'+t.ap+' / '+TOWNLIMIT+'</strong></div><div><small>CASH</small><strong>'+fmt(t.cash)+'</strong></div><div><small>REPUTATION</small><strong>'+t.rep+' / 20</strong></div></div>'+
-     '<div class="forecast"><span><strong>'+f.name+'</strong> · '+f.desc+'</span>'+(lastShopDay(t)?tab("Return to story","story","accent"):btn("Start next day","day","","",false,"accent"))+'</div>'+deadline+closed+
-     (t.buffer?'<p class="town-message">Overhead due £'+t.buffer+'. Market shifts can help cover it.</p>':'');
+     '<div class="forecast"><span><strong>'+f.name+'</strong> · '+f.desc+'</span></div>'+dayControls()+closed+
+     (t.buffer?'<p class="town-message">Overhead due '+fmt(t.buffer)+'. Market shifts can help cover it.</p>':'');
  }
  // Returning to an unfinished scene should put the decision first. Save what
  // was presented separately from completed beats used by the character art.
@@ -69,7 +87,7 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
      (accepted?'<p><strong>'+contract.title+'</strong> · '+contract.qty+' × '+STOCK[contract.item].name+' · '+fmt(contract.reward)+'</p>'+btn("Deliver order","fulfill",id,"",!t.ap||t.items[contract.item]<contract.qty,"accent"):contractAvailable(t,id)?'<p><strong>'+contract.title+'</strong> · '+contract.qty+' × '+STOCK[contract.item].name+' · '+fmt(contract.reward)+'</p>'+btn("Accept order","accept",id):"")+'</div>';
    }
    if(t.place==="shop")out+='<div class="row">'+tab("Open the shop ledger","shop","accent")+tab("Check stock and supplies","inventory")+'</div>';
-   if(t.place==="market")out+='<div class="row">'+btn(t.used.shift?"Today’s delivery unloaded":"Unload a delivery · £8 once a day","work","","",!t.ap||t.used.shift,"accent")+tab("Check supplier prices","shop")+'</div>';
+   if(t.place==="market")out+='<div class="row">'+btn(t.used.shift?"Today’s delivery unloaded":"Unload a delivery · "+MARKET_HOURS+"h × "+fmt(STAFF_RATE)+"/h = "+fmt(MARKET_HOURS*STAFF_RATE)+" once a day","work","","",!t.ap||t.used.shift,"accent")+tab("Check supplier prices","shop")+'</div>';
    out+=pending.map(([id,a])=>{
      const index=t.stages[id]||0,step=a.steps[index];
      const scene=firstRead("lead-"+id+"-"+index,arcText(t,id,step),"Reread this scene",BellwickArt.lead(id,index,step.place,names));
@@ -84,86 +102,88 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
    return out;
  }
  function availability(id,n,rush){
-   return allowedStock(t,id)&&!shortage(t,id)&&t.ap>0&&t.cash>=(unitCost(t,id)+(rush?1:0))*n&&t.items[id]+reserve(t,id)+n<=maxStock(t);
+   return allowedStock(t,id)&&!shortage(t,id)&&t.ap>0&&t.cash>=(unitCost(t,id)+(rush?1:0))*n&&n>0&&t.items[id]+reserve(t,id)+n<=maxStock(t,id);
  }
  function upstairs(){
    if(!t.turned)return "";
    if(t.room)return '<p class="town-message"><strong>'+NIGHT_ROOMS[t.room][0]+'</strong> · '+NIGHT_ROOMS[t.room][1]+'</p>';
    if(t.aftermath)return "";
-   return '<h2 class="town-h2" id="upstairs">Above the shop</h2><p>Use one action and £12 to fit out the spare room. Choose once for this story.</p><div class="town-grid">'+
-    Object.entries(NIGHT_ROOMS).map(([key,[name,desc]])=>'<section class="town-card"><h3>'+name+'</h3><p>'+desc+'</p>'+btn("Fit out "+name.toLowerCase(),"room",key,"",!t.ap||t.cash<12)+'</section>').join("")+'</div>';
+   return '<h2 class="town-h2" id="upstairs">Above the shop</h2><p>Use one action and £120 to fit out the spare room. Choose once for this story.</p><div class="town-grid">'+
+    Object.entries(NIGHT_ROOMS).map(([key,[name,desc]])=>'<section class="town-card"><h3>'+name+'</h3><p>'+desc+'</p>'+btn("Fit out "+name.toLowerCase(),"room",key,"",!t.ap||t.cash<120)+'</section>').join("")+'</div>';
  }
  function emergencyBeds(){
    if(!t.preparing)return "";
    if(t.relief)return '<p class="town-message">The attic at the inn is ready for evacuees. Nell has the key.</p>';
    return '<section class="town-card spaced"><h2>Beds for Harrowby</h2><p>Nell can open the attic at the inn. Cover her costs or send supplies. Spend one action for an extra ally, +2 reputation and room for a family if the mill falls.</p><div class="row">'+
-    btn("Pay £18 for beds","relief","beds","",!t.ap||t.cash<18)+btn("Send 3 candles and 2 jars","relief","stock","",!t.ap||t.items.candles<3||t.items.preserves<2)+'</div></section>';
+    btn("Pay £90 for beds","relief","beds","",!t.ap||t.cash<90)+btn("Send 15 candles and 10 jars","relief","stock","",!t.ap||t.items.candles<15||t.items.preserves<10)+'</div></section>';
  }
  function shelf(id,k){
    const stock=unitCost(t,id),delay=shortage(t,id);
-   return '<section class="town-card"><p class="eyebrow">SHELF STOCK · '+t.items[id]+' / '+maxStock(t)+'</p><h3>'+k.name+'</h3><p>'+k.note+'</p>'+
+   const room=maxStock(t,id)-t.items[id]-reserve(t,id);
+   const rush=Math.min(room,k.rush),batch=Math.min(room,k.order);
+   return '<section class="town-card"><p class="eyebrow">SHELF STOCK · '+t.items[id]+' / '+maxStock(t,id)+'</p><h3>'+k.name+'</h3><p>'+k.note+'</p>'+
    '<div class="price-row"><span><small>SELLING PRICE</small><strong>'+fmt(t.prices[id])+'</strong></span><div class="row">'+btn("Lower "+k.name.toLowerCase()+" by £1","price",id,-1,t.prices[id]<=k.min)+btn("Raise "+k.name.toLowerCase()+" by £1","price",id,1,t.prices[id]>=k.max)+'</div></div>'+
    '<p class="town-foot">Demand '+demand(t,id)+' · Supplier '+fmt(stock)+'/unit</p>'+
-   (delay?'<p class="hint">'+delay+'. Existing orders stand.</p>':'<div class="row">'+btn("Restock 3 now · "+fmt((stock+1)*3),"buy",id,3,!availability(id,3,true))+btn("Order 8 for tomorrow · "+fmt(stock*8),"order",id,8,!availability(id,8,false))+'</div>')+'</section>';
+   (delay?'<p class="hint">'+delay+'. Existing orders stand.</p>':room<=0?'<p class="hint">Shelf full including deliveries.</p>':'<div class="row">'+btn("Restock "+rush+" now · "+fmt((stock+1)*rush),"buy",id,rush,!availability(id,rush,true))+btn("Order "+batch+" for tomorrow · "+fmt(stock*batch),"order",id,batch,!availability(id,batch,false))+'</div>')+'</section>';
  }
  function managerButton(key){
-   const h=t.holdings[key],firm=FIRMS[key],fee=key==="shop"&&t.upgrades.clerk?6:firm.wage;
+   const h=t.holdings[key],firm=FIRMS[key],payroll=shiftPayroll(t,key,true);
    return h.managed?btn("Take back the keys from "+firm.manager,"dismiss",key):
-      btn("Appoint "+firm.manager+" · "+fmt(fee)+"/shift","appoint",key,"",false,"accent");
+      btn("Appoint "+payrollText(payroll),"appoint",key,"",false,"accent");
  }
  function businessCard(key){
    const f=FIRMS[key],h=t.holdings[key];
    const head='<p class="eyebrow">'+(h?h.managed?'MANAGED BY '+f.manager.toUpperCase():'IN YOUR HANDS':'FOR SALE')+'</p><h3>'+f.name+'</h3>';
    if(!h){
      const short=f.price-t.cash;
-     return '<section class="town-card">'+head+'<p>'+f.description+'</p><p>Includes '+f.stock+' '+f.good+'. Standard price '+fmt(f.rate)+' per lot, supplies '+fmt(f.cost)+'. Costs '+fmt(f.rent)+' rent and '+fmt(f.wage)+' for '+f.manager+' per shift.</p>'+
+     return '<section class="town-card">'+head+'<p>'+f.description+'</p><p>Includes '+f.stock+' '+f.good+'. Standard price '+fmt(f.rate)+' each, supplies '+fmt(f.cost)+'. Rent '+fmt(f.rent)+' per shift.</p><p>'+payrollText(shiftPayroll(t,key,true))+'.</p>'+
        '<p><strong>Estimated weekly profit · '+fmt(managedWeeklyProfit(t,key))+'</strong></p>'+
        btn("Buy with manager · "+fmt(f.price)+(short>0?" · Need "+fmt(short)+" more":""),"acquire",key,"",short>0,"accent")+'</section>';
    }
-   const last=t.receipts.find(r=>r.key===key&&!r.reason);
+   const last=t.receipts.find(r=>r.key===key&&!r.reason&&!r.legacy);
    let out=head+(last?'<p>Last trade · Day '+last.day+' · '+fmt(last.net)+' after shift costs</p>':'');
    if(key==="shop"){
-     out+='<p>Provisions, supplies and customer orders. '+(h.managed?'Jo protects orders, adjusts prices and replaces sold stock. Up to '+(t.upgrades.shelves?'4':'2')+' of each product per shift. Wages '+fmt(t.upgrades.clerk?6:f.wage)+' per shift.':'Run the counter or let Jo trade at closing time.')+'</p><div class="row">'+managerButton(key)+tab("Shop ledger","shop")+'</div>';
+     out+='<p>Provisions, supplies and customer orders. '+(h.managed?'Jo protects orders, adjusts prices and replaces sold stock. Up to '+STOCK.groceries.cap*(t.upgrades.shelves?2:1)+' grocery baskets a day.</p><p>'+payrollText(shiftPayroll(t))+'.':'Run the counter or let Jo trade at closing time.')+'</p><div class="row">'+managerButton(key)+tab("Shop ledger","shop")+'</div>';
    }else{
      const rate=branchQuote(t,key), demand=branchDemand(t,key,rate);
      const sold=h.managed?demand:Math.min(demand,h.stock);
-     const costs=f.rent+(h.managed?f.wage+sold*f.cost:0);
+     const payroll=shiftPayroll(t,key),costs=f.rent+payrollTotal(payroll)+(h.managed?sold*f.cost:0);
      const forecast=rate*sold-costs;
      out+='<p>'+f.description+'</p><p>'+h.stock+' '+f.good+' in stock · Demand '+demand+' · '+fmt(rate)+' per lot</p>'+
-      '<p>Rent '+fmt(f.rent)+(h.managed?' · Wages '+fmt(f.wage)+' · Supplies '+fmt(f.cost)+' per sale':' · Supplies paid on restock')+'</p>'+
-      '<p><strong>'+(h.opened===t.day?'Already traded today':forecast>0?'Estimated cash gain '+fmt(forecast):!demand?'No demand today':!h.stock&&!h.managed?'Restock to trade':'Sales would not cover costs')+'</strong></p>';
+      '<p>Rent '+fmt(f.rent)+(h.managed?' · Supplies '+fmt(f.cost)+' per sale':' · Supplies paid on restock')+'</p><p>'+payrollText(payroll)+'</p>'+
+      '<p><strong>'+(t.deliveryDay===t.day?'Closed for deliveries':h.opened===t.day?'Already traded today':forecast>0?'Estimated cash gain '+fmt(forecast):!demand?'No demand today':!h.stock&&!h.managed?'Restock to trade':'Sales would not cover costs')+'</strong></p>';
      if(!h.managed)out+='<div class="row">'+btn("− £1","branchPrice",key,-1,h.rate<=f.rate-1)+btn("+ £1","branchPrice",key,1,h.rate>=f.rate+2)+
-       btn("Restock 4 · "+fmt(4*f.cost),"branchStock",key,"",!t.ap||t.cash<f.cost*4||h.stock>12)+
-       btn("Trade · 1 action","shift",key,"",!t.ap||h.opened===t.day||forecast<=0,"accent")+'</div>';
+       btn("Restock "+f.stock+" · "+fmt(f.stock*f.cost),"branchStock",key,"",!t.ap||t.cash<f.cost*f.stock||h.stock>3*f.stock)+
+       btn("Trade · 1 action","shift",key,"",!t.ap||t.deliveryDay===t.day||h.opened===t.day||forecast<=0,"accent")+'</div>';
      out+='<div class="row spaced">'+managerButton(key)+'</div>';
    }
    return '<section class="town-card">'+out+'</section>';
  }
  function businessView(){
    const owned=Object.keys(t.holdings),sale=Object.keys(FIRMS).filter(k=>!t.holdings[k]);
-   const reports=t.receipts.map(r=>'<li><strong>Day '+r.day+' · '+FIRMS[r.key].name+'</strong> · '+(r.managed?'Manager':'Owner')+
-     (r.reason?' · '+r.reason:' · '+r.sold+' sold'+(r.price?' at '+fmt(r.price):'')+' · In '+fmt(r.revenue)+' · Stock '+fmt(r.supply)+' · Rent '+fmt(r.rent)+' · Wages '+fmt(r.pay)+' · Net '+fmt(r.net))+'</li>').join("");
+   const reports=t.receipts.map(r=>'<li><strong>Day '+r.day+' · '+FIRMS[r.key].name+'</strong> · '+(r.managed?'Manager':'Owner')+(r.legacy?' · Original ledger':'')+
+     (r.reason?' · '+r.reason:' · '+r.sold+' sold'+(r.price?' at '+fmt(r.price):'')+' · In '+fmt(r.revenue)+' · Stock '+fmt(r.supply)+' · Rent '+fmt(r.rent)+' · Wages '+fmt(r.pay)+(r.payroll?.length?' ('+word(payrollText(r.payroll))+')':'')+' · Cash after shift costs '+fmt(r.net))+'</li>').join("");
    return head("BUSINESSES","Your businesses",owned.length+" owned · "+managerCount(t)+" managed · One shared till")+
-     '<p>Managers set prices, trade and replenish stock from the day’s sales. They work when a shop day ends or the story moves to another date. Advancing the shop yourself covers the next story change.</p>'+
-     '<p class="town-foot">Managers use no actions. Manual restocking or trading at an additional shop costs one action. Take back the keys at any time. Rent and wages apply only when a business trades. Ada’s weekly overhead is '+fmt(overhead(t))+'.</p>'+
+     '<p>Managers set prices, trade and replenish stock from the day’s sales. They work when a shop day ends or the story moves to another date. '+(t.phase==="rounds"?'Every third day you choose how to cover the delivery rota.':'Trading ahead uses the next story day’s settlement early. Following the story avoids the extra difficulty.')+'</p>'+
+     '<p class="town-foot">Managers use no actions. If you direct a second shop, counter staff cover the eight-hour shift. Restocking or directing trade takes one action. Take back the keys at any time. Rent and wages apply only when a business trades. Ada’s weekly overhead is '+fmt(overhead(t))+'.</p>'+
      (t.managerReport&&!flash.includes(t.managerReport)?'<p class="town-message">'+word(t.managerReport)+'</p>':'')+
      '<div class="town-grid">'+owned.map(businessCard).join("")+'</div>'+
-     (sale.length?'<h2 class="town-h2">Premises for sale</h2><p class="town-foot">Estimates use your current reputation and a normal week of managed trade, after supplies, rent and wages.</p><div class="town-grid">'+sale.map(businessCard).join("")+'</div>':'')+
+     (sale.length?'<h2 class="town-h2">Premises for sale</h2><p class="town-foot">Estimates use your current reputation and a normal week of managed trade, after supplies, rent and wages, before any delivery rounds.</p><div class="town-grid">'+sale.map(businessCard).join("")+'</div>':'')+
      '<h2 class="town-h2">Accounts</h2><p>Receipts '+fmt(t.totals.sales)+' · Spending including purchases and overhead '+fmt(t.totals.spent)+'</p>'+
      (reports?'<details><summary>Recent shifts</summary><p class="town-foot">Shift costs exclude separate purchases, manual restocking and weekly overhead.</p><ul class="clues">'+reports+'</ul></details>':'<p>Shift reports will appear here.</p>');
  }
  function shopView(){
-   const active=getStory().turned, closed=t.reviewHold===t.day;
+   const active=getStory().turned, closed=t.reviewHold===t.day||t.deliveryDay===t.day;
    const estimate=Object.keys(STOCK).filter(k=>allowedStock(t,k)).reduce((total,k)=>total+Math.min(t.items[k],demand(t,k))*t.prices[k],0);
    let out=head("BUSINESS LEDGER","Ada’s provisions",t.aftermath?.remote?"Direct the business by letter.":active?"Trade at dusk, when the lights across the high street come on.":"Buy stock, set prices, and keep enough cash for the next order.");
    const delegated=t.holdings.shop.managed;
-   out+='<section class="town-card"><h2>'+(delegated?'Jo has the keys':'Run it yourself or hire a manager')+'</h2><p>'+(delegated?'Jo trades and replenishes stock at the end of each day. You can still fill personal orders and make improvements.':'Managers set prices, restock and trade while you follow the story. Wages come out of receipts. You can own other businesses too.')+'</p><div class="row">'+managerButton("shop")+tab("Your businesses","businesses")+'</div></section>';
+   out+='<section class="town-card"><h2>'+(delegated?'Jo has the keys':'Run it yourself or hire a manager')+'</h2><p>'+(delegated?'Jo trades and replenishes stock at the end of each day. You can still fill personal orders and make improvements.</p><p>'+payrollText(shiftPayroll(t))+'.':'Managers set prices, restock and trade while you follow the story. Wages come out of receipts. You can own other businesses too.')+'</p><div class="row">'+managerButton("shop")+tab("Your businesses","businesses")+'</div></section>';
    if(!delegated&&t.day===1&&!t.daysOpened)out+=firstRead("shop-intro","Ada’s pencil is still by the till. You can start with the stock already on the shelves. Check your inventory, adjust a price if you want, then open for trade. The till receipt will show what sold.","Review trading instructions")+'<div class="row">'+tab("Count what’s on the shelves","inventory")+'</div>';
    if(t.aftermath?.effects?.length)out+='<details class="spaced"><summary>Changes after the war</summary><ul class="clues">'+t.aftermath.effects.map(msg=>'<li>'+word(msg)+'</li>').join("")+'</ul></details>';
    const c=regular(t);
    if(t.turned&&!t.aftermath&&!t.room)out+='<p class="town-foot">A spare room upstairs could become a haven, phone line or meeting room. <a style="color:var(--accent)" href="#upstairs">See the options</a></p>';
-   if(!delegated&&!closed&&!t.opened)out+='<p class="town-message">'+c.name+' wants '+STOCK[c.item].name.toLowerCase()+' at '+fmt(c.limit)+' or less.'+(c.history?(c.history.happy?' A neighbor has come too. Demand +1.':' Their last visit cost you a customer. Demand −1.'):"")+' Unmet requests cost 1 reputation.</p>';
-   const requirements='Spend '+openingCost(t)+(openingCost(t)===1?' action':' actions')+(wages(t)?' and '+fmt(wages(t))+' on wages':'')+'. Estimated sales '+fmt(estimate)+'.';
+   if(!delegated&&!closed&&!t.opened)out+='<p class="town-message">'+c.name+' wants '+STOCK[c.item].name.toLowerCase()+' at '+fmt(c.limit)+' or less.'+(c.history?(c.history.happy?' Word has spread. Demand +'+STOCK[c.item].step+'.':' Their last visit cost you customers. Demand −'+STOCK[c.item].step+'.'):"")+' Unmet requests cost 1 reputation.</p>';
+   const requirements='Spend '+openingCost(t)+(openingCost(t)===1?' action':' actions')+(wages(t)?'. '+payrollText(shiftPayroll(t)):'')+'. Estimated sales '+fmt(estimate)+'.';
    if(!delegated)out+='<section class="town-card shop-open"><div><h2>'+ (t.opened||closed?'Till closed for today':'Open for trade')+'</h2><p>'+(t.opened||closed?'You can still deliver orders or restock.':requirements)+'</p></div>'+btn(active?"Trade after dusk":"Open for trade","open","","",closed||t.opened||t.ap<openingCost(t)||t.cash<wages(t)||!Object.keys(STOCK).some(k=>allowedStock(t,k)&&t.items[k]),"accent")+'</section>';
    out+=emergencyBeds();
    if(t.preparing){
@@ -172,7 +192,7 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
    }
    if(!delegated)out+='<p class="town-foot">Weekly overhead '+fmt(overhead(t))+' every seven days. Restock now for an extra £1 per unit or order in advance. Higher prices reduce demand.</p>';
    if(!delegated)out+='<div class="town-grid shelves">'+Object.entries(STOCK).filter(([id])=>allowedStock(t,id)).map(([id,k])=>shelf(id,k)).join("")+'</div>';
-   if(t.lastSale){const m=t.lastSale;out+='<section class="town-card spaced"><p class="eyebrow">TILL RECEIPT · DAY '+m.day+'</p><h2>'+fmt(m.revenue)+' revenue</h2><ul class="clues">'+m.lines.map(x=>'<li>'+x.units+' × '+STOCK[x.id].name+' · '+fmt(x.rev)+'</li>').join("")+'</ul><p>Wages '+fmt(m.labour)+' · Restocking '+fmt(m.supply||0)+' · Shift net '+fmt(m.revenue-m.labour-(m.supply||0))+'</p></section>';}
+   if(t.lastSale){const m=t.lastSale;out+='<section class="town-card spaced"><p class="eyebrow">TILL RECEIPT · DAY '+m.day+(m.legacy?' · ORIGINAL LEDGER':'')+'</p><h2>'+fmt(m.revenue)+' revenue</h2><ul class="clues">'+m.lines.map(x=>'<li>'+x.units+' × '+STOCK[x.id].name+' · '+fmt(x.rev)+'</li>').join("")+'</ul>'+(m.payroll?.length?'<p>'+word(payrollText(m.payroll))+'</p>':'')+'<p>Wages '+fmt(m.labour)+' · Restocking '+fmt(m.supply||0)+' · Cash after shift costs '+fmt(m.revenue-m.labour-(m.supply||0))+'</p><p class="town-foot">Excludes weekly overhead and stock paid for earlier.</p></section>';}
    out+=upstairs();
    out+='<h2 class="town-h2">Improvements</h2><div class="town-grid">'+Object.entries(UPGRADES).map(([id,u])=>'<section class="town-card"><h3>'+u.name+'</h3><p>'+u.desc+(id==="counter"?' Talk to Mara until Rapport 2.':id==="clerk"?' Open twice to unlock.':'')+'</p>'+btn(t.upgrades[id]?"Active":"Install · "+fmt(u.cost),"upgrade",id,"",!!t.upgrades[id]||!t.ap||t.cash<u.cost||(id==="counter"&&townTrust(t,"mara")<2)||(id==="clerk"&&t.daysOpened<2))+'</section>').join("")+'</div><div class="town-card spaced"><strong>To date</strong> · '+fmt(t.totals.sales)+' receipts · '+fmt(t.totals.spent)+' expenses across all businesses · '+t.daysOpened+' trading days '+(t.policy?'· '+({"cooperative":"Community shop",independent:"Independent shop",refuge:"Refuge"}[t.policy]):'')+'</div>';
    return out;

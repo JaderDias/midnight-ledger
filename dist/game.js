@@ -168,12 +168,13 @@ function settings(s,o,art=null){
   const drive=s.flags.sireHelp&&["darkNetwork","darkCourt"].includes(s.node)?1:0;
   const compulsion=s.compulsion===o.test?1:0;
   const base=o.changes.difficulty??(s.node==="house"||s.node==="cross"||s.node==="nightHunt"?2:final||night?3:2);
-  const dc=base+Number(pursued)+Number(progeny)+Number(bane)+traces;
+  const delayed=s.townSupport?.delayedChecks?.includes(s.node)===true;
+  const dc=base+Number(pursued)+Number(progeny)+Number(bane)+traces+Number(delayed);
   const practice=sheet?.bonus??backgroundBonus(s,o.test);
   const raw=s[o.test]+practice+evidence+route+community+warning+advantage+prepared+coordinated+mandate+Number(gift)+support+influence+contacts+drive+(o.changes.bonus||0)-compulsion;
   // Desperate actions always have a route to success. Critical pairs still count.
   const dice=clamp(raw+power,Math.max(3,dc),9);
-  return {dice,dc,sheet,warning,advantage,pursued,progeny,gift,bane,prepared,coordinated,mandate,support,power,compulsion,
+  return {dice,dc,delayed,sheet,warning,advantage,pursued,progeny,gift,bane,prepared,coordinated,mandate,support,power,compulsion,
     evidence,route,community,influence,contacts,traces,drive,practice,raw};
 }
 function advance(s,index,rng=Math.random,rolled=null){
@@ -274,7 +275,10 @@ function boot(){
   profileForm.addEventListener("submit",ev=>{ev.preventDefault();finishCharacter(true);});
   function storyIdentity(){
     if(s.node==="house"&&!s.profile.name){
-      return '<form class="story-identity" data-profile-field="name"><label for="story-name">What name did Ada write on the envelope?</label><div class="row"><input id="story-name" name="name" maxlength="60" autocomplete="off" placeholder="Your character’s name"><button class="smallbtn" type="submit">Keep this name</button></div><p class="hint">You can leave it unnamed and keep reading.</p></form>';
+      return '<fieldset class="memory-card story-identity"><legend>What name did Ada write on the envelope?</legend><p>Choose your character’s name.</p>'+
+        '<div class="row">'+["Robin","Alex"].map(name=>'<button class="smallbtn" type="button" data-name="'+name+'">'+name+'</button>').join("")+'</div>'+
+        '<form data-profile-field="name"><label for="story-name">Or write your own</label><div class="row"><input id="story-name" name="name" maxlength="'+PROFILE_LIMITS.name+'" autocomplete="off" required pattern=".*\\S.*" placeholder="Your character’s name"><button class="smallbtn" type="submit">Keep this name</button></div></form>'+
+        '<p class="hint">You can keep reading without a name or change it later under Character.</p></fieldset>';
     }
     if(s.node==="square"){
       return '<fieldset class="memory-card"><legend>Who did you have a crush on back then?</legend><div class="memory-options">'+Object.entries(CHILDHOOD_CRUSHES).map(([id,[label]])=>'<button type="button" class="smallbtn" data-crush="'+id+'" aria-pressed="'+(s.childhoodCrush===id)+'">'+label+'</button>').join("")+'</div></fieldset>';
@@ -355,7 +359,7 @@ function boot(){
         d.power&&art+' +'+d.power,d.prepared&&'Preparations +'+d.prepared,d.coordinated&&'Both teams ready +1',d.mandate&&'Pledge +1',d.warning&&'Driver +1',d.advantage&&'Inside help +1',
         d.evidence&&'Evidence +1',d.route&&'Route +1',d.community&&'Witnesses +1',d.gift&&'Clan +1',d.contacts&&'Contacts +1',d.influence&&'Influence +1',
         d.drive&&'Sire +1',d.support&&'Earlier work '+(d.support>0?'+1':'−1'),d.compulsion&&'Compulsion −1',
-        d.practice&&(d.sheet?'Sheet +'+d.practice+' ('+d.sheet.parts.join(" + ")+')':'Backstory +1'),d.pursued&&'Pursuit +1 difficulty',
+        d.practice&&(d.sheet?'Sheet +'+d.practice+' ('+d.sheet.parts.join(" + ")+')':'Backstory +1'),d.pursued&&'Pursuit +1 difficulty',d.delayed&&'Shop delay +1 difficulty',
         d.progeny&&'Unauthorized Embrace +1 difficulty',d.bane&&'Clan bane +1 difficulty',d.traces&&'Exposure +1 difficulty',d.raw+d.power>9&&'9 dice maximum']: [];
       return '<button class="choice" data-choice="'+i+'"'+(reason?' disabled':'')+'><span class="key" aria-hidden="true">'+(i+1)+'</span><span><b>'+escape(o.label)+'</b>'+
         (reason?'<small>'+escape(reason)+'</small>':'')+(d?'<small>'+escape(parts.filter(Boolean).join(' · '))+'</small>':'')+'</span></button>';
@@ -401,7 +405,27 @@ function boot(){
     if(s.node==="cross"&&s.flags.valeTrail)body=body.replace("Then June says,", "The man holding the order tells Mara where he saw her leave the mill. Neither of you needs him to explain how he knew to look.\n\nThen June says,");
     if(s.node==="cross"&&s.flags.serviceClear&&!s.flags.valeTrail)body=body.replace("Then June says,", "The men at the gate keep asking which way you came. The worker who opened the service gate didn’t make the report Vale was counting on.\n\nThen June says,");
     if(s.node==="cross"&&s.flags.recording)body+="\n\nMara pats her coat. She made sure one copy of Ada’s voice stayed behind in town. Whatever goes missing from here, it won’t be the only copy.";
-    if(s.node==="house"&&s.profile.name)body=body.replace("an envelope with your name and a date",()=>`an envelope with ${s.profile.name} written on it and a date`);
+    if(!s.interlude&&s.townSupport.delayedChecks?.includes(s.node)){
+      const detail={
+        landing:"The water has covered another step. The yellow paint shows through, but you can’t see where the stone ends.",
+        lockdown:"From the far end of the corridor comes the rattle of a chain being pulled through a handle.",
+        gatehouse:"A watchman steps out of the hut. He has his pencil ready against the page.",
+        cross:"Lewis covers the mouthpiece. “One driver short. His wife came for him an hour ago.”",
+        public:"The courier’s tray is empty. Your copy will have to go through the front desk.",
+        court:"The clerk holds out a hand for the copy the courier was due to bring.",
+        escape:"The courier’s bicycle has gone from the rail. The envelope is still in your coat.",
+        darkNetwork:"A woman recognizes a coat on the opposite pavement. The man in it walked behind her all the way home.",
+        darkCourt:"June points to a signature in the visitors’ book. The same man followed one of the witnesses home.",
+        hunterDepot:"Across the top margin of the register someone has pencilled the date the county took its copy.",
+        hunterInn:"The man outside turns a page. June recognizes the ruled columns of the register.",
+        warDeployment:"Two pale tracks run through the mud where the first convoy stood."
+      }[s.node];
+      if(detail)body=joinStory(body,detail);
+    }
+    const name=s.profile.name;
+    if(name&&s.node==="house")body=body.replace("your name on the front",()=>`“${name}” on the front`);
+    if(name&&s.node==="letter")body=body.replace(/^My dear,/,()=>`My dear ${name},`);
+    if(name&&s.node==="ada")body=body.replace("I should have told you years ago,",()=>`I should have told you years ago, ${name},`);
     if(s.node==="square")body+="\n\nThe plinth by the pump is still chipped where the three of you used to sit after school. Elin always brought something to share and pretended she’d bought too much. Jamie could make you laugh in the middle of a row and knew exactly when he shouldn’t try. You’d spent so much time with the two of them that summer that Ada had started setting out three glasses without asking.";
     const consequence=s.interlude||s.flags.warDone||s.flags.lostSelf?"":warFiction(s)||hunterFiction(s)||progenyConsequence(s)||nightFiction(s);
     if(consequence)body=s.node==="warAfter"?joinStory(consequence,body):joinStory(body,consequence);
@@ -410,7 +434,7 @@ function boot(){
     const crush=s.beat?.from==="square"?CHILDHOOD_CRUSHES[cleanCrush(s.childhoodCrush)]:null;
     const payoff=s.flags.lostSelf?"":warPayoff(s)||joinStory(storyPayoff(s),investigationPayoff(s));
     const roll=renderRoll(s.roll);
-    const prep=s.node==="warPrep"?'<div class="notice"><strong>Agreements '+warAssets(s).length+' / 2 · £'+escape(s.townSupport.cash)+' available</strong><p>'+escape(warPrepHint(s))+'</p></div>':'';
+    const prep=s.node==="warPrep"?'<div class="notice"><strong>Agreements '+warAssets(s).length+' / 2 · '+fmt(s.townSupport.cash)+' available</strong><p>'+escape(warPrepHint(s))+'</p></div>':'';
     const question=end||s.interlude?null:MEMORIES.find(m=>m.node===s.node);
     restart.hidden=!s.turns&&!s.pending&&Object.keys(s.background).length===0;
     const storyText='<div class="prose">'+prose(joinStory(crush?.[1],payoff,s.echo,body))+'</div>';
@@ -424,13 +448,13 @@ function boot(){
     if(!s.pending&&!end&&s.beat?.from==="shopfront")story.insertAdjacentHTML("beforeend",'<div class="story-open-town"><p>Jo can run the shop while you follow Ada’s trail. You can also buy other businesses in town.</p><div class="row"><button class="filledbtn" data-town="businesses">Appoint a manager or buy premises</button><button class="smallbtn" data-town="inventory">Count the shelves</button><button class="smallbtn" data-town="shop">Open Ada’s ledger</button></div></div>');
     else if(!s.pending&&!end&&canTown(s))story.insertAdjacentHTML('beforeend','<div class="story-open-town"><div class="row"><button class="smallbtn" data-town="town">Explore Bellwick</button><button class="smallbtn" data-town="businesses">Your businesses</button><button class="smallbtn" data-town="leads">Check your leads</button></div></div>');
     const clues=Object.keys(CLUES).filter(k=>s.flags[k]).map(k=>'<li>'+CLUES[k]+'</li>').join("");
-    const identity=[["Gender",s.profile.gender],["Orientation",s.profile.orientation]].filter(([,v])=>v).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+escape(v)+'</dd></div>').join("");
-    sheet.innerHTML='<p class="eyebrow">FIELD NOTES</p><h2 class="profile-name">'+escape(s.profile.name||"Bellwick")+'</h2>'+(identity?'<dl class="profile-summary">'+identity+'</dl>':'')+'<ol class="progress" aria-label="Chapter '+(ch+1)+' of '+CHAPTERS.length+'">'+CHAPTERS.map((_,i)=>'<li class="'+(i===ch?'current':i<ch?'done':'')+'"></li>').join("")+'</ol><div class="scene-label">'+(s.turned?escape(clanOf(s).toUpperCase())+' · FLEDGLING':'HUMAN')+'</div><dl>'+numbers("Observation",s.notice,6,"human")+numbers("Rapport",s.ties,6,"human")+numbers("Resolve",s.resolve,6,"expose")+(s.turned?numbers("Hunger",s.hunger,5,"")+numbers("Humanity",s.humanity,10,"human"):"")+'</dl>'+
+    sheet.innerHTML='<p class="eyebrow">FIELD NOTES</p><h2 class="profile-name">'+escape(s.profile.name||"Bellwick")+'</h2><ol class="progress" aria-label="Chapter '+(ch+1)+' of '+CHAPTERS.length+'">'+CHAPTERS.map((_,i)=>'<li class="'+(i===ch?'current':i<ch?'done':'')+'"></li>').join("")+'</ol><div class="scene-label">'+(s.turned?escape(clanOf(s).toUpperCase())+' · FLEDGLING':'HUMAN')+'</div><dl>'+numbers("Observation",s.notice,6,"human")+numbers("Rapport",s.ties,6,"human")+numbers("Resolve",s.resolve,6,"expose")+(s.turned?numbers("Hunger",s.hunger,5,"")+numbers("Humanity",s.humanity,10,"human"):"")+'</dl>'+
     '<div class="ribbon">'+chip("Willpower",willLeft(s)+"/"+sheetValues(s).willpower)+chip("XP",s.xp)+(ch<9?chip("Proof",s.proof+"/9"):"")+'</div>'+
     (s.turned?'<div class="ribbon">'+chip("Court",s.courtFavor)+chip("Anarchs",s.freeFavor)+chip("Sire",s.sireTrust+"/3")+chip("Exposure",s.exposure+"/5")+chip("Stains",s.stains)+'</div><p class="hint">'+escape(s.powers.join(" · "))+'</p>':'')+
+    (s.townSupport.timePressure&&!terminal(s)?'<p class="hint">'+escape(s.townSupport.timePressure)+'</p>':'')+
     (s.flags.valeTrail&&!s.flags.valeCountered&&ch<=8?'<p class="risk">Vale has someone following you.</p>':'')+
     (ch<9&&s.proof?'<p class="hint">'+(s.proof>=6?'Evidence secured · +1 die at the verdict':'Collect 6 proof for an extra die at the verdict.')+'</p>':'')+
-    (canTown(s)&&!terminal(s)?'<hr class="rule"><details><summary>Businesses · '+s.townSupport.businessCount+' owned</summary><p class="hint">'+s.townSupport.managedCount+' managed · £'+s.townSupport.cash+' available</p>'+(s.townSupport.managerReport?'<p class="hint">'+escape(s.townSupport.managerReport)+'</p>':'')+'</details>':'')+
+    (canTown(s)&&!terminal(s)?'<hr class="rule"><details><summary>Businesses · '+s.townSupport.businessCount+' owned</summary><p class="hint">'+s.townSupport.managedCount+' managed · '+fmt(s.townSupport.cash)+' available</p>'+(s.townSupport.managerReport?'<p class="hint">'+escape(s.townSupport.managerReport)+'</p>':'')+'</details>':'')+
     (clues?'<hr class="rule"><h3>Collected clues</h3><ul class="clues">'+clues+'</ul>':'')+(s.logs.length?'<hr class="rule"><details><summary>Journal · '+s.turns+'</summary><ol class="journal">'+s.logs.map(x=>'<li>'+escape(x)+'</li>').join("")+'</ol></details>':'<p class="intro">You haven’t been back in twenty-seven years.</p>')+
     '<p class="save">'+(local?'Saves in this browser':'Browser storage unavailable')+'</p>';
     if(move){document.querySelector("#scene-title").focus({preventScroll:true});sceneArt.scrollIntoView({block:"start"});}
@@ -471,6 +495,7 @@ function boot(){
       }
       return;
     }
+    if(b.dataset.name){keepStoryIdentity("name",b.dataset.name);return;}
     if(b.dataset.study){
       if(training(s,b.dataset.study)){
         save();render();const detail=story.querySelector(".study");detail.open=true;detail.querySelector("summary").focus({preventScroll:true});
@@ -493,17 +518,20 @@ function boot(){
     const input=ev.target.form.elements.namedItem("orientation-custom");
     input.disabled=ev.target.value!==CUSTOM_IDENTITY;input.parentElement.hidden=input.disabled;
   });
-  story.addEventListener("submit",ev=>{
-    const form=ev.target,field=form.dataset.profileField;
-    if(!field)return;
-    ev.preventDefault();
-    if((field==="name"&&s.node!=="house")||(field==="orientation"&&s.node!=="return1"))return;
-    const data=new FormData(form);
-    const value=field==="orientation"&&data.get(field)===CUSTOM_IDENTITY?data.get(field+"-custom"):data.get(field);
+  function keepStoryIdentity(field,value){
+    const allowed=field==="name"&&s.node==="house"||field==="orientation"&&s.node==="return1";
+    if(!allowed||s.profile[field])return;
     const next=cleanProfile({...s.profile,[field]:value});
     if(!next[field])return;
     s.profile=next;save();render();
     document.querySelector("#scene-title").focus({preventScroll:true});
+  }
+  story.addEventListener("submit",ev=>{
+    const form=ev.target,field=form.dataset.profileField;
+    if(!field)return;
+    ev.preventDefault();
+    const data=new FormData(form);
+    keepStoryIdentity(field,field==="orientation"&&data.get(field)===CUSTOM_IDENTITY?data.get(field+"-custom"):data.get(field));
   });
   restart.addEventListener("click",()=>{if(confirm("Restart the main story? Your story progress and backstory answers will be cleared, including your childhood crush. Your name, gender, orientation, and town progress will be kept.")){s=restartStory(s);art=null;returning=false;save();render(true);}});
   document.querySelector("#rules").addEventListener("click",()=>help.showModal());

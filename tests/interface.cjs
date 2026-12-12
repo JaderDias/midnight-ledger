@@ -68,12 +68,22 @@ function visitBusinesses(){
   p.story("town",{town:"businesses"});
   assert.equal(p.get("#story-layout").hidden,true);
   assert.match(p.html("town-shell"),/Premises for sale/);
-  for(const [price,profit] of [[180,35],[350,68],[475,86]]){
+  for(const [price,profit] of [[1950,389],[3350,669],[4750,948]]){
     assert(p.html("town-shell").includes("Estimated weekly profit · £"+profit));
-    assert(p.html("town-shell").includes("Buy with manager · £"+price+" · Need £"+(price-20)+" more"));
+    assert(p.html("town-shell").includes("Buy with manager · £"+price.toLocaleString("en-GB")+" · Need £"+(price-200).toLocaleString("en-GB")+" more"));
   }
+  assert.match(p.html("town-shell"),/Jo Marchant · 8h × £12\/h = £96/);
+  assert.match(p.html("town-shell"),/Kitty Short · 8h × £14\/h = £112/);
+  assert.match(p.html("town-shell"),/Ada is missing · Search day 1 of 4/);
+  assert.match(p.html("town-shell"),/Trade ahead · \+1 difficulty/);
   p.town("appoint","shop");
   assert.match(p.html("town-shell"),/MANAGED BY JO/);
+  p.town("day","");
+  assert.doesNotMatch(p.html("town-shell"),/data-action="day"/);
+  assert.match(p.html("town-shell"),/Search day 2 of 4 · 1 delay/);
+  p.view("shop");
+  assert.match(p.html("town-shell"),/£510 revenue/);
+  assert.match(p.html("town-shell"),/Restocking £278 · Cash after shift costs £136/);
   p.view("town");
   p.view("story");
   assert.equal(p.get("#story-layout").hidden,false);
@@ -165,6 +175,10 @@ for(let step=0;step<80;step++){
     assert(story.indexOf("the word “until”")>note.index+note[0].length);
   }
   if(id==="square")visitBusinesses();
+  if(id==="landing"){
+    assert.match(story,/Shop delay \+1 difficulty/);
+    assert.match(story,/The water has covered another step/);
+  }
   if(id==="mill")hearing();
   if(id==="archive"){
     assert.doesNotMatch(story,/class="recap"/);
@@ -206,4 +220,13 @@ assert.equal(new Set(returns).size,2);
 assert.equal(new Set(preparations).size,2);
 assert.deepEqual(interludes,["sire","phone"]);
 assert.equal(page().html("story"),p.html("story"));
+p.view("businesses");
+assert.match(p.html("town-shell"),/Next round in 3 days/);
+p.town("day","");p.town("day","");
+assert.match(p.html("town-shell"),/Delivery rota · Due tomorrow/);
+assert.match(p.html("town-shell"),/Hire 1 driver · £120 and advance/);
+assert.doesNotMatch(p.html("town-shell"),/Start next day/);
+p.town("day","deliver");
+assert.match(p.html("town-shell"),/Trade is suspended today/);
+assert.match(p.html("town-shell"),/2 \/ 5/);
 console.log("Page scripts, portraits, businesses, folded scenes, persisted reroll, interludes and Brujah ending passed.");

@@ -1,9 +1,16 @@
 "use strict";
+const STAFF_RATE=10, SHIFT_HOURS=8, MARKET_HOURS=2;
 const STOCK={
-  tea:{name:"Loose tea", cost:2, standard:5, min:3,max:9, note:"A dry black blend from Elsie’s market stall."},
-  candles:{name:"Beeswax candles",cost:3,standard:7,min:4,max:11,note:"The kind Ada always kept by the back door."},
-  preserves:{name:"Pear preserves",cost:4,standard:9,min:5,max:13,note:"From fruit grown on the higher side of the reservoir."},
-  repair:{name:"Repaired radios",cost:7,standard:16,min:9,max:23,note:"Second-hand sets from Mara’s bench. Needs the repair counter."}
+  groceries:{name:"Grocery baskets",cost:6,standard:10,min:7,max:14,initial:72,capacity:120,order:64,rush:12,
+    daily:[35,29,31,37,30,41,23],step:8,cap:35,note:"Bread, milk, eggs and the other staples people pick up on their way home."},
+  tea:{name:"Loose tea",cost:2,standard:5,min:3,max:9,initial:20,capacity:125,order:20,rush:5,
+    daily:8,step:3,cap:11,note:"A dry black blend from Elsie’s market stall."},
+  candles:{name:"Beeswax candles",cost:3,standard:7,min:4,max:11,initial:15,capacity:100,order:14,rush:4,
+    daily:6,step:2,cap:6,note:"The kind Ada always kept by the back door."},
+  preserves:{name:"Pear preserves",cost:4,standard:9,min:5,max:13,initial:12,capacity:100,order:14,rush:4,
+    daily:5,step:2,cap:7,note:"From fruit grown on the higher side of the reservoir."},
+  repair:{name:"Repaired radios",cost:7,standard:16,min:9,max:23,initial:0,capacity:25,order:5,rush:2,
+    daily:1,step:1,cap:2,note:"Second-hand sets from Mara’s bench. Needs the repair counter."}
 };
 const PLACES={
   shop:{name:"Ada’s shop",when:"18 HIGH STREET · MARKET SQUARE",contact:null,copy:"The sign says PROVISIONS, in flaking gilt. Inside, the shelves are shallow enough that you cannot hide an empty row by moving boxes to the front. Under the till is a tin marked CHANGE, and under that, a note in Ada’s hand: Good stock is what they're still glad they bought tomorrow."},
@@ -76,15 +83,15 @@ Object.assign(GEAR,{"bankReceipt":["Bellwick Mutual receipt","Ada’s signature 
 // represents one sale and includes its materials. Fees apply on trading days.
 // Asking prices are about five weeks of managed profit at starting reputation.
 const FIRMS={
-  shop:{name:"Ada’s Provisions",manager:"Jo Marchant",wage:8},
-  bakery:{name:"Orchard Lane Bakery",manager:"Peg Fenwick",price:180,stock:4,
-    good:"loaves",cost:2,rate:4,rent:2,wage:3,demand:[5,4,5,4,3,6,3],
+  shop:{name:"Ada’s Provisions",manager:"Jo Marchant",hourly:12},
+  bakery:{name:"Orchard Lane Bakery",manager:"Peg Fenwick",price:1950,stock:100,
+    good:"loaves",cost:2,rate:4,rent:40,hourly:12,sensitivity:38,boost:8,demand:[94,86,98,96,84,121,88],
     description:"At the top of Orchard Lane. The Saturday queue reaches the pear tree."},
-  laundry:{name:"Bridge Street Laundry",manager:"David Ashe",price:350,stock:3,
-    good:"bundles",cost:2,rate:7,rent:3,wage:4,demand:[3,5,3,4,2,3,2],
+  laundry:{name:"Bridge Street Laundry",manager:"David Ashe",price:3350,stock:45,
+    good:"bundles",cost:4,rate:10,rent:45,hourly:12,sensitivity:6,boost:3,demand:[39,48,38,42,36,41,31],
     description:"In the lower ward. Wet weather fills the drying racks. Refugees bring extra work during the evacuation."},
-  press:{name:"The County Print Shop",manager:"Kitty Short",price:475,stock:3,
-    good:"print runs",cost:4,rate:10,rent:4,wage:5,demand:[4,3,4,5,0,4,2],
+  press:{name:"The County Print Shop",manager:"Kitty Short",price:4750,stock:30,
+    good:"print runs",cost:6,rate:18,rent:56,hourly:14,sensitivity:2,boost:2,demand:[26,31,24,30,0,28,23],
     description:"Programmes and county circulars on Old School Road. Extra work at the inspection, no printing during a power cut."}
 };
 // One settlement per new story date. A jump of several weeks closes one

@@ -13,10 +13,13 @@ vm.runInNewContext(load({town:true})+`
  assert(!canBeginWar({...old,turned:false}));
  assert(!canBeginWar({...old,flags:{nightsDone:"stay"}}));
  assert(!canBeginWar({...old,flags:{...old.flags,lostSelf:true}}));
- const prep=step({...council,townSupport:{cash:56}},0);
+ const prep=step({...council,townSupport:{cash:WAR_PRICE}},0);
  assert.equal(warAssets(prep).length,0);
- const broke={...prep,townSupport:{cash:55}};
+ const broke={...prep,townSupport:{cash:WAR_PRICE-1}};
+ assert.equal(warBlockReason(broke,options(broke)[0]),"Short by £1");
  assert.equal(step(broke,0),broke);
+ assert(options(prep)[0].label.includes("£"+WAR_PRICE));
+ assert.match(warPrepHint(prep),/£90 or 15 candles and 10 jars/);
  const security=step(prep,0);
  assert.equal(security.node,"warPrep");
  assert.notEqual(warScene(security).body,SCENES.warPrep.body);
@@ -98,7 +101,7 @@ vm.runInNewContext(load({town:true})+`
  const texts=new Set(),assets=Object.keys(WAR_ASSETS);
  for(let pledge=0;pledge<2;pledge++)for(let i=0;i<assets.length;i++)for(let j=i+1;j<assets.length;j++)
  for(const aim of ["court","road","mill"])for(const ok of [true,false])for(const exit of ["rebuild","depart"]){
-   let current=step({...council,hunger:1,townSupport:{cash:60}},pledge);
+   let current=step({...council,hunger:1,townSupport:{cash:WAR_PRICE+4}},pledge);
    for(const k of [i,j])current=choice(current,"warAsset",assets[k]);
    current=choice(current,"warAim",aim,ok);
    const pages=new Set();
@@ -114,8 +117,15 @@ vm.runInNewContext(load({town:true})+`
  const t=initialTown();
  assert(t.cash<WAR_PRICE);
  assert(!townPerform(t,"fundWar",WAR_PRICE).ok);
- t.cash=60;assert(townPerform(t,"fundWar",WAR_PRICE).ok);
+ t.cash=WAR_PRICE+4;assert(townPerform(t,"fundWar",WAR_PRICE).ok);
  assert.equal(t.cash,4);assert.equal(t.totals.spent,WAR_PRICE);
+ const exact=initialTown();
+ exact.cash=WAR_PRICE-1;
+ assert(!townPerform(exact,"fundWar",WAR_PRICE).ok);
+ assert.equal(exact.cash,WAR_PRICE-1);
+ exact.cash++;
+ assert(townPerform(exact,"fundWar",WAR_PRICE).ok);
+ assert.equal(exact.cash,0);
  assert(!townPerform(t,"fundWar",WAR_PRICE).ok);assert.equal(t.cash,4);
 `,{assert,localStorage:{getItem(){return null;}}});
 console.log("War timing, hunter consequences, danger opt-in, obligations, recovery, clan endings and saved contracts passed.");
