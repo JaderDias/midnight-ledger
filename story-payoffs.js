@@ -282,3 +282,24 @@ Object.assign(STORY_PAYOFFS,{
     "You leave the blue receiver on the hook so Ada can hear it when you ring. She gives you a paper bag with something ordinary inside."
   ]
 });
+Object.assign(STORY_PAYOFFS,{
+  hunterLetter:[
+    "The investigator fetches her coat. Ada asks her to leave the envelope turned over on the counter; there is no reason for the next person in the shop to see a government stamp.",
+    "While you dial the inn, the investigator writes her own number into the margin of the request. If somebody asks to see June’s file tonight, they’ll have to start with her."
+  ],
+  hunterDepot:[
+    {ok:"The investigator signs the restriction herself and reads it back to the clerk. It leaves June’s statement on record without opening her door to another visitor.",
+     fail:"The supervisor accepts the restriction from now on, but won’t call back the copy already sent. The investigator takes down the name of the office that received it."},
+    {ok:"The other office accepts a sealed transfer and sends back a receipt. The investigator checks it twice before letting the county clerk mark the case referred.",
+     fail:"The receiving clerk says this needs a new signature. The investigator gets back on the phone and asks June which part of the wait she wants explained in writing."}
+  ],
+  hunterInn:[
+    {ok:"June asks the last woman whether the number is still safe. When she says yes, June writes it down again instead of assuming it means more than yes.",
+     fail:"A woman says the reviewer knew she had already called. June tells her not to apologize and stops you from promising the line can stay open tonight."},
+    "You hand Ruth your refuge key. She puts it away and asks what, if anything, you need brought out before morning. June keeps the keys she already has."
+  ],
+  hunterDawn:[
+    "Ada writes nothing in the ledger. She puts the loaf with the things that can wait until evening and asks if you still like it cut thick.",
+    "Ada sets the telephone closer to her chair. She doesn’t make you name a night. You watch her leave the receiver facing out so she can find it in the dark."
+  ]
+});
