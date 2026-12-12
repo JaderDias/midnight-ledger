@@ -78,7 +78,7 @@ You look for a transfusion tube, a needle, a trick of the light. The woman sees 
 
 Vale lifts the receiver of the wall phone. The inner doors click shut, one after another. He tells the guard you are a visitor to one room only, and asks whether you want to see your aunt alive. He doesn't raise his voice. The offer is designed to make it sound as if you asked him to lock everything else.
 
-“The town has a bargain,” he says. “When I took charge, there were people feeding in cars outside the dance hall. Now I can account for every person who comes down these stairs.” He believes that is the part of his answer you should find reassuring. June presses her wrist against the table.
+“When I took charge,” he says, “people were feeding in cars outside the dance hall. Now the city gets a clean inspection report and I know who comes down my stairs.” He puts his hand over the dressing June had been reaching for. “Neither of us can afford another witness.”
 
 He will let you speak to Ada because he wants you to persuade her to sign. A man at the end of the hall turns a key and waits for you to come to him. You still have a few seconds with June.
 `,[O("Stay beside June until the bleeding stops","ada",{humanity:1,flag:"june",ties:1}),O("Ask Vale why June could not refuse","ada",{resolve:1,flag:"challenged"})]),
@@ -89,7 +89,9 @@ Ada is sitting on a small bed beside a fake window, a light behind translucent g
 
 You tell her what you saw in the next room. She nods. “I should have told you years ago,” she says.
 
-During the flood, the council made an agreement with Vale. He offered money and protection from other vampires. In return, certain households would provide blood. At first people supposedly volunteered. Over the years, families began nominating other people, and the council kept a list of the names. The chalk marks tell Vale's staff which household is due next.
+During the flood, Vale’s trust paid to house families the water had driven out. Council clerks still issue appointment notices under the relief scheme. Most think they’re arranging welfare checks. A handful of Vale’s people turn those appointments into a feeding rota. To the workers outside, the chalk means a follow-up visit. Nobody asks them to draw blood or tells them what happens below the reservoir.
+
+“Some people never come home,” Ada says. “That’s why even he can’t let the town see both sets of records.”
 
 “Tom was on it,” Ada says. “So were you. I got you on that bus before they came.”
 
@@ -102,9 +104,11 @@ Her feet are bare. You give her your socks. Lenore has arranged a distraction: t
 lenore:S(5,"WEDNESDAY · PUMP OFFICE","What Lenore owes",`
 Lenore is already at the pump office, pretending to reconcile a drawer of keys. Through the wall you hear the guard call in the room numbers in order. He won't reach this one for another minute. Lenore taps a page where she has entered the wrong number twice on purpose. It isn't the first time she's used a clerical mistake to buy somebody a little time.
 
-You ask her how a man like Vale gets to give orders. “There’s a court in the city. Vampires run it, though they prefer Kindred when they’re being polite. It calls itself the Camarilla. It lets its Princes set the rules in their territories, so long as they keep mortals from discovering what they are.” She taps the page, next to the invented room number. “That rule is called the Masquerade. A reporter seeing him drink would break it. A mortal vanishing from a register isn’t their concern unless somebody can make the vanishing dangerous to them.”
+“The Camarilla is the sect that runs the court in the city,” Lenore says. “Its Prince, Beatrice Hales, let Vale oversee hunting here because he promised to keep it out of sight. She didn’t give him leave to run this.” Lenore slides out the report she sends to the court. You look for June’s name and find a tick beside the words no exposure.
 
-“And the people at the mill?” You show her the split-pearl mark Ada left beside the number. “The Anarchs. Vampires too. They don't accept that a Prince gets to settle everybody’s affairs. A group of them keeps the mill; a woman there called Miriam has kept a way out open before. That doesn’t make her harmless. Ask what she wants before you ask what she’ll do for you.”
+“First Tradition. The Masquerade. Keep mortals from finding out we exist.” She’s used the word we, even though you saw her at the window in daylight. “He’ll say the rota kept feeding off the street. That report says nobody saw him. You did. So did June. He’s been sending clean reports because he knows what the Sheriff would do with the real ones.”
+
+“And the people at the mill?” You show her the split-pearl mark Ada left beside the number. “The Anarchs. Vampires too. They keep themselves hidden, but they don’t accept that a Prince gets to settle everybody’s affairs. A group of them keeps the mill; a woman there called Miriam has kept a way out open before. That doesn’t make her harmless. Ask what she wants before you ask what she’ll do for you.”
 
 Lenore says she can walk in daylight. Vale’s blood slowed her aging, and for a long time she considered that a fair price for keeping his books. When June was put on the list a second time, Lenore was the person who copied the entry. She isn't asking you to say that helping now makes it even.
 

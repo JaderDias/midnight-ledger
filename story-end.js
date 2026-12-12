@@ -1,7 +1,7 @@
 "use strict";
 Object.assign(SCENES,{
 ledger:S(5,"WEDNESDAY · THE RED-TABBED PAGE","Each line a person",`
-The page is not written in a secret language. Sometimes that seems like the worst of it. One box is labeled Height; another, Next of kin. There is a place for a signature, and underneath the place for a signature there is a second place for the name of the person who gave permission. Half of those names are never the same.
+The columns are headed Height, Next of kin, Room. On its own it could be the register of any clinic. But the carbon packet underneath contains the notes Vale’s attendants weren’t allowed to send upstairs. June’s room number appears next to a tally of feedings. On the facing page, somebody has written that she saw his face. There are signatures for permission. None of them is hers.
 
 You find Tom in Vale’s original ledger, at one of the page numbers Ada marked. He left the place below the reservoir with a nurse and took the northbound train. Years later he wrote to Ada from Leeds. He said that he had been trying to find a way to ask why she had not come for him sooner. Someone intercepted the letter and filed it with his entry. Ada didn't see it until last winter, when Lenore let her examine the book. At the bottom of the file is a note, penned in the same dark hand as the land grant, instructing him to be left alone if he never comes back.
 
@@ -67,7 +67,15 @@ You can help from the daylight side. You can also ask what would happen if you c
 offer:S(6,"THURSDAY · BY THE MILL WHEEL","The terms of Miriam’s offer",`
 “I would consider it,” Miriam says. “That’s different from saying you ought to let me.” She lays a piece of white cloth on the mill wall and puts a key on top. The key opens a room where the shutters have been bricked up. She has slept in worse places. If you say yes, she would start by teaching you how to tell which rooms you can safely enter before the sun comes up.
 
-She calls the act the Embrace. First you die. You wake needing human blood, and need it on days when the thought of taking it revolts you as much as it does now. Sunlight can destroy you. She would be your sire, responsible for you to other vampires whether or not you let her set rules for you. Vale could use the court to punish an unauthorized Embrace. She’s willing to answer for it because she wants a partner, not because she thinks her appetite would make you a better person.
+She calls the act the Embrace. First you die. You wake needing human blood, and need it on days when the thought of taking it revolts you as much as it does now. Sunlight can destroy you.
+
+“And what does the Prince say?”
+
+“I haven’t asked her. She hasn’t given permission.” Miriam lets you sit with that. “The court calls it the Third Tradition, Progeny. Make a vampire without the Prince’s leave in her domain and the Sheriff can come for both of you. Not just the sire.”
+
+“Does being an Anarch get you out of it?”
+
+“It means I don’t recognize her right to decide. It doesn’t mean she can’t send someone here.” Miriam points upriver, where an old house stands dark. There’s a room there the mill keeps in reserve. She’d get you across the boundary if the court sent for you. She can promise you the room and her company. She can’t promise Hales will stop looking.
 
 You ask what would happen if you said yes for the sake of getting Ada out. “I’d tell you to look outside.” Ada and June are waiting in the van for their lift home, disagreeing about whether to open the window. Mara is in the driver’s seat. A cup of tea is cooling on the step for you. The work goes ahead either way.
 
@@ -81,7 +89,7 @@ Through the boards you hear Mara close one van door and someone else open anothe
 You ask Miriam what happens if you stop trusting her. “Then I teach you how to get through the first night without me standing over you,” she says. “That way you have somewhere to put that feeling when it comes.” She says she'll hear the word no from here. If you want the Embrace, you'll have to tell her that, too, without making it a promise about what you’ll become afterward.
 
 The smallest sound in the cellar is your own heart. You can go upstairs and keep it. You can choose not to.
-`,[O("Walk back upstairs and remain human","human",{resolve:1}),O("Tell Miriam you freely choose the Embrace","embrace",{turn:true})]),
+`,[O("Walk back upstairs and remain human","human",{resolve:1}),O("Choose the Embrace without the Prince’s permission","embrace",{turn:true})]),
 embrace:S(6,"FRIDAY · THE MILL CELLAR","The missing beat",`
 The room doesn't go dark in the order you expected. It becomes a list of things you can no longer reach. The smell of sawdust. The sound of Ada trying to open a jar when you were eight. The ache in your feet. Then Miriam’s hand pulls you back into a world that sounds as though all its doors have opened at the same time.
 
@@ -89,7 +97,7 @@ Mara is on the other side of a wall. You recognize her footsteps. You recognize 
 
 “It's a Brujah bloodline,” she tells you when you can hear words again. “People like us mistake certainty for strength.” Her hand leaves your elbow. You can place both feet flat on the floor without it, but you have to think about placing each one.
 
-Upstairs, Ada is asking where you are. Nobody answers at first. You learn that the lack of air in your lungs can no longer explain why it is difficult to speak. When you call to her, your voice is still yours. You listen to it for any difference and hear only how afraid you are that there will be one.
+Upstairs, Ada is asking where you are. Nobody answers at first. You learn that the lack of air in your lungs can no longer explain why it is difficult to speak. When you call to her, your voice is still yours. Miriam keeps you back from the stairs. “Ada already knows about me. Don’t make her find out about you by watching you when someone brings breakfast.” Miriam puts the upriver key beside the pouch. “If Vale learns what happened here, we go there together.”
 `,[O("Tell Ada the truth before she has to ask","counterplan",{ties:1,flag:"truth"}),O("Ask Miriam to help you stay focused on the people","counterplan",{flag:"discipline",resolve:1})]),
 plan:S(7,"SATURDAY · 03:16 A.M.","A plan that belongs to the living",`
 You park on a road where an apple warehouse has left its lights on for a truck that isn't coming. Over the next hill stretches Bellwick, a strip of lamplight held between dark fields. If someone dropped a stone in the reservoir from here, you would not hear it. This close to town that feels more suspicious than it should.
@@ -110,7 +118,7 @@ There are houses where nobody comes to the door. Sometimes you hear the televisi
 June says something to the last woman, so quietly you cannot hear it. She leaves with them. A porch light remains on over an empty doorstep. It is the only one in the street.
 `,[O("Go with June to the meeting point","cross",{flag:"warned",ties:1}),O("Leave a route note for those who want to follow later","cross",{flag:"warned",resolve:1})]),
 press:S(7,"SATURDAY · THE BREAM INN","A witness, not a spectacle",`
-Nell's printer leaves a clean white strip across every page. You solve this by printing the pages twice at different scales. In the copies you intend to give to the investigator, Mara keeps the entries that show how a county project became a private bargain. What the town does with it will turn on whether these are records of acts, not a monster story someone can print on the front page and then stop thinking about.
+Nell's printer leaves a clean white strip across every page. You solve this by printing the pages twice at different scales. In the copies you intend to give to the investigator, Mara keeps the appointment notices, records of confinement, and the transactions that paid for it. June holds back the feeding notes for the Kindred hearing; nobody needs to print those to show that Vale’s trust took people who never agreed to go.
 
 June sits at the bar and writes down what happened to her in sentences so short that you can see where she took a breath. She leaves a line open for the names of people who assisted. “You can put it in your copy if you like,” she says, and folds the page so the blank line is hidden. You realize that you have been treating anonymity as something you can give someone, when it might be something they must be able to take back.
 
@@ -141,12 +149,12 @@ Behind you the sky is beginning to thin. Mara has made a list of who can be reac
 
 You could ask for a sealed meeting and keep the details in the hands of people who can protect the witnesses. You could get the date and the records onto the public record quickly, making it more difficult for the investigation to die in a drawer. The difference is not courage. It is which doors you give other people the right to close.
 
-June taps the folder in your hand. She says, “I'm not in there by accident this time.”
+June taps the folder in your hand. She says, “I'm not in there by accident this time.” The notes about feeding aren’t in the packet, whichever way you file it. June has kept them apart from the testimony she agreed to put in the county’s hands.
 `,[O("Put the documents on record with witness consent","end",{ending:"daylight",failEnding:"keep"},"notice"),O("Keep names sealed and secure independent testimony first","end",{ending:"daylight",failEnding:"keep"},"ties")]),
 court:S(8,"SATURDAY · THE OLD COURTHOUSE","A promise in the right room",`
-The court arrives in a hired car with a crack across the windscreen. The woman who gets out doesn't give you a title. She steps aside to let a mortal cleaner finish locking the courtyard doors. Only afterward does she ask who is going to stop her taking the book, and where that person would prefer to be buried.
+The court arrives in a hired car with a crack across the windscreen. The woman who gets out waits for the cleaner to lock up and leave. Inside she lays the Prince’s seal on the table. The Sheriff’s office sent her to take custody of any records that could expose the Kindred, and she asks who else has seen them before she even looks at the book.
 
-Lenore reads the first entry aloud. When she says the second name, you see the newcomer recognize it. Not out of sympathy: it is the name of someone whose absence the court used as the basis for a different arrangement. For the first time tonight the people bargaining over Bellwick are forced to use the same record as the people being bargained over.
+Lenore sets Vale’s signed exposure report beside the entry for June. The officer asks whether he reported the people he held after they saw him feed. Vale says he held them so they wouldn’t talk. The officer crosses out no exposure and tells his driver not to give him back the keys. June asks her to read what she’s just crossed out. She waits until the woman does.
 
 Vale has come to the other side of the table. You offer him no chance to speak for his victims and every chance to arrange his own retirement. He opens his mouth, remembers what June said, and waits. Much of the authority in the room consists of people waiting for an answer in the order somebody else put them in.
 
@@ -176,7 +184,7 @@ daylight:["A record in daylight",`By afternoon, the regional paper reports a cou
 Ada opens her house two days later. The kitchen window refuses to stay up. She has you wedge it with a folded copy of the newspaper. This isn't reverence and it isn't dismissal. She looks at the small rectangle of light on the floor and says to leave it like that for now.
 
 There will be nights when the phone rings. You have done something that can't be undone just by taking a phone off the hook.`],
-truce:["Terms at the water's edge",`For three nights in a row the road is open at 11:10 and nobody has been asked to use it. A court officer besides Vale comes to inspect the gate. June is present. The officer finds this inconvenient enough that June agrees to come again.
+truce:["Terms at the water's edge",`For three nights in a row the road is open at 11:10 and nobody has been asked to use it. The Prince suspends Vale’s hunting authority and sends an officer to the gate. The notices from the relief trust stop coming. June brings her own copy to the inspection, and the officer has to ask her what it says instead of asking Vale.
 
 Lenore puts a clock in the window of the inn. It isn't an old clock rescued from someone’s house. It came in a box with a receipt and a battery taped to it. She sets it to the correct time and asks Nell to leave it there. It is not a monument to victory. It is evidence that a room can be inhabited without first being made to look as if nobody lives in it.
 
