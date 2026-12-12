@@ -230,5 +230,39 @@ There are people to call back and people who don't want to be called yet. June m
 Mara says she can take the mornings if that is what you want. Ruth can put you in touch with somebody who will keep watch where you sleep. There's also a bus that leaves the county long before dark and returns after the lights go on. It used to be an easy thing to get on.
 
 Ada picks up the key once, then puts it back. She isn't waiting to hear to whom you belong.
-`,[O("Stay and keep the night line open from Bellwick","end",{nightsDone:"stay"}),O("Move your refuge out of town but keep your promise to call","end",{nightsDone:"leave"})])
+`,[O("Stay and keep the night line open from Bellwick","hunterLetter",{nightsDone:"stay"}),O("Move your refuge out of town but keep your promise to call","hunterLetter",{nightsDone:"leave"})])
+});
+Object.assign(SCENES,{
+hunterLetter:S(12,"THURSDAY · AFTER DARK · ADA’S SHOP","A request for the originals",`
+The county investigator arrives with her thermos and an envelope tucked in the strap of her bag. Ada turns the sign to CLOSED without taking her eyes off the street. You remember all the times you saw a shop close early without thinking anybody inside had a reason.
+
+The investigator shows you a request that came through the county office. A man calling himself a regional reviewer has been asking why the same relief-trust car appears in missing-person cases in three different districts. There is nothing strange about the question. What she can't explain is why he also wants the names of people who never appeared in a witness statement. One is a woman the trust listed as a driver in 1978. On the shop wall behind the investigator, the woman is standing next to Ada in a photograph taken last Christmas.
+
+“He wants the originals tomorrow,” she says. “I didn’t give him any names. I need to know whether I should be warning people about him.”
+
+Ada slides a chair out with her foot. She will stay to answer the shop phone. The investigator offers to show you the request register at the depot; June is at the inn with the people whose statements might be pulled into the review. You can’t be there for both conversations.
+`,[O("Go to the depot and find out who can read the county file","hunterDepot"),O("Go to the inn and let June warn the witnesses first","hunterInn")]),
+hunterDepot:S(12,"THURSDAY · COUNTY BUS DEPOT","Another office on the form",`
+At the depot the investigator turns her desk lamp toward the register so you can read it from the other side. The title on the request is one she checked herself. It belonged to a real office until that office was closed six years ago. A clerk made the first transfer anyway. The investigator tells you this without telling you the clerk’s name.
+
+Nobody ever told her what Vale was. The paperwork shows that his trust confined people. It doesn’t say why. It will tell him which properties the trust used and which families filed complaints. That seems to be enough for him to start knocking on doors.
+
+At the far end of the depot a man in a raincoat asks the night clerk for a telephone that isn’t on the public desk. The clerk looks over. The investigator does not turn around. She puts one hand on the register and asks whether you want the case kept open under her name, with the witnesses contacted only through her, or would rather help her move the testimony to a different office before there is time for another request. Keeping it here lets her answer for it. Moving it means telling June to wait again.
+`,[O("Back the investigator’s decision to keep the case and restrict access","hunterDawn",{onPass:"reviewContained",onFail:"reviewAppealed"},"ties"),O("Help transfer the testimony before the reviewer can claim it","hunterDawn",{onPass:"testimonyTransferred",onFail:"transferDelayed"},"notice")]),
+hunterInn:S(12,"THURSDAY · THE BREAM INN","Who gets to decide what’s safe",`
+At the inn, June has a cup in front of her that she keeps turning by the handle. Two women have already been visited by the reviewer. He asked one whether the people at the relief trust ever asked her to turn off the lights. He asked the other whether she knew anybody who slept through the day. Neither question belonged on the county form.
+
+Ruth comes out from under the stairs only after June shuts the door. She listened to the man on the pavement, she says. He took a call from someone he addressed as Father and gave him the year of the photograph. She has seen hunters pass a name from a government desk to a church before. “Second Inquisition is what we call it,” she says. “It doesn’t mean they all answer to the same person. It means somebody will answer when he calls.”
+
+June asks why the first thing anyone wants, when they come to help her, is the right to decide where she sleeps. Ruth says nobody has to leave. Then she tells her exactly which room she can offer and where the key is. June leaves her cup where it is. She wants help making the calls, not somebody to do the talking for her.
+`,[O("Help June keep the local witness line open on her terms","hunterDawn",{onPass:"lineProtected",onFail:"lineSuspended"},"ties"),O("Give up your own refuge so the witnesses can keep theirs","hunterDawn",{flag:"hunterRelocated"})]),
+hunterDawn:S(12,"FRIDAY · BEFORE DAWN · ADA’S SHOP","When the milk comes",`
+Ada is wrapping the unsold bread. The first bundle is for a woman who collects it before work and never has time to talk. The second is for Nell. Ada asks where the third ought to go. You can’t tell whether it is an invitation to stay or just a question she hasn’t asked anybody else.
+
+June rings once to say she’s indoors. She doesn’t say where. The investigator’s number is still on the back of a receipt under the till. The inquiry into Vale is hers to pursue; it was never meant to be a map of people who couldn’t safely come forward. Whatever you did tonight, the distinction now has people on both sides of it willing to argue.
+
+Then comes a clink in the street. Ada sees you turn and points to the bottles by the door. It’s only the milk, left before any of the upstairs lights are on. Somebody will bring it in without knowing what the rest of the night asked of you. There’s comfort in that, though not the kind that lets you stop listening.
+
+She folds the paper twice over the third loaf. “I don’t need to know where you sleep,” she says. “I’d just like to know when to set another place.”
+`,[O("Ask Ada to keep a place for you after dark","end",{hunterDone:"return"}),O("Promise to call before you come back to Bellwick","end",{hunterDone:"call"})])
 });

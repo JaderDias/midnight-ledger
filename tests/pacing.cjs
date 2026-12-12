@@ -6,7 +6,7 @@ vm.runInContext(["story.js","story-middle.js","story-end.js","story-payoffs.js",
  assert.match(SCENES.landing.body,/iron grille.*dry gallery/s);
  assert.match(SCENES.gatehouse.body,/separate exit for equipment/);
  assert.match(SCENES.lenore.body,/Camarilla.*Masquerade.*Anarchs/s);
- assert.equal(CHAPTERS.length,12);
+ assert.equal(CHAPTERS.length,13);
  assert.match(SCENES.tape.body,/on Friday/);
  assert(!/last night/.test(SCENES.tape.body));
  assert.match(SCENES.witness.body,/Ada’s counter on Sunday/);

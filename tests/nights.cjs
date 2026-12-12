@@ -43,7 +43,9 @@ vm.runInContext(scripts.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
      assert.equal(final.node,"nightFinish");
      assert(nightFiction(final));
      for(const i of [0,1]){
-       const end=move(final,i);
+       const chapter=move(final,i);
+       assert.equal(chapter.node,"hunterLetter");
+       const end=chain(chapter,[0,0,0]);
        assert.equal(end.node,"end");
        assert.equal(end.ending,"daylight");
        assert.equal(end.flags.nightsDone,i?"leave":"stay");
@@ -53,10 +55,40 @@ vm.runInContext(scripts.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
      }
    }
  }
+ const legacyVampire={...init(),node:"end",turned:true,clan:"Nosferatu",ending:"truce",flags:{nightsDone:"leave",bindingTerms:true},notice:6,ties:6};
+ localStorage.getItem=()=>JSON.stringify(legacyVampire);
+ const hunter=beginHunters(restore());
+ assert.equal(hunter.node,"hunterLetter");
+ assert.match(hunterFiction(hunter),/names in the court’s agreement never left/);
+ const branches=[
+   [0,0,true,"reviewContained"],[0,0,false,"reviewAppealed"],
+   [0,1,true,"testimonyTransferred"],[0,1,false,"transferDelayed"],
+   [1,0,true,"lineProtected"],[1,0,false,"lineSuspended"],[1,1,false,"hunterRelocated"]
+ ];
+ const outcomes=new Set();
+ for(const [route,choice,passed,flag] of branches){
+   const result=move(move(hunter,route),choice,passed);
+   assert.equal(result.node,"hunterDawn");
+   assert.equal(result.flags[flag],true);
+   assert(hunterFiction(result).length>65);
+   outcomes.add(hunterFiction(result));
+   for(const i of [0,1]){
+     const end=move(result,i);
+     assert.equal(end.node,"end");
+     assert.equal(end.ending,"truce");
+     assert.equal(end.flags.hunterDone,i?"call":"return");
+     assert.equal(clanOf(end),"Nosferatu");
+     assert(!canBeginHunters(end));
+     localStorage.getItem=()=>JSON.stringify(end);
+     assert.equal(restore().flags.hunterDone,end.flags.hunterDone);
+   }
+ }
+ assert.equal(outcomes.size,branches.length);
  const h=chain(entry,[0,0,0,0,0,0,0]);
  assert.equal(h.node,"end");
  assert.equal(h.turned,false);
  assert(!canBeginNights(h));
+ assert(!canBeginHunters(h));
  localStorage.getItem=()=>JSON.stringify({...h,turned:true,clan:undefined});
  const old=restore();
  assert.equal(clanOf(old),"Brujah");
@@ -65,4 +97,4 @@ vm.runInContext(scripts.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
  assert.equal(beginNights(old).ending,old.ending);
  assert.equal(clanOf(restartStory(old)),null);
 `,vm.createContext({assert,localStorage:{getItem(){return null;}}}));
-console.log("All three sires, trap warning and exits, Hunger, banes, all new nights, human conclusion, and old saves passed.");
+console.log("All three sires, trap warning and exits, Hunger, banes, hunter outcomes, human conclusion, and old saves passed.");

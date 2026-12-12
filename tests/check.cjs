@@ -2,8 +2,8 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
 const context=vm.createContext({assert});
 vm.runInContext(['story.js','story-middle.js','story-end.js','game.js'].map(x=>fs.readFileSync('dist/'+x,'utf8')).join('\n')+`
 const visited=new Set(),ends=new Set(),checkRuns=[];
-assert.equal(CHAPTERS.length,12);
-assert.equal(Object.keys(SCENES).length,59);
+assert.equal(CHAPTERS.length,13);
+assert.equal(Object.keys(SCENES).length,63);
 for(const [id,scene] of Object.entries(SCENES)){
   assert(scene.body.split(/\\s+/).length>=146,id+' too short');
   assert(scene.options.every(o=>o.to==='end'||Object.hasOwn(SCENES,o.to)));

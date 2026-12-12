@@ -24,7 +24,9 @@ const scenes={
   trap:["ferry","night"],trapwake:["ferry","night","mara","ruth"],
   firstDusk:["shop","night","ada"],hungerAid:["inn","warm","nell"],nightHunt:["ward","night","june"],
   haven:["mill","dawn","ruth"],caller:["mill","dusk","june"],darkCourt:["court","night","officer","june"],
-  darkNetwork:["ward","night","june","mara"],nightFinish:["shop","warm","ada"]
+  darkNetwork:["ward","night","june","mara"],nightFinish:["shop","warm","ada"],
+  hunterLetter:["shop","night","ada","investigator"],hunterDepot:["depot","night","investigator"],
+  hunterInn:["inn","warm","june","ruth"],hunterDawn:["shop","dawn","ada"]
 };
 const endings={
   daylight:["house","day","ada"],truce:["gate","night","june"],shelter:["bridge","dawn","june","mara","ada"],
@@ -410,10 +412,10 @@ function paint(el,key,figureMarkup){
 }
 return {
  scenes,endings,leads,placeNames,cast,portraitLabel,namesFromLeads,
- story(el,node,ending,beat,known=new Set(["ada"])){
+ story(el,node,ending,beat,known=new Set(["ada"]),phase=null){
   const companion=node==="landing"&&beat?.from==="knock"?["lenore","mara"][beat.index]:null;
-  const key=node==="end"?"end:"+ending:companion?node+":"+companion:node;
-  const [place,light,...people]=(node==="end"?endings[ending]:scenes[node])||scenes.start;
+  const key=node==="end"?"end:"+(phase||ending):companion?node+":"+companion:node;
+  const [place,light,...people]=(node==="end"?(phase?(phase==="hunter"?scenes.hunterDawn:scenes.nightFinish):endings[ending]):scenes[node])||scenes.start;
   if(companion)people.push(companion);
   paint(el,key+":"+[...known].sort().join(","),()=>figure(place,light,people,false,node==="end"?ending:node,known));
  },
