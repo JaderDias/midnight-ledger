@@ -17,12 +17,14 @@ vm.runInContext(["town-data.js","town-stories.js","town-engine.js"].map(x=>fs.re
        t.stages[id]=stage;
        for(const needed of Object.keys(ARCS).filter(x=>x!==id).slice(0,arc.needs||0)) t.stages[needed]=ARCS[needed].steps.length;
        if(choice.e.stock) t.items[choice.e.stock[0]]=choice.e.stock[1];
-       if(choice.e.requiresAny){
+       if(choice.e.requiresAccord){
          const blocked=townPerform(t,"arc",id,index);
          assert(!blocked.ok);
          assert.equal(t.stages[id],stage);
          assert.equal(t.log.length,0);
-         t.marks[choice.e.requiresAny[0]]=true;
+         t.marks.wenWitness=true;
+         assert(!townPerform(t,"arc",id,index).ok);
+         t.gear.push("twoSignatures");
        }
        const res=townPerform(t,"arc",id,index), next=choice.e.jump??stage+1;
        assert(res.ok,JSON.stringify([id,stage,index,res]));

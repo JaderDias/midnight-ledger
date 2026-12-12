@@ -1,39 +1,48 @@
 # The Midnight Ledger
 
-A text adventure and shop-management game set in Bellwick. Trading and inventory unlock when you take Ada’s shop key and ledger on Saturday morning. You can open for trade with what’s already on the shelves or carry on with the story.
+[Play The Midnight Ledger](https://jaderdias.github.io/midnight-ledger/)
 
-**[Play The Midnight Ledger on GitHub Pages](https://jaderdias.github.io/midnight-ledger/)**
+After twenty-seven years away, you return to Bellwick with a letter from a solicitor. Your aunt Ada is missing. Her shop is still stocked, her bills are paid, and the bus driver refuses to take you across the causeway.
 
-Use **Light mode** in the game header to switch to a parchment theme. Dark is the default, and your choice is saved in this browser independently of your game progress.
+## Playing
 
-## Choice consequences
+Choose an action by clicking, tapping, or pressing its number. The **Character** panel lets you name the protagonist or change their identity at any time. Your memories affect your character sheet and lock in Chapter 8. Light mode uses a parchment background. Both themes use the same original SVG illustrations, which reflect the time, location, people and evidence in the scene.
 
-The human story spans nine chapters and eight days (Friday to the following Saturday). An Embraced protagonist has five more playable chapters, including a war six weeks after the Second Inquisition chapter. The shop becomes a source of testimony, Vale is introduced before the supernatural reveal, and the rescue leads to a quieter recovery and a chance to work with Miriam before deciding whether to accept the Embrace. Vale’s guards react to mistakes and can make later checks harder. Vale’s feeding rota is an abuse he hides from the Camarilla, not an accepted practice. The Embrace can be consensual (Brujah or Nosferatu) or the result of a failed check in a clearly warned trap (Tzimisce). All three sires act without the Prince’s leave, which affects the court route. Each clan has its own costs in the new chapters. Staying human remains a complete route. Existing vampire endings can continue into the new chapters without a restart; old vampire saves remain Brujah. Chapter 13 brings a Second Inquisition inquiry to Bellwick through mundane records. Existing saves that finished the vampire nights can continue into this chapter from the ending screen. The story is V5-inspired and simplifies clan gifts, banes, and rolls for the browser.
+The opening investigation spans nine chapters. The order you visit witnesses matters. A third stop costs time. Coming back to a conversation lets you pick up the remaining decisions, with earlier text available to reread.
 
-**Chapter 14: The War for Bellwick.** Make two commitments before the rival faction arrives. Spend £32 of actual shop cash on private security, give vitae to a ghoul company at a Hunger and Humanity cost, back Anca’s fleshcrafted szlachta, or strike a reciprocal pact with the valley’s independent Kindred. Your preparations change the odds and what happens at the bridge, the mill, or the courthouse. The war plays out through story choices and dice checks, not tactical combat. Continue from an existing Second Inquisition ending without restarting.
+Checks show the odds before a reroll. A die showing 6 or higher counts as a success. Each pair of tens adds two more successes. On a failure or messy critical, spend one Willpower to reroll up to three ordinary dice once. A pending roll survives a refresh. Training costs experience, and practice can also raise Observation, Rapport and Resolve.
 
-Every main-story and lead decision gets an in-world response. Checks can change that response, and some things you learn or arrange on the way help in later scenes.
+## Businesses
 
-## Scene illustrations
+Saturday’s handover unlocks the map, contacts, leads and trading. Open **Businesses** to appoint Jo Marchant at Ada’s Provisions. You can buy Orchard Lane Bakery, Bridge Street Laundry and the county print shop, each with its own manager. All four businesses share a cash balance.
 
-The story, town, and open leads have original vector illustrations. Locations keep their own backdrop, with lighting and portraits changing to match the current page. The artwork also works offline.
+Managers handle pricing, trade and replenishment without using your actions. They settle when you start the next shop day or the story advances to another date. A time jump counts as a single transition. **Recent shifts** shows receipts and costs. Take the keys back whenever you want manual control. Weather, inspections, weekly overhead and local emergencies affect trade.
 
-## Backstory and checks
+## Later chapters
 
-The game opens on the road, not with a form. Name your character at Ada’s envelope, remember an old crush at the market if you want, and optionally describe your orientation later. The crush changes a memory in the next scene, not your orientation or dice. The Character panel remains available for editing name, gender, and orientation.
+<details>
+<summary>Story spoilers and supernatural rules</summary>
 
-In Chapter 8, leaving the planning scene locks the six backstory questions for that playthrough. Late story checks use the sheet: a relevant attribute of 3+ and a relevant skill of 2+ each contribute one die, on top of the story pool. The choice label shows when the sheet adds dice. Identity details remain editable and do not affect rolls.
+Staying human leads to a complete ending. The Embrace opens five additional chapters, including the Second Inquisition and the War for Bellwick. Brujah and Nosferatu have consent routes. The Tzimisce route involves a clearly signposted trap. All three sires act without the Prince’s leave.
 
-**Restart** clears story progress, the childhood crush, and backstory answers. It keeps your character identity and town progress.
+This fan chronicle adapts V5 for solo play. Hunger dice replace ordinary dice and cannot be rerolled with Willpower. Waking and using powers risk a Hunger increase. Feeding sources carry different costs. Stains prompt Remorse, and losing all Humanity ends the character’s story.
 
-## Host it yourself
+The people you protect, your exposure, and agreements with local factions can affect later checks. Prepare two commitments for the war. Matching both to your objective earns an additional die. What becomes of the people who helped you depends on how you settle your obligations. A failed objective offers a recovery path, including an explicitly optional risk of Final Death.
 
-Publish the contents of `dist/` on any static web server. The entry point is `index.html`. No build step, backend, dependencies, API keys, or ChatGPT login are required. The GitHub visibility setting and the visibility of the hosted site are separate.
+</details>
 
-To play locally on a desktop, open `dist/index.html` in your browser and keep the other files in `dist/` alongside it. On iPhone, use the GitHub Pages link above or your own HTTPS URL in Safari. The game saves in the browser; saves from a different domain or device do not transfer automatically.
+## Saves and hosting
+
+Progress saves in the current browser. Restart keeps your identity and town progress, including businesses, and clears the story and backstory answers. Older saves are upgraded on load.
+
+Publish the contents of `dist/` on a static web server, or keep the directory together and open `dist/index.html` locally. There is no build step, backend or external asset service. The live page uses the existing GitHub Pages publishing branch.
 
 ## Tests
 
+Run from the repository root with Node.js.
+
 ```sh
-node tests/check.cjs && node tests/town.cjs && node tests/character.cjs && node tests/deposit.cjs && node tests/art.cjs && node tests/story-review.cjs && node tests/lead-review.cjs && node tests/pacing.cjs && node tests/nights.cjs && node tests/war.cjs
+for test_file in tests/*.cjs; do node "$test_file" || exit 1; done
 ```
+
+The suites cover story routes, dialogue and consequences, investigation order, art, character sheets, rules, saved rolls, businesses, leads and endings. The interface test runs the scripts in page order against a simulated DOM.

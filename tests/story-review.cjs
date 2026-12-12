@@ -1,7 +1,6 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
 const context=vm.createContext({assert,localStorage:{getItem(){return null;}}});
-const scripts=["story.js","story-middle.js","story-end.js","story-payoffs.js","game.js"];
-vm.runInContext(scripts.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
+vm.runInContext(require("./load.cjs")()+`
  const initial=init();
  assert.deepEqual(Object.keys(STORY_PAYOFFS).sort(),Object.keys(SCENES).sort());
  assert.equal(storyPayoff(initial),"");

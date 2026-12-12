@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
-vm.runInContext(["story.js","story-middle.js","story-end.js","story-payoffs.js","game.js"].map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
+vm.runInContext(require("./load.cjs")()+`
  const at=(node,flags={})=>({...init(),node,flags});
  const choose=(s,i,passes=true)=>advance(s,i,()=>passes?.99:0);
  assert.match(SCENES.road.body,/arm across the road stops vehicles/);

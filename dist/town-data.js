@@ -6,14 +6,14 @@ const STOCK={
   repair:{name:"Repaired radios",cost:7,standard:16,min:9,max:23,note:"Second-hand sets from Mara’s bench. Needs the repair counter."}
 };
 const PLACES={
-  shop:{name:"Ada’s shop",when:"BACK OF HIGH STREET",contact:null,copy:"The sign says PROVISIONS, in flaking gilt. Inside, the shelves are shallow enough that you cannot hide an empty row by moving boxes to the front. Under the till is a tin marked CHANGE, and under that, a note in Ada’s hand: Good stock is what they're still glad they bought tomorrow."},
-  market:{name:"Market Square",when:"HIGH STREET",contact:"elsie",copy:"Elsie Hart sets out her jars in order of hue, not price. It makes the lighter ones look like morning. The other stallholders have put down a board over the place where last winter’s frost pushed up the stones; if you step on the end closest to the cheese stall, it rocks like a seesaw."},
-  inn:{name:"The Bream Inn",when:"EAST END",contact:"nell",copy:"Nell leaves the top latch open while there is still stew on the stove. A stack of unpaid tabs sits beneath the serving hatch, held together by an elastic band she's been threatening to replace for years. If you ask who owes what, she tells you who needs carrying home."},
-  bridge:{name:"Causeway and bridge",when:"RESERVOIR ROAD",contact:"lewis",copy:"The oldest stones on the bridge are still warm on the inland face. Lewis knows which cracks are new and which ones only look new when it rains. He has marked places where somebody should stand if there is another flood, and never mentioned it to the council."},
-  repair:{name:"Bell’s Repair",when:"HIGH STREET",contact:"mara",copy:"There are three radios on Mara’s bench and a small label printer that only works after it has heard a raised voice. She keeps the good screws in the saucer from a set that belonged to her grandmother. Nothing is thrown away before she has held it up to the light."},
-  church:{name:"St. Orison’s",when:"CHURCH LANE",contact:"colm",copy:"The outer steps have been replaced with three different kinds of stone. Inside, Colm has left a box of blank labels beside the bread, in case somebody new comes in who doesn't want to say their name out loud."},
-  archive:{name:"Public archive",when:"FORMER COUNCIL BUILDING",contact:"owen",copy:"Owen has moved the fragile records to the top shelf, though the shelves no longer fit the room. When somebody asks whether a particular box has been lost, he offers to let them hold it before answering. Most people change the question once it is in their hands."},
-  mill:{name:"The old mill",when:"BELOW THE RESERVOIR",contact:"lenore",copy:"The wheel isn't connected to anything that has been used in years. Lenore oils it anyway. The gaps between the boards let in enough light to read by, or to choose the places in the room where you won't be seen from outside."}
+  shop:{name:"Ada’s shop",when:"18 HIGH STREET · MARKET SQUARE",contact:null,copy:"The sign says PROVISIONS, in flaking gilt. Inside, the shelves are shallow enough that you cannot hide an empty row by moving boxes to the front. Under the till is a tin marked CHANGE, and under that, a note in Ada’s hand: Good stock is what they're still glad they bought tomorrow."},
+  market:{name:"Market Square",when:"HIGH STREET · CAFÉ AND COURTHOUSE",contact:"elsie",copy:"Elsie Hart sets out her jars in order of hue, not price. It makes the lighter ones look like morning. The other stallholders have put down a board over the place where last winter’s frost pushed up the stones; if you step on the end closest to the cheese stall, it rocks like a seesaw."},
+  inn:{name:"The Bream Inn",when:"21 HIGH STREET · EAST END",contact:"nell",copy:"Nell leaves the top latch open while there is still stew on the stove. A stack of unpaid tabs sits beneath the serving hatch, held together by an elastic band she's been threatening to replace for years. If you ask who owes what, she tells you who needs carrying home."},
+  bridge:{name:"Causeway and bridge",when:"RESERVOIR ROAD · ABOVE THE FERRY LANDING",contact:"lewis",copy:"The oldest stones on the bridge are still warm on the inland face. Lewis knows which cracks are new and which ones only look new when it rains. He has marked places where somebody should stand if there is another flood, and never mentioned it to the council."},
+  repair:{name:"Bell’s Repair",when:"22 HIGH STREET · OPPOSITE THE INN",contact:"mara",copy:"There are three radios on Mara’s bench and a small label printer that only works after it has heard a raised voice. She keeps the good screws in the saucer from a set that belonged to her grandmother. Nothing is thrown away before she has held it up to the light."},
+  church:{name:"St. Orison’s",when:"CHURCH LANE · BY THE CLINIC",contact:"colm",copy:"The outer steps have been replaced with three different kinds of stone. Inside, Colm has left a box of blank labels beside the bread, in case somebody new comes in who doesn't want to say their name out loud."},
+  archive:{name:"Public archive",when:"OLD SCHOOL ROAD · FORMER COUNCIL BUILDING",contact:"owen",copy:"Owen has moved the fragile records to the top shelf, though the shelves no longer fit the room. When somebody asks whether a particular box has been lost, he offers to let them hold it before answering. Most people change the question once it is in their hands."},
+  mill:{name:"The old mill",when:"MILL LANE · BELOW THE RESERVOIR",contact:"lenore",copy:"The wheel isn't connected to anything that has been used in years. Lenore oils it anyway. The gaps between the boards let in enough light to read by, or to choose the places in the room where you won't be seen from outside."}
 };
 const PEOPLE={
   elsie:{name:"Elsie Hart",role:"Market supplier",place:"market",hello:"Elsie lays aside a chipped saucer for you. “Ada used to show up just before I packed the stall. If you know what you need, tell me before I start counting it.”",friendly:"Elsie slides the supplier’s price list across the counter instead of the one with neat handwriting. She treats this as a less intimate gesture than looking you in the eye.",gift:"tea"},
@@ -35,13 +35,29 @@ const CONTRACTS={
 };
 const DAYS=[
   {name:"Market morning",desc:"Good footfall. Locals notice fair prices.",boost:{tea:1,preserves:1}},
-  {name:"Rain all afternoon",desc:"Tea and candles sell; preserves are quieter.",boost:{tea:2,candles:1,preserves:-1}},
+  {name:"Rain all afternoon",desc:"Tea and candles sell. The jam van is stuck up the valley.",boost:{tea:2,candles:1,preserves:-1},short:"preserves"},
   {name:"Clear and cold",desc:"Quieter on the street. Candle sales pick up after dark.",boost:{candles:2}},
   {name:"Coach in from the county",desc:"Visitors buy gifts and stop to browse.",boost:{preserves:2,repair:1}},
-  {name:"Power cuts on the low road",desc:"Candles and working radios are in demand.",boost:{candles:2,repair:2}},
+  {name:"Power cuts on High Street",desc:"Candles and radios are in demand. The workshop has no power to repair more sets.",boost:{candles:2,repair:2},short:"repair"},
   {name:"Saturday trade",desc:"A busy day for every shelf.",boost:{tea:1,candles:1,preserves:1,repair:1}},
   {name:"A quiet Sunday",desc:"Fewer passers-by; regulars still come in.",boost:{tea:-1,preserves:-1}}
 ];
+const NIGHT_ROOMS={
+ haven:["A shuttered haven","Rest here to regain 1 Willpower on waking."],
+ network:["A private phone line","Arrange one discreet feeding per chapter."],
+ influence:["A room for court business","Gain one die at Camarilla hearings."]
+};
+// Once-only beats between a first visit and an established friendship.
+const RETURN_CALLS={
+ elsie:["Elsie puts the scale weights away and lends you her stool. A boy buys a single egg and carries it home in his hat.","A corner of your old order sticks out of her account book. She has marked the crates you sent back in good condition."],
+ nell:["Nell has a needle in her mouth. You hold the hem of a curtain steady while she finishes the last inch.","From the landing she sends you back to fetch the guests’ shoes. By the time you get upstairs there’s a clean towel over each pair."],
+ lewis:["A child in a wool hat waits for Lewis to wave before she runs the whole length of the bridge. He keeps a tally of her times on his sleeve.","Lewis lets you hold the end of the measuring tape. The mark you made on the post has gone under the water."],
+ mara:["Mara fits a dial to an old set. When the music starts you catch her looking for someone in the empty doorway.","A package from the next valley has come for you both. You spend the last of the evening sorting its tiny brass screws by length."],
+ colm:["Colm has been asked to ring the bell for a wedding in a town he has never seen. He checks the time against your watch.","You find Colm in the vestry taking up the hem of a choir robe. On the little stool beside him is a saucer full of pins."],
+ owen:["Owen hands you a jar of paste. Between you, the torn corner of the oldest parish map goes back where it belongs.","Owen takes a print out to the steps in a brown envelope. You wait with him until its owner waves from the bus."],
+ lenore:["Lenore holds the outer door while you take in the dry laundry. Each pillowcase carries a different embroidered flower.","A new hinge lies beside the wheel. Lenore wants you here to listen while she tries the door from the other side."],
+ vittoria:["Vittoria lets you try the scales used to weigh the old coins. A button on her sleeve weighs as much as a sixpence.","She has taken a black ribbon off an old account. You watch her smooth it flat before she folds it into her purse."]
+};
 const GEAR={
  key:["Shop key","Ada’s note is tied around its neck. It cannot be sold."],
  notebook:["Field notebook","Your notes from the first weekend and the stories people tell afterward."],
@@ -52,6 +68,42 @@ const GEAR={
  transcript:["Bellwick testimony","An account the witnesses agreed could leave the town."],
  deed:["Community provision agreement","Bellwick’s new plan for the shop, signed in several different inks."]
 };
-Object.assign(PLACES, {bank:{name:"Bellwick Mutual Bank",when:"CLOCK CORNER · HIGH STREET",contact:"vittoria",copy:"The brass over the doors was polished in a small square where workmen meant to keep going. Inside, a marble counter divides the banking hall cleanly in two. The thin line in the floor below it is where borrowers shuffled their feet for almost a hundred years."}});
+Object.assign(PLACES, {bank:{name:"Bellwick Mutual Bank",when:"20 HIGH STREET · CLOCK CORNER",contact:"vittoria",copy:"The brass over the doors was polished in a small square where workmen meant to keep going. Inside, a marble counter divides the banking hall cleanly in two. The thin line in the floor below it is where borrowers shuffled their feet for almost a hundred years."}});
 Object.assign(PEOPLE,{"vittoria":{"name":"Vittoria Giovanni","role":"Hecata · Mortuary and bank liaison","place":"bank","hello":"Vittoria sets out a second receipt. She doesn't assume you came to sign it.","friendly":"“You have a witness now,” Vittoria says. “Decide what you want the witness to remember.”","gift":"tea"},"wen":{"name":"Wen Sallow","role":"Malkavian · Archive researcher","place":"archive","hello":null,"friendly":null,"gift":"tea"},"iona":{"name":"Iona Vale","role":"Toreador · Pianist and curator","place":"inn","hello":null,"friendly":null,"gift":"tea"},"hales":{"name":"Beatrice Hales","role":"Ventrue · Camarilla Prince of Bellwick","place":"bank","hello":null,"friendly":null,"gift":"tea"},"safiya":{"name":"Safiya Dar","role":"Banu Haqim · Sheriff","place":"repair","hello":null,"friendly":null,"gift":"tea"},"rook":{"name":"Rook Fen","role":"Gangrel · River guide","place":"bridge","hello":null,"friendly":null,"gift":"tea"},"hester":{"name":"Hester Quinn","role":"Brujah · Church watch organizer","place":"church","hello":null,"friendly":null,"gift":"tea"},"anca":{"name":"Anca Voss","role":"Tzimisce · Fleshcrafter","place":"mill","hello":null,"friendly":null,"gift":"tea"}});
 Object.assign(GEAR,{"bankReceipt":["Bellwick Mutual receipt","Ada’s signature and an entry for a deposit nobody is supposed to open."],"burialCounterfoil":["Mortuary counterfoil","Vittoria’s copy bears a thumbprint in the box marked PERSON RECEIVED."],"harpSlip":["Receipt for the museum harp","The only slip Wen found with a witness and a time worth remembering."],"transferWrit":["The Prince’s transfer writ","An order to receive Isidore Fenn and his coffin at Bellwick Mutual."],"riverTag":["Rook’s iron tag","The crossing’s matching witness tag, kept beside the river."],"witnessRoster":["Ferry witnesses","Names volunteered for court, without private household addresses."],"twoSignatures":["Two signatures, one hand","Safiya’s two documents in a single copy. One name was borrowed."],"ancaStatement":["Anca’s signed account","Her account of why the Sabbat wanted a second porter with the first porter’s hand."],"debtRelease":["Bellwick Mutual disposition","The written ruling on the coffin and the household accounts."]});
+
+// Inventory at the other premises is separate from Ada's shelves. Each lot
+// represents one sale and includes its materials. Fees apply on trading days.
+const FIRMS={
+  shop:{name:"Ada’s Provisions",manager:"Jo Marchant",wage:8},
+  bakery:{name:"Orchard Lane Bakery",manager:"Peg Fenwick",price:42,stock:4,
+    good:"loaves",cost:2,rate:4,rent:2,wage:3,demand:[5,4,5,4,3,6,3],
+    description:"At the top of Orchard Lane. The Saturday queue reaches the pear tree."},
+  laundry:{name:"Bridge Street Laundry",manager:"David Ashe",price:72,stock:3,
+    good:"bundles",cost:2,rate:7,rent:3,wage:4,demand:[3,5,3,4,2,3,2],
+    description:"In the lower ward. Wet weather fills the drying racks. Refugees bring extra work during the evacuation."},
+  press:{name:"The County Print Shop",manager:"Kitty Short",price:115,stock:3,
+    good:"print runs",cost:4,rate:10,rent:4,wage:5,demand:[4,3,4,5,0,4,2],
+    description:"Programmes and county circulars on Old School Road. Extra work at the inspection, no printing during a power cut."}
+};
+// One settlement per new story date. A jump of several weeks closes one
+// trading day. Explicit shop days count as having covered that transition.
+const BUSINESS_DATES=[
+ "square archive church ferry return1 cafe",
+ "shopday valevisit",
+ "tomsearch supper",
+ "tape knock landing culvert",
+ "witness ada lenore ledger lockdown gatehouse refuge",
+ "nightwork mill vigil underwell underterms trap offer consent",
+ "underwake trapwake human embrace counterplan",
+ "plan porches press bridge cross public court escape",
+ "firstDusk hungerAid nightHunt",
+ "haven caller",
+ "darkCourt darkNetwork",
+ "nightFinish",
+ "hunterLetter hunterDepot hunterInn",
+ "hunterDawn",
+ "warCouncil warPrep",
+ "warDeployment",
+ "warAfter"
+].map(group=>group.split(" "));

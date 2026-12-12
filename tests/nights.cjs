@@ -1,8 +1,7 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
-const scripts=["story.js","story-middle.js","story-end.js","story-payoffs.js","game.js"];
-vm.runInContext(scripts.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
+vm.runInContext(require("./load.cjs")()+`
  const entry={...init(),node:"mill",notice:5,ties:5,resolve:5};
- const move=(s,i,pass=true)=>advance(s,i,()=>pass?.99:0);
+ const move=(s,i,pass=true)=>advance(s,i,()=>pass?.79:0);
  const chain=(s,route)=>route.reduce((state,i)=>move(state,i),s);
  const brujah=chain(entry,[1,1,1,1]);
  const nos=chain(entry,[2,1,1]);
@@ -32,12 +31,16 @@ vm.runInContext(scripts.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
    assert.equal(move(hunger,0,false).flags.walkedAway,true);
    assert(move(hunger,0).hunger<move(hunger,0,false).hunger);
    const have=move(aid,0), shared=move(have,0), privateRoom=move(have,1);
-   const court=move(shared,0), network=move(privateRoom,1);
+   assert.equal(shared.interlude,"sire");
+   const met=move(shared,0), alone=move(privateRoom,1);
+   assert.equal(met.flags.sireHelp,true);assert.equal(alone.flags.sireDefied,true);
+   const court=move(met,0), network=move(alone,1);
    const c=clanOf(start);
    assert.equal(settings(court,options(court)[0]).bane,c==="Nosferatu"||c==="Brujah"&&court.hunger>=4);
    assert.equal(settings(network,options(network)[0]).gift,c==="Nosferatu");
    assert.equal(settings(network,options(network)[1]).gift,c==="Brujah");
-   assert.equal(settings(network,options(network)[0]).bane,c==="Tzimisce");
+   assert.equal(settings(network,options(network)[0]).bane,false);
+   assert.equal(settings({...network,flags:{hiddenHaven:true}},options(network)[0]).bane,c==="Tzimisce");
    for(const room of [court,network])for(const pass of [true,false]){
      const final=move(room,0,pass);
      assert.equal(final.node,"nightFinish");
@@ -45,7 +48,9 @@ vm.runInContext(scripts.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
      for(const i of [0,1]){
        const chapter=move(final,i);
        assert.equal(chapter.node,"hunterLetter");
-       const end=chain(chapter,[0,0,0]);
+       const review=chapter.interlude?move(chapter,0):chapter;
+       const call=chain(review,[0,0]);assert.equal(call.interlude,"phone");
+       const end=chain(call,[0,0]);
        assert.equal(end.node,"end");
        assert.equal(end.ending,"daylight");
        assert.equal(end.flags.nightsDone,i?"leave":"stay");
@@ -73,7 +78,7 @@ vm.runInContext(scripts.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
    assert(hunterFiction(result).length>65);
    outcomes.add(hunterFiction(result));
    for(const i of [0,1]){
-     const end=move(result,i);
+     const end=move(move(result,0),i);
      assert.equal(end.node,"end");
      assert.equal(end.ending,"truce");
      assert.equal(end.flags.hunterDone,i?"call":"return");

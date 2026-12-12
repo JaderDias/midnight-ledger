@@ -1,6 +1,6 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
 const context=vm.createContext({assert});
-vm.runInContext(['story.js','story-middle.js','story-end.js','game.js'].map(x=>fs.readFileSync('dist/'+x,'utf8')).join('\n')+`
+vm.runInContext(require("./load.cjs")()+`
 const visited=new Set(),ends=new Set(),checkRuns=[];
 assert.equal(CHAPTERS.length,14);
 assert.equal(Object.keys(SCENES).length,67);
@@ -11,9 +11,9 @@ for(const [id,scene] of Object.entries(SCENES)){
 }
 function sample(seed,face,how){
   let s=init(), firstReveal=0,words=0, n=seed+1;
-  while(s.turns<65){
+  while(s.turns<80){
     if(s.node==='end'){if(!canBeginWar(s))break;s=beginWar(s);}
-    visited.add(s.node); words+=SCENES[s.node].body.split(/\\s+/).length;
+    visited.add(s.node); words+=(s.interlude?bloodScene(s):warScene(s)||investigationScene(s)||SCENES[s.node]).body.split(/\\s+/).length;
     if(s.node==='witness')firstReveal=s.turns;
     if(!firstReveal)assert(!s.turned);
     if(s.node==='cafe')assert(s.visits.length>=2);
@@ -23,7 +23,7 @@ function sample(seed,face,how){
     if(how==='human'&&s.node==='mill')i=0;
     if(how==='turned'&&s.node==='mill')i=1;
     if(how==='turned'&&['vigil','offer','consent'].includes(s.node))i=1;
-    s=advance(s,i,()=>face);
+    if(warBlocked(s,os[i]))i=os.findIndex(o=>!warBlocked(s,o)); const next=advance(s,i,()=>face);assert.notEqual(s,next,s.node);s=next;
   }
   assert(s.node==='end'); assert(firstReveal>=17); assert(s.turns>=29);
   assert(ENDINGS[s.ending]); assert(s.visits.length>=2);

@@ -1,0 +1,205 @@
+"use strict";
+const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
+
+// Execute the actual page scripts as separate classic scripts in document order.
+const index=fs.readFileSync("dist/index.html","utf8");
+const scripts=Array.from(index.matchAll(/<script\b[^>]*\bsrc="([^"?#]+)/g),([,file])=>
+  new vm.Script(fs.readFileSync("dist/"+file,"utf8"),{filename:file}));
+const saves=new Map();
+function page(){
+  const controls=new Map();
+  function get(key){
+    if(!controls.has(key))controls.set(key,{
+      dataset:{},options:[{value:""}],value:"",events:{},parentElement:{},innerHTML:"",open:false,
+      elements:{namedItem:name=>get("field:"+name)},querySelector:get,getElementById:id=>get("#"+id),
+      addEventListener(k,fn){this.events[k]=fn;},showModal(){this.open=true;},
+      close(){this.open=false;this.events.close?.();},focus(){},scrollIntoView(){},setAttribute(){},
+      insertAdjacentHTML(_,text){this.innerHTML+=text;},
+      querySelectorAll(selector){
+        // Submit the boxes the game itself checked, not a synthetic roll.
+        if(selector==="input[data-die]:checked")
+          return Array.from(this.innerHTML.matchAll(/data-die="(\d+)" checked/g),([,die])=>({dataset:{die}}));
+        return [];
+      }
+    });
+    return controls.get(key);
+  }
+  for(const [tag,id] of index.matchAll(/<[^>]*\bid="([^"]+)"[^>]*>/g))get("#"+id).hidden=/\bhidden\b/.test(tag);
+  const document=get("document");
+  document.documentElement=get("html");
+  const ctx=vm.createContext({document,localStorage:{getItem:k=>saves.get(k)??null,setItem:(k,v)=>saves.set(k,v)}});
+  const random=value=>vm.runInContext("Math.random=()=>"+value,ctx);
+  random(0.75); // Successful dice without a pair of tens.
+  for(const script of scripts)script.runInContext(ctx);
+  document.events.DOMContentLoaded();
+  const key=vm.runInContext("KEY",ctx);
+  const read=()=>JSON.parse(saves.get(key)||'{"node":"start"}');
+  const html=id=>get("#"+id).innerHTML;
+  // Delegate clicks only for buttons actually offered and enabled by the renderer.
+  function click(id,attr="",dataset={}){
+    const control=get("#"+id);
+    assert.equal(control.hidden,false,id+" is hidden");
+    if(attr){
+      const tag=Array.from(control.innerHTML.matchAll(/<button\b[^>]*>/g),m=>m[0]).find(b=>
+        b.includes("data-"+attr)&&Object.entries(dataset).every(([k,v])=>b.includes('data-'+k+'="'+v+'"')));
+      assert(tag&&!tag.includes(" disabled"),"Unavailable "+attr+" at "+read().node+" "+JSON.stringify(dataset));
+    }
+    control.events.click({target:{dataset,closest(){return this;},hasAttribute:a=>a==="data-"+attr}});
+  }
+  return {get,html,read,click,random,story:(attr,data)=>click("story",attr,data),
+    choose:i=>click("story","choice",{choice:String(i)}),
+    view:view=>click("view-nav","view",{view}),
+    town:(action,arg,n="")=>click("town-shell","action",{action,arg,n:String(n)})};
+}
+
+let p=page();
+assert.match(p.html("story"),/The road into Bellwick/);
+assert.match(p.html("scene-art"),/data-place="road"[\s\S]+class="scene-portrait" data-person="Bus driver"><svg/);
+assert.equal(p.get("#view-nav").hidden,true);
+assert.equal(p.get("#town-shell").hidden,true);
+assert.equal(p.get("#character-dialog").open,false);
+assert.doesNotMatch(p.html("sheet"),/Businesses|Hunger|FLEDGLING/);
+p.click("theme-toggle");
+assert.equal(p.get("html").dataset.theme,"light");
+
+function visitBusinesses(){
+  const scene=p.html("story"),before=p.read();
+  assert.match(p.html("view-nav"),/data-view="businesses"/);
+  p.story("town",{town:"businesses"});
+  assert.equal(p.get("#story-layout").hidden,true);
+  assert.match(p.html("town-shell"),/Premises for sale/);
+  p.town("appoint","shop");
+  assert.match(p.html("town-shell"),/MANAGED BY JO/);
+  p.view("town");
+  p.view("story");
+  assert.equal(p.get("#story-layout").hidden,false);
+  assert.equal(p.get("#town-shell").hidden,true);
+  assert.deepEqual(p.read(),before);
+  assert.match(p.html("sheet"),/Businesses · 1 owned[\s\S]*1 managed/);
+  const prose=scene.match(/<div class="prose">.*?<\/div>/)[0];
+  const folded='<details class="recap"><summary>Reread this scene</summary>'+prose+'</details>';
+  assert(p.html("story").includes(folded));
+  const visible=p.html("story").replace(folded,"");
+  assert(!visible.includes(prose));
+  assert.match(visible,/data-choice="0"/);
+}
+
+function retry(){
+  p.random(0.01);
+  p.choose(0);
+  const pending=p.read(),display=p.html("story");
+  assert(pending.pending&&!pending.pending.roll.ok);
+  assert.match(display,/One more chance/);
+  assert.equal(p.get("#view-nav").hidden,true);
+  p=page();
+  assert.equal(p.get("html").dataset.theme,"light");
+  assert.equal(p.html("story"),display);
+  assert.equal(p.get("#view-nav").hidden,true);
+  p.story("reroll");
+  const result=p.read();
+  assert.equal(result.pending,null);
+  assert.equal(result.turns,pending.turns+1);
+  assert.equal(result.spentWill,pending.spentWill+1);
+  assert(result.roll.rerolled&&result.roll.ok);
+  assert.equal(result.roll.faces.filter(f=>f.changed).length,3);
+  assert.match(p.html("story"),/Willpower spent/);
+  assert.equal(p.get("#view-nav").hidden,false);
+}
+
+function hearing(){
+  p.view("town");
+  // Take the mill route, return to the bank with Wen and the signatures.
+  const places=["shop","bank","archive","inn","bank","bridge","mill","repair","mill","bridge","bank","bank","shop"];
+  const choices=[0,1,0,0,0,0,0,2,2,0,0,3,0];
+  for(const [i,place] of places.entries()){
+    if(p.html("town-shell").includes('data-action="travel" data-arg="'+place+'"'))p.town("travel",place);
+    assert.match(p.html("town-shell"),/class="scene-art scene-art-inline"/);
+    if(i===10){
+      assert.match(p.html("town-shell"),/Wen states what/);
+      p.view("leads");
+      p.view("town");
+      const html=p.html("town-shell");
+      assert.match(html,/<summary>Reread this scene<\/summary>[\s\S]+Wen states what/);
+      assert(!html.replace(/<details[^>]*>[\s\S]*?<\/details>/g,"").includes("Wen states what"));
+    }
+    p.town("arc","deposit",choices[i]);
+  }
+  assert.doesNotMatch(p.html("town-shell"),/data-arg="deposit"/);
+  p.view("story");
+  assert.equal(p.read().node,"mill");
+  assert.match(p.html("story"),/<summary>Reread this scene<\/summary>/);
+}
+
+// Revisit a decision hub twice, then follow Miriam into the vampire chapters.
+const route={mill:1,vigil:1,offer:1,consent:1,cross:1};
+const returns=[],interludes=[],preparations=[];
+for(let step=0;step<80;step++){
+  const s=p.read(),id=s.node,story=p.html("story"),art=p.html("scene-art");
+  assert.match(art,/^<figure class="scene-art"/);
+  assert.doesNotMatch(story,/undefined|NaN/);
+  if(id==="end"){
+    if(!s.flags.warDone){p.story("war");continue;}
+    assert.equal(s.clan,"Brujah");
+    assert(s.flags.warHeld&&s.flags.hunterDone&&s.flags.nightsDone);
+    assert.match(story,/CHAPTER 14/);
+    assert.doesNotMatch(story,/data-war/);
+    break;
+  }
+  if(id==="letter"){
+    p.story("memory",{memory:"past",answer:"medic"});
+    p.click("edit-character");
+    assert(p.get("#character-dialog").open);
+    assert.equal(p.get("#tabletop-sheet").hidden,false);
+    assert.match(p.html("tabletop-sheet"),/Paramedic/);
+    p.click("skip-character");
+  }
+  if(id==="shopfront"){
+    const note=story.match(/<blockquote class="till-note"[^>]*>(.*?)<\/blockquote>/);
+    assert(note);
+    assert.match(note[1],/mind the shop until I can turn the sign myself/);
+    assert.match(note[1],/The change tin is for stock/);
+    assert(story.indexOf("the word “until”")>note.index+note[0].length);
+  }
+  if(id==="square")visitBusinesses();
+  if(id==="mill")hearing();
+  if(id==="archive"){
+    assert.doesNotMatch(story,/class="recap"/);
+    retry();
+    continue;
+  }
+  if(id==="return1"){
+    returns.push(story.match(/<div class="prose">.*?<\/div>/)[0]);
+    if(returns.length===2)assert.match(art,/data-person="Council clerk"/);
+  }
+  if(id==="firstDusk")assert.match(p.html("sheet"),/BRUJAH · FLEDGLING[\s\S]+Hunger/);
+  if(s.interlude){
+    interludes.push(s.interlude);
+    if(s.interlude==="sire")assert.match(art,/data-place="mill" data-light="dusk"[\s\S]+data-person="Miriam"/);
+    if(s.interlude==="phone"){
+      assert.match(art,/data-place="shop" data-light="dawn"/);
+      assert.doesNotMatch(art,/data-person=/);
+    }
+  }
+  if(id==="warPrep"){
+    assert(story.includes("Agreements "+preparations.length+" / 2"));
+    preparations.push(story.match(/<div class="prose">.*?<\/div>/)[0]);
+  }
+  const available=[...story.matchAll(/data-choice="(\d+)">/g)];
+  assert(available.length,"No enabled choices at "+id);
+  p.choose(route[id]??available[0][1]);
+  if(id==="plan"){
+    const dialog=p.get("#lock-dialog");
+    assert(dialog.open);
+    dialog.returnValue="lock";
+    dialog.close();
+    assert(p.read().backgroundLocked);
+  }
+  if(s.interlude)assert.notEqual(p.html("scene-art"),art);
+  assert(!p.read().pending);
+}
+assert(p.read().flags.warDone);
+assert.equal(new Set(returns).size,2);
+assert.equal(new Set(preparations).size,2);
+assert.deepEqual(interludes,["sire","phone"]);
+assert.equal(page().html("story"),p.html("story"));
+console.log("Page scripts, portraits, businesses, folded scenes, persisted reroll, interludes and Brujah ending passed.");

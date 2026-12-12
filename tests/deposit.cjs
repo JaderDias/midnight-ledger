@@ -8,6 +8,18 @@ vm.runInNewContext(["story.js","town-data.js","town-stories.js","town-engine.js"
    for(const id of item.meet||[])assert(PEOPLE[id]);
    for(const {e} of item.choices){if(e.gear)assert(GEAR[e.gear]);if(e.favor)assert(PEOPLE[e.favor]);}
  }
+ const heard=initialTown();heard.maxChapter=4;
+ for(const choice of [0,1,0,0,0,0,0,2,2,0,0]){
+   const step=arc.steps[heard.stages.deposit||0];
+   assert(townPerform(heard,"travel",step.place).ok);
+   assert(townPerform(heard,"arc","deposit",choice).ok);
+ }
+ assert(heard.marks.wenWitness&&heard.gear.includes("twoSignatures"));
+ assert(!heard.marks.depositWitness&&!heard.marks.depositEvidence&&!heard.marks.depositAnca&&!heard.marks.depositRiverWitness&&!heard.marks.depositWritten);
+ assert.equal(heard.stages.deposit,12);
+ assert.equal(depositNeeds(heard),"");
+ assert(townPerform(heard,"arc","deposit",3).ok);
+ assert(townSupport(heard).treaty);
  const locked=initialTown(); locked.maxChapter=3;
  assert.equal(arcStatus(locked,"deposit"),"locked");
  assert(!townPlaces(locked).includes("bank"));

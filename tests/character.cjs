@@ -4,7 +4,7 @@ assert.match(html,/<select id="character-gender" name="gender">/);
 assert.match(html,/<select id="character-orientation" name="orientation">/);
 assert.match(html,/A BELLWICK STORY/);
 const context=vm.createContext({assert,localStorage:{getItem(){return null;}}});
-vm.runInContext(["story.js","story-middle.js","story-end.js","game.js"].map(x=>fs.readFileSync("dist/"+x,"utf8")).join("\n")+`
+vm.runInContext(require("./load.cjs")()+`
   let s=init();
   const genderSelect={options:[{value:""},{value:"Nonbinary"},{value:CUSTOM_IDENTITY}]};
   assert.equal(identitySelection(genderSelect,""),"");

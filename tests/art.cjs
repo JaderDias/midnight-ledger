@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict"), fs=require("node:fs"), vm=require("node:vm");
-const files=["story.js","story-middle.js","story-end.js","town-data.js","town-stories.js","scene-art.js"];
+const files=["story.js","story-middle.js","story-end.js","war.js","town-data.js","town-stories.js","portraits.js","scene-art.js"];
 const context=vm.createContext({assert});
 vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
  const el={dataset:{},innerHTML:""};
@@ -13,12 +13,14 @@ vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
    validate(entry);
    BellwickArt.story(el,id,null);
    assert(el.innerHTML.includes('data-place="'+entry[0]+'"'));
+   if(id!=="start")assert(el.innerHTML.includes('data-detail="'+id+'"'),"Missing prop in "+id);
    assert(!el.innerHTML.includes("undefined"));
  }
  for(const [id,entry] of Object.entries(BellwickArt.endings)){
    validate(entry);
    BellwickArt.story(el,"end",id);
    assert(el.innerHTML.includes('data-place="'+entry[0]+'"'));
+   assert(el.innerHTML.includes('data-detail="'+id+'"'),"Ending prop "+id);
  }
  BellwickArt.story(el,"inn");assert(el.innerHTML.includes("Woman in the snug"));assert(!el.innerHTML.includes("Lenore"));
 
@@ -40,6 +42,7 @@ vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
      validate([step.place,"day",...BellwickArt.leads[id][i]]);
      const markup=BellwickArt.lead(id,i,step.place);
      assert(markup.includes('data-place="'+step.place+'"'),step.title);
+     assert(markup.includes('data-detail="'+id+':'+i+'"'),step.title);
      assert(!markup.includes("undefined"));
    }
  }
@@ -52,5 +55,49 @@ vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
  BellwickArt.story(el,"landing",null,{from:"knock",index:1},new Set(["lenore","mara"]));assert(el.innerHTML.includes('data-person="Mara"'));assert(!el.innerHTML.includes('data-person="Lenore"'));
  BellwickArt.story(el,"road");const day=el.innerHTML;
  BellwickArt.story(el,"bridge");assert(el.innerHTML.includes('data-place="bridge"'));assert.notEqual(el.innerHTML,day);
+ // Exercise the same cache key across visits, overlays and resolutions.
+ const frame=(node,detail,extra={},phase=null)=>{
+   const s={node,flags:{},...extra};
+   BellwickArt.story(el,node,s.ending,s.beat,new Set(Object.keys(BellwickArt.cast)),phase,s);
+   assert(el.innerHTML.includes('data-detail="'+detail+'"'),detail+" · "+el.dataset.artKey);
+   assert(!/NaN|undefined/.test(el.innerHTML),detail);
+   return el.innerHTML;
+ };
+ const people=(markup,...names)=>assert.deepEqual([...markup.matchAll(/data-person="([^"]+)"/g)].map(m=>m[1]),names);
+ people(frame("shopday","shopday"),"Beth");
+ people(frame("return1","return1",{visits:["archive"]}),"Mara");
+ people(frame("return1","lastBus",{visits:["archive","church"]}),"Mara","Council clerk");
+ frame("return1","missedBus",{visits:["archive","church","ferry"]});
+ frame("cafe","mapExit",{flags:{mappedExit:true}});
+ people(frame("valevisit","challenge",{flags:{questionVale:"church"}}),"Elias Vale");
+ people(frame("haven","ration",{interlude:"ration"}),"Mara");
+ people(frame("caller","chair",{interlude:"sire",clan:"Brujah"}),"Miriam");
+ people(frame("caller","mirror",{interlude:"sire",clan:"Nosferatu"}),"Ruth");
+ people(frame("caller","parcel",{interlude:"sire",clan:"Tzimisce"}));
+ people(frame("caller","caller"),"June");
+ people(frame("hunterLetter","trace",{interlude:"trace"}));
+ people(frame("hunterDawn","phone",{interlude:"phone"}));
+ people(frame("hunterDawn","hunterDawn"),"Ada");
+ for(const asset of Object.keys(WAR_ASSETS))frame("warPrep","prep:"+asset,{flags:{warAssets:[asset]}});
+ const flags={warAssets:["ghouls","szlachta"],warCostly:true};
+ people(frame("warAfter","dose",{flags}),"Kit","Miriam");
+ flags.ghoulTerms="care";
+ people(frame("warAfter","skylight",{flags}),"Emil","Ada");
+ flags.rooms="home";
+ people(frame("warAfter","rescue",{flags}),"June");
+ flags.dawnRisk=true;
+ people(frame("warAfter","shutter",{flags}));
+ flags.relief="wait";
+ people(frame("warAfter","warAfter",{flags}),"Ada");
+ frame("warAfter","sisters",{flags:{warAssets:["allies"]}});
+ frame("end","lostVan",{ending:"keep",flags:{lostVan:true}});
+ frame("end","lostSelf",{flags:{lostSelf:true}});
+ frame("end","closing",{},"nights");
+ frame("end","homecoming",{flags:{hunterDone:"return"}},"hunter");
+ frame("end","lastCall",{flags:{hunterDone:"call"}},"hunter");
+ for(const [detail,flags] of Object.entries({
+   finalDeath:{finalDeath:true},depart:{warDone:"depart"},rebuild:{warDone:"rebuild"},
+   warWatch:{warWatch:true},nightShift:{warClan:"Brujah"},tenants:{warClan:"Tzimisce"},exchange:{warClan:"Nosferatu"}
+ }))frame("end",detail,{flags},"war");
 `,context);
 console.log("Scene, ending, town, and every side-quest illustration are mapped.");

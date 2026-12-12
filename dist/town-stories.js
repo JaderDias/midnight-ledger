@@ -3,17 +3,21 @@ const TC=(label,e,after)=>({label,e,after});
 const TS=(place,title,body,choices)=>({place,title,body,choices});
 const ARCS={
   bread:{title:"What We Owe the Living",day:1,chapter:1,desc:"The caretaker wants to know why the same three bags stay at the back of the church.",steps:[
-    TS("church","A bag without a name",`Colm shows you the unclaimed bread by turning the bags around. On the back of each label there is a second label, with an old delivery address. One says number eleven, like any reasonable house on any reasonable street. There has never been a number eleven on the street the bag names.
+    TS("church","A bag without a name",`Colm shows you the unclaimed bread by turning the bags around. On the back of each label there is a second label, with an old delivery address. The one on the smallest bag reads 11 Orchard Lane. You can picture the last front door on that side of the lane. A brass nine hangs from a single screw.
 
 He says that Ada used to leave a candle burning while she made the deliveries. You point out that she would have known the daylight wouldn't go out just because she walked to the far end of Bellwick. Colm lets this pass. What worries him is that a young woman came to look at the labels yesterday and left when he asked if he could help. He thinks perhaps he has been waiting for people who have been waiting just as long to be invited.`,[
-    TC("Give Colm two candles to keep the church open late",{stock:["candles",2],favor:"colm",mark:"breadLight"}, "Colm sets one candle by the back door and puts the other in his coat. “If she comes again,” he says, “I can at least leave the door open.”"),TC("Offer to trace the addresses yourself",{favor:"lewis"}, "Colm copies the address onto the stiff back of a bread label. “Take it to Lewis. He knew the road before it had a new name.”")]),
-    TS("bridge","Number eleven",`Lewis sets his boot against a brick half buried in the verge. When he lifts it up, there is a number on the reverse. Eleven. He explains that the council built a new road over the last yards of the old one. A house can be gone without being far away. Then he tells you that the woman at the church was Beth Cale, whose mother once lived here and still brings her address to appointments at the surgery, copied onto a slip of card.
+    TC("Give Colm two candles to keep the church open late",{stock:["candles",2],favor:"colm",mark:"breadLight"}, "Colm sets one candle by the back door and puts the other in his coat. “If she comes again,” he says, “I can at least leave the door open.”"),TC("Offer to trace the addresses yourself",{favor:"lewis"}, "Colm copies the address onto the stiff back of a bread label. “Take it to Lewis. He knew Orchard Lane before the flood.”")]),
+    TS("bridge","11 Orchard Lane",`Lewis sets his boot against a brick half buried in the verge of Reservoir Road. He turns it over. The two upright strokes of an eleven show through the mud.
 
-There is an obvious way to help: find Beth and give her the right address in your best voice. But you look at the brick again and ask Lewis how Beth would know it was the right one. He sets it back so that the number faces the road. It is the first time in decades that the place has had a house number you can see standing up.`,[
-    TC("Take a rubbing of the number for Beth",{gear:"survey",favor:"lewis"}, "You hold paper against the brick while Lewis shades it with the side of a pencil. The eleven comes through with a chip out of the first stroke; he says Beth’s mother will know even that."),TC("Ask Lewis to come and tell Beth himself",{favor:"lewis",mark:"breadWitness"}, "Lewis wipes the mortar dust on his trousers. “I can tell her how I know,” he says. “That’s a different thing from asking her to take my word for it.”")]),
+“Front step of the Cales’ place,” he says. “When they built the approach to the bridge, they laid it right over this bend in Orchard Lane.”
+
+The woman at the church was Beth Cale. Her mother grew up here. She still hands a little card with the old address to the receptionist at the clinic on Church Lane.
+
+You ask Lewis how Beth would know it was the right brick. He sets it back so that the number faces the road. It is the first time in decades that the place has had a house number you can see standing up.`,[
+    TC("Make Beth a rubbing of the Orchard Lane doorstep",{gear:"survey",favor:"lewis"}, "You hold paper against the brick while Lewis shades it with the side of a pencil. The first digit comes through with a chip out of it. He says Beth’s mother will know even that."),TC("Ask Lewis to come and tell Beth himself",{favor:"lewis",mark:"breadWitness"}, "Lewis wipes the mortar dust on his trousers. “I can tell her how I know,” he says. “That’s a different thing from asking her to take my word for it.”")]),
     TS("inn","Beth at the back table",`You arrive in the interval between Nell’s lunch crowd and the men who come in early enough to claim not to be drinking. Beth has a dozen envelopes on the table and a black line on one thumbnail where a bit of newsprint rubbed off. The envelopes contain letters her mother wrote to the right people and the wrong departments. The last is addressed to herself. Inside is a recipe for a cake that requires three eggs, which they could not have afforded where she was living at the time.
 
-Beth goes quiet when you get to the old number. Then she asks if you can stop giving the bread to a list. Her mother would have wanted it taken somewhere it could be eaten. It sounds as simple as putting bread in a different room. You have heard a good many things in Bellwick that sound simple right until the people involved start agreeing.`,[
+Beth goes quiet when you tell her what’s left of 11 Orchard Lane. Then she asks if you can stop giving the bread to a list. Her mother would have wanted it taken somewhere it could be eaten. It sounds as simple as putting bread in a different room. You have heard a good many things in Bellwick that sound simple right until the people involved start agreeing.`,[
     TC("Put £8 toward a shelf anyone can use",{pay:8,mark:"breadFund",favor:"nell"}, "Beth sorts your eight pounds into two little piles, one for brackets and one for the wood. Nell offers to keep the screws with the spare change until the shelf goes up."),TC("Set a notice at the shop and ask for volunteers",{favor:"nell",reputation:1}, "Nell turns over a drinks sign, and Beth writes the first line herself: “Bring what you have. Leave a time you can be here.”")]),
     TS("shop","A shelf at ordinary height",`Beth brings a box of signs on a Wednesday. One says Free and one says Help yourself. She chooses the second. “The first makes people look for a price,” she says. You fix the shelf at the height of the counter so that someone in the shop can reach it without first asking whether they are allowed to reach it.
 
@@ -23,9 +27,9 @@ Late in the day, a child works a loaf out of the bottom of a bag and puts it bac
   radio:{title:"The Last Broadcast",day:2,chapter:6,desc:"A new voice turns up on a set tuned to a dead station.",steps:[
     TS("repair","A station that closed years ago",`Mara makes you wait for the click, not the voice. The click is the transmitter opening on the other end. The voice that follows is distant, but somebody is saying the date in the same measured voice a person might use to call a number at a deli counter. You can make out a village upriver. The time they give is six minutes from now.
 
-Mara has found the same broadcast on three mornings. More unsettlingly, there are two numbers at the end of each reading, and both are addresses. She wants to know whether the signal is a person asking for help, or someone using the old network because the people who could answer it have gone away. She hands you Ada's red radio and asks you to leave it exactly where it is for a second, until she can bear to hear it move.`,[
+Mara has found the same broadcast on three mornings. Each reading ends with two addresses. One is here on Bridge Street. The other is on Reservoir Road, across the water. She wants to know whether the signal is a person asking for help, or someone using the old network because the people who could answer it have gone away. She hands you Ada's red radio and asks you to leave it exactly where it is for a second, until she can bear to hear it move.`,[
     TC("Take Ada’s red radio and listen from the bridge",{gear:"radio",favor:"mara"}, "Mara winds the strap once around your wrist and marks the dial with a pencil. “If the voice fades at the parapet, turn the box before you turn that.”"),TC("Ask Mara to write down the broadcasts before you go",{gear:"radio",mark:"signals"}, "Mara lays three strips of paper side by side and underlines the part that changes. She slips the strips into the radio’s case before she lets you lift it.")]),
-    TS("bridge","The sixth minute",`At the bridge, the speaker is clear enough to carry the sound of somebody putting down a cup. Lewis recognizes the far bank address. It is the keeper's hut. The keeper died five years ago, but he used to read the water level into a radio every morning, and when they stopped paying him he kept doing it because the upstream villages didn't know their repeaters were offline.
+    TS("bridge","The sixth minute",`At the bridge, the speaker is clear enough to carry the sound of somebody putting down a cup. Lewis recognizes the address on Reservoir Road. It belongs to the keeper’s hut on the far bank. The keeper died five years ago, but he used to read the water level into a radio every morning, and when they stopped paying him he kept doing it because the upstream villages didn't know their repeaters were offline.
 
 You wait out the sixth minute. The next broadcast comes from a schoolteacher who gives a name, an address, and a request that whoever is on the other side not call her employer. She is helping a person get out on an unregistered ferry. You understand how it would have been possible, twenty-seven years ago, to live a whole life on the other side of a radio that most people had put back in its box.`,[
     TC("Answer with the weather and ask what supplies are needed",{favor:"lewis",mark:"answered"}, "Lewis takes his hand off the dial while you give the weather. After a long gap, the teacher asks for light that won’t need an outlet."),TC("Keep the address private and take the message to Lenore",{favor:"lenore"}, "You turn the set off before the address can be repeated. Lenore recognizes the keeper’s call sign from the few words you tell her quietly.")]),
@@ -38,7 +42,7 @@ She gives you two envelopes. One contains the route through the reed beds. The s
 There's a dial on the underside of Ada's set that her thumb wore smooth. You wonder how many places would have sounded close if you had thought to ask her what it did. Mara sets a second chair by her bench. You sit there until the station signs off on purpose, a new thing for a sound you used to think would end only by running out of tape.`,[
     TC("Open a small repair exchange for the neighboring villages",{favor:"mara",reputation:2,mark:"signalNetwork"}, "Mara puts an empty parts tray beside the radio and labels it with the name of the first village. “If we can’t fix it,” she says, “we can tell them where the right spring went.”"),TC("Keep the channel as a quiet means of escape",{favor:"lenore",reputation:1,mark:"signalRefuge"}, "Lenore folds the channel number into a piece of paper small enough to go under a watchband. It stays off the repair notice; people will be told when they need it.")])
   ]},
-  archive:{title:"The Names on the Grant",day:2,chapter:6,desc:"The records contain a second agreement no one remembers signing.",steps:[
+  archive:{title:"The Names on the Grant",day:2,chapter:4,desc:"Trace a forgotten right of way. A transcript can support your case before the verdict.",steps:[
     TS("archive","A carbon copy in the wrong drawer",`Owen finds the second document because a cabinet tilts. It comes down behind a drawer, almost weightless, along with a dead spider and a list of cakes to order for a reception. The paper is a carbon of an agreement to keep common rights of passage across the land that is now the lower ward. One of the signatures belongs to someone you know never learned to write.
 
 He brings out two identical chairs before he gives you the paper. You sit facing the same patch of wall. He's afraid that people will demand the names of everyone who took money for their own silence. You tell him first you would like to know when the people the agreement concerns got to hear about it. At that he moves in his chair, not very far, so his knees point toward you.`,[
@@ -84,12 +88,12 @@ ARCS.deposit={
   "afterHours": true,
   "day": 1,
   "chapter": 4,
-  "desc": "Bellwick Mutual has a receipt in Ada’s name for a deposit nobody is supposed to open.",
+  "desc": "Bellwick Mutual has a receipt in Ada’s name. For joint custody, secure a witness and written evidence of the terms or forgery.",
   "steps": [
     {
       "place": "shop",
       "title": "Account pending",
-      "body": "A receipt has come through the shop door without an envelope. You take it off the mat and the wet old carpet lets go of it reluctantly. Bellwick Mutual acknowledges receipt of a single deposit, to be transferred before dawn. The list of authorized witnesses has one line. Ada Bell signed it twenty-seven years ago.\n\nThe date printed across her signature is tomorrow's. On the reverse, in pencil, is a promise: nobody else from this town. You have seen Ada make a promise in pencil before. It means she expects the paper to outlast whoever wrote it.\n\nThere is an address at the bottom, though it is easier to remember the bank by the clock that has been stuck at seven minutes to six since you were young. At the window across the street Nell is taking down the chairs. She looks at the slip in your hand, not your face, as she pulls the blind.",
+      "body": "A receipt has come through the shop door without an envelope. You take it off the mat and the wet old carpet lets go of it reluctantly. Bellwick Mutual acknowledges receipt of a single deposit, to be transferred before dawn. The list of authorized witnesses has one line. Ada Bell signed it twenty-seven years ago.\n\nThe date printed across her signature is tomorrow's. On the reverse, in pencil, is a promise: nobody else from this town. You have seen Ada make a promise in pencil before. It means she expects the paper to outlast whoever wrote it.\n\nThe slip gives the bank’s address as 20 High Street. You’ve always called it Clock Corner. The hands on the bank clock have been stuck at seven minutes to six since you were young. At the window across the street Nell is taking down the chairs. She looks at the slip in your hand, not your face, as she pulls the blind.",
       "choices": [
         {
           "label": "Keep the original receipt",
@@ -504,7 +508,7 @@ ARCS.deposit={
       "variants": [
         [
           "depositElder",
-          "You repeat what you told the coffin on the bank road. Isidore doesn’t answer again, but the effort of listening changes the air around the witnesses."
+          "You repeat what you told the coffin on the way to Clock Corner. Isidore doesn’t answer again, but the effort of listening changes the air around the witnesses."
         ],
         [
           "depositLiving",
@@ -519,7 +523,7 @@ ARCS.deposit={
     {
       "place": "bank",
       "title": "Where the debt goes",
-      "body": "The Prince lays out the names of three people who could be made to take responsibility. For the first time tonight, none of them is you. She says the vault was built to keep two kinds of trouble apart: trouble that could still cost money, and trouble that had already cost too much. It sounds as if she is quoting the bank’s founders. She is probably quoting herself.\n\nOutside, the bell over Ada’s shop rings in a gust of wind. In daylight nobody will wonder why it rang. In the years to come, whether these houses are still here may come down to the plain terms somebody remembers agreeing to in this room.\n\nVittoria closes the ledger on her finger. There isn't a fourth destination for Isidore. But if you have brought enough people or evidence, there may be a fourth way to keep the debt from going with him.",
+      "body": "The Prince lays out the names of three people who could be made to take responsibility. For the first time tonight, none of them is you. She says the vault was built to keep two kinds of trouble apart: trouble that could still cost money, and trouble that had already cost too much. It sounds as if she is quoting the bank’s founders. She is probably quoting herself.\n\nOutside, the bell over Ada’s shop rings in a gust of wind. In daylight nobody will wonder why it rang. In the years to come, whether these houses are still here may come down to the plain terms somebody remembers agreeing to in this room.\n\nVittoria closes the ledger on her finger. There isn't a fourth destination for Isidore. But the households can hold the debt themselves if someone will testify and you have written proof of the terms or the forgery.",
       "choices": [
         {
           "label": "Give the elder to the Prince, on record and with witnesses",
@@ -555,13 +559,7 @@ ARCS.deposit={
           "after": "The witnesses sign their release before the vault key turns. No single signature is enough to take back either the agreement or the elder.",
           "e": {
             "outcome": "treaty",
-            "requiresAny": [
-              "depositEvidence",
-              "depositRiverWitness",
-              "depositWritten",
-              "depositWitness",
-              "depositAnca"
-            ],
+            "requiresAccord": true,
             "reputation": 3,
             "gear": "debtRelease"
           }
