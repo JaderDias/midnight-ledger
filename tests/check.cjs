@@ -2,8 +2,8 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
 const context=vm.createContext({assert});
 vm.runInContext(['story.js','story-middle.js','story-end.js','game.js'].map(x=>fs.readFileSync('dist/'+x,'utf8')).join('\n')+`
 const visited=new Set(),ends=new Set(),checkRuns=[];
-assert.equal(CHAPTERS.length,9);
-assert.equal(Object.keys(SCENES).length,46);
+assert.equal(CHAPTERS.length,12);
+assert.equal(Object.keys(SCENES).length,59);
 for(const [id,scene] of Object.entries(SCENES)){
   assert(scene.body.split(/\\s+/).length>=146,id+' too short');
   assert(scene.options.every(o=>o.to==='end'||Object.hasOwn(SCENES,o.to)));
@@ -18,8 +18,8 @@ function sample(seed,face,how){
     if(s.node==='cafe')assert(s.visits.length>=2);
     const os=options(s);assert(os.length>0);
     n=(Math.imul(n,1664525)+1013904223)|0;
-    let i=(n>>>0)%os.length;
-    if(how==='human'&&s.node==='offer')i=0;
+    let i=(n>>>16)%os.length;
+    if(how==='human'&&s.node==='mill')i=0;
     if(how==='turned'&&s.node==='mill')i=1;
     if(how==='turned'&&['vigil','offer','consent'].includes(s.node))i=1;
     s=advance(s,i,()=>face);

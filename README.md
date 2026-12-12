@@ -8,7 +8,7 @@ Use **Light mode** in the game header to switch to a parchment theme. Dark is th
 
 ## Choice consequences
 
-The main story spans nine chapters and eight days (Friday to the following Saturday). The shop becomes a source of testimony, Vale is introduced before the supernatural reveal, and the rescue leads to a quieter recovery and a chance to work with Miriam before deciding whether to accept the Embrace. Vale’s guards react to mistakes and can make later checks harder. Vale’s feeding rota is an abuse he hides from the Camarilla, not an accepted practice. The optional Embrace is an Anarch’s deliberate breach of the Third Tradition in Camarilla territory; it affects the court route. Staying human remains a complete route. Existing browser saves continue to work.
+The human story spans nine chapters and eight days (Friday to the following Saturday). An Embraced protagonist has three more playable chapters (Sunday to Wednesday). The shop becomes a source of testimony, Vale is introduced before the supernatural reveal, and the rescue leads to a quieter recovery and a chance to work with Miriam before deciding whether to accept the Embrace. Vale’s guards react to mistakes and can make later checks harder. Vale’s feeding rota is an abuse he hides from the Camarilla, not an accepted practice. The Embrace can be consensual (Brujah or Nosferatu) or the result of a failed check in a clearly warned trap (Tzimisce). All three sires act without the Prince’s leave, which affects the court route. Each clan has its own costs in the new chapters. Staying human remains a complete route. Existing vampire endings can continue into the new chapters without a restart; old vampire saves remain Brujah. The story is V5-inspired and simplifies clan gifts, banes, and rolls for the browser.
 
 Every main-story and lead decision gets an in-world response. Checks can change that response, and some things you learn or arrange on the way help in later scenes.
 
@@ -33,5 +33,5 @@ To play locally on a desktop, open `dist/index.html` in your browser and keep th
 ## Tests
 
 ```sh
-node tests/check.cjs && node tests/town.cjs && node tests/character.cjs && node tests/deposit.cjs && node tests/art.cjs && node tests/story-review.cjs && node tests/lead-review.cjs && node tests/pacing.cjs
+node tests/check.cjs && node tests/town.cjs && node tests/character.cjs && node tests/deposit.cjs && node tests/art.cjs && node tests/story-review.cjs && node tests/lead-review.cjs && node tests/pacing.cjs && node tests/nights.cjs
 ```

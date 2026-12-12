@@ -19,7 +19,12 @@ const scenes={
   shopday:["shop","day","beth","mara"],valevisit:["shop","warm","vale","mara"],tomsearch:["street","day","mara","nell"],
   refuge:["shed","night","ada","june","miriam"],nightwork:["inn","night","miriam"],counterplan:["shop","night","ada","mara","june"],
   cross:["warehouse","dawn","vale","lewis"],public:["depot","dawn","investigator","mara","june"],
-  court:["court","dawn","officer","lenore","vale"],escape:["service","dawn","ada"]
+  court:["court","dawn","officer","lenore","vale"],escape:["service","dawn","ada"],
+  underwell:["cellar","night","ruth"],underterms:["cellar","night","ruth"],underwake:["cellar","night","ruth"],
+  trap:["ferry","night"],trapwake:["ferry","night","mara","ruth"],
+  firstDusk:["shop","night","ada"],hungerAid:["inn","warm","nell"],nightHunt:["ward","night","june"],
+  haven:["mill","dawn","ruth"],caller:["mill","dusk","june"],darkCourt:["court","night","officer","june"],
+  darkNetwork:["ward","night","june","mara"],nightFinish:["shop","warm","ada"]
 };
 const endings={
   daylight:["house","day","ada"],truce:["gate","night","june"],shelter:["bridge","dawn","june","mara","ada"],
@@ -304,6 +309,7 @@ const cast={
  vale:["Elias Vale","#c2aa9c","#4f4656","#555967","sweep","",.94],
  june:["June","#925e50","#2d2632","#5c5876","curls","",.94],
  miriam:["Miriam","#a96f58","#48323e","#8c6558","scarf","",1.01],
+ ruth:["Ruth","#89988c","#33463a","#57604d","recede","lines",.82],
  investigator:["Investigator","#af7861","#3b3647","#4d6671","bob","glasses",.89],
  officer:["Court officer","#c29b8c","#57414c","#484053","short","",.86],
  elsie:["Elsie","#a77054","#544047","#795448","scarf","lines",1.08],
@@ -367,7 +373,7 @@ function portrait(id,alias){
 const undisclosed={
  lewis:"Council worker",mara:"Radio repairer",nell:"Innkeeper",lenore:"Woman with umbrella",
  owen:"Archive volunteer",colm:"Church caretaker",vale:"Man in the grey coat",june:"Woman at the table",
- miriam:"Woman in a painter’s smock",elsie:"Market stallholder",beth:"Woman with the letters",
+ miriam:"Woman in a painter’s smock",ruth:"Woman in a water-board coat",elsie:"Market stallholder",beth:"Woman with the letters",
  vittoria:"Woman behind the counter",wen:"Person winding the clock",iona:"Woman at the piano",
  beatrice:"Bank visitor",safiya:"Woman on the parapet",rook:"Woman by the road",
  hester:"Candle keeper",anca:"Woman with the glove",isidore:"Man in the coffin"

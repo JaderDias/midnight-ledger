@@ -1,5 +1,5 @@
 "use strict";
-const CHAPTERS=["The Road Back","A Shop to Keep","The Missing","The Second Bell","Below the Waterline","The Midnight Ledger","The Price of Power","The Last Night","What Remains"];
+const CHAPTERS=["The Road Back","A Shop to Keep","The Missing","The Second Bell","Below the Waterline","The Midnight Ledger","The Price of Power","The Last Night","What Remains","The First Thirst","A Place Before Dawn","Names After Midnight"];
 const S=(ch,when,title,body,options)=>({ch,when,title,body:body.trim(),options});
 const O=(label,to,changes={},test=null)=>({label,to,changes,test});
 const SCENES={

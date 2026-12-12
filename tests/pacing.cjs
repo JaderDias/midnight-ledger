@@ -6,7 +6,7 @@ vm.runInContext(["story.js","story-middle.js","story-end.js","story-payoffs.js",
  assert.match(SCENES.landing.body,/iron grille.*dry gallery/s);
  assert.match(SCENES.gatehouse.body,/separate exit for equipment/);
  assert.match(SCENES.lenore.body,/Camarilla.*Masquerade.*Anarchs/s);
- assert.equal(CHAPTERS.length,9);
+ assert.equal(CHAPTERS.length,12);
  assert.match(SCENES.tape.body,/on Friday/);
  assert(!/last night/.test(SCENES.tape.body));
  assert.match(SCENES.witness.body,/Ada’s counter on Sunday/);
@@ -47,7 +47,7 @@ vm.runInContext(["story.js","story-middle.js","story-end.js","story-payoffs.js",
  }
  assert.equal(choose(consent,1).node,"embrace");
  assert.equal(choose(consent,1).turned,true);
- assert.deepEqual(Object.entries(SCENES).filter(([,scene])=>scene.options.some(o=>o.changes.turn)).map(([k])=>k),["consent"]);
+ assert.deepEqual(Object.entries(SCENES).filter(([,scene])=>scene.options.some(o=>o.changes.turn)).map(([k])=>k).sort(),["consent","underterms"]);
  assert.match(SCENES.ada.body,/welfare checks.*feeding rota/s);
  assert.match(SCENES.lenore.body,/Prince, Beatrice Hales.*didn’t give him leave.*no exposure/s);
  assert.match(SCENES.court.body,/Sheriff’s office.*signed exposure report/s);
@@ -58,8 +58,8 @@ vm.runInContext(["story.js","story-middle.js","story-end.js","story-payoffs.js",
  assert.equal(settings(turnedCourt,options(turnedCourt)[0]).dc,settings(humanCourt,options(humanCourt)[0]).dc+1);
  assert.equal(progenyConsequence(humanCourt),"");
  assert.match(progenyConsequence(turnedCourt),/Miriam says there wasn’t any/);
- assert.match(progenyConsequence(choose(turnedCourt,0)),/until next sunset to leave/);
- assert.match(progenyConsequence(choose(turnedCourt,0,false)),/beyond the Prince’s boundary/);
+ assert.match(progenyConsequence(choose(turnedCourt,0)),/short reprieve/);
+ assert.match(progenyConsequence(choose(turnedCourt,0,false)),/hasn’t cleared the Embrace/);
  assert.equal(progenyConsequence(choose(humanCourt,0)),"");
  const exposed=choose(at("lockdown"),0,false);
  const hidden=choose(at("lockdown"),0);
