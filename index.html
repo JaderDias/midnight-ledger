@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A text adventure about returning to a small town after twenty-seven years away."><meta name="theme-color" content="#110e12"><title>The Midnight Ledger</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23100d11'/%3E%3Cpath d='M32 6 50 32 32 58 14 32Z' fill='%23c76f76'/%3E%3C/svg%3E"><script src="theme.js?v=bellwick-31"></script><link rel="stylesheet" href="style.css?v=bellwick-31">
-<script defer src="story.js?v=bellwick-31"></script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A text adventure about returning to a small town after twenty-seven years away."><meta name="theme-color" content="#110e12"><title>The Midnight Ledger</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23100d11'/%3E%3Cpath d='M32 6 50 32 32 58 14 32Z' fill='%23c76f76'/%3E%3C/svg%3E"><script src="theme.js?v=bellwick-31"></script><link rel="stylesheet" href="style.css?v=bellwick-33">
+<script defer src="story.js?v=bellwick-33"></script>
 <script defer src="story-middle.js?v=bellwick-31"></script>
 <script defer src="story-end.js?v=bellwick-31"></script>
-<script defer src="town-data.js?v=bellwick-32"></script>
+<script defer src="town-data.js?v=bellwick-33"></script>
 <script defer src="story-payoffs.js?v=bellwick-31"></script>
 <script defer src="town-stories.js?v=bellwick-31"></script>
-<script defer src="town-engine.js?v=bellwick-32"></script>
+<script defer src="town-engine.js?v=bellwick-33"></script>
 <script defer src="portraits.js?v=bellwick-31"></script>
 <script defer src="scene-art.js?v=bellwick-31"></script>
-<script defer src="town-ui.js?v=bellwick-32"></script>
+<script defer src="town-ui.js?v=bellwick-33"></script>
 <script defer src="investigation.js?v=bellwick-31"></script>
-<script defer src="war.js?v=bellwick-31"></script>
+<script defer src="war.js?v=bellwick-33"></script>
 <script defer src="blood.js?v=bellwick-31"></script>
-<script defer src="game.js?v=bellwick-31"></script></head>
+<script defer src="game.js?v=bellwick-33"></script></head>
 <body><header><div class="brand"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 38 22 20 42 2 22Z M7 27h26M10 30h20M14 33h12M6 23q3-8 7 0 7-12 14 0 4-8 7 0M5 20h30" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M23 7a5.8 5.8 0 1 0 4 8A6 6 0 0 1 23 7" fill="currentColor"/></svg><div><strong>THE MIDNIGHT LEDGER</strong><small>A BELLWICK STORY</small></div></div><div class="toolbar"><button id="edit-character">Character</button><button id="rules">How to play</button><button id="theme-toggle" type="button" aria-pressed="false">Light mode</button><button id="restart" hidden>Restart</button></div></header>
 <main><div id="scene-art"></div>
 <nav id="view-nav" class="view-nav" aria-label="Game views" hidden></nav><div class="layout" id="story-layout"><section id="story" class="story" aria-labelledby="scene-title"></section><aside id="sheet" class="sheet" aria-label="Character and journal"></aside></div><div id="town-shell" hidden></div>
@@ -26,7 +26,8 @@
 <p>Use <strong>Develop your character</strong> under your choices to spend XP. Your early answers can add one die. Review your backstory before it locks in Chapter 8.</p>
 <h3>Your businesses</h3>
 <p>After you take Ada’s keys on Saturday, open <strong>Businesses</strong> to give Jo the shop, or buy a bakery, laundry or print shop. Managers buy supplies and trade automatically when the story date changes or you start a new shop day. You can take the keys back at any time.</p>
-<p>Spend up to five actions per shop day. Travel is free. Pay overhead every week and keep cash or supplies in reserve. Emergencies limit how many days can pass. Town progress survives a story restart.</p>
+<p>Counter staff and market helpers earn £10 an hour. Managers earn £12–£14 an hour. Open <strong>Recent shifts</strong> to see the takings, hours, wages and costs behind each payment.</p>
+<p>Spend up to five actions per shop day. Travel is free. Pay overhead every week and keep cash or supplies in reserve. Following the story advances trade without a penalty. <strong>Trade ahead</strong> brings the next shop day forward once per story date. The warning tells you which check will get harder. Emergencies can close this window. After the story, cover Bellwick’s delivery rota every third day by hiring drivers or closing for a day. Town progress survives a story restart.</p>
 <details><summary>After the reveal · spoilers</summary>
 <p>Red dice replace ordinary dice as Hunger rises. A pair of tens involving red can bring a messy victory. A failed test with a red 1 lets the Beast interfere. At high Hunger, you can lose control. At 5, feed before using the Blood.</p>
 <p>Waking or using powers calls for a Rouse check. A roll below 6 increases Hunger. Find blood once per eligible chapter. Stains prompt Remorse at night’s end. At zero Humanity, the Beast takes over. Exposure at 3 or more draws attention.</p>
@@ -34,7 +35,7 @@
 </details><p>Progress saves in this browser. Bellwick uses a simplified adaptation of V5.</p></dialog>
 <dialog id="character-dialog" aria-labelledby="character-heading" aria-describedby="character-note">
   <p class="eyebrow">BELLWICK · CHARACTER</p><h2 id="character-heading">Your character</h2>
-  <p id="character-note">Choose a label, self-describe, or leave any field blank. These details stay in this browser and don’t affect your rolls.</p>
+  <p id="character-note">Your name can appear in the story. Gender and orientation stay off your field notes. All three are optional, saved in this browser and have no effect on rolls.</p>
   <form id="character-form" autocomplete="off">
     <label for="character-name">Name</label><input id="character-name" name="name" maxlength="60" placeholder="Your character’s name">
     <label for="character-gender">Gender</label>

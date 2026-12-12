@@ -1,7 +1,7 @@
 "use strict";
 // Two evenings, a single commitment each night. The shop is a separate save.
 // Only the UI settles the real invoice. Simulation of a choice never spends cash.
-const WAR_PRICE = 56;
+const WAR_PRICE = 720;
 const WAR_ASSETS = {
   security:["Private security",["road"]],
   ghouls:["Ghoul company",["road","mill"]],
@@ -20,7 +20,7 @@ Hales slides her own seal across the table. She’ll recognize a claim made in h
 
 June slips a bus timetable underneath it. Eleven households have offered to take people in. She can put a driver at the bridge, if the households get to choose their guests.
 `,[
-    O("Take Hales’s seal · Owe the court £6 a week · Courthouse +1 die","warPrep",{flag:"warCharter",courtFavor:1}),
+    O("Take Hales’s seal · Owe the court £60 a week · Courthouse +1 die","warPrep",{flag:"warCharter",courtFavor:1}),
     O("Sign June’s compact and answer to the households · Bridge +1 die","warPrep",{flag:"warCompact",freeFavor:1})
   ]),
   warPrep:S(13,"FIRST NIGHT · ADA’S SHOP","What it will cost to hold",`
@@ -104,7 +104,7 @@ function warBlockReason(s,o){
 }
 function warBlocked(s,o){return !!warBlockReason(s,o);}
 function warPrepHint(s){
-  const reserve=s.townSupport?.shelter?"The spare shelter is stocked.":"Reserve shelter in the Shop for £18 or three candles and two preserves. It gives the displaced a second address.";
+  const reserve=s.townSupport?.shelter?"The spare shelter is stocked.":"Reserve shelter in the Shop for £90 or 15 candles and 10 jars of preserves. It gives the displaced a second address.";
   return reserve+" Shop time is limited. Only agreements that cover your destination add dice. Hunger stops at 5.";
 }
 
@@ -154,21 +154,21 @@ function warOptions(s){
   switch(warPhase(s)){
     case "kit":return [
       O("Arrange independent support with Miriam · Give up a favor","warAfter",{ghoulTerms:"release",freeFavor:-1}),
-      O("Promise monthly vitae without demanding service · +1 Hunger now, £4 weekly","warAfter",{ghoulTerms:"care",hunger:1}),
+      O("Promise monthly vitae without demanding service · +1 Hunger now, £40 weekly","warAfter",{ghoulTerms:"care",hunger:1}),
       O("Make future blood conditional on working for you · 2 Stains, lose customers","warAfter",{ghoulTerms:"bind",stains:2,freeFavor:-2})
     ];
     case "rooms":{
       const both=a.includes("allies")&&a.includes("szlachta");
       const choices=[
         O(both?"Give Emil the room · Break the valley pact":"Make space in the stockroom above the shop","warAfter",{rooms:"home",freeFavor:both?-1:1}),
-        O(both?"Honor the pact · Leave Emil in Anca’s household":"Ask Hales to house them · Owe the court £6 a week","warAfter",{rooms:both?"pact":"court",courtFavor:both?0:1})
+        O(both?"Honor the pact · Leave Emil in Anca’s household":"Ask Hales to house them · Owe the court £60 a week","warAfter",{rooms:both?"pact":"court",courtFavor:both?0:1})
       ];
       if(s.townSupport?.shelter)choices.push(O("Use the supplies you put aside · Spare the stockroom","warAfter",{rooms:"shelter",freeFavor:1}));
       return choices;
     }
     case "rescue":return [
       O("Get under cover and leave the rescue to June · Safe for you","warAfter",{relief:"wait"}),
-      O("Send the Sheriff’s day staff · Owe Hales £6 a week","warAfter",{relief:"debt",courtFavor:1}),
+      O("Send the Sheriff’s day staff · Owe Hales £60 a week","warAfter",{relief:"debt",courtFavor:1}),
       O("Look at the route yourself · Consider risking Final Death","warAfter",{flag:"dawnRisk"})
     ];
     case "confirm":return [
@@ -279,7 +279,7 @@ function warFiction(s){
       f.lineSuspended?"June’s line is still silent. Drivers have to come in person to collect an address.":
       f.hunterRelocated?"In the six weeks you’ve been away, Crowe’s people have rented the lane beside your old refuge.":"";
     return [f.hunterDone==="call"?"You kept your promise and rang Ada before you came back. She said to come straight to the courthouse.":"",prior,
-      f.sheriffDebt||s.ending==="debt"?"The Sheriff has called in your old debt. Whichever agreement you sign, the court will collect six pounds a week.":"",
+      f.sheriffDebt||s.ending==="debt"?"The Sheriff has called in your old debt. Whichever agreement you sign, the court will collect sixty pounds a week.":"",
       s.townSupport?.treaty?"Wen brings the witnesses’ accord from Bellwick Mutual. Hales puts it on the table next to her seal.":""].filter(Boolean).join("\n\n");
   }
   if(s.node==="warDeployment"){
@@ -304,7 +304,7 @@ function warFiction(s){
     volunteers:"Six volunteers leave the switchboard by the back door at four."
   };
   return [outcome?.[f.warHeld?0:1],...warAssets(s).map(k=>reports[k]),
-    f.millLost&&!f.aidStored&&!warAssets(s).includes("allies")?"Nell has room at the inn. The shop will have to find £8 a week.":""].filter(Boolean).join(" ");
+    f.millLost&&!f.aidStored&&!warAssets(s).includes("allies")?"Nell has room at the inn. The shop will have to find £80 a week.":""].filter(Boolean).join(" ");
 }
 function warEnding(s){
   const f=s.flags;
@@ -317,7 +317,7 @@ function warEnding(s){
     f.courtDebt?"Under the Prince’s seal":f.warCostly&&!f.recovered?"The price of a room":
     leaving?"A key left behind":f.millLost?"A hall of their own":"A free house");
   const politics=f.courtDebt?
-    "Hales sends the first invoice for six pounds, payable weekly. Below it is a request for a seat at the next meeting. The chair is already there.":
+    "Hales sends the first invoice for sixty pounds, payable weekly. Below it is a request for a seat at the next meeting. The chair is already there.":
     f.warCompact?"The households elect a keeper for a month at a time. In the space for the Prince’s countersignature, June has written the date of the next election.":"";
   const ground={
     road:f.warHeld?"Lewis keeps the bridge open. Across the water Crowe repaints the mill doors in her own colours.":"The barriers are still down. On the road above the water, families carry blankets to the hall.",
