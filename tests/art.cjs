@@ -76,10 +76,37 @@ vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
    return el.innerHTML;
  };
  const people=(markup,...names)=>assert.deepEqual([...markup.matchAll(/data-person="([^"]+)"/g)].map(m=>m[1]),names);
+ const has=(markup,feature)=>markup.includes('data-feature="'+feature+'"');
+ const anchor=(markup,feature)=>{
+   const mark='data-feature="'+feature+'"><g transform="translate(';
+   assert(markup.includes(mark),feature);
+   return markup.split(mark)[1].split(")")[0].split(" ").map(Number);
+ };
+ // The pulley and the boot belong to separate workers. Inspect their
+ // positions in the landscape, including the centre crop on a phone.
+ const gate=frame("gatehouse","gatehouse");
+ people(gate,"June","Ada");
+ for(const f of ["equipment-gate","wicket-ajar","worker-at-chain","worker-at-door"])assert(has(gate,f),f);
+ const [bx,by]=anchor(gate,"bracing-boot"),[px,py]=anchor(gate,"pulley-chain");
+ assert(bx>200&&px<1000&&px-bx>100,"Keep the chain clear of the boot");
+ assert(by>=200&&by<230&&py<60,"Boot on the threshold, pulley on the track");
+ const inspection=frame("end","truce",{ending:"truce"});
+ assert(has(inspection,"equipment-gate")&&has(inspection,"wicket-closed")&&has(inspection,"pulley-chain"));
+ for(const f of ["bracing-boot","worker-at-chain","worker-at-door"])assert(!has(inspection,f),f);
+ assert(!has(frame("landing","landing"),"equipment-gate"));
+ const hooks=frame("culvert","culvert");
+ assert(has(hooks,"coat-rack")&&has(hooks,"school-blazer"));
+ assert.equal(hooks.split('data-feature="coat-hook"').length-1,16);
+ assert.equal(frame("supper","supper").split('data-feature="apple"').length-1,4);
+ const road=frame("escape","escape"),shore=frame("end","scar",{ending:"scar"});
+ assert(has(road,"cattle-gate")&&!has(shore,"cattle-gate"));
+ for(const view of [road,shore])assert(has(view,"dry-service-road")&&has(view,"lantern-on-bank"));
+ assert(has(frame("hunterDepot","hunterDepot"),"desk-lamp"));
  people(frame("shopday","shopday"),"Beth");
  people(frame("return1","return1",{visits:["archive"]}),"Mara");
  people(frame("return1","lastBus",{visits:["archive","church"]}),"Mara","Council clerk");
- frame("return1","missedBus",{visits:["archive","church","ferry"]});
+ assert(has(el.innerHTML,"street-through-glass"));
+ assert(!has(frame("return1","missedBus",{visits:["archive","church","ferry"]}),"street-through-glass"));
  frame("cafe","mapExit",{flags:{mappedExit:true}});
  people(frame("valevisit","challenge",{flags:{questionVale:"church"}}),"Elias Vale");
  people(frame("haven","ration",{interlude:"ration"}),"Mara");
@@ -90,15 +117,20 @@ vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
  people(frame("hunterLetter","trace",{interlude:"trace"}));
  people(frame("hunterDawn","phone",{interlude:"phone"}));
  people(frame("hunterDawn","hunterDawn"),"Ada");
- for(const asset of Object.keys(WAR_ASSETS))frame("warPrep","prep:"+asset,{flags:{warAssets:[asset]}});
+ for(const asset of Object.keys(WAR_ASSETS)){
+   const prep=frame("warPrep","prep:"+asset,{flags:{warAssets:[asset]}});
+   assert.equal(has(prep,"street-through-glass"),["security","allies"].includes(asset));
+ }
  const flags={warAssets:["ghouls","szlachta"],warCostly:true};
  people(frame("warAfter","dose",{flags}),"Kit","Miriam");
  flags.ghoulTerms="care";
  people(frame("warAfter","skylight",{flags}),"Emil","Ada");
  flags.rooms="home";
  people(frame("warAfter","rescue",{flags}),"June");
+ assert(has(el.innerHTML,"tiled-passage"));
  flags.dawnRisk=true;
  people(frame("warAfter","shutter",{flags}));
+ assert(has(el.innerHTML,"tiled-passage"));
  flags.relief="wait";
  people(frame("warAfter","warAfter",{flags}),"Ada");
  frame("warAfter","sisters",{flags:{warAssets:["allies"]}});
