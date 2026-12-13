@@ -103,6 +103,50 @@ vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
      prev=pos;
    }
  };
+ // Check both camera distances. The road runs from bank to bank, with
+ // each of the four arches starting at its near edge, below traffic.
+ BellwickArt.story(el,"start");
+ const arrival=el.innerHTML;
+ const featureBody=(view,name)=>view.split('data-feature="'+name+'">')[1];
+ for(const [view,left,right,lip] of [[arrival,514,822,166],[day,332,804,177]]){
+   layers(view,"west-bank","east-bank","continuous-road","stone-causeway","pear-tree-on-bank","east-verge-tree");
+   const surface=featureBody(view,"continuous-road").split('d="')[1].split('"')[0];
+   assert(surface.startsWith("M0 ")&&surface.includes("H"+right+"C")&&surface.includes("1200 99V129"));
+   assert(surface.includes(right+" "+lip+"H"+left+"Q"),"Road must span the full deck");
+   const stone=featureBody(view,"stone-causeway").split('data-feature=')[0];
+   for(let i=0;i<4;i++){
+     const x=left+i*(right-left)/4;
+     assert(stone.includes("translate("+x+" "+lip+")"),"Arch "+i+" must meet the paved edge");
+   }
+   const [west,wy]=anchor(view,"pear-tree-on-bank"),[east,ey]=anchor(view,"east-verge-tree");
+   assert(west+60<left&&east-60>right&&wy>200&&ey>190,"Both trees need soil clear of the road");
+ }
+ layers(arrival,"bus-stop-verge","stopped-bus","route-six-post","roadside-suitcase");
+ const [postX,postY]=anchor(arrival,"route-six-post"),[caseX,caseY]=anchor(arrival,"roadside-suitcase");
+ assert(caseX>=270&&caseX+25<postX-18&&caseY>=191&&caseY<=214,"Case must stand on the verge");
+ assert(postX>=440&&postX<=480&&postY>=188&&postY<=207,"Sign footing must sit inside the kerb");
+ const bus=featureBody(arrival,"stopped-bus").split('data-feature=')[0];
+ const [busX,busY]=anchor(arrival,"stopped-bus"),scale=Number(bus.split("scale(")[1].split(")")[0]);
+ const wheels=[...bus.matchAll(/<ellipse cx="([0-9]+)" cy="([0-9]+)" rx="16" ry="16"/g)];
+ assert.equal(wheels.length,2);
+ for(const [,cx,cy] of wheels){
+   const ground=busY+(Number(cy)+16)*scale;
+   assert(busX+cx*scale<postX&&ground>=151&&ground<=181,"Bus tyres on asphalt");
+ }
+ layers(BellwickArt.lead("radio",1,"bridge"),"stone-causeway","near-parapet","radio-set");
+ const landing=BellwickArt.lead("deposit",10,"bridge");
+ layers(landing,"moored-ferry","quay","coffin-bearers");
+ assert(!has(landing,"ferry-on-sleepers")&&!has(landing,"continuous-road"));
+ layers(frame("mill","mill"),"tree-bed","millrace");
+ layers(frame("square","square"),"tree-bed","market-bunting");
+ assert(has(frame("nightHunt","nightHunt"),"shelter-benches"));
+ for(const id of ["consent","embrace","underwell","underterms","underwake"]){
+   const view=frame(id,id),stairs=id==="consent"||id==="embrace";
+   layers(view,"cellar-floor",stairs?"cellar-stairs":"cellar-ladder");
+   assert(!has(view,stairs?"cellar-ladder":"cellar-stairs"));
+ }
+ assert(has(frame("letter","letter"),"paper-on-counter"));
+ assert(has(frame("counterplan","counterplan"),"notice-on-window"));
  const slip=frame("ferry","ferry"),arch=frame("landing","landing");
  const shed=frame("trap","trap"),wake=frame("trapwake","trapwake");
  layers(slip,"cottages-on-dry-bank","dry-slip","ferry-on-sleepers","tender-board");

@@ -185,14 +185,17 @@ const reeds=(x,y,n=14)=>at(x,y,path(seq(n,i=>`M${i*8} 8q-4 -${15+i%5*4} ${i%2?9:
 const roadLines=()=>stroke(seq(15,i=>`M${i*108-180} 260 ${516+i*12} 152`),"#cc9982",1,.22);
 const ripple=(x,y,w,h,n)=>stroke(seq(n,i=>`M${x+(i*131)%w} ${y+(i*67)%h}l${i%5+3} -1h${6+(i*13)%41}`),"#ffdfaa",1,.37);
 const water=(c,y=153)=>rect(0,y,1200,260-y,paintRef("lake"))+ripple(5,y+5,1170,254-y,73);
-const bus=(x,y,sign)=>at(x,y,
+const bus=(x,y,sign,open=false)=>at(x,y,
  ell(124,86,141,8,"#171421",'opacity=".8"')+
  path("M0 16Q0 0 20 0H222Q243 0 248 22L256 70H0Z","#a04b3f",ink,3)+
  path("M0 12H242L250 43H0ZM-2 51H249V56H-2Z","#d4a879")+
  seq(6,i=>at(9+i*31,14,rect(0,0,27,26,paintRef("glass"),'rx="3" stroke="#282331" stroke-width="2"')+
  path("M1 24h6v-8l11 4v5h8",ink)+stroke("M1 7h25M21 0l-9 18","#453444",1.4)))+
  path("M212 15h31l6 25h-37Z","#403849",ink,2)+path("M212 15h24l-18 25h-6Z","#f8d0a0","none",1,'opacity=".4"')+
- rect(194,14,16,56,"#2b2634")+rect(196,19,7,44,"#db9657")+rect(203,17,2,49,"#7e5251")+rect(211,3,26,10,ink)+text(224,11,"6",9)+
+ rect(194,14,16,56,"#2b2634")+
+ (open?stroke("M196 55h12m-12 6h12m-12 5h12","#deb27a",2)+stroke("M197 19v33","#c3915d",2):
+   rect(196,19,7,44,"#db9657")+rect(203,17,2,49,"#7e5251"))+
+ rect(211,3,26,10,ink)+text(224,11,"6",9)+
  stroke("M0 68h188m24-1h49M18 3h182M203 7h-10M2 48h181","#efbd87",1.7)+
  [45,226].map(v=>ell(v,71,16,16,ink)+ell(v,71,9,9,"#524552")+ell(v,71,5,5,"#ba8a76")+ell(v,71,3,3,ink)).join("")+
  rect(249,46,5,7,pale)+twinkle(254,49)+level(.18,path("M254 47l116 23h-43l-71-15Z","#fbd596"))+text(118,65,sign,8));
@@ -205,11 +208,11 @@ const lamp=(x,y,drop=y)=>at(x,y,stroke(`M0 ${-drop}V0`,ink,3)+
   level(.23,path("M-13 8L-97 128H96L13 8Z",paintRef("beam")))+
   glow(0,34,136,115)+path("M-23 13-12 4-6-6H6L11 3 23 13Z","#3e4447",ink,2)+
   ell(0,13,22,4,"#d18c54")+ell(0,15,9,5,"#fff5d3")+stroke("M-18 8l8-4 4-8M-18 12h36","#efbc74",1.8)+glow(0,20,39,39));
-const counter=(x,y,w,h,c)=>at(x,y,rect(0,14,w,h,c||paintRef("timber"))+
+const counter=(x,y,w,h,c,depth=0)=>at(x,y,rect(0,14,w,h,c||paintRef("timber"))+
   rect(0,15,w,h,paintRef("cuts"))+
   (h>31?seq(Math.floor(w/93),i=>{const step=w/Math.floor(w/93);return at(6+step*i,23,rect(0,0,step-12,h-14,"none",'stroke="#2b202e" stroke-width="4"')+
   stroke("M3 "+(h-17)+"V3h"+(step-18),"#bb7d59",1.4,.81)+ell(step/2-6,14,6,3,pale))}):"")+
-  path(`M-5 0h${w+10}l18 15H-23Z`,"#926658",ink,1.5)+
+  path(`M-5 ${-depth}h${w+10}l18 ${15+depth}H-23Z`,"#926658",ink,1.5)+
   stroke("M-17 17h"+(w+34),ink,5)+stroke("M-20 14h"+(w+40),"#d3935b",2)+
   level(.55,glow(w*.51,5,w*.51,10)));
 function shelves(x,y,w,kind){
@@ -273,47 +276,103 @@ function reservoirValley(t,skyX=596){
  stroke("M727 98q14-6 5-13t26-15M855 98q-11-6 4-12t-2-11","#d2b69a",3,.3)+'</g>';
  return out;
 }
-function causewayDeck(x,y,s){
- const stone="#82736e",edge="#b2a08c";
- const arc="M0 11H276V61H255V49a22 22 0 0 0-44 0V61h-24V49a22 22 0 0 0-44 0V61h-24V49a22 22 0 0 0-44 0V61H51V49A22 22 0 0 0 7 49V61H0Z";
- return at(x,y,path(arc,stone,ink,2)+path("M1 22h273m-273 10h12m37 0h27m41 0h28m39 0h28m39 0h22","none",edge,1)+
-   path("M7 61V49a22 22 0 0 1 44 0v12m24 0V49a22 22 0 0 1 44 0v12m24 0V49a22 22 0 0 1 44 0v12m24 0V49a22 22 0 0 1 44 0v12","none",edge,2)+
-   path("M-1 0h278v13H-1Z","#4d454a",ink,2)+path("M0 4h276","none",edge,2)+
-   path(arc,paintRef("cuts"))+stroke("M0 -6h277",ink,1.6)+
-   seq(10,i=>stroke("M"+(i*30+3)+" 0v-9",ink,2))+
-   seq(4,i=>at(i*68,0,stroke("M4 59V46A25 25 0 0 1 54 46V59","#513d47",2)+stroke("M29 22v5M8 35l3 2m35-4 4-4",ink,1.4)))+
-   stroke("M0 1H276","#f5cd96",2),s);
+// The bridge, both approaches and the single paved surface share their
+// endpoints. Keep these in landscape coordinates so each prop has a footing.
+const crossing={
+ road:{left:514,right:822,top:151,lip:166,water:225},
+ bridge:{left:332,right:804,top:151,lip:177,water:252}
+};
+function causewayDeck({left,right,lip,water}){
+ const pitch=(right-left)/4, radius=pitch*.365, height=water-lip;
+ const spring=height-7,stone="#83736b",edge="#c09a7e";
+ // Leave genuine openings between the piers. A fine shaded soffit turns
+ // under each arch, with the reservoir showing through behind it.
+ const arch=`M0 0H${pitch}V${height}H${pitch/2+radius}V${spring}a${radius} ${radius} 0 0 0 ${-2*radius} 0V${height}H0Z`;
+ const arches=seq(4,i=>at(left+pitch*i,lip,
+   path(arch,stone)+path(arch,paintRef("cuts"))+
+   at(pitch/2,spring,
+     path(`M${-radius} 7V0A${radius} ${radius} 0 0 1 ${radius} 0V7H${radius-4}V0A${radius-4} ${radius-4} 0 0 0 ${-radius+4} 0V7Z`,"#352e39")+
+     stroke(`M${-radius-4} 6V0A${radius+4} ${radius+4} 0 0 1 ${radius+4} 0V6`,edge,2)+
+     seq(9,j=>path(`M0 ${-radius}v-6`,"none",ink,1.7,`transform="rotate(${j*22.5-90})"`)))+
+   stroke(`M0 ${spring}h${pitch*.135}m${2*radius} 0H${pitch}M0 14h${pitch*.135}m${2*radius} 0H${pitch}`,"#544749",2)));
+ return '<g data-feature="stone-causeway">'+
+  level(.45,ell((left+right)/2,water+4,(right-left)*.59,11,ink))+
+  arches+seq(5,i=>at(left+pitch*i,water,
+   path("M-10 0l2-6H8l2 6Z","#473e42",ink,1.6)+stroke("M-14 2h24m-17 4h32","#d0af97",1.2,.83)))+
+  rect(left-3,lip,right-left+6,9,"#574750",'stroke="#201c28" stroke-width="2"')+
+  stroke(`M${left-3} ${lip+1}H${right+3}`,"#f4c88e",2.2)+'</g>';
 }
-function countyRoad(t){
- const [,,,ground]=t;
- return reservoirValley(t)+
-   path("M0 157Q106 135 317 163L410 170 427 218Q338 220 297 260H0Z",ground)+
-   path("M0 218Q141 177 311 171L416 160V181L337 189Q217 202 164 260H0Z","#745662",ink,2)+
-   path("M0 218Q141 177 311 171L416 160V181L337 189Q217 202 164 260H0Z",paintRef("cuts"))+
-   stroke("M0 242Q135 196 416 167",pale,1.7,.41)+
-   stroke("M0 221Q68 204 203 190M255 212L340 190 414 180","#e4a574",2,.65)+
-   path("M657 164 730 135 880 127 1000 126 962 139 875 143 735 151 657 179Z","#695c63",ink,1.3)+
-   level(.46,path("M414 225h244l-8 18-226 7Z","#29243c"))+
-   causewayDeck(414,162,.89)+ripple(421,224,230,27,18)+
-   tree(163,201,1.34)+
-   at(204,112,bus(0,0,"BELLWICK"),.84)+
-   at(434,187,stroke("M0 0V-89",ink,4)+rect(-14,-88,27,26,"#7e3541",'stroke="#efc289" stroke-width="2"')+text(1,-69,"6",17))+
-   at(414,189,rect(-9,-15,22,16,"#5b3940",'rx="2" stroke="#191322" stroke-width="2"')+stroke("M-3-15v-4h9v4m-10 1v13m9-13v13","#ce965d",2))+
-   path("M0 234l169-21 68 14 135 6 91 27H0ZM1200 142L893 203 717 244 680 260h520Z",ink)+
-   reeds(5,239,28)+reeds(245,280,19)+reeds(765,263,48)+tree(1081,226,1.7);
+function roadsideTree(x,y,size){
+ return at(x,y,
+  path("M-62 0Q-30-17-18-7L2-13 46-9 58 6Q31 16-3 13L-43 12Z","#857554","#343738",1.6)+
+  ell(3,4,41,5,"#292932")+
+  seq(10,i=>at(i*11-54,5+(i*3)%6,stroke("M0 0l3-8 1 5 5-9",i%2?"#ad8b61":"#6e754e",1.6)))+
+  tree(0,0,size)+
+  stroke("M-39 7l16-2 11-2m28 1 13 2 8 3M-40-2l-4-7 7 6m63-2 5-10m-4 9 11-7","#ba916c",1.5)+
+  path("M-48 8l-4-13 6 6 4-11 1 18M19 4l7-11-1 10 7-4-4 7Z","#292e2a"));
 }
-function bridgeView(t){
- return reservoirValley(t)+
-   path("M0 196Q151 164 330 170L353 192 329 227Q176 248 0 249Z","#48514b","#68736a",1.5)+
-   path("M790 166Q988 174 1200 115V250Q1027 215 790 215Z","#414651")+
-   path("M790 173Q1010 171 1163 129L1200 139 1200 161Q1035 201 790 198Z","#6b5b60",ink,2)+
-   causewayDeck(329,171,1.67)+
-   path("M0 210Q137 177 329 169L333 190Q157 206 57 248H0Z","#6b5b60",ink,2)+
-   path("M127 196 252 183q19-3 32-16l44-3m-76 19v13m76-32v12","none","#a3988d",2.5)+
-   '<g data-feature="pear-tree-on-bank">'+
-   path("M244 218q26-21 62-18l20 7-6 15q-45 19-76-4z","#675b4e","#807264",1.5)+
-   path("M252 218l25-5 18 2 15-6","none","#95806a",2)+tree(283,215,1.09)+'</g>'+
-   reeds(95,264,16)+reeds(943,265,14);
+function crossingBanks({left,right,top,lip,water}){
+ // The right bank grows out of the peninsula below the houses. The earth
+ // continues beneath the full width of the road and into the abutments.
+ const west=`M0 109Q159 119 ${left-133} 129L${left} ${top-7}V${water}Q${left-32} ${water-2} ${left-111} 268H0Z`;
+ const east=`M${right-3} ${top-13}L967 134 1049 101 1200 80V260H${right+171}Q${right+34} ${water-8} ${right-3} ${water}Z`;
+ return '<g data-feature="west-bank">'+path(west,"#4a5146",ink,1.5)+
+  path(`M0 192L${left} ${lip}V${water}Q${left-33} ${water} ${left-111} 268H0Z`,"#5d5644")+
+  stroke(`M0 133Q110 128 ${left-24} 147`,"#a5906d",1.8,.62)+'</g>'+
+  '<g data-feature="east-bank">'+path(east,"#48514b")+
+  path(`M${right} ${lip}Q983 173 1200 145V260H${right+171}Q${right+34} ${water-8} ${right} ${water}Z`,"#465045")+
+  path(`M${right} ${water}Q${right+30} ${water-8} ${right+171} 260H1200V225L1045 210 961 204 890 198Z`,"#292b31")+
+  stroke(`M${right} ${water}l53 1 31 6 38 10M${right+22} ${lip+23}l27-5 23 3 66-12m56-7 31-8 17 2`,"#ac9370",1.7,.65)+
+  seq(38,i=>at(right+40+(i*89)%293,178+(i*13)%31,stroke("M-6 1l5-2 7 1m-5 0 3-4",i%2?"#1d2732":"#8e795f",1.6,.85)))+
+  '</g>';
+}
+function pavedCrossing({left,right,top,lip},wide){
+ const width=right-left;
+ const road=`M0 ${wide?122:140}Q140 147 ${left-96} ${top}H${right}C946 151 1040 127 1200 99V129Q1006 ${lip+1} ${right} ${lip}H${left}Q${left-44} 187 ${left-121} 187H0Z`;
+ return '<g data-feature="continuous-road">'+path(road,"#786263",ink,2)+
+  level(.48,path(road,paintRef("cuts")))+
+  stroke(`M0 184H${left-121}Q${left-42} 184 ${left} ${lip-2}H${right}Q1006 ${lip-2} 1200 126`,"#c4a58a",2)+
+  path(`M0 158Q161 170 ${left-115} 168Q${left-54} 168 ${left} ${(top+lip)/2}H${right}Q989 ${(top+lip)/2} 1200 113`,"none","#e8c89b",1.9,'opacity=".77" stroke-dasharray="23 15"')+
+  // The railing is on the far edge, behind vehicles and the barrier.
+  stroke(`M${left} ${top-10}h${width}`,ink,2.4)+seq(13,i=>at(left+i*width/12,top,rect(-1.5,-14,3,15,ink)+rect(-1.5,-14,3,2,"#b38d68")))+'</g>';
+}
+function countyStop(){
+ const pullOff='<g data-feature="bus-stop-verge">'+
+   path("M240 187H396Q450 187 493 174L502 208 450 216 285 223 230 208Z","#86715e",ink,2)+
+   path("M230 208L285 223 450 216 502 208V213L456 225 288 235Z","#53433e",ink,1.5)+
+   stroke("M252 190H400Q454 190 492 178M288 222L447 215 501 207","#ddb084",2)+
+   stroke("M283 211l45-2 14 1m61-10 24-1m-80 16 11-1m107-6 21-6","#604d48",1.7)+
+   path("M296 220L351 217 324 235 279 260H201L252 238Z","#75614f")+
+   stroke("M282 225l54-3m-71 13 53-3m-77 15 56-4","#342f34",4)+
+   stroke("M282 223l54-3m-71 13 53-3m-77 15 56-4","#c4956d",1.7)+'</g>';
+ const marker='<g data-feature="route-six-post">'+at(475,199,
+   ell(0,1,19,4,"#45353a")+path("M-10 0l3-7H7l4 7Z","#938471",ink,2)+
+   rect(-3,-107,6,101,ink)+stroke("M-1-100V-7","#d7a576",1.6)+
+   rect(-18,-109,36,40,"#832e40",'rx="4" stroke="#201c2b" stroke-width="3"')+
+   rect(-15,-106,30,34,"none",'rx="3" stroke="#e8c592" stroke-width="2"')+
+   text(1,-81,"6",24)+ell(0,-102,1.4,1.4,pale))+'</g>';
+ const luggage='<g data-feature="roadside-suitcase">'+at(384,209,
+   ell(-4,0,29,4,"#48343a")+stroke("M-7-23V-29H7V-23",ink,4)+
+   rect(-20,-24,40,23,"#a25c40",'rx="4" stroke="#251f2a" stroke-width="3"')+
+   path("M-18-21h36v6h-36Z","#bf7651")+stroke("M-18-14h36M-11-23v21M11-23v21","#482f30",3)+
+   stroke("M-10-23v21M12-23v21M-4-14h8","#f3c17d",2)+
+   path("M10-17l8 4-4 8-7-3Z","#e6cf9c",ink,1))+'</g>';
+ return pullOff+'<g data-feature="stopped-bus">'+at(236,104,bus(0,0,"BELLWICK",true),.81)+'</g>'+marker+luggage;
+}
+function crossingView(t,place){
+ const wide=place==="road", span=crossing[place];
+ const {left,right,lip,water}=span;
+ const wall=(x,flip)=>at(x,lip,'<g transform="scale('+flip+' 1)">'+
+   path(`M-30 11L0 0V${water-lip}L-31 ${water-lip+3}Z`,"#605455",ink,2)+
+   stroke(`M-30 14L0 3M-30 21L0 11M-30 34L0 26M-30 45L0 40`,"#b99876",1.5)+
+   rect(-5,-4,12,water-lip+5,"#786962",'stroke="#352b36" stroke-width="2"')+
+   stroke("M-5 6h12M-5 20h12M-5 34h12M-5 48h12","#b2997e",1.4)+'</g>');
+ return reservoirValley(t)+crossingBanks(span)+pavedCrossing(span,wide)+
+   causewayDeck(span)+wall(left,1)+wall(right,-1)+
+   '<g data-feature="pear-tree-on-bank">'+(wide?roadsideTree(176,222,1):roadsideTree(231,220,1.06))+'</g>'+
+   '<g data-feature="east-verge-tree">'+roadsideTree(1076,201,1.23)+'</g>'+
+   (wide?countyStop():"")+
+   reeds(0,260,wide?19:21)+reeds(948,261,35);
 }
 function gaslight(x,y,k=1){
  return at(x,y,stroke("M0 0V-128M-6-109H6M-8-100H8",ink,4)+
@@ -321,21 +380,36 @@ function gaslight(x,y,k=1){
  stroke("M0 -124v20","#8f5742",2)+twinkle(0,-115)+glow(0,-110,73,74)+level(.23,glow(0,0,69,7)),k);
 }
 function landingEdge(key){
- return (key==="landing"?"":tree(134,209,1.2))+reeds(0,264,29)+reeds(827,263,48);
+ return (key==="landing"?"":'<g data-feature="landing-verge">'+
+   path("M0 145Q138 168 210 190L245 224 173 243H0Z","#434741","#837460",2)+
+   path("M10 207L77 190 100 197 154 199 207 211 184 221 73 223Z","#585042")+
+   tree(125,209,1.2)+stroke("M95 215l39-3 40 2m11 2 17-4m-128-6-13-20m4 22 4-14","#918267",2)+'</g>')+reeds(0,264,29)+reeds(827,263,48);
 }
 function fringe(p,t,key){
- if(p==="road")return "";
- if(p==="bridge")return (key==="road"?at(347,174,rect(0,-39,5,39,ink)+path("M0-38H117v10H0Z","#d9c495",ink,2)+seq(8,i=>path(`M${4+i*14}-37h8l-6 8h-8Z`,"#ac4e44"))):"")+
- reeds(30,246,24)+reeds(883,255,51)+tree(1102,216,1.53);
- if(p==="service")return tree(982,171,1.1)+reeds(20,269,32)+reeds(843,258,46);
- if(p==="mill")return tree(200,204,1.18)+tree(1041,225,1.68)+
+ if(p==="service")return (key==="scar"?vergeTree(1093,211,1.26):vergeTree(1032,171,1.09))+reeds(20,269,32)+reeds(843,258,46);
+ if(p==="mill")return vergeTree(178,219,1.17)+vergeTree(1035,222,1.48)+
   stroke("M359 117h484M361 121h480M510 148h62m14-38h40M583 105v93m-67-92v49","#a87964",2,.69)+
   stroke("M344 99l160-55 356 40M516 232V149h40","#c3936c",2,.81)+
   seq(12,i=>'<path d="M717 147h28l-4 7h-22Z" fill="#674e4d" stroke="#e7aa73" transform="rotate('+i*30+' 733 200)"/>')+
-  ell(733,200,42,42,"none",'stroke="#c98e66" stroke-width="3"')+reeds(819,262,29)+glow(551,167,63,65)+ripple(662,246,159,12,14);
- if(p==="porch")return tree(205,235,1.64)+stroke("M420 60h145v159H420zM439 110h45v97h-45zm54 0h45v97h-45zM439 72h99v28h-99Z","#ab7a62",3)+
+  ell(733,200,42,42,"none",'stroke="#c98e66" stroke-width="3"')+
+  ell(733,200,12,12,"#745341",'stroke="#d1a475" stroke-width="3"')+ell(733,200,5,5,ink)+
+  '<g data-feature="millrace">'+
+  path("M648 251l36-4 34 3 28-2 44 2 44-6 29 16H637Z","#243244")+
+  stroke("M668 249l23-1 36 3 26-2 35 2 41-6m-145 9h26m17 2h35m2-2h20","#bcaa99",1.7,.68)+
+  ripple(658,251,128,8,12)+'</g>'+reeds(829,262,29)+glow(551,167,63,65);
+ if(p==="porch")return vergeTree(138,224,1.25)+stroke("M420 60h145v159H420zM439 110h45v97h-45zm54 0h45v97h-45zM439 72h99v28h-99Z","#ab7a62",3)+
    ell(536,148,5,5,"#e1b577")+reeds(10,248,41)+reeds(693,265,58);
  return "";
+}
+// Small beds break the paving around the roots. In the yard the same
+// roots spread out into grass rather than disappearing into the road.
+function vergeTree(x,y,k,kerb=false){
+ const bed=kerb?"M-67 0L-41-13H49L68 1 35 12H-44Z":"M-74 1L-44-10 36-13 72 5 31 12-47 10Z";
+ return '<g data-feature="tree-bed">'+at(x,y,
+  ell(2,6,78,10,ink,'opacity=".65"')+
+  path(bed,kerb?"#776458":"#4a4b43",kerb?"#a18770":"#6f6856",2)+
+  ell(0,0,51,8,"#302c31")+tree(0,0,k)+
+  stroke("M-37 3l-7-11m8 10 2-8M41 5l5-10m-5 10-5-7M23 7l10-1m-77-2 17 2","#a18962",2))+'</g>';
 }
 function buildings(p){
  const court=p==="court",school=p==="school",depot=p==="depot";
@@ -364,8 +438,10 @@ function buildings(p){
    seq(3,i=>lamp(400+i*115,97,19))+
    (depot?at(655,152,bus(0,0,"COUNTY"),.77):"");
  return rect(0,195,1200,65,paintRef("fall"))+roadLines()+ripple(105,203,907,51,40)+
-   front+(school||court?institution:yard)+tree(145,212,1.42)+tree(975,225,1.54)+
-   (p==="court"?"":gaslight(272,240,1.2))+reeds(0,260,26)+reeds(912,259,35);
+   path("M0 189H214L324 260H0ZM881 189H1200V260H853Z","#394441")+
+   stroke("M213 189l111 71m557-71-28 71","#997662",3)+
+   front+(school||court?institution:yard)+vergeTree(111,216,1.08)+vergeTree(990,227,1.34)+
+   (court?"":ell(202,231,19,5,ink)+gaslight(202,231,1.13))+reeds(0,260,26)+reeds(936,259,33);
 }
 function streetPlate(p){
  const shops=p==="street",ward=p==="ward",market=p==="market";
@@ -382,21 +458,33 @@ function streetPlate(p){
     (shops&&!i?rect(-2,64,140,20,ink)+text(68,77,sign,flip?9:8).replace('letter-spacing="3"','letter-spacing=".75"')+stroke("M1 66h134M1 82h134","#a7785f",1):"");
    return at(flip?1200-x-136*k:x,y-158*k,unit,k);
  });
- const paving=path("M0 260L522 156H678L1200 260Z",paintRef("fall"))+
-    stroke("M98 260L518 163M1109 260L670 162","#c3987e",2,.84)+
-    ripple(277,192,634,67,65)+level(.54,glow(590,215,226,15));
- const lane=seq(7,i=>house(220+i*96,97+(i%3)*9,94,81-i%3*9,["#705562","#614b55","#924f43"][i%3]))+
-   paving;
- if(market)return lane+
-  seq(3,i=>at(262+i*181,140,path("M0 24 12 0h124l17 24Z","#e9bd8b",ink,2)+
+ const lane=rect(0,153,1200,107,paintRef("fall"))+roadLines()+
+   seq(7,i=>house(220+i*96,97+(i%3)*9,94,81-i%3*9,["#705562","#614b55","#924f43"][i%3]))+
+   ripple(277,190,634,67,54)+level(.54,glow(590,215,226,15));
+ if(market)return lane+vergeTree(133,221,1.14,true)+
+  seq(3,i=>at(262+i*181,140,ell(76,92,88,6,ink,'opacity=".59"')+
+   path("M0 24 12 0h124l17 24Z","#e9bd8b",ink,2)+
    seq(5,j=>path(`M${14+j*24} 1h12l${4+j} 23h-14Z`,"#8b414f"))+
-   path("M8 25v55m131-55v55","none",ink,3)+counter(11,55,128,24)+
+   path("M8 24v41m131-41v41","none",ink,4)+counter(11,55,128,24)+
    seq(17,j=>ell(16+j*7,55-(j*23)%8,6,5,["#ccb679","#b95340","#dc8a41"][(i+j)%3],'stroke="#542c30"'))))+
-  stroke("M183 33Q500 125 877 25",ink,2)+seq(30,i=>path(`M${184+i*23} ${34+Math.sin(i*.104)*44}l13 1-5 19Z`,i%3?"#9f414d":pale))+tree(147,221,1.34);
- return lane+row(false)+row(true)+(ward?tree(276,245,1.23)+
+  '<g data-feature="market-bunting">'+
+  [239,874].map(x=>at(x,178,ell(0,0,15,3,ink)+stroke("M0 0V-151",ink,7)+
+   stroke("M2-1V-148","#a3785c",1.7)+ell(0,-152,5,5,"#bc9568"))).join("")+
+  // Each flag hangs from the same quadratic as the rope between the posts.
+  stroke("M239 34Q556.5 118 874 34",ink,2.5)+seq(28,i=>{
+   const u=(i+.5)/28,dy=168*(1-2*u)/635;
+   return at(239+635*u,34+168*u*(1-u),path("M-7 "+(-7*dy)+"L7 "+(7*dy)+" 1 21Z",i%3?"#a7464c":pale,ink,.8));
+  })+'</g>';
+ // Kerbs bound the carriageway. The lower ward has a wide paved forecourt.
+ const kerb=ward?"M335 260L532 183H672L927 260":"M301 260L532 183H672L974 260";
+ const road=rect(486,178,225,6,"#806763")+path(kerb+"Z","#342d39")+stroke(kerb,"#967360",3)+ripple(480,208,297,47,27);
+ const pavement=ward?path("M0 207L488 166 615 195 673 260 0 260Z","#584c52",ink,2)+
+  stroke("M0 249L656 245m-63-55 67 61M312 199l-51 52M455 186l-32 62","#a88672",2,.56):"";
+ return lane+road+pavement+row(false)+row(true)+(ward?vergeTree(251,236,1.12,true)+
   path("M428 239l65-58h30l-53 63Z","#f2c17d","none",1,'opacity=".29"')+twinkle(501,150):
-  gaslight(359,228,1.19)+gaslight(752,209,.93))+
- stroke("M25 0Q522 144 1140-8M132 25Q414 80 654 8",ink,1.6,.9);
+  ell(347,230,16,4,ink)+gaslight(347,230,1.14)+ell(852,223,15,4,ink)+gaslight(852,223,1))+
+  stroke("M314 16Q593 108 886 16",ink,1.8)+
+  ell(314,16,3,3,"#a98266")+ell(886,16,3,3,"#a98266");
 }
 
 function bevel(x,y,w,h){
@@ -409,14 +497,18 @@ function roomLight(p,t,key){
  let trim="";
  if(p==="archive"||p==="shop"){
   trim=bevel(391,9,367,28)+text(575,29,p==="shop"?"ADA’S  PROVISIONS":"BELLWICK  ·  RECORDS",15)+
-   (p==="archive"?at(305,160,stroke("M0 50L79-149M40 50L119-149",ink,7)+seq(9,i=>stroke(`M${i*9} ${47-i*22}h37`,"#b4805c",5))):
+   (p==="archive"?at(250,210,
+     ell(19,0,37,5,ink)+stroke("M0 0L68-186M40 0L108-186",ink,10)+
+     stroke("M2 0L70-186M42 0L110-186","#a47251",3)+seq(8,i=>stroke(`M${5+i*8} ${-12-i*22}h40`,"#c98d5a",5))):
    "")+
    lamp(408,76,39)+lamp(750,76,39);
  }
  if(p==="cafe")trim=bevel(196,35,115,149)+text(253,61,"CAFÉ",17)+
   stroke(seq(7,i=>`M207 ${80+i*12}h${31+(i*23)%32}m9 0h12`),pale,1.4,.55)+
   seq(9,i=>at(322+i*45,12,path("M0 0h45v27q-22 25-45 0Z",i%2?"#9d3b47":"#f7d09a",ink,1.6)))+
-  seq(2,i=>at(237+i*557,169,stroke("M0 94V-33q38-34 66 0V94M1-16h65M0 45h65M10-12v56m13-56v56m13-56v56m13-56v56",ink,6)));
+  seq(2,i=>at(237+i*557,169,ell(33,80,43,5,ink)+
+    stroke("M0 80V-33q38-34 66 0V80M1-16h65M10-16v57m15-57v57m15-57v57m15-57v57",ink,6)+
+    rect(-4,39,74,9,"#775043",'stroke="#141521" stroke-width="3"')+stroke("M-3 40h72",pale,1.5)));
  if(p==="house"){
   trim=(key==="house"?'<g data-feature="behind-clock">'+
     path("M314 78l62-12 3 46-63 9Z","#ead2a9",ink,2)+stroke("M319 80l28 17 29-29","#855c4a",1.6)+'</g>':"")+
@@ -431,7 +523,9 @@ function roomLight(p,t,key){
    at(260,82,path("M-46 0Q-12-30 29-10L53-21 47-3 54 17 28 7Q-14 27-46 0Z","#cca273")+
    ell(-30,-3,3,3,ink)+stroke("M-20 -11q11 13 0 22m11-25 13-10 11 12m-22 7h28M-5 1h19","#4d3436",2))+
    text(278,55,"THE BREAM INN",12)+windowDrape(436,18,247,98)+
-   at(311,157,stroke("M-7 7v-33h28V8m-14-34v-19",pale,5)+rect(1,-66,12,27,"#833542",'rx="4" stroke="#201722" stroke-width="2"'));
+   at(318,166,ell(0,2,27,4,ink)+rect(-16,-7,32,9,"#996452",'stroke="#201722" stroke-width="2"')+
+     path("M-9-7V-30H8V-7Z","#a16d50",ink,2)+stroke("M0-28v-17M5-24h14v7",pale,5)+
+     rect(-6,-61,12,21,"#833542",'rx="4" stroke="#201722" stroke-width="2"'));
  }
  if(p==="church"){
    trim=seq(2,i=>at(314+i*414,0,path("M0 160V32L35-6 70 32V160Z",paintRef("glass"),ink,8)+
@@ -440,17 +534,20 @@ function roomLight(p,t,key){
     glow(555,109,224,139)+level(.22,path("M340 33L431 160 747 252H513Z M378 59L732 185H809Z","#ffe2aa"));
  }
  if(p==="pump"||p==="culvert"||p==="gate"||p==="witness"||p==="cellar"){
-   trim=stroke("M12 22H236q23 0 23 20v18M939 206V66q0-33 29-33h232M1060 18H894v81",ink,15)+
-   stroke("M12 18H236q23 0 23 20v18M939 206V66q0-33 29-33h232M1060 14H894v81","#ad7960",4)+
+   const feed=p==="witness"?"":"M0 22H236q23 0 23 20v"+(p==="gate"?29:18);
+   const pipes=feed+"M939 206V66q0-33 29-33h232M1200 9H894v89h44";
+   trim=stroke(pipes,ink,15)+stroke(pipes,"#ad7960",3)+
+   rect(924,203,30,7,"#573e3a",'stroke="#241d2c" stroke-width="2"')+
+   (feed&&p!=="gate"?rect(248,54,22,8,"#896356",'stroke="#241d2c" stroke-width="2"'):"")+
    seq(4,i=>at(952+i*56,37,rect(0,-17,9,30,"#784c4a",'stroke="#121323" stroke-width="2"')))+
-   (p==="cellar"?at(326,0,stroke("M0 0v208M69 0v208",ink,11)+seq(9,i=>stroke("M0 "+(i*22+10)+"h69","#916956",6)))+
-    rect(384,224,478,36,paintRef("fall")):
+   (p==="cellar"?cellarAccess(key):
     p==="witness"?bevel(434,15,260,117)+ell(565,75,45,45,"none",'stroke="#9c6c53" stroke-width="2"')+lamp(558,84):
-    p==="pump"?seq(3,i=>at(303+i*58,71,ell(0,0,22,22,"#d2bd91",'stroke="#302337" stroke-width="5"')+stroke(`M0 3l${10-9*i} -14`,ink,3))):
+    p==="pump"?bevel(277,40,170,63)+seq(3,i=>at(303+i*58,71,ell(0,0,22,22,"#d2bd91",'stroke="#302337" stroke-width="5"')+stroke(`M0 3l${10-9*i} -14`,ink,3))):
     glow(592,165,152,128,true));
  }
  if(p==="repair")trim=bevel(190,31,235,34)+text(307,54,"A. BELL",15)+
-  stroke("M230 66q0 41 28 41t21-41m10 0q12 40 34 0m-82 87q-28-29 17-40t22 41","#20202d",4);
+  stroke("M232 66Q218 111 250 111T268 66M295 66q13 28 33 0",ink,4)+
+  seq(4,i=>ell([232,268,295,328][i],65,3,3,pale));
  if(p==="bank")trim=glow(581,127,132,114,true)+lamp(401,86);
  if(p==="room")trim=stroke("M345 162V86q41-27 86 0v45m-59-53v59m27-57v48",ink,6)+
   stroke("M723 0v135l-9 8",ink,3)+ell(713,145,4,7,pale);
@@ -459,6 +556,17 @@ function roomLight(p,t,key){
  return trim+dust+
   level(daylight?.22:.055,path("M352 0H528L733 260H641ZM567 0H654L796 194H745Z",paintRef("beam")))+
   level(.46,glow(547,146,341,89,!daylight&&t!==palette.warm));
+}
+function cellarAccess(key){
+ if(key==="consent"||key==="embrace")return '<g data-feature="cellar-stairs">'+
+   path("M198 0H255L390 218H197Z","#332935",ink,3)+
+   seq(10,i=>at(190+15*i,i*22,
+     path("M0 0H100V22H11Z","#5f4643",ink,2)+stroke("M1 0H102","#b99370",4)))+
+   stroke("M250 0L386 186V216M330 111v32M277 37v38",ink,7)+
+   stroke("M254 0L389 185","#c08a5e",2)+'</g>';
+ return '<g data-feature="cellar-ladder">'+at(320,0,
+   stroke("M0 0v216M69 0v216",ink,11)+seq(9,i=>stroke("M0 "+(i*22+10)+"h69","#916956",6))+
+   stroke("M-11 216h22m47 0h22","#785843",7)+stroke("M-14 220h28m42 0h29",ink,4))+'</g>';
 }
 function windowDrape(x,y,w,h){
  const drape=path("M0 0h57L27 34 14 66 32 121H0Z","#622e40",ink,2)+
@@ -470,9 +578,9 @@ function windowDrape(x,y,w,h){
 // the lantern is at our feet and the mill is on the opposite bank.
 function serviceRoad(t,key){
  const across=key==="scar";
- const road=across?"M0 246Q350 214 561 208T884 168L988 166Q906 202 781 218L462 260H0Z":
+ const road=across?"M0 218Q367 212 574 196T966 165L1200 146V174L964 193Q669 223 512 233L210 260H0Z":
   "M0 185Q273 207 452 202T448 162L409 154Q706 165 617 208Q569 244 282 260H0Z";
- const bank=across?"M0 196L365 182Q521 158 540 200L720 186 1000 150 1200 138V260H0Z":
+ const bank=across?"M0 207L365 189Q521 171 540 184L720 166 1000 137 1200 119V260H0Z":
   "M0 155L306 152 390 144Q662 147 663 189Q646 237 517 243L450 260H0Z";
  const mill=at(298,68,rect(0,35,149,53,"#514552")+rect(0,35,149,53,paintRef("cuts"))+path("M-9 36L47 5 158 33Z",ink,"#927772",2)+
   rect(21,4,12,25,ink)+windowPane(50,45,15,21)+windowPane(84,45,15,21)+
@@ -482,39 +590,46 @@ function serviceRoad(t,key){
  return reservoirValley(t)+
   path("M0 157L253 133 470 144 515 155 487 163 221 175 0 211Z",t[3],"#8c7c78",1)+
   (across?mill+ripple(332,167,129,9,13):"")+
-  path("M1200 120L833 146 723 147 681 160 719 168 863 167 1035 189 1200 178Z",t[3],"#8e7a74",1)+
+  path("M1200 120L833 143 717 141 666 159 723 173 863 167 1035 189 1200 178Z",t[3],"#8e7a74",1)+
   tree(178,165,1.14)+
+  (across?"":stroke("M695 161l36 4 54-5m6 0 18-1","#ab9475",2))+
   (!across?stroke(seq(8,i=>`M${702+(i*7)%15} ${172+i*4}h${26-i*2}`),"#ffbf6f",1.7,.77):"")+
   '<g data-feature="dry-service-road">'+path(bank,"#40434a","#9b8072",2)+path(bank,paintRef("cuts"))+
   path(road,"#766268",ink,2)+level(.55,path(road,paintRef("cuts")))+
-  stroke(across?"M9 249Q286 225 605 212T952 175M612 233L830 201":"M12 194Q308 220 507 205T474 160M82 234Q448 246 584 215",
+  stroke(across?"M9 240Q290 222 581 209T962 178L1200 160":"M12 194Q308 220 507 205T474 160M82 234Q448 246 584 215",
    "#e8bd91",2,.52)+
   level(.43,at(335,239,seq(41,i=>stroke(`M${(i*173)%366-210} ${(i*7+Math.floor(i/4))%11-7}l${3+i%9} -1`,i%2?ink:pale,1.4))))+
   (across?"":at(64,171,stroke("M0-30L280-4M0-17L280 9",ink,4)+
    seq(7,i=>at(i*46,i*4,rect(0,-38,7,50,ink)+stroke("M5-37v44","#a57861",1.6)))))+
-  path(across?"M617 260L913 216 1200 189V260Z":"M0 223L320 260H0Z",ink)+'</g>';
+  path(across?"M617 260L913 230 1200 210V260Z":"M0 223L320 260H0Z",ink)+'</g>';
 }
 function outside(p,t,key){
- if(p==="road")return countyRoad(t);
- if(p==="bridge")return bridgeView(t);
+ if(key==="deposit:10")return reservoirValley(t)+ripple(590,198,440,54,35);
+ if(p==="road"||p==="bridge")return crossingView(t,p);
  if(p==="service")return serviceRoad(t,key);
  if(p==="ferry")return reservoirValley(t,key==="landing"?682:596)+ripple(771,179,192,65,22);
  const [,,hill,ground]=t;
  const sky=skyline(t,p==="mill"?812:686,45)+ridge(0,132,1200,-11,182,hill)+ridge(0,157,1210,7,234,ground);
  if(p==="mill")return sky+water(ground,188)+
-   path("M0 189L309 199 666 204 691 234 652 251 0 260Z","#575451","#8c8173",2)+
+   path("M0 184L192 192 339 198 666 204 691 234 637 260H0Z","#575451","#8c8173",2)+
+   path("M0 184L192 192 294 196 232 234 0 246Z","#424745")+
+   path("M0 260L227 228 686 226 637 260Z","#766659",ink,2)+
+   stroke("M272 248H646M342 239H614M487 248l-9 11m96-11 8 11","#a3907c",2,.67)+
    path("M1200 186L1020 193 874 216 806 222 785 242 904 239 1200 260Z","#444546",ink,2)+
-   path("M340 218H853V236H340Z","#393842",ink,3)+
-   path("M319 226h359m-350 9h151m16 0h165","none","#a29883",2)+
+   path("M340 214H853V236H340Z","#393842",ink,3)+
+   stroke("M340 229H853M340 237H853","#a29883",2)+
+   path("M483 237H583L597 246H467Z","#80695b",ink,2)+
    at(343,45,rect(0,53,507,132,"#5e4d59")+rect(0,53,507,132,paintRef("cuts"))+
    path("M339-20h29v50l-29-3Z",ink)+stroke("M334-20h39M335-13h39","#846458",3)+path("M-27 56 160 0 517 39 547 67Z",ink,"#756272",3)+
-   windowPane(80,87,46,53)+windowPane(262,92,55,48)+rect(170,103,54,93,ink)+
+   windowPane(80,87,46,53)+windowPane(262,92,55,48)+rect(170,103,54,89,ink)+
    ell(390,155,60,60,"#27313a",'stroke="#a4826d" stroke-width="9"')+
    seq(12,i=>`<path d="M390 156v-61" stroke="#b48b69" stroke-width="4" transform="rotate(${i*30} 390 156)"/>`)+ell(390,155,9,9,"#b48b69"))+
    reeds(73,260,32);
- if(p==="porch")return sky+at(206,0,rect(0,0,564,230,"#695261")+path("M-17 52h610L545 7H51Z",ink)+
-   rect(218,61,133,158,"#29303b")+windowPane(51,80,70,88)+lamp(194,77)+
-   path("M174 216h220l60 44H126Z","#635865",ink,3)+seq(3,i=>path(`M${165-i*14} ${225+i*11}h${253+i*28}`,"none","#a88b85",2)))+tree(895,255,1.35);
+ if(p==="porch")return sky+path("M0 205L218 182 762 195 1200 171V260H0Z","#394441")+
+   at(206,0,rect(0,0,564,230,"#695261")+rect(0,210,564,20,ink)+
+   stroke("M0 226H564M0 211H564","#91705e",2)+path("M-17 52h610L545 7H51Z",ink)+
+   rect(218,61,133,158,"#29303b")+windowPane(51,80,70,88)+lamp(194,77,25)+
+   path("M174 216h220l60 44H126Z","#635865",ink,3)+seq(3,i=>path(`M${165-i*14} ${225+i*11}h${253+i*28}`,"none","#a88b85",2)))+vergeTree(914,231,1.27);
  if(["warehouse","depot","court","school"].includes(p))return sky+buildings(p);
  return sky+streetPlate(p);
 }
@@ -557,8 +672,8 @@ function passage(key){
  const doorway=rect(430,36,146,160,"#261f2a",'stroke="#97664c" stroke-width="6"')+
    rect(440,42,126,144,sky)+path("M440 124l25-17 31 14 30-39 40 19v85H440Z","#907065")+
    stroke("M442 145h124m-124 8h124","#b58b70",4)+rect(440,157,126,29,"#d99868")+
-   (open?path("M439 42l49 16v141l-49-13Z",paintRef("timber"),ink,3)+
-     stroke("M449 64l27 8v47l-27-8ZM449 125l27 8v48l-27-9Z","#b88157",2)+ell(479,129,4,5,pale):
+   (open?path("M439 42l49 16v128h-49Z",paintRef("timber"),ink,3)+
+     stroke("M449 64l27 8v47l-27-8ZM449 125l27 8v43l-27-7Z","#b88157",2)+ell(479,129,4,5,pale):
      rect(440,42,126,144,paintRef("timber"))+windowPane(453,55,99,59,true)+
      stroke("M453 132h100v43H453ZM503 133v43","#c38558",3)+ell(551,127,5,5,pale))+
    path("M430 186h148l16 13H411Z","#a77959",ink,3)+stroke("M413 199H594",gold,3);
@@ -585,8 +700,12 @@ function inside(p,t,key){
    path("M0 184H1200","none",ink,5)+path("M0 0h1200v12H0Z",ink);
  if(p==="gate")return room+serviceGate(t);
  if(p==="culvert"||p==="cellar")return room+at(342,-31,stoneArch(0,0,391,254))+
-   path("M0 260 454 184h217l529 76Z","#4a474e",ink,2)+water("#273643",226)+
-   lamp(592,97)+path("M193 65v82h92m555-93v101h129","none","#977b70",8,'opacity=".51"');
+   (p==="cellar"?'<g data-feature="cellar-floor">'+
+     path("M248 181H834L958 260H163Z","#524c50",ink,2)+
+     stroke("M221 207H871M198 230H909M177 249H936M302 182l-45 78m290-78 4 78m212-78 43 78","#312934",2)+'</g>':
+     path("M0 260 454 184h217l529 76Z","#4a474e",ink,2)+water("#273643",226)+
+     path("M178 222L289 199H552L604 222Z","#63565a",ink,2))+
+   lamp(592,97);
  if(p==="church")return room+stoneArch(444,-47,244,222)+
    at(515,19,rect(0,0,105,104,"#c49d7d")+path("M0 0l105 104M105 0 0 104M52 0v104M0 53h105","none","#605665",4)+
    path("M52 8 74 52 52 92 31 52Z","#8d657e",ink,3))+
@@ -596,20 +715,23 @@ function inside(p,t,key){
  if(p==="archive"||p==="shop")return room+shelves(88,28,292,p==="shop"?"jars":"books")+
    shelves(806,24,314,p==="shop"?"jars":"books")+
    (key==="challenge"||key==="rebuild"?shopDoor():"")+windowPane(497,35,148,104,true,windowTraffic(key))+
-   counter(376,157,390,93)+
+   counter(376,157,390,93,null,18)+
    (p==="shop"?at(460,104,rect(0,48,75,15,ink)+path("M8 48 19 14H60l11 34Z","#5f706d",ink,3)+rect(29,20,26,8,pale)):"");
  if(p==="bank")return room+seq(7,i=>at(102+i*147,12,rect(0,0,12,187,"#a38b85")+path("M-12 0h36m-33 12h30m-36 169h45","none",pale,2,'opacity=".48"')))+
    stoneArch(458,-49,250,225)+ell(583,103,71,70,"#53515b",'stroke="#ad8f79" stroke-width="8"')+
    ell(583,103,49,49,"#39434d",'stroke="#89797b" stroke-width="3"')+
    path("M549 104h68m-34-34v68m-24-58 48 48m0-48-48 48","none","#be9e82",4)+
-   counter(249,183,673,66)+(["deposit:1","deposit:4","deposit:11","deposit:12"].includes(key)?"":papers(492,175))+lamp(754,110)+text(584,26,"BELLWICK MUTUAL",13);
+   counter(249,183,673,66,null,18)+(["deposit:1","deposit:4","deposit:11","deposit:12"].includes(key)?"":papers(492,175))+lamp(754,110)+text(584,26,"BELLWICK MUTUAL",13);
  if(p==="repair"||p==="pump")return room+windowPane(486,20,170,96,p==="repair")+shelves(p==="pump"?978:825,25,p==="pump"?171:206,"books")+
-   counter(243,156,582,80)+lamp(p==="repair"?402:466,79)+lamp(670,76)+
+   counter(243,156,582,80,null,18)+lamp(p==="repair"?402:466,79)+lamp(670,76)+
    (p==="repair"?(key==="deposit:8"?"":'<g data-feature="bench-radios">'+
      radio(276,108)+radio(...benchReceiver)+radio(712,121,.75)+'</g>'):
-   path("M206 25v145m0-67h90v54","none","#928384",7)+papers(363,150));
+   stroke("M206 0v187m0-84h84v50",ink,11)+stroke("M206 0v187m0-84h84v50","#928384",4)+
+   rect(282,147,16,10,"#685553",'stroke="#29202b" stroke-width="2"')+papers(363,150));
  if(p==="room")return room+windowPane(461,22,222,102)+ell(544,100,195,114,light,'opacity=".12"')+
-   path("M271 205 391 142H651l-18 83H271Z","#846675",ink,3)+
+   '<g data-feature="bed-frame">'+ell(449,240,207,9,ink,'opacity=".6"')+
+   stroke("M289 212v29M615 212v29",ink,13)+stroke("M289 222v15M615 222v15","#aa856d",3)+
+   path("M271 205 391 142H651l-18 83H271Z","#846675",ink,3)+'</g>'+
    path("M384 151q22-32 99-26l100 20-40 29H347Z","#ccb29c",ink,3)+
    path("M286 210l56-45h294l-3 58H271Z","#91667b",ink,3)+counter(758,170,119,60)+
    ell(808,173,39,9,"#d6b8a1")+ell(794,169,13,5,"#b6a36f")+ell(810,173,15,4,"#9b956d");
@@ -617,14 +739,14 @@ function inside(p,t,key){
    path("M361 5h427v226H361Z","#242f3e","#72636b",9)+
    at(376,104,path("M1 22Q20 4 41 4h214l38 57-8 39H0Z","#777372",ink,3)+
    rect(34,12,77,43,"#b19283")+rect(122,12,75,43,"#827285")+ell(63,97,23,23,ink)+ell(238,97,23,23,ink))+
-   counter(719,198,161,53)+papers(790,190)+lamp(647,90);
+   counter(719,198,161,53)+lamp(647,90);
  const win=p==="cafe"?[337,23,366,119]:p==="house"?[414,25,253,106]:[436,18,247,98];
  return room+(p==="house"?stroke("M384 184V0M392 184V0","#55353d",7):"")+
   (p==="witness"?stoneArch(124,-16,160,197):windowPane(...win,true,windowTraffic(key)))+
   (p==="cafe"?seq(4,i=>rect(325+i*102,17,51,13,["#bd827a","#a86b69"][i%2])):
    p==="house"?shelves(767,43,191,"jars"):p==="inn"?shelves(806,15,291,"bar"):"")+
-  (p==="witness"?"":lamp(p==="house"?505:551,key==="lastBus"?61:78))+counter(246,164,543,81)+
-  (p==="house"?radio(684,129,.72):p==="inn"?lit(693,147):"");
+  (p==="witness"?"":lamp(p==="house"?505:551,key==="lastBus"?61:78))+counter(246,164,543,81,null,18)+
+  (p==="house"?radio(684,129,.72):p==="inn"?ell(693,170,17,4,"#9b765a",'stroke="#211827" stroke-width="2"')+lit(693,143):"");
 }
 const outdoors=new Set(["school","road","service","bridge","street","market","ferry","porch","mill","warehouse","ward","depot","court"]);
 // Two posts support the numbered rail in front of the arch. Each garment
@@ -781,11 +903,13 @@ function retainingWall(){
   ell(321,91,15,15,ink,'stroke="#9f8063" stroke-width="3"')+
   stroke("M312 82l20 19h9","#d3a76f",4)+ell(321,91,4,4,pale)+
   ell(441,101,4,4,pale)+path("M428 99Q433 94 433 89Q441 77 449 89L454 99Z","#e1a556",ink,2)+stroke("M432 96h18",pale,1.6)+'</g>';
- const stairs='<g data-feature="numbered-steps">'+path("M0 137H213L355 214H0Z","#36323c")+
+ const stairs='<g data-feature="numbered-steps">'+path("M0 127H211L351 214H0Z","#36323c")+
+  path("M0 127H155L166 134H0Z","#998676",ink,2)+
+  stroke("M0 141H163M0 159H187M0 178H208M0 197H233","#575260",2)+
   seq(6,i=>at(151+i*22,127+i*15,
     path("M0 0H68L80 5V16H11Z",i>=4?"#4a5560":"#645964",ink,1.7)+path("M0 0H68L80 5H11Z",i>=4?"#95afaf":"#bb9f86")+
     text(43,15,String(i+1),11)))+
-  stroke("M0 97H188L316 187V213M212 114v16M263 150v22",ink,5)+stroke("M0 95H188L317 185","#d49a6b",1.8)+
+  stroke("M0 97H188L316 187V213M50 97v30M126 97v30M212 114v16M263 150v22",ink,5)+stroke("M0 95H188L317 185","#d49a6b",1.8)+
   stroke("M262 204h29m4 15h32m28 8h12","#b6d7d6",2)+'</g>';
  const lane='<g data-feature="submerged-lane">'+level(.54,
    path("M0 256L542 239 696 225 740 227 611 260H0Z","#3e4556")+
@@ -793,13 +917,8 @@ function retainingWall(){
    ripple(484,242,241,17,16)+'</g>';
  return masonry+gallery+gate+bell+stairs+lane;
 }
-function beachedFerry(){
- const slip='<g data-feature="dry-slip">'+path("M0 158Q157 155 315 172L725 189 816 240 748 250H0Z","#675e59",ink,3)+
-  path("M0 235L445 227 755 234 809 240 738 254H0Z","#463940")+
-  stroke("M0 181l281-2m-49 25 156 2m53 26 331 8M41 246h709","#9b8875",2)+
-  seq(3,i=>at(477+i*95,211,path("M0 0h40l-9 26H-22Z","#473633",ink,3)+stroke("M-17 21h45","#ae805e",2)))+'</g>';
- const boat='<g data-feature="ferry-on-sleepers">'+at(440,222,
-   path("M52-41V-86H182V-39Z","#887467",ink,4)+rect(60,-78,114,27,"#243346")+
+function ferryHull(){
+ return path("M52-41V-86H182V-39Z","#887467",ink,4)+rect(60,-78,114,27,"#243346")+
    path("M70-54l27-23h13L87-54Zm63-1 25-22h9l-24 22Z","#526473")+
    stroke("M98-78v27m38-27v27","#b59a79",5)+stroke("M41-87h151",ink,7)+
    stroke("M126-90v-18m-11 7h23M21-37v-18h31m130 0h92v9m-61-9v12m36-12v9",ink,3)+
@@ -807,7 +926,50 @@ function beachedFerry(){
    path("M9-36L213-34 297-46 290-35 210-24H18Z","#e0c091")+
    stroke("M36-15l168 2 73-10","#493443",4)+ell(52,-9,5,3,ink)+
    ell(81,-41,15,15,"none",'stroke="#312936" stroke-width="11"')+
-   ell(81,-41,15,15,"none",'stroke="#c98453" stroke-width="6" stroke-dasharray="38 5"'))+'</g>';
+   ell(81,-41,15,15,"none",'stroke="#c98453" stroke-width="6" stroke-dasharray="38 5"');
+}
+// At the causeway landing the same ferry is afloat alongside a timber quay.
+// The far pair walk behind the coffin. The near pair grip its brass handles.
+function ferryArrival(coffin,lantern){
+ const boat='<g data-feature="moored-ferry">'+
+   level(.55,ell(720,218,147,9,ink))+at(576,218,ferryHull(),.93)+
+   stroke("M603 217h180l58-8m-107 15h69m-213-2h43","#cdbda1",2)+
+   rect(760,166,22,4,ink)+stroke("M764 169v8m14-8v7",ink,3)+
+   glow(771,159,58,50)+at(771,159,lantern(0,0),.66)+
+   seq(7,i=>stroke(`M${747+i*13%16} ${226+i*5}h${45-5*i}`,"#d39c67",2))+'</g>';
+ const dock='<g data-feature="quay">'+
+   path("M0 145L213 173 338 198 324 260H0Z","#494740",ink,2)+tree(151,201,1.12)+
+   path("M220 198H590L629 232 614 248H200Z","#4b3735",ink,3)+
+   path("M225 197H590L628 232 198 242Z","#886855",ink,2)+
+   seq(12,i=>stroke(`M${230+32*i} 198l${-24+i*5} ${43-i*.8}`,"#3e3030",2))+
+   stroke("M211 241l414-9m-343-25h36m193 7h47m-193 17 63-2","#ce9e74",2)+
+   seq(3,i=>at(286+i*159,239-i*3,rect(-9,0,18,28,"#463339",'stroke="#221a26" stroke-width="2"')+ell(0,1,9,4,"#bf946e"))) +
+   rect(565,173,12,36,"#5c443c",'stroke="#281e2c" stroke-width="3"')+ell(571,172,7,3,"#b39575")+
+   ell(619,182,5,5,ink)+stroke("M565 180h13Q598 204 619 182M565 185h11","#e2c096",3)+'</g>';
+ const porter=(x,y,near,coat,cap)=>at(x,y,
+   ell(-2,0,27,4,ink,'opacity=".7"')+
+   stroke("M-6-53l-10 48m22-48 6 48",ink,12)+
+   stroke("M-27-3h16m12 0h16",ink,7)+stroke("M-7-46l-10 37m23-36 6 34","#705c58",2)+
+   path("M-12-94L7-95 16-80 20-46H-19L-20-76Z",coat,ink,3)+
+   path("M-12-112Q2-122 7-108L5-95-5-92-14-98-18-101Z",cap?"#bd8760":"#cda182",ink,2)+
+   path(cap?"M-21-108L-14-117 1-119 9-110 7-99 0-101-2-108Z":"M-14-108Q-7-126 7-113L12-94 0-99-3-111Z",ink)+
+   stroke("M-12-105h3m-5 6 4 1",ink,1.6)+
+   stroke("M-17-91l17-4m-14 4 3 31","#ba906c",2)+
+   (near?stroke("M0-83l6 22 10 13",ink,13)+stroke("M0-83l6 22 10 13",coat,8)+
+     stroke("M-3-83l4 21 10 13","#9b998d",1.8)+ell(16,-46,5,5,"#c5936e",'stroke="#302433" stroke-width="2"'):""),
+   near?1:.9);
+ return boat+dock+'<g data-feature="coffin-bearers">'+porter(417,210,false,"#4b3b45",false)+porter(498,210,false,"#323649",true)+
+   path("M380 166L538 173 514 195H380Z","#57383a",ink,3)+coffin(451,158)+
+   stroke("M380 184H518","#bd885f",2)+
+   [399,495].map(x=>at(x,185,stroke("M-9-4V3H10V-4","#e7bf86",4))).join("")+
+   porter(383,231,true,"#505e76",true)+porter(479,231,true,"#70474a",false)+'</g>'+reeds(0,265,30)+reeds(913,264,41);
+}
+function beachedFerry(){
+ const slip='<g data-feature="dry-slip">'+path("M0 158Q157 155 315 172L725 189 816 240 748 250H0Z","#675e59",ink,3)+
+  path("M0 235L445 227 755 234 809 240 738 254H0Z","#463940")+
+  stroke("M0 181l281-2m-49 25 156 2m53 26 331 8M41 246h709","#9b8875",2)+
+  seq(3,i=>at(477+i*95,211,path("M0 0h40l-9 26H-22Z","#473633",ink,3)+stroke("M-17 21h45","#ae805e",2)))+'</g>';
+ const boat='<g data-feature="ferry-on-sleepers">'+at(440,222,ferryHull())+'</g>';
  const chart='<g data-feature="tender-board">'+at(331,228,
   ell(0,0,86,6,"#332f37")+seq(2,i=>rect(-57+i*104,-107,10,108,"#604235",'stroke="#251e2a" stroke-width="2"'))+
   rect(-68,-107,136,87,"#493431",'stroke="#191923" stroke-width="4"')+
@@ -932,6 +1094,10 @@ function sceneDetails(key){
     path("M-44-28H45L20-3H-20Z","#484550")+path("M-13-24h35L11-8h-34Z",ivory)+stroke("M2-23l-7 13m-15 6v29M20-3v29","#363641",2)),k);
  const pen=(x,y)=>at(x,y,stroke("M-35 12L39-9",ink,6)+stroke("M-35 11L32-8","#ac7e51",3)+path("M-45 15l11-7 2 7Z",brass));
  const notice=(x,y,k=1)=>at(x,y,rect(-41,-51,82,102,ivory,'stroke="#533941" stroke-width="2"')+rect(-32,-42,64,8,rose)+seq(7,i=>stroke(`M-30 ${i*8-23}h${[57,43,52][i%3]}`,"#725455"))+stroke("M-3 37q7-12 6-5t12-2l8 3 10-2",slate),k);
+ // Paper on a counter shares the perspective of the surface underneath it.
+ const laidSheet=(x,y,svg,k=1)=>'<g data-feature="paper-on-counter">'+at(x,y,
+   shade(0,7,50)+'<g transform="skewX(-34) scale(1 .31)">'+svg+'</g>',k)+'</g>';
+ const clockHook=(x,y,k)=>at(x,y,stroke("M-15-27L0-41 15-27",ink,3)+ell(0,-41,3,3,brass)+clock(0,0),k);
  const crate=(x,y,k=1)=>at(x,y,shade(0,0,70)+rect(-60,-56,120,56,"#71544a",'stroke="#28202a" stroke-width="3"')+seq(3,i=>stroke(`M-56 ${-48+i*16}h112`,"#aa7e5c",10))+stroke("M-52-4l104-48M-54-54v51M54-54v51","#ac7f59",8),k);
  const blankets=(x,y)=>at(x,y,shade(1,0,63)+seq(3,i=>rect(-53+i*4,-17-i*18,104,18,["#996066","#c59871","#526a69"][i],'rx="8" stroke="#26202c" stroke-width="2"')+stroke(`M${-29+i*4} ${-14-i*18}v11m7-11v11`,ivory)));
  const chair=(x,y,k=1)=>at(x,y,shade(0,0,35)+stroke("M-25 0l4-97h42l4 97M-21-59h42m-30-33v33m18-33v33","#432d2d",8)+stroke("M-21-95h42m-42 34h42","#cf9764",3)+rect(-29,-43,58,9,"#aa7555",'rx="2" stroke="#35252e" stroke-width="2"'),k);
@@ -954,35 +1120,50 @@ function sceneDetails(key){
    path("M14-22H"+(w-14)+"L"+(w+21)+" 16H-21Z","#885f4c",ink,2)+
    path("M-21 16h"+(w+42)+"l-6 8H-15Z","#593b36",ink,2)+
    stroke("M-17 16H"+(w+16),"#c68a61",2))+objects+'</g>';
+ // Visible wooden lips hold upright paper and prints on the writing table.
+ const rest=(x,y,w)=>at(x,y,shade(0,3,w*.56)+rect(-w/2,-3,w,7,"#a77953",'stroke="#34252c" stroke-width="2"'));
  const still=(key,svg)=>`<g data-detail="${esc(key)}">${svg}</g>`;
  const draw=()=>{
   switch(key){
-  case "road":return stroke("M345 178l-2 8m8-8-2 8m8-8-2 8m8-8-2 8",ivory);
-  case "street":return crate(959,220,.55)+shade(882,226,31)+at(882,207,rect(-24,-26,48,46,"#172633",'stroke="#a97c51" stroke-width="4"')+stroke("M-16-17h32m-27 8h22m-25 10h28m-25 8h23",ivory,1.6));
+  case "road":return at(353,172,ell(0,0,17,3,ink)+rect(-8,-5,16,6,"#685349")+
+   rect(-4,-45,8,43,"#352b30")+path("M-2-43H124v11H-2Z","#e7c79c",ink,2)+
+   seq(8,i=>path(`M${5+i*15}-42h8l-6 9h-8Z`,"#a8413f"))+ell(1,-37,3,3,ink))+
+   stroke("M345 187l-2 7m8-7-2 7m8-7-2 7m8-7-2 7",ivory);
+  case "street":return crate(999,218,.55)+shade(901,231,32)+at(901,208,stroke("M19-25l17 46","#7e543e",5)+rect(-24,-26,48,46,"#172633",'stroke="#a97c51" stroke-width="4"')+stroke("M-16-17h32m-27 8h22m-25 10h28m-25 8h23",ivory,1.6));
   case "inn":return stroke("M704 43L745 16 786 43",ink,2.5)+ell(745,16,3,3,brass)+
     rect(692,39,102,76,paintRef("timber"),'stroke="#211827" stroke-width="3"')+print(743,77,.85,4)+
     cup(538,170)+path("M374 164Q380 190 437 175L440 164Z","#bf9f86",ink,2)+ell(407,166,31,6,"#909262")+seq(4,i=>stroke(`M${393+i*8} 159q-10-16 2-32`,ivory,1.3,'opacity=".45"'));
   case "repair":return cassette(436,118)+at(650,158,shade(1,9,31)+ell(0,0,24,9,"#905238")+rect(-22,-23,44,23,"#bf693f")+seq(7,i=>stroke(`M-21 ${i*3-22}q22 7 42 0`,"#ea9a59",1.3))+ell(0,-23,24,6,"#dfa664")+ell(0,-23,9,3,ink)+stroke("M20-5Q36 15 74 7t15 4","#54322e",3.8)+stroke("M20-5Q36 15 74 7t15 4","#fba565",1.7));
   case "house":return stroke("M392 32v125m0-39h12m-12-17h10m-10-19h8",brass,2)+
    path("M380 57l19-1v8l-18 1Z",ivory)+stroke("M383 61h13","#73483c",1.5);
-  case "letter":return envelope(456,155)+notice(562,116,.96)+keyring(637,160);
+  case "letter":return envelope(435,157)+laidSheet(543,161,notice(0,0))+
+    at(638,162,path("M-38-14L39-9 32 13-41 9Z",ivory,ink,1.5)+text(-9,4,"11:10",11).replace(pale,ink)+
+       stroke("M17-2h11l-2 7h-7ZM28-1q7 1-1 5",slate,1.6));
   case "morning":return shade(437,171,47)+ell(415,159,24,12,"#cf985c")+ell(458,160,20,11,"#e5b776")+
     path("M601 151l73 7-23 19-70-8Z",ivory,ink,1.6)+stroke("M603 157l45 5m-51-1 32 4m-34 1 44 4","#734d4c",1.6)+
     keyring(507,164,.84)+keyring(560,171,.84);
   case "shopfront":return seq(3,i=>jar(580+41*i,160,.9,[rose,"#695734","#a16b38"][i]))+keyring(590,168,.8);
   case "square":return shade(435,231,29)+stroke("M435 72v159","#56403c",11)+notice(435,126,.85)+rect(410,104,47,26,"#c99073")+ell(431,113,6,7,ink)+path("M419 130q13-19 25 0",ink)+crate(533,249,1.12)+map(533,193,.75);
   case "archive":return tin(415,163,.91)+book(544,141)+laidGlove(654,155,.93,78)+laidGlove(646,161,1,101);
-  case "church":return seq(14,i=>bag(358+i%7*40+Math.floor(i/7)*12,198+Math.floor(i/7)*22+i%2*3,1));
+  case "church":return '<g data-feature="bread-bags">'+seq(14,i=>{
+    const x=419+i%7*44+Math.floor(i/7)*13,y=205+Math.floor(i/7)*31;
+    return shade(x,y+5,24)+bag(x,y)+
+      (i===10?at(x,y-12,stroke("M-5-2H4Q5 5 0 5T-5-2M4-1Q10-2 5 2M-6 5H6",ink,1.4)):
+       stroke("M"+(x-4)+" "+(y-12)+"h"+(4+i%5),ink,1.4));
+   })+'</g>';
   case "ferry":return beachedFerry();
-  case "return1":return print(440,141,.65,1)+cup(506,169,.83)+cup(603,168,1.1)+rect(533,159,30,13,ivory,'transform="rotate(-10 533 150)"');
+  case "return1":return laidSheet(409,162,
+    rect(-81,-42,158,88,ivory,'stroke="#412e33" stroke-width="3"')+print(-42,0,.64,1)+
+    seq(6,i=>stroke("M2 "+(i*11-31)+"h63","#735649",3)),.85)+cup(517,169,.83)+cup(603,168,1.1)+rect(533,159,30,13,ivory,'transform="rotate(-10 533 150)"');
   case "lastBus":return book(560,151)+stamped();
   case "missedBus":return map(523,157)+pen(583,161);
   case "mapExit":return map(476,160,.94)+envelope(617,159)+cup(681,169,.85);
-  case "cafe":return envelope(572,157)+at(478,152,rect(-42,-16,84,32,"#70424a",'rx="3" stroke="#674534" stroke-width="2"')+stroke("M-32-14v28m64-28v28",ivory,1.6)+text(0,5,"11:10",14));
-  case "shopday":return notice(595,111,.96)+bag(665,155,1.32)+tin(720,162,.68);
+  case "cafe":return envelope(572,157)+at(478,161,shade(0,9,44)+'<g transform="skewX(-20) scale(1 .78)">'+rect(-42,-16,84,32,"#70424a",'rx="3" stroke="#674534" stroke-width="2"')+stroke("M-32-14v28m64-28v28",ivory,1.6)+text(0,5,"11:10",14)+'</g>');
+  case "shopday":return laidSheet(591,155,notice(0,0),.95)+bag(674,155,1.32)+tin(730,162,.68);
   case "valevisit":return radio(634,118,.79)+jar(571,161)+pen(616,160);
   case "challenge":return latch()+jar(613,163,1.3)+bag(682,155,1.47);
-  case "tomsearch":return crate(438,239,1.2)+print(438,183,1.17)+bag(549,217,1.42);
+  case "tomsearch":return crate(438,239,1.2)+print(438,183,1.17)+
+   stroke("M374 227h127","#b18e62",6)+shade(550,239,32)+bag(549,230,1.42);
   case "supper":return cassette(601,119)+apple(446,157,rose)+apple(474,155,"#c17c48")+apple(460,164,"#ad5141")+apple(525,161,rose);
   case "lightBill":return '<g data-feature="kitchen-phone">'+phone(425,168,1.18)+'</g>'+
     '<g data-feature="candle-account">'+book(570,149)+
@@ -1016,39 +1197,57 @@ function sceneDetails(key){
     at(744,159,pen(0,0),.72)+'</g>';
   case "pinprick":return sewingCounter(true)+thread();
   case "nightwork":return desk(radio(380,150)+phone(568,206,1.06));
-  case "mill":return van(390,137,1.1);
-  case "human":return bag(819,192,1.73)+envelope(780,194);
+  case "mill":return van(322,156,1.03);
+  case "human":return shade(835,206,40)+bag(835,196,1.73)+at(762,202,envelope(0,0),.82);
   case "vigil":return desk(radio(369,143,1.17)+papers(531,202)+pen(526,208));
   case "offer":return desk(path("M388 190l113-14 88 24-115 27Z",ivory,ink,2)+keyring(488,196,1.49));
-  case "consent":return crate(477,231,1.28)+clock(477,127,1.04);
+  case "consent":return crate(486,231,1.24)+shade(486,160,38)+rect(458,154,56,7,"#483132")+clock(486,121,1.04);
   case "embrace":return desk(ration(455,211,1.25)+keyring(529,211,1.03));
-  case "underwell":return desk(stroke("M452 205Q474 199 471 155T492 26M540 209q-41-24-49-8t13 5q8-12-15-15",ink,3)+phone(435,211,.94,slate)+phone(557,211,1.08));
-  case "underterms":return desk(phone(579,210)+tin(405,210)+keyring(465,212)+coin(511,210));
-  case "underwake":return desk(ration(553,211)+at(447,185,stroke("M-24-22q-2-70 45 0",ink,7)+path("M-25-20h47L41-34 53-32 30 4 25 26H-29Z","#888b82",ink,3)+stroke("M-25-20h47m-28-8h12","#c5ac8c",6)+stroke("M-15 3l-4 13",ivory)));
+  case "underwell":return desk(stroke("M452 205Q474 199 471 155T492 0M578 203q55 11 47-9t-13 8q8 12 33-8",ink,3)+phone(435,211,.94,slate)+phone(557,211,1.08),367,207,293);
+  case "underterms":return desk(phone(604,210)+tin(405,210)+keyring(465,212)+coin(511,210),367,207,293);
+  case "underwake":return desk(ration(553,211)+shade(446,211,32)+at(447,185,stroke("M-24-22q-2-70 45 0",ink,7)+path("M-25-20h47L41-34 53-32 30 4 25 26H-29Z","#888b82",ink,3)+stroke("M0-20v-8",brass,6)+stroke("M-25-20h47m-28-8h12","#c5ac8c",6)+stroke("M-15 3l-4 13",ivory)));
   case "trap":case "trapwake":return boatRamp(key==="trapwake",chair,lantern);
-  case "counterplan":return envelope(629,160)+notice(571,116,.83)+pen(545,167);
+  case "counterplan":return phone(420,163,.85)+
+    '<g data-feature="notice-on-window">'+notice(572,87,.86)+seq(2,i=>rect(541+i*55,38,9,14,"#c39d6d"))+'</g>'+
+    map(637,156,.83)+pen(684,157);
   case "plan":return van(659,144,.94)+desk(map(484,201)+keyring(418,203,.7)+coin(512,192,.68));
   case "porches":return at(456,222,shade(0,0,25)+path("M-20-39H20L14 0H-14Z","#75655a",ink,3)+stroke("M0-36l-6-62m4 29 26-17m-29 9-15-7","#7d6340",4)+seq(5,i=>ell(-21+i*12,-88-(i%3)*9,15,9,i%2?"#647054":"#4c5c47")));
   case "press":return seq(3,i=>bag(469+i*58,159,1.47))+pen(564,169);
-  case "bridge":return stroke("M343 186l32-2",ivory,2)+shade(361,172,17)+lantern(361,159);
-  case "cross":return van(659,144,.94)+desk(phone(438,207,1.14,"#44659b")+notice(533,168,.87));
+  case "bridge":return rect(318,166,30,10,"#937a66",'stroke="#281e29" stroke-width="2"')+
+    stroke("M319 167h28m-21 21 14-2",ivory,2)+shade(333,166,16)+lantern(333,153);
+  case "cross":return van(659,144,.94)+desk(phone(438,207,1.14,"#44659b")+notice(533,168,.87)+rest(533,212,80));
   case "public":return desk(thermos(553,206)+papers(416,201)+pen(433,200));
   case "court":return desk(book(484,183)+seal(518,202)+keyring(581,195,.74));
   case "escape":return shoreLight(722,159,.66)+van(314,141,1.01)+cattleGate();
   case "firstDusk":return bag(574,153,1.72)+bag(688,155,1.35)+ration(634,163,.83);
   case "hungerAid":return cup(565,169)+coin(435,169,1.18)+keyring(507,171,.75);
-  case "nightHunt":return stroke("M343 218v-92h258v92m-247-90v45h238v-45M372 200h192m-166 0v18m143-18v18","#453643",8)+stroke("M351 123h250m-228 73h188","#c09270",4);
+  case "nightHunt":return '<g data-feature="shelter-benches">'+shade(472,226,148)+
+   rect(343,125,258,98,"#1d2737",'opacity=".65"')+
+   path("M331 129l18-15h244l20 15Z","#534048",ink,3)+
+   stroke("M343 225v-96h258v96m-128-96v53M343 179h258",ink,7)+
+   stroke("M333 127h278M345 131v90m253 0v-90","#c09270",2)+
+   seq(2,i=>at(355+i*121,206,stroke("M9 1v18m87-18v18",ink,7)+
+    path("M0-7H108L112 3H-4Z","#8c6248",ink,3)+stroke("M1-7h107","#cb9966",2)))+'</g>';
   case "ration":return bag(436,153,1.52)+ration(654,161);
-  case "haven":return desk(print(449,166,1.07,3)+keyring(553,198,.9)+keyring(565,212,.9));
+  case "haven":return desk(at(454,192,book(0,0),.78)+
+    at(435,191,rect(-43,-47,86,56,ivory,'stroke="#46313a" stroke-width="2"')+
+      rect(-38,-42,76,45,"#d8a66e")+ell(25,-32,6,6,pale)+
+      path("M-38-23L-16-39 20-28V1H-38Z","#755550")+
+      ell(-6,-17,16,16,"#463237",'stroke="#d8aa7b" stroke-width="3"')+
+      seq(4,i=>path("M-6-33v32","none","#d8aa7b",2,'transform="rotate('+(45*i)+' -6 -17)"'))+
+      stroke("M-38-5H38m-71-7v17m54-17V5","#513634",3))+
+    stroke("M391 200l60 4 19-3","#8e5440",3)+keyring(566,198,.9)+keyring(578,212,.9));
   case "mirror":return shade(463,240,62)+at(463,163,rect(-47,-75,94,151,"#58483c",'stroke="#ad825c" stroke-width="7"')+stroke("M-23-13q0-31 24-33t21 46Q20 31 1 31T-23-13M-15-6h7m14 0h8M-8 13q7 6 17 0M-5 1h8m10 4 4 3 2-7","#9bc5da",3));
   case "chair":return chair(460,239,1.14);
   case "parcel":return crate(490,234,1.04)+envelope(497,180)+seal(503,181);
   case "caller":return at(540,130,stroke("M-21-14v-13h21v10",ink,6)+stroke("M-21-15v-13h21v9",brass,2)+ell(0,5,5,5,brass)+path("M-16 3Q-9 0-10-10Q0-31 11-10Q11 1 16 3Z",brass,ink,2))+desk(envelope(442,201)+seal(436,204)+papers(562,203));
-  case "darkCourt":return desk(notice(459,162,.87)+notice(540,166,.78)+pen(505,210));
+  case "darkCourt":return desk(notice(459,162,.87)+notice(540,166,.78)+rest(459,206,79)+rest(540,206,72)+pen(505,215));
   case "darkNetwork":return seq(4,i=>chair(394+i*66,226,.86));
   case "nightFinish":return seq(5,i=>coin(569+i*15,162-i%2*7,.75))+keyring(687,161,1.16);
-  case "trace":return desk(print(420,163,1,1)+print(545,153,1.34,1));
-  case "hunterLetter":return print(416,133,.77,2)+thermos(691,163)+envelope(589,155);
+  case "trace":return desk(print(420,163,1,1)+print(545,153,1.34,1)+rest(420,201,110)+rest(545,204,148));
+  case "hunterLetter":return stroke("M659 65L695 42 731 65",ink,2)+ell(695,42,3,3,brass)+
+    rect(653,64,85,63,paintRef("timber"),'stroke="#211827" stroke-width="3"')+print(695,96,.72,2)+
+    thermos(582,163)+envelope(676,152);
   case "hunterDepot":return desk(
     '<g data-feature="desk-lamp">'+shade(576,207,36)+ell(576,204,27,6,"#3c5251",'stroke="#261f2d" stroke-width="3"')+
     stroke("M576 202L585 126 546 113 535 127",ink,9)+stroke("M575 201L584 126 545 113 534 127",brass,3)+
@@ -1060,15 +1259,15 @@ function sceneDetails(key){
   case "phone":return phone(638,161,1.35)+stroke("M573 113l-12-14m24 3-4-15m115 19 14-16m-5 27 20-9",ivory,3);
   case "hunterDawn":return seq(3,i=>bag(558+44*i,155,1.04))+seq(2,i=>bottle(696+36*i,162,.91));
   case "warCouncil":return desk(map(479,199)+seal(439,193)+seal(519,201)+pen(559,207));
-  case "warPrep":return print(595,127,.94,0)+seq(3,i=>bottle(665+i*27,162,.65,"#9ab1a9"));
+  case "warPrep":return laidSheet(596,155,print(0,0,1,0),.93)+seq(3,i=>bottle(665+i*27,162,.65,"#9ab1a9"));
   case "prep:security":return phone(696,163);
   case "prep:ghouls":return seq(3,i=>cup(564+i*60,163,.89))+bottle(728,161,.5,rose);
-  case "prep:szlachta":return print(703,125,1,0)+phone(602,164,.9);
+  case "prep:szlachta":return laidSheet(703,155,print(0,0,1,0),.93)+phone(602,164,.9);
   case "prep:allies":return phone(696,163);
   case "prep:volunteers":return stroke("M505 39V35M635 39V35",brass,3)+rect(488,42,165,68,"#293632",'stroke="#86604a" stroke-width="5"')+seq(4,i=>stroke(`M501 ${i*14+55}h64m18 0h32`,ivory,2))+phone(625,163);
   case "warDeployment":return chair(461,241,1.16)+at(461,192,blankets(0,0),.66)+chair(585,239,1.04)+at(586,196,papers(0,0),.45);
   case "dose":return bottle(600,158,1.19,"#9eb1a8")+envelope(654,152)+pen(623,162);
-  case "skylight":return crate(649,164,1.06)+print(643,116,.91,0)+keyring(567,161);
+  case "skylight":return crate(689,164,1.06)+laidSheet(576,158,print(0,0,1,0),.77)+keyring(418,161);
   case "sisters":return crate(667,161)+at(540,155,shade(21,6,32)+path("M0-19h17l10 13q18 4 13 13H0Z","#68453f",ink,3)+stroke("M1 3h39",brass)+stroke("M15-12l6-3m-4 7 7-3",ivory,2));
   case "rescue":return shade(457,232,44)+keyring(457,230,1.27);
   case "shutter":return glow(736,132,47,42)+stroke("M736 122q12 19 0 32-12-13 0-32",ivory,3);
@@ -1077,25 +1276,27 @@ function sceneDetails(key){
   case "homecoming":return cup(572,163)+cup(649,162)+bottle(711,162,.86);
   case "lastCall":return phone(616,163)+bottle(696,162);
   case "finalDeath":return foldedCloth(498,217);
-  case "lostSelf":return phone(634,163,1.21)+stroke("M536 62l47-28 47 28",ink,2.5)+rect(524,62,118,30,rose,'stroke="#caad81" stroke-width="2"')+text(583,82,"CLOSED",14);
-  case "depart":return at(402,123,bus(0,0,"COUNTY"),.52);
+  case "lostSelf":return phone(634,163,1.21)+stroke("M536 62l47-28 47 28",ink,2.5)+ell(583,34,3,3,brass)+rect(524,62,118,30,rose,'stroke="#caad81" stroke-width="2"')+text(583,82,"CLOSED",14);
+  case "depart":return at(402,121,bus(0,0,"COUNTY"),.54);
   case "nightShift":return seq(3,i=>chair(410+i*64,241-i,1.02));
   case "exchange":return desk(phone(419,207,.91)+phone(530,207,.91)+phone(641,207,.91),347,208,337);
   case "tenants":return seq(4,i=>keyring(571+66*(i%2),155+Math.floor(i/2)*13,.91))+envelope(714,153);
-  case "warWatch":return thermos(590,162)+notice(672,115,.89);
+  case "warWatch":return thermos(590,162)+laidSheet(685,156,notice(0,0),.95);
   case "rebuild":return latch()+keyring(573,163)+tin(669,159);
   case "daylight":return path("M563 119h82v17h-82Z",ivory,ink,2)+stroke("M568 122h72m-72 4h26m6 0h39m-71 5h71","#8b6e5d")+
     stroke("M424 117H655",ink,5)+stroke("M425 115H655","#c49467",2)+cup(537,167);
   case "truce":return wicket(false)+hoist(false)+notice(428,132,.93)+seal(443,151)+rect(418,80,20,11,brass)+shade(517,214,20)+lantern(517,202);
-  case "shelter":return van(514,123,.55)+at(343,171,pear(0,0),.57);
+  case "shelter":return van(514,118,.56)+at(273,222,pear(0,0),.51);
   case "keep":return seq(3,i=>papers(467+47*i,151+7*i))+tin(636,159,1.12);
   case "lostVan":return stroke("M365 44Q557 93 753 44","#bda688",3)+ell(365,44,4,4,brass)+ell(753,44,4,4,brass)+
     seq(4,i=>at(419+94*i,[56,67,67,55][i],notice(0,35,.71)+rect(-3,-7,6,15,brass)))+phone(555,170);
   case "debt":return desk(book(478,171)+envelope(561,198)+seal(559,197));
-  case "scar":return van(680,153,.68)+shoreLight(548,235,1.25);
+  case "scar":return '<g data-feature="van-on-grade" transform="rotate(-5 736 205)">'+van(680,145,.68)+'</g>'+shoreLight(548,240,1.25);
   case "bread:0":return board(380,203,228)+bag(416,197,1.4)+bag(476,197,1.4)+bag(531,199,1.1)+
     text(532,190,"11",8).replace(pale,ink)+at(582,174,lit(0,0),1.15);
-  case "bread:1":return at(279,225,shade(-2,1,51)+path("M-42 0v-27l16-8h67v27L29 0Z","#99644f",ink,2)+stroke("M-42-26h71L41-34M29-26v26","#c9966e")+text(-7,-7,"11",20));
+  case "bread:1":return at(266,237,shade(-2,1,34)+path("M-27 0v-18l13-6h44v18L18 0Z","#99644f",ink,2)+
+    stroke("M-27-18h45l12-6M18-18V0","#c9966e")+text(-4,-4,"11",15)+
+    path("M-35 2l16-7 8 5 16-2 21-4 9 8Z","#423d37"));
   case "bread:2":return at(403,169,shade(0,0,39)+stroke("M-18-25q-34-9-18 12l13 6",ivory,6)+
     path("M-16-32Q-37-15-14 0H15Q23-6 25-17L41-34H31L19-25L15-32Z",ivory,ink,2)+
     stroke("M-20-18Q-2-11 20-18",slate,3)+ell(0,-33,17,4,ivory)+ell(0,-39,5,4,brass))+
@@ -1107,14 +1308,22 @@ function sceneDetails(key){
   case "radio:3":return '<g data-feature="lit-dial">'+at(benchReceiver[0],benchReceiver[1],glow(64,18,48,39)+rect(53,12,22,10,brass)+
     stroke("M65 12v10",rose,2)+stroke("M-8 9Q-24 24-8 39M-17 3Q-40 24-17 45",ivory,2),benchReceiver[2])+'</g>'+
     (key==="radio:3"?chair(398,241,1.06)+chair(471,241,1.06):"");
-  case "radio:1":return shade(451,173,39)+radio(420,134,.72);
+  case "radio:1":return '<g data-feature="near-parapet">'+
+    path("M235 213H479L513 227V260H187Z","#625254",ink,3)+
+    stroke("M224 244H511M258 232v12m68-13v13m86-11v10m65 2v15m-113-15v15m-79-15v15","#423740",2)+
+    path("M237 205H474L516 223V233H203V224Z","#907668",ink,2)+
+    stroke("M206 223H514M266 207l-20 16m216-16 23 16","#d3aa84",2)+'</g>'+
+    shade(396,215,54)+radio(357,166,.91);
   case "radio:2":return desk(envelope(425,191)+envelope(523,191)+lantern(592,195));
   case "archive:0":return chair(415,243,1.09)+chair(500,243,1.09)+papers(617,152);
   case "archive:1":return rect(410,103,130,84,"#795540",'stroke="#422d28" stroke-width="5"')+
     print(475,141,.94,3)+crate(475,240,1.08)+stroke("M419 181h112",brass,3);
   case "archive:2":return seq(7,i=>cup([362,412,462,600,648,710,758][i],169+i%2*4,.74))+at(530,165,papers(0,0),.62);
   case "archive:3":return map(635,152,.95)+pen(651,156);
-  case "winter:0":return at(409,111,rect(-8,-11,16,157,"#ae8255",'stroke="#40281e" stroke-width="2"')+seq(17,i=>stroke(`M-8 ${i*9-6}h${i%4?6:14}`,ivory)));
+  case "winter:0":return at(450,126,rect(-9,-10,18,137,"#a07349",'stroke="#40281e" stroke-width="2"')+
+    seq(16,i=>stroke(`M-8 ${i*8-5}h${i%4?6:14}`,ivory,1.4))+
+    seq(2,i=>at(0,63+i*21,rect(-14,-3,28,6,"#474044",'stroke="#202330"')+ell(-11,0,1.6,1.6,brass)+ell(11,0,1.6,1.6,brass)))+
+    stroke("M-17 127h28m-11 3h19","#bc9e7d",1.5));
   case "winter:1":return shade(506,244,103)+crate(504,186)+
     path("M429 171L586 179L553 208H467Z","#656563",ink,3)+stroke("M434 174l146 7","#b69f7a",3)+
     stroke("M425 223l45-16h80l94-24M551 207l13 35h17","#a67d56",7)+stroke("M607 192l39-10",ink,9)+
@@ -1122,24 +1331,26 @@ function sceneDetails(key){
   case "winter:2":return desk(book(472,175)+at(587,202,pen(0,0),.64));
   case "winter:3":return seq(24,i=>stroke(`M${505+i*6} ${42+(i*37)%74}l-5 15`,"#dfc69f",1))+
     book(638,139)+keyring(629,154);
-  case "deposit:0":return notice(611,108,1.1)+seal(635,142);
+  case "deposit:0":return laidSheet(614,155,notice(0,0)+seal(20,26));
   case "deposit:1":return book(522,162)+cup(565,184,.94)+cup(658,189);
-  case "deposit:2":return clock(456,85,1.06)+print(554,126,.92,1)+seq(3,i=>notice(631+i*37,141,.4));
+  case "deposit:2":return clockHook(457,85,1.02)+
+    laidSheet(473,154,print(0,0,1,1))+seq(3,i=>laidSheet(578+i*64,155,notice(0,0),.56));
   case "deposit:3":return shade(480,231,107)+at(480,86,rect(-84,0,167,143,"#442e31",'stroke="#261e27" stroke-width="4"')+rect(-93,3,185,9,"#9d7150")+rect(-94,69,188,13,"#976345")+stroke("M-76 21H76V57H-76ZM-20 29h40",brass,2)+seq(2,i=>ell(i*18-9,136,8,3,brass)));
   case "deposit:4":return shade(470,231,40)+stroke("M470 231V87m-29 144q29-25 57 0M449 97q18 37 41 0","#956b4a",6)+
     envelope(596,178)+seal(595,180);
-  case "deposit:5":return stroke("M402 172v-105h49",ink,6)+lamp(451,96,29)+ell(454,167,67,8,"#d7ad73",'opacity=".33"');
+  case "deposit:5":return stroke("M402 172v-105h49",ink,6)+path("M390 173l5-8h13l6 8Z","#5d514d",ink,2)+
+    stroke("M404 91l24-23",ink,3)+lamp(451,96,29)+ell(454,167,67,8,"#d7ad73",'opacity=".33"');
   case "deposit:6":return seq(3,i=>at(427+i*55,232-i*10,
     rect(-28,0,55,16+i*10,"#64544d")+stroke("M-27 1H26","#ac916d",2)+shade(0,0,25)+
     path("M-23 0l5-18h36l5 18Z","#97745f",ink,2)+ell(0,-17,18,7,"#678089",'stroke="#c19d76" stroke-width="2"')));
   case "deposit:7":return board(363,191,171)+seq(2,i=>lit(391+i*82,165)+at(422+i*82,174,lit(0,0),.65));
   case "deposit:8":return path("M569 142L668 149L654 171L555 164Z","#fff1db",ink,2)+
-    stroke("M569 142L608 161L668 149","#a48c71",2)+notice(494,118,.95)+clock(736,54,.81);
+    stroke("M569 142L608 161L668 149","#a48c71",2)+laidSheet(476,154,notice(0,0),1.02)+clockHook(732,59,.81);
   case "deposit:9":return desk(papers(553,192)+laidGlove(402,192,1.05,97,"#b47c57"));
-  case "deposit:10":return shade(450,173,86)+coffin(443,148)+shade(347,172,17)+lantern(347,159);
+  case "deposit:10":return ferryArrival(coffin,lantern);
   case "deposit:11":return coffin(696,165)+book(510,162);
-  case "deposit:12":return seq(3,i=>notice(418+i*75,151,.75))+book(700,162);
-  case "deposit:13":return book(636,139)+at(590,147,notice(0,0),.43)+seq(4,i=>coin(391+i*19,163,.56));
+  case "deposit:12":return seq(3,i=>laidSheet(386+i*82,181,notice(0,0),.75))+book(700,162);
+  case "deposit:13":return book(636,139)+laidSheet(589,155,notice(0,0),.47)+seq(4,i=>coin(391+i*19,163,.56));
   case "town:shop":return book(636,139)+seq(4,i=>coin(391+i*19,163,.56));
   case "town:inventory":return seq(4,i=>jar(566+i*48,163,.9,[rose,"#72613f","#ad734e","#5c6342"][i]));
   default:return "";
@@ -1232,6 +1443,8 @@ function figure(place,time,people,compact,key,known,warm=false) {
  const faces=identified.map(([id,label])=>portrait(id,label)).join("");
  const visibleNames=identified.map(([,label])=>label);
  const label=key==="gatehouse"?"The service gate. One worker wedges a boot in the small door while another untwists the pulley chain.":
+   key==="deposit:10"?"At the causeway landing, four people carry a coffin ashore from a lantern-lit ferry.":
+   key==="radio:1"?"Ada’s radio rests on the stone parapet overlooking the bridge.":
    key==="ferry"?"The lower landing. The tender’s chart stands beside the ferry, hauled up on wooden sleepers.":
    key==="landing"?"The lower landing. Numbered steps lead to a rising grille. Lamplight falls across the dry gallery beyond.":
    key==="trap"?"The lower landing. One light shines through the boards of the boat shed. A second lantern stands out on the ramp.":
@@ -1239,7 +1452,7 @@ function figure(place,time,people,compact,key,known,warm=false) {
    key==="lightBill"?"Ada’s kitchen. The telephone stands beside her open ledger and a blue candle slip.":
    key==="workTin"?"Ada’s shop. A green sewing tin with a brass lid sits between the extension phone and a delivery form.":
    key==="pinprick"?"Ada’s shop. A pin sticks out from under the brass lid. A spool of red thread rests on the tea towel.":
-   place==="road"?"County Road 6: a bus stops before a stone bridge over the reservoir; valley slopes cradle the distant village":placeNames[place];
+   place==="road"?"County Road 6. A suitcase rests beside the bus stop sign. The road crosses a stone bridge over the reservoir to Bellwick.":placeNames[place];
  return `<figure class="scene-art${compact?" scene-art-inline":""}" data-place="${place}" data-light="${light}" data-sun="${time.up?"up":"down"}" role="img" aria-label="${esc(label+(visibleNames.length?" · "+visibleNames.join(", "):""))}">${backdrop(place,light,key,time)}
  <figcaption class="scene-art-label">${esc(placeNames[place])}</figcaption>
  ${faces?`<div class="scene-portraits" aria-hidden="true">${faces}</div>`:""}</figure>`;
