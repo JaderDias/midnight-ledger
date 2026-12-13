@@ -142,8 +142,8 @@ const STORY_PAYOFFS={
     "Miriam asks you to say it once more in your own words. She lets you get to the end of the sentence. Only then does she reach for the cellar door."
   ],
   embrace:[
-    "Ada listens while you tell her what Miriam did and what you chose. After a while she asks what you need from her now. You tell her to sit far enough away that you can hear yourself think.",
-    "Miriam tells you to count the people in the van by name, not by heartbeat. When you lose your place, she starts again at the same name without letting it become a test."
+    "Ada sits down on the step where you ask her to stop. You tell her you asked Miriam to make you a vampire. She takes off her glasses and rubs the little dents they leave. “I was going to tell you off for the banister,” she says at last.",
+    "Miriam asks Ada to wait in the van. “Tell me who’s going home with her.” You count the people upstairs by name. Every time you slip back into counting heartbeats, Miriam gives you the last name again."
   ],
   plan:[
     "You mark the occupied houses first. June takes one side of Bridge Street and you take the other so no household has to wait for somebody to finish explaining across the street.",
@@ -164,9 +164,9 @@ const STORY_PAYOFFS={
   ],
   cross:[
     {ok:"June asks the depot clerk to come out and read her statement rather than make her say it through the glass. The clerk sees that she signed it before the closure order arrived. She opens the staff entrance and records who was there to see it.",
-     fail:"The depot clerk won't give you the usual witness room with the closure order on his desk. He lets the investigator see you by the bus washers, off the schedule, with less time to get a case number before he has to account for the building."},
-    {ok:"Lenore reads the charge in the courthouse foyer before Vale can get it heard in a side room. The officer dismisses the cleaner, then acknowledges the sealed complaint in front of two court witnesses. Vale stops calling this a closed matter.",
-     fail:"Vale gets to the officer first and tells her you have taken a private record. She gives you a hearing anyway, but on his terms: she asks whom you can name as a witness before she will ask him a single question."},
+     fail:"The depot clerk points to the closure order on her desk. She lets you meet the county investigator by the bus washers, off the schedule. You have until the first driver signs in to get a case number."},
+    {ok:"Lenore catches the Prince’s officer in the courthouse foyer before Vale can take her aside. Two witnesses from the Camarilla watch her break the seal on the complaint. Vale stops calling this a closed matter.",
+     fail:"Vale reaches the courthouse foyer first. By the time you get there, the Prince’s officer has heard his account of a stolen ledger. She wants the name of a witness before she’ll ask him a single question."},
     {ok:"You show Lewis the council car’s reflection in a siding window and agree to leave by the lane that bends behind the warehouse. By the time the watcher notices the empty loading bay, the van is already beyond the barrier he was told to watch.",
      fail:"You find a way around the car, but the watcher sees the van turn into the lane. He calls the service gate ahead. The van still has a head start, but the clean crossing you were counting on is gone."}
   ],
@@ -177,10 +177,10 @@ const STORY_PAYOFFS={
      fail:"The investigator can keep the names sealed, but she can’t take testimony on the terms you need this morning. June leaves with her envelope and you keep the second copy."}
   ],
   court:[
-    {ok:"The officer agrees to keep the reservoir closed to Vale until the Prince hears the charge. Lenore makes her write June’s right to speak into the terms, then read it back.",
-     fail:"The officer refuses a second audience. She offers safe passage for tonight and reaches for the ledger before you’ve decided whether her promise is worth it."},
-    {ok:"You name the people holding copies without giving her their addresses. The officer stops asking for the original and starts asking what the people on the list would accept.",
-     fail:"The officer asks which of your copies can actually be authenticated. In the silence she makes safe passage the only thing she’s willing to put in writing tonight."}
+    {ok:"The Prince’s officer agrees to keep the reservoir closed to Vale until the Prince hears the charge. Lenore makes her write June’s right to speak into the terms, then read it back.",
+     fail:"The Prince’s officer refuses a second audience. She offers safe passage for tonight and reaches for the ledger before you’ve decided whether her promise is worth it."},
+    {ok:"You name the people holding copies without giving her their addresses. The Prince’s officer stops asking for the original and starts asking what the people on the list would accept.",
+     fail:"The Prince’s officer asks which of your copies can actually be authenticated. In the silence she makes safe passage the only thing she’s willing to put in writing tonight."}
   ],
   escape:[
     {ok:"You catch the lantern’s reflection where the lane bends and give the driver the signal before the near wheel sinks. The last axle clears the post as the gate swings back.",
@@ -211,16 +211,23 @@ Object.assign(STORY_PAYOFFS,{
     "You arrange the reports by time and location, leaving the names in a separate envelope. Miriam notices a gap in the route and asks you to help her check it tomorrow."
   ],
   "counterplan": [
-    "Mara calls the investigator from a separate telephone and arranges a meeting at the depot. She asks what paperwork will be needed before anyone leaves the shop.",
+    "Mara calls the county investigator from a separate telephone and arranges a meeting at the depot. She asks what paperwork will be needed before anyone leaves the shop.",
     "Ada draws a line through the usual opening hours on the sign. Nell agrees to stay by the telephone and relay requests without asking people to give their names in public."
   ]
 });
+const FIRST_DAWN={
+  embrace:"In the shuttered room at the mill you lie down in your clothes, still picking plaster out of your cuff. You mean to ask Miriam how you’ll know when the sun comes up. You get as far as “How” and finish the question after sunset. A flake of plaster is still balanced on your thumbnail.",
+  underwake:"Before dawn Ruth hands the telephone over to the day keeper. You hear a drop of rain hit the kettle. The next sound is the keeper saying goodnight. His breakfast mug is washed and upside down on the draining board. A whole day’s messages are tucked under the tin of keys.",
+  trapwake:"Ruth gets you into the mill cellar before sunrise. You close your fist around the little key. When you open it again, the marks have gone from your palm. Upstairs Mara is asking who wants a lift to the shop now the sun’s down. You take the key off the string and put it in your pocket."
+};
 function storyPayoff(s){
   const beat=s.beat;
   if(!beat||!Object.hasOwn(STORY_PAYOFFS,beat.from)||!Number.isInteger(beat.index))return "";
   if(beat.from==="offer"&&beat.index===1&&s.node==="embrace"&&s.turned)return "Miriam waits through a second silence and asks whether that’s still your answer. When you say it is, she draws the cellar door shut against the light from the yard.";
   const p=STORY_PAYOFFS[beat.from][beat.index];
-  return typeof p==="string"?p:(p?(beat.ok?p.ok:p.fail):"");
+  const reply=typeof p==="string"?p:(p?(beat.ok?p.ok:p.fail):"");
+  if(s.node==="counterplan"&&s.turned&&FIRST_DAWN[beat.from])return joinStory(reply,FIRST_DAWN[beat.from]);
+  return reply;
 }
 
 STORY_PAYOFFS.mill.push(
@@ -237,8 +244,8 @@ Object.assign(STORY_PAYOFFS,{
     "Ruth asks if you still mean yes now that the room is quiet. You answer without looking at the phone. Only then does she turn off the light."
   ],
   underwake:[
-    "Mara sits below the last stair, where you don't have to turn into the light. She lets you tell the hard part without helping you finish it.",
-    "Ruth opens the stair that comes up behind the millrace. She carries the first lantern while you learn to tell which of the noises outside used to sound quiet."
+    "Mara flinches. You almost tell her it’s all right. Then she sits down beside you, spreads your coat across both your knees and listens while you tell her why you said yes.",
+    "You ask Mara to leave the coat on the step. Ruth takes you halfway up the covered stair to show you how the bolt works from inside. When you get back to the cellar the coat is waiting."
   ],
   trap:[
     "You take the old path up instead of crossing the lit patch. When Mara comes out with the keys, you stop her making the same trip alone.",
@@ -246,8 +253,8 @@ Object.assign(STORY_PAYOFFS,{
      fail:"There is no face behind the lamp. Someone has hung a coat on the chair. By the time you hear the door move, the man from the landing has already stepped between it and you."}
   ],
   trapwake:[
-    "You tell Mara why you said no, then realize you don't have to tell her why. She sets the flask on the ground between you and says she'll wait.",
-    "Ruth takes Silas’s slip out of the envelope and leaves the shop papers untouched. You bring only the envelope upstairs and tell Ada who it came from."
+    "You ask Mara to come down. “I told him no.” You get as far as “I told him” a second time before she says, “I heard you.” She sits there until you ask for a hand up.",
+    "Ruth turns the slip over. On the back Silas has printed the shop’s address for collections. You borrow her pencil and black it out. She offers to warn the people at the boatyard herself."
   ],
   firstDusk:[
     "Ada turns a saucer upside down over the other pouch. She keeps talking about bus timetables while you drink and only then asks what name she should tell people to use.",
@@ -273,7 +280,7 @@ Object.assign(STORY_PAYOFFS,{
   darkCourt:[
     {ok:"You wait for the officer to sign June’s page before you put yours on the table. The next witness sees the signature and chooses to come inside.",
      fail:"The officer refuses to guarantee tomorrow. June leaves with the original statement rather than accepting a favor with no name on it."},
-    {ok:"You lead the clerk to an entry she can check against her own files. The court cannot call it a rumor without calling its own clerk a liar.",
+    {ok:"You lead the clerk to an entry she can check against her own files. The Prince cannot call it a rumor without calling her own clerk a liar.",
      fail:"They can’t find the shelf you name. You keep the copy. The clerk records who was present, not what the missing records prove."}
   ],
   darkNetwork:[

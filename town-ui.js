@@ -196,7 +196,7 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
    out+=emergencyBeds();
    if(t.preparing){
      const support=townSupport(t);
-     out+='<p class="town-foot">Allies '+support.allies+' · Reach 3 to help at the bridge. A contact at Rapport 3 counts as an ally. Reputation 8 helps at the mill. The witnesses’ accord helps at court.</p>';
+     out+='<p class="town-foot">Allies '+support.allies+' · Reach 3 to help at the bridge. A contact at Rapport 3 counts as an ally. Reputation 8 helps at the mill. The witnesses’ accord helps at the Prince’s court.</p>';
    }
    if(!delegated)out+='<p class="town-foot">Weekly overhead '+fmt(overhead(t))+' every seven days. Restock now for an extra £1 per unit or order in advance. Higher prices reduce demand.</p>';
    if(!delegated)out+='<div class="town-grid shelves">'+Object.entries(STOCK).filter(([id])=>allowedStock(t,id)).map(([id,k])=>shelf(id,k)).join("")+'</div>';

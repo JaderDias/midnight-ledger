@@ -17,7 +17,7 @@ He unlocks Ada’s door. She takes precisely one step before he puts a hand on t
 You could go after the book later, in the ordinary daylight when men like him are asleep. Vale knows that, and knows you know. There is a fire grate in his office. The paper inside it is still white around the edges.
 
 The service corridor runs behind the office wall. You can try to make Vale hesitate by proving how much has been read, or go after the night porter before he chains the last way out. Neither will make him change his mind about what the town belongs to. You need him to look somewhere else for half a minute.
-`,[O("Show Vale which ledger entry could bring the court down on him","gatehouse",{onPass:"valeDistracted",onFail:"valeTrail"},"resolve"),O("Get the porter to move June before Vale issues a new order","gatehouse",{onPass:"porterHelps",onFail:"valeTrail"},"ties")]),
+`,[O("Show Vale which ledger entry could bring the Prince’s Sheriff down on him","gatehouse",{onPass:"valeDistracted",onFail:"valeTrail"},"resolve"),O("Get the porter to move June before Vale issues a new order","gatehouse",{onPass:"porterHelps",onFail:"valeTrail"},"ties")]),
 gatehouse:S(5,"WEDNESDAY · THE SERVICE GATE","A way out for more than one",`
 At the end of the dry gallery there is a separate exit for equipment: a wire-mesh gate on a chain track, looking onto the mill tailrace. It is not the reservoir entrance you came in by. Through the mesh you can see the track that goes round the mill yard. The small personnel door in the gate is open a foot. One worker has his boot in the gap; the other is trying to straighten a twisted pulley chain.
 
@@ -32,7 +32,7 @@ Back at the mill on Thursday evening, you find Miriam mending a tear in the wind
 
 You ask what brought her to Bellwick.
 
-“The court sent me to find a runaway,” she says. “I found him. I handed him over. When I went back, they said he'd never arrived.”
+“The Prince’s court sent me to find a runaway,” she says. “I found him. I handed him over. When I went back, they said he'd never arrived.”
 
 She has been helping people leave Vale's territory ever since. Not all of the Anarchs agree with her reasons. Some want to take over the mill and replace Vale with somebody of their own choosing.
 
@@ -73,11 +73,11 @@ She calls the act the Embrace. First you die. You wake needing human blood, and 
 
 “And what does the Prince say?”
 
-“I haven’t asked her. She hasn’t given permission.” Miriam lets you sit with that. “The court calls it the Third Tradition, Progeny. Make a vampire without the Prince’s leave in her domain and the Sheriff can come for both of you. Not just the sire.”
+“I haven’t asked her. She hasn’t given permission.” Miriam lets you sit with that. “The Camarilla calls it the Third Tradition, Progeny. Make a vampire without the Prince’s leave in her domain and the Sheriff can come for both of you. Not just the sire.”
 
 “Does being an Anarch get you out of it?”
 
-“It means I don’t recognize her right to decide. It doesn’t mean she can’t send someone here.” Miriam points upriver, where an old house stands dark. There’s a room there the mill keeps in reserve. She’d get you across the boundary if the court sent for you. She can promise you the room and her company. She can’t promise Hales will stop looking.
+“It means I don’t recognize her right to decide. It doesn’t mean she can’t send someone here.” Miriam points upriver, where an old house stands dark. There’s a room there the mill keeps in reserve. She’d get you across the boundary if the Prince sent for you. She can promise you the room and her company. She can’t promise Hales will stop looking.
 
 You ask what would happen if you said yes for the sake of getting Ada out. “I’d tell you to look outside.” Ada and June are waiting in the van for their lift home, disagreeing about whether to open the window. Mara is in the driver’s seat. A cup of tea is cooling on the step for you. The work goes ahead either way.
 
@@ -93,20 +93,50 @@ You ask Miriam what happens if you stop trusting her. “Then I teach you how to
 The smallest sound in the cellar is your own heart. You can go upstairs and keep it. You can choose not to.
 `,[O("Walk back upstairs and remain human","human",{resolve:1}),O("Choose the Embrace without the Prince’s permission","embrace",{turn:"Brujah"})]),
 embrace:S(6,"FRIDAY · THE MILL CELLAR","The missing beat",`
-The room doesn't go dark in the order you expected. It becomes a list of things you can no longer reach. The smell of sawdust. The sound of Ada trying to open a jar when you were eight. The ache in your feet. Then Miriam’s hand pulls you back into a world that sounds as though all its doors have opened at the same time.
+You keep two fingers on your wrist while Miriam drinks. For a while you can feel each pull of her mouth there. The beats come further apart. In the gap between two of them you hear the little clock on the crate tick nine times.
 
-Mara is on the other side of a wall. You recognize her footsteps. You recognize something else about her, too, something so intimate that you would not know how to apologize for knowing it. Miriam waits until you can look up. There is a sealed medical pouch between her feet. It tastes nothing like a sacrament. It tastes like eating quickly in an empty house.
+You lose count.
 
-“It's a Brujah bloodline,” she tells you when you can hear words again. “People like us mistake certainty for strength.” Her hand leaves your elbow. You can place both feet flat on the floor without it, but you have to think about placing each one.
+There’s blood on your tongue. Miriam’s wrist is against your mouth and you’re holding on to her with both hands. She has to prise your fingers loose one at a time.
 
-Upstairs, Ada is asking where you are. Nobody answers at first. You learn that the lack of air in your lungs can no longer explain why it is difficult to speak. When you call to her, your voice is still yours. Miriam keeps you back from the stairs. “Ada already knows about me. Don’t make her find out about you by watching you when someone brings breakfast.” Miriam puts the upriver key beside the pouch. “If Vale learns what happened here, we go there together.”
-`,[O("Tell Ada the truth before she has to ask","counterplan",{ties:1,flag:"truth"}),O("Ask Miriam to help you stay focused on the people","counterplan",{flag:"discipline",resolve:1})]),
+You find the spot on your wrist again. You try the other one. The clock goes on ticking.
+
+Somebody’s running across the boards overhead. You can hear a heart hammering hard enough to hurt and for one lovely second you think it’s yours.
+
+Mara stops at the head of the cellar stairs.
+
+You know exactly where she’d be warmest. You can feel the soft hollow under her jaw against your tongue from six steps away. Your teeth catch on the inside of your lip.
+
+Miriam puts an arm across the stairs.
+
+How dare she.
+
+You’ve got hold of the banister. You’re going to tear it out of the wall and hit her with it. A shower of plaster falls over your hand and down your cuff.
+
+“Look at me,” she says.
+
+You do. You like this woman. You’re still furious with her.
+
+“Does that happen to you?”
+
+“Yesterday I lost a whole door.” She waits for you to let go. “Welcome to the Brujah.”
+
+She opens a pouch of blood for you. The first mouthful goes through you like the heat off Ada’s oven on a winter morning. You squeeze the pouch flat, then run a thumb along the seam to get the last of it. Upstairs, Mara’s heart slows. You can hear the clock again.
+
+Ada calls your name.
+
+Your mouth moves. Nothing comes out. Miriam touches her ribs and you remember to draw breath.
+
+“Down here.”
+
+It sounds so much like you that Ada starts down at once. Miriam picks up the key to the room with the bricked-up shutters. Her eyes are on your hand, back on the rail.
+`,[O("Ask Ada to stop on the stairs and tell her what you chose","counterplan",{ties:1,flag:"truth"}),O("Ask Miriam to keep the stairs clear and help you through the Hunger","counterplan",{flag:"discipline",resolve:1})]),
 plan:S(7,"SATURDAY · 03:16 A.M.","A plan that belongs to the living",`
 You park on a road where an apple warehouse has left its lights on for a truck that isn't coming. Over the next hill stretches Bellwick, a strip of lamplight held between dark fields. If someone dropped a stone in the reservoir from here, you would not hear it. This close to town that feels more suspicious than it should.
 
 Lewis has brought a copy of the inspection notice. This one has the crew’s start time written in the margin. “Five o’clock. I can hold them up at the bridge for a little while, but not all morning.” He puts his council keys beside the map.
 
-Mara counts the exits by standing different objects on Ada’s map. The salt is the mill. A button is the bridge. You find the paper bus ticket and put it where the investigator will wait. The idea is to move people first, and evidence in more than one direction. Everybody says the plan back in their own words, and only then do you find out how many different plans you had thought you agreed on.
+Mara counts the exits by standing different objects on Ada’s map. The salt is the mill. A button is the bridge. You find the paper bus ticket and put it where the county investigator will wait. The idea is to move people first, and evidence in more than one direction. Everybody says the plan back in their own words, and only then do you find out how many different plans you had thought you agreed on.
 
 There is time to make one last stop before you move. Your decision is not whose courage to trust, but whose work to make possible.
 `,[O("Check on the households on Bridge Street","porches",{ties:1}),O("Get the copies ready to travel","press",{proof:1}),O("Make sure the old bridge route is still open","bridge",{notice:1})]),
@@ -120,7 +150,7 @@ There are houses where nobody comes to the door. Sometimes you hear the televisi
 June says something to the last woman, so quietly you cannot hear it. She leaves with them. A porch light remains on over an empty doorstep. It is the only one in the street.
 `,[O("Go with June to the meeting point","cross",{flag:"warned",ties:1}),O("Leave a route note for those who want to follow later","cross",{flag:"warned",resolve:1})]),
 press:S(7,"SATURDAY · THE BREAM INN","A witness, not a spectacle",`
-Nell's printer leaves a clean white strip across every page. You solve this by printing the pages twice at different scales. In the copies you intend to give to the investigator, Mara keeps the appointment notices, records of confinement, and the transactions that paid for it. June holds back the feeding notes for the Kindred hearing; nobody needs to print those to show that Vale’s trust took people who never agreed to go.
+Nell's printer leaves a clean white strip across every page. You solve this by printing the pages twice at different scales. Mara sorts the copies for the county investigator into three piles. Appointment notices, records of confinement, payments from Vale’s trust. June slips the feeding notes into a separate envelope for the vampire court.
 
 June sits at the bar and writes down what happened to her in sentences so short that you can see where she took a breath. She leaves a line open for the names of people who assisted. “You can put it in your copy if you like,” she says, and folds the page so the blank line is hidden. You realize that you have been treating anonymity as something you can give someone, when it might be something they must be able to take back.
 
@@ -142,10 +172,16 @@ Vale has changed his coat. He stands by an idling council car with a new emergen
 
 Then June says, “He means the addresses as well.” Vale corrects her too quickly: only the names they need to confirm who was present. A few people near the gate hear exactly what they were supposed to be protected from. Lewis hangs the handset back on its hook so it won't keep knocking against the wall.
 
-The depot will need a witness who won't be put off by an official sheet. The old courthouse will need someone to make Vale's own people hear a charge they can't ignore. Or you can put the papers aside and get these people onto the service road, before someone closes the last gate too. Vale signals to the driver, who turns the engine off. He knows which of the three he would choose for you.
-`,[O("Get a witness past the depot closure","public",{onPass:"valeCountered",onFail:"valeTrail"},"ties"),O("Serve the charge where Vale’s own court can hear it","court",{onPass:"valeCountered",onFail:"valeTrail"},"resolve"),O("Find the way around Vale’s roadblock before the van moves","escape",{onPass:"valeCountered",onFail:"valeTrail"},"notice")]),
-public:S(8,"SATURDAY · COUNTY BUS DEPOT","What a record is for",`
-The bus depot has been repainted in a color that can only have been chosen by committee. A small woman with a thermos waits behind the glass. She tells you she needs a beginning, something that will give her jurisdiction to ask for the next document. You understand, unexpectedly, that the thing you can give her is not your belief in what happened. It is a date, an address, and evidence that several different people were there.
+June takes you by the elbow. “Where do I go to give my statement?”
+
+At the bus depot, the county investigator can open a case against Vale’s trust for locking people up. At the old courthouse on Market Square, the Camarilla will hear evidence about the feeding. Only the Prince’s court can strip Vale of his right to hunt.
+
+Behind June, a child is trying to haul a suitcase up the step into the van. There’s still time to get everyone out by the service road if you leave now.
+`,[O("Get a witness through to the county investigator at the depot","public",{onPass:"valeCountered",onFail:"valeTrail"},"ties"),O("Bring the charge against Vale to the vampire court","court",{onPass:"valeCountered",onFail:"valeTrail"},"resolve"),O("Find the way around Vale’s roadblock before the van moves","escape",{onPass:"valeCountered",onFail:"valeTrail"},"notice")]),
+public:S(8,"SATURDAY · COUNTY INVESTIGATOR","What a record is for",`
+At the bus depot the county investigator sets down her thermos and opens a notebook. “Give me one address,” she says. “Somewhere I can ask for the duty roster.”
+
+June shows her the address on the appointment notice. The investigator writes it down and asks who else was there that night.
 
 Behind you the sky is beginning to thin. Mara has made a list of who can be reached through whom, without leaving all the numbers in one document. Whoever stays behind must trust the person crossing the parking lot with the first folder. Nobody says completely what that trust costs.
 
@@ -153,8 +189,8 @@ You could ask for a sealed meeting and keep the details in the hands of people w
 
 June taps the folder in your hand. She says, “I'm not in there by accident this time.” The notes about feeding aren’t in the packet, whichever way you file it. June has kept them apart from the testimony she agreed to put in the county’s hands.
 `,[O("Put the documents on record with witness consent","end",{ending:"daylight",failEnding:"keep"},"notice"),O("Keep names sealed and secure independent testimony first","end",{ending:"daylight",failEnding:"keep"},"ties")]),
-court:S(8,"SATURDAY · THE OLD COURTHOUSE","A promise in the right room",`
-The court arrives in a hired car with a crack across the windscreen. The woman who gets out waits for the cleaner to lock up and leave. Inside she lays the Prince’s seal on the table. The Sheriff’s office sent her to take custody of any records that could expose the Kindred, and she asks who else has seen them before she even looks at the book.
+court:S(8,"SATURDAY · THE VAMPIRE COURT","A promise in the right room",`
+Once the cleaner’s footsteps die away on the steps of the old courthouse, the officer leads you into the hearing room. She lays Prince Hales’s seal on the table. The Sheriff’s office sent her to take custody of any records that could expose the Kindred, and she asks who else has seen them before she even looks at the book.
 
 Lenore sets Vale’s signed exposure report beside the entry for June. The officer asks whether he reported the people he held after they saw him feed. Vale says he held them so they wouldn’t talk. The officer crosses out no exposure and tells his driver not to give him back the keys. June asks her to read what she’s just crossed out. She waits until the woman does.
 
@@ -178,7 +214,7 @@ valevisit:S(2,"SUNDAY · AFTER SUNSET","A generous man","By closing time the sun
 tomsearch:S(3,"MONDAY · OLD SCHOOL ROAD","The summer you left","Mara meets you outside the old school. The building is closed, but Nell has borrowed a box of photographs from a retired teacher who kept the attendance registers.\n\nInside is a class photograph from your last summer in Bellwick. You recognize Elin and Jamie. A boy at the edge holds a pear with a bite taken out of it. On the back someone has written Tom Rell.\n\nYou remember his mother calling him home for supper. You remember Ada coming to the orchard and telling you that the holiday was over.\n\nMara finds a list of pupils transferred during that term. Your name has a destination. Tom’s has none, only a note: guardian notified.\n\nNell arrives carrying a bag of rolls. When you show her the list, she sits beside you.\n\n“I remember his mother coming into the inn. She kept asking whether anybody had seen her son.”\n\n“What did she do after that?”\n\n“Stopped coming in.”\n\nNell turns the photograph over. “Lewis was on the council road crew that summer. He used to bring me the gatehouse’s tea order. Ask him about the night the Rells’ lights went out.”\n\nYou look up Old School Road toward Ada’s house.",[O("Copy the transfer record and date","supper",{"proof":1,"flag":"schoolRecord"}),O("Ask Nell to tell Lewis you want the truth, not blame","supper",{"ties":1,"flag":"nell"})]),
 refuge:S(6,"WEDNESDAY · BEFORE DAWN","A room with a lock","You reach the mill yard with Ada and June. Lenore shows the split-pearl cloth to a woman at the door. She checks the stitches on the reverse and lets you in.\n\n“I’m Miriam. There’s a kettle in the shed, and blankets under the bench.”\n\nJune asks for clean water and a dressing. You find both in a cupboard and leave them beside her. Ada sits down and pulls at the wet socks you gave her below the reservoir.\n\nMiriam points to a pair of dry socks and tells you to help yourself.\n\n“Where are we meant to go?” June asks.\n\nMiriam unfolds a road map. Holly Farm, out on County Road 6, has two spare rooms. In the village, a woman Miriam trusts rents out the top floor of 6 Church Lane.\n\n“Can the farm door lock from inside?”\n\n“Yes. I’ll give you the owner’s number. You can speak to her before you go.”\n\n“I’ll take that one.”\n\nAda asks how far it is from Church Lane to the shop. Mara says it’s a five-minute walk and offers to drive them both.\n\n“Tomorrow evening,” Ada says, “let’s come back here and sort the papers out.”\n\nJune looks at the map again. “Can I ring you when I’ve decided whether I want to come?”\n\nMara tears a corner off a receipt and writes her number down.",[O("Ask June what she needs before making any more plans","nightwork",{"ties":1,"flag":"juneRest"}),O("Arrange two separate places for people and evidence","nightwork",{"proof":1,"flag":"separateShelter"})]),
 nightwork:S(6,"THURSDAY · AFTER SUNSET","The night route","On Thursday evening you find Miriam at the mill, with a radio on the table and a telephone beside it. She slides a chair toward you.\n\nThe phone rings.\n\n“Mill,” she says.\n\nA woman speaks so quietly that Miriam has to ask her to repeat herself. Her sister has received an appointment notice. A car came round earlier, and the driver said someone would be back for her at ten.\n\n“Where are you now?” Miriam asks.\n\n“Behind the Bream Inn on High Street. I’ve got my daughter with me.”\n\nMiriam tells her to stay there if she wants, and the two of you walk down to meet her. The woman is waiting beside the bins, holding a shopping bag. Her daughter is wearing slippers.\n\n“There’s a room at the farm,” Miriam says.\n\n“I can’t go that far. My sister’s still here.”\n\n“All right. Nell has a room upstairs. You can use her phone.”\n\nThe woman asks whether she will have to tell Nell why she is there. Miriam shakes her head and asks you to knock on the kitchen door.\n\nNell comes out in an apron. She looks at the child’s feet. “Come on, love. I’ve got some dry shoes upstairs.”\n\nWhen they have gone inside, Miriam takes out her notebook. Beside the woman’s name she writes SAFE FOR TONIGHT. The line for her sister is still blank.\n\n“Could I take some of those calls?” you ask.\n\nMiriam turns the notebook around. “Which hours can you manage?”",[O("Offer to keep a daytime contact point at the shop","mill",{"ties":1,"flag":"dayContact"}),O("Help Miriam organize the night route’s reports","mill",{"notice":1,"flag":"nightNetwork"})]),
-counterplan:S(7,"FRIDAY · AFTER SUNSET","The notice in the window","You meet the others at the shop on Friday after sunset. Nell has brought soup. Ada is sitting behind the till.\n\nMara unfolds a letter delivered that afternoon. It announces a special inspection of the lower ward before dawn on Saturday and names Ada as a household representative.\n\nJune reads the reference number. “That’s the office that sent the appointments.”\n\n“Who’s inspecting?” you ask.\n\n“Vale’s people,” Lenore says. “They want the witnesses and the book before the court hears about either.”\n\nAda picks up the telephone. “First thing, then. Who needs a lift?”\n\nJune starts a list of people who have asked to leave. Mara has spoken to an investigator willing to meet at the county depot. Lenore says she can bring a complaint before the court, but only if someone is willing to attend as a witness.\n\nNell takes the soup off the counter to make room for a map.\n\n“Some of them won’t want to leave town,” June says.\n\n“Then we ask them,” Ada replies.\n\nThe telephone rings. Ada answers it and puts a finger to her lips. Mara pushes the map toward you and points to the depot and the road out of Bellwick.",[O("Ask the county investigator to be ready before dawn","plan",{"proof":1,"flag":"investigatorReady"}),O("Organize the shop as a private contact point","plan",{"ties":1,"flag":"shopNetwork"})])
+counterplan:S(7,"FRIDAY · AFTER SUNSET","The notice in the window","You meet the others at the shop on Friday after sunset. Nell has brought soup. Ada is sitting behind the till.\n\nMara unfolds a letter delivered that afternoon. It announces a special inspection of the lower ward before dawn on Saturday and names Ada as a household representative.\n\nJune reads the reference number. “That’s the office that sent the appointments.”\n\n“Who’s inspecting?” you ask.\n\n“Vale’s people,” Lenore says. “They want the witnesses and the book before the Prince hears about either.”\n\nAda picks up the telephone. “First thing, then. Who needs a lift?”\n\nJune starts a list of people who have asked to leave. “The county investigator will meet us at the bus depot,” Mara says. “She wants to know who locked you in.”\n\n“And who drank my blood?”\n\nLenore takes a chair beside June. “That part goes to the Prince’s court. I can bring a charge against Vale if you’ll stand up with me.”\n\nNell takes the soup off the counter to make room for a map.\n\n“Some of them won’t want to leave town,” June says.\n\n“Then we ask them,” Ada replies.\n\nThe telephone rings. Ada answers it and puts a finger to her lips. Mara pushes the map toward you and points to the depot and the road out of Bellwick.",[O("Ask the county investigator to be ready before dawn","plan",{"proof":1,"flag":"investigatorReady"}),O("Organize the shop as a private contact point","plan",{"ties":1,"flag":"shopNetwork"})])
 });
 const ENDINGS={
 daylight:["A record in daylight",`By afternoon, the regional paper reports a county inquiry into missing-person records and the purchase of land. It does not report anything about a man who feeds in borrowed rooms. You had thought this omission would feel like a surrender. Instead you see June’s coat hanging in a municipal waiting room and think about how much of the truth it was possible to bring past a door without giving that door everything.
@@ -190,18 +226,18 @@ truce:["Terms at the water's edge",`For three nights in a row the road is open a
 
 Lenore puts a clock in the window of the inn. It isn't an old clock rescued from someone’s house. It came in a box with a receipt and a battery taped to it. She sets it to the correct time and asks Nell to leave it there. It is not a monument to victory. It is evidence that a room can be inhabited without first being made to look as if nobody lives in it.
 
-The court calls the agreement temporary. Ada says that it had better be, since everyone who signed it can still think of something they should have asked for.`],
+The Prince’s court calls the agreement temporary. Ada says that it had better be, since everyone who signed it can still think of something they should have asked for.`],
 shelter:["The road stays open",`You count the people in the van twice. Different people count different things. June counts initials, Mara counts heads, and Ada counts by touching one person’s hand and asking them what they need. The numbers agree. It is the first time all night that the way something was counted has not worked against the people doing the counting.
 
 The ledger hasn't traveled as far as the witnesses. There are still rooms full of paperwork in Bellwick where decisions can be hidden from the people they concern. You will have to decide how to go back for the rest. Nobody at the table you borrow for breakfast calls getting out a failure.
 
 A woman gives you a pear from her purse. Your first thought is that you've never had one so cold. Your second is that one day you will be able to eat a pear without thinking about the water.`],
-keep:["A copy survives",`You do not get the hearing you were trying to get. Someone changes a time on a board; someone goes home; a promise from a person in a position to keep it is converted into a number to ring next week. It would be satisfying to be able to name which of these things was done deliberately.
+keep:["A copy survives",`The county won’t open a case. Someone changes a time on the board at the depot and the investigator goes home. In your hand is a number to ring next week. It would be satisfying to be able to name which of these things was done deliberately.
 
 You keep the copy anyway. June refuses to call it only a copy. Mara makes a second; Ada puts a third in a tea tin. A man who said this morning that he had nothing to tell you comes back after supper to ask if the room has a lock. You say yes and show him that the key is on the inside.
 
 You don't know if Bellwick will ever have the public reckoning you imagined. You have made sure that if it does, the people who were told to stay absent can be asked how they want to be present.`],
-debt:["A favor owed",`The officer takes the ledger in exchange for written safe passage. You get as far as the end of the lane before you understand which parts of the bargain have been allowed to sound like freedom. Three people are safer. The machinery that put them there is almost entirely intact.
+debt:["A favor owed",`The Prince’s officer takes the ledger in exchange for written safe passage. You get as far as the end of the lane before you understand which parts of the bargain have been allowed to sound like freedom. Three people are safer. The machinery that put them there is almost entirely intact.
 
 Lenore shows you the copy she kept, but she won't let you see where it goes when you hand it back. “You had your turn with a secret,” she tells you. It is harder to trust her on these terms than it was to accept her help in the dark.
 

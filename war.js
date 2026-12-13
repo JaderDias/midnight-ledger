@@ -11,8 +11,8 @@ const WAR_ASSETS = {
 };
 
 Object.assign(SCENES,{
-  warCouncil:S(13,"SIX WEEKS LATER · THE OLD COURTHOUSE","A town is not a border",`
-The first refugees come from Harrowby. One wears a hospital gown under his good coat. He had time to find the coat, he tells June, but he didn’t have time to put on his shoes. The second night the mill runs out of blankets. On the third, Prince Hales opens the courthouse on Market Square.
+  warCouncil:S(13,"SIX WEEKS LATER · THE VAMPIRE COURT","A town is not a border",`
+The first refugees come from Harrowby. One wears a hospital gown under his good coat. He had time to find the coat, he tells June, but he didn’t have time to put on his shoes. The second night the mill runs out of blankets. On the third, Prince Hales calls the Camarilla to the old courthouse on Market Square.
 
 The Second Inquisition has been through Harrowby. At the county depot a man you’ve seen before is collecting forwarding addresses. Among the Kindred displaced by the searches is Edith Crowe, who used to control half the valley. She has sent Hales a demand for the mill, the right to feed in the lower ward and the names of everyone the mill has hidden. Her seal is a child’s thumbprint in red wax.
 
@@ -20,7 +20,7 @@ Hales slides her own seal across the table. She’ll recognize a claim made in h
 
 June slips a bus timetable underneath it. Eleven households have offered to take people in. She can put a driver at the bridge, if the households get to choose their guests.
 `,[
-    O("Take Hales’s seal · Owe the court £60 a week · Courthouse +1 die","warPrep",{flag:"warCharter",courtFavor:1}),
+    O("Take Hales’s seal · Owe the Camarilla £60 a week · Courthouse +1 die","warPrep",{flag:"warCharter",courtFavor:1}),
     O("Sign June’s compact and answer to the households · Bridge +1 die","warPrep",{flag:"warCompact",freeFavor:1})
   ]),
   warPrep:S(13,"FIRST NIGHT · ADA’S SHOP","What it will cost to hold",`
@@ -47,7 +47,7 @@ One of the first Harrowby families is already at the bridge on Reservoir Road. T
 `,[
     O("Get the families across the bridge · Clear the mill to save the people","warAfter",{warAim:"road",onPass:"warHeld",onFail:"warCostly",difficulty:4},"notice"),
     O("Stand with the sleepers · Risk losing the mill","warAfter",{warAim:"mill",onPass:"warHeld",onFail:"warCostly",difficulty:4},"resolve"),
-    O("Force a compact at the courthouse · Risk a public breach","warAfter",{warAim:"court",onPass:"warHeld",onFail:"warCostly",difficulty:4},"ties")
+    O("Force a compact before the Prince’s court · Risk a public breach","warAfter",{warAim:"court",onPass:"warHeld",onFail:"warCostly",difficulty:4},"ties")
   ]),
   warAfter:S(13,"SUNDAY · BEFORE DAWN · ADA’S SHOP","The book of things lent",`
 The shop door sticks where someone used a borrowed key and left a little brass in the lock. You and Ada agree to leave it alone until the locksmith opens. She can still get out through the back. She shows you twice, because the first time you are looking at the floor.
@@ -161,7 +161,7 @@ function warOptions(s){
       const both=a.includes("allies")&&a.includes("szlachta");
       const choices=[
         O(both?"Give Emil the room · Break the valley pact":"Make space in the stockroom above the shop","warAfter",{rooms:"home",freeFavor:both?-1:1}),
-        O(both?"Honor the pact · Leave Emil in Anca’s household":"Ask Hales to house them · Owe the court £60 a week","warAfter",{rooms:both?"pact":"court",courtFavor:both?0:1})
+        O(both?"Honor the pact · Leave Emil in Anca’s household":"Ask Hales to house them · Owe the Camarilla £60 a week","warAfter",{rooms:both?"pact":"court",courtFavor:both?0:1})
       ];
       if(s.townSupport?.shelter)choices.push(O("Use the supplies you put aside · Spare the stockroom","warAfter",{rooms:"shelter",freeFavor:1}));
       return choices;
@@ -282,12 +282,12 @@ function warFiction(s){
     const prior=f.reviewContained?"The investigator kept the local file out of the reviewer’s hands. The mill is still missing from his map.":
       f.reviewAppealed?"A copy of the property list has turned up in Harrowby. Someone has drawn a circle around the mill.":
       f.testimonyTransferred?"The distant office releases three sealed statements. Hales can hear them in chambers.":
-      f.transferDelayed?"June’s hearing is still overdue. Two of the valley’s witnesses have given up waiting.":
+      f.transferDelayed?"June’s county hearing is still overdue. Two of the valley’s witnesses have given up waiting.":
       f.lineProtected?"The witness line is still open. June has a driver on the telephone before the courthouse clock strikes.":
       f.lineSuspended?"June’s line is still silent. Drivers have to come in person to collect an address.":
       f.hunterRelocated?"In the six weeks you’ve been away, Crowe’s people have rented the lane beside your old refuge.":"";
     return [f.hunterDone==="call"?"You kept your promise and rang Ada before you came back. She said to come straight to the courthouse.":"",prior,
-      f.sheriffDebt||s.ending==="debt"?"The Sheriff has called in your old debt. Whichever agreement you sign, the court will collect sixty pounds a week.":"",
+      f.sheriffDebt||s.ending==="debt"?"The Sheriff has called in your old debt. Whichever agreement you sign, the Camarilla will collect sixty pounds a week.":"",
       s.townSupport?.treaty?"Wen brings the witnesses’ accord from Bellwick Mutual. Hales puts it on the table next to her seal.":""].filter(Boolean).join("\n\n");
   }
   if(s.node==="warDeployment"){
@@ -301,7 +301,7 @@ function warFiction(s){
   if(s.node!=="warAfter"||s.beat?.from==="warAfter")return "";
   const outcome={
     road:["The families have their keys. The building the keys fit now belongs to Crowe.","Crowe has the mill. The families left by the bridge can see the light go out in their old room."],
-    mill:["The mill is yours until the next hearing. There are footprints in the flour from one end to the other.","The last of the sleepers are coming round in a shed. Rain is finding its way in through the strips of felt."],
+    mill:["The mill is yours until the Prince’s next hearing. There are footprints in the flour from one end to the other.","The last of the sleepers are coming round in a shed. Rain is finding its way in through the strips of felt."],
     court:["Crowe gives back the keys to the mill. June keeps the copy with the thumbprint in red wax.","Crowe has the right to collect rents at the mill until the appeal. The witnesses need another place to sleep."]
   }[f.warAim];
   const reports={
