@@ -7,6 +7,7 @@ const scripts=Array.from(index.matchAll(/<script\b[^>]*\bsrc="([^"?#]+)/g),([,fi
   new vm.Script(fs.readFileSync("dist/"+file,"utf8"),{filename:file}));
 const saves=new Map();
 function page(){
+  let agree=false,prompt="";
   const controls=new Map();
   function get(key){
     if(!controls.has(key))controls.set(key,{
@@ -27,12 +28,12 @@ function page(){
   for(const [tag,id] of index.matchAll(/<[^>]*\bid="([^"]+)"[^>]*>/g))get("#"+id).hidden=/\bhidden\b/.test(tag);
   const document=get("document");
   document.documentElement=get("html");
-  const ctx=vm.createContext({document,localStorage:{getItem:k=>saves.get(k)??null,setItem:(k,v)=>saves.set(k,v)}});
+  const ctx=vm.createContext({document,confirm:message=>{prompt=message;return agree;},localStorage:{getItem:k=>saves.get(k)??null,setItem:(k,v)=>saves.set(k,v)}});
   const random=value=>vm.runInContext("Math.random=()=>"+value,ctx);
   random(0.75); // Successful dice without a pair of tens.
   for(const script of scripts)script.runInContext(ctx);
   document.events.DOMContentLoaded();
-  const key=vm.runInContext("KEY",ctx);
+  const key=vm.runInContext("KEY",ctx),townKey=vm.runInContext("TOWNKEY",ctx);
   const read=()=>JSON.parse(saves.get(key)||'{"node":"start"}');
   const html=id=>get("#"+id).innerHTML;
   // Delegate clicks only for buttons actually offered and enabled by the renderer.
@@ -46,7 +47,13 @@ function page(){
     }
     control.events.click({target:{dataset,closest(){return this;},hasAttribute:a=>a==="data-"+attr}});
   }
-  return {get,html,read,click,random,story:(attr,data)=>click("story",attr,data),
+  return {get,html,read,click,random,key,townKey,ledger:()=>JSON.parse(saves.get(townKey)),
+    restart(accept,fromEnding=false){
+      agree=accept;prompt="";
+      if(fromEnding)click("story","restart");else click("restart");
+      return prompt;
+    },
+    story:(attr,data)=>click("story",attr,data),
     choose:i=>click("story","choice",{choice:String(i)}),
     view:view=>click("view-nav","view",{view}),
     town:(action,arg,n="")=>click("town-shell","action",{action,arg,n:String(n)})};
@@ -229,4 +236,70 @@ assert.doesNotMatch(p.html("town-shell"),/Start next day/);
 p.town("day","deliver");
 assert.match(p.html("town-shell"),/Trade is suspended today/);
 assert.match(p.html("town-shell"),/2 \/ 5/);
-console.log("Page scripts, portraits, businesses, folded scenes, persisted reroll, interludes and Brujah ending passed.");
+
+// Exercise a real purchase and restart while the Businesses view is active.
+for(let i=0;i<80&&p.ledger().cash<1950;i++){
+  p.town("day",p.html("town-shell").includes('data-arg="deliver"')?"deliver":"");
+}
+p.town("acquire","bakery");
+const past=p.ledger(),ending=p.read(),pastView=p.html("town-shell");
+assert(past.holdings.bakery.managed&&past.day>1);
+assert.match(p.restart(false),/all town progress, including purchased businesses/);
+assert.deepEqual(p.ledger(),past);
+assert.deepEqual(p.read(),ending);
+assert.equal(p.html("town-shell"),pastView);
+assert.deepEqual(page().ledger(),past);
+p.restart(true);
+assert.equal(p.get("#story-layout").hidden,false);
+assert.equal(p.get("#town-shell").hidden,true);
+assert.equal(p.get("#view-nav").hidden,true);
+assert.equal(p.html("town-shell"),"");
+assert.match(p.html("story"),/The road into Bellwick/);
+assert.doesNotMatch(p.html("story"),/Reread this scene/);
+const started=p.read(),ledger=p.ledger();
+assert.notEqual(started.runId,ending.runId);
+assert.equal(started.node,"start");
+assert.equal(started.turns,0);
+assert.equal(ledger.storyRun,started.runId);
+assert.equal(ledger.day,1);
+assert.equal(ledger.ap,5);
+assert.equal(ledger.cash,200);
+assert.deepEqual(ledger.holdings,{shop:{managed:false}});
+assert.equal(ledger.maxChapter,0);
+assert.deepEqual(ledger.receipts,[]);
+p=page();
+assert.deepEqual(p.ledger(),ledger);
+assert.equal(p.get("#restart").hidden,true);
+assert.equal(p.get("html").dataset.theme,"light");
+for(let i=0;i<10&&p.read().node!=="square";i++)p.choose(0);
+assert.equal(p.read().node,"square");
+p.view("businesses");
+assert.match(p.html("town-shell"),/1 owned · 0 managed/);
+assert.match(p.html("town-shell"),/Search day 1 of 4 · 0 delays/);
+assert.match(p.html("town-shell"),/Need £1,750 more/);
+
+// An opening scene saved by the old version can still have an empire.
+// Reopening keeps it intact and makes Restart available immediately.
+const oldStart={...started};
+delete oldStart.restarted;
+saves.set(p.key,JSON.stringify(oldStart));
+saves.set(p.townKey,JSON.stringify({...past,storyRun:started.runId}));
+p=page();
+assert(p.ledger().holdings.bakery.managed);
+assert.equal(p.ledger().day,past.day);
+assert.equal(p.get("#restart").hidden,false);
+p.restart(true);
+assert.equal(p.ledger().day,1);
+assert.equal(p.ledger().cash,200);
+assert.deepEqual(p.ledger().holdings,{shop:{managed:false}});
+// The end-of-story action shares the same confirmation and reset.
+saves.set(p.key,JSON.stringify({...ending,flags:{...ending.flags,lostSelf:true}}));
+saves.set(p.townKey,JSON.stringify(past));
+p=page();
+assert.match(p.html("story"),/Start another story/);
+assert.match(p.restart(false,true),/purchased businesses/);
+assert(p.ledger().holdings.bakery.managed);
+p.restart(true,true);
+assert.equal(p.read().node,"start");
+assert.deepEqual(page().ledger().holdings,{shop:{managed:false}});
+console.log("Page scripts, businesses, story, saved rolls, ending and fresh restart passed.");

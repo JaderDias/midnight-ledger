@@ -41,7 +41,7 @@ The people you protect, your exposure, and agreements with local factions can af
 
 ## Saves and hosting
 
-Progress saves in the current browser. Restart keeps your identity and town progress, including businesses, and clears the story and backstory answers. Older saves are upgraded on load.
+Reopening the game resumes the current save. Confirming **Restart** clears the story, backstory answers and all town progress, including purchases, managers, inventory changes, leads and elapsed days. When you take the keys again, you start on day 1 with £200 and only Ada’s shop. Your character’s name, gender, orientation, theme and any unlocked replay option stay available. Upgrading an older save does not trigger a restart.
 
 Publish the contents of `dist/` on a static web server, or keep the directory together and open `dist/index.html` locally. There is no build step, backend or external asset service. The live page uses the existing GitHub Pages publishing branch.
 

@@ -179,6 +179,12 @@ function townSyncStory(t,s){
  const f=s.flags||{},chapter=SCENES[s.node]?.ch??-1;
  const run=s.runId||"legacy";
  if(t.storyRun!==run){
+   // Only a confirmed restart starts a clean ledger. A save from before
+   // run IDs existed can still attach its town without losing progress.
+   if(s.restarted){
+     for(const key of Object.keys(t))delete t[key];
+     Object.assign(t,initialTown());
+   }
    t.storyRun=run;t.room=null;t.relief=false;t.deadline=null;t.aftermath=null;
    t.reviewHold=null;t.reviewed=false;
    t.storyDate=-1;t.advanced=false;t.managerReport="";t.delays={};t.rounds=0;t.deliveryDay=null;
@@ -228,7 +234,8 @@ function townSyncStory(t,s){
  }
 }
 function townSupport(t){
- return {cash:t.cash,timePressure:pressureLabel(t),delayedChecks:lostChecks(t),proof:t.gear.includes("transcript"),community:!!t.marks.communityShelf||t.rep>=7,
+ return {cash:t.cash,hasTownProgress:t.maxChapter>0||t.day>1||t.log.length>0||Object.keys(t.holdings).length>1,
+   timePressure:pressureLabel(t),delayedChecks:lostChecks(t),proof:t.gear.includes("transcript"),community:!!t.marks.communityShelf||t.rep>=7,
    road:t.gear.includes("torch")||!!t.marks.publicRoutes,standing:t.rep,role:t.turned?t.room:null,
    allies:Object.values(t.contacts).filter(x=>x>=3).length+Number(t.relief),shelter:t.relief,
    treaty:t.marks.depositOutcome==="treaty",

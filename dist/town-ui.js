@@ -24,7 +24,14 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
  }
  function navState(){
    nav.hidden=!canTown(getStory());
-   if(nav.hidden){nav.innerHTML="";return;}
+   if(nav.hidden){
+     nav.innerHTML="";
+     if(mode!=="story"){
+       mode="story";flash="";leadReply=null;
+       shell.hidden=true;shell.innerHTML="";
+     }
+     return;
+   }
    nav.innerHTML=Object.entries(views).map(([k,v])=>'<button type="button" class="view-tab" data-view="'+k+'" '+(mode===k?'aria-current="page"':'')+'>'+v+'</button>').join("");
  }
  const footer=()=>'<p class="town-foot">'+(storage?'Progress saves on this device.':'Browser storage not available.')+' Story scenes stay where you left them.</p>';
