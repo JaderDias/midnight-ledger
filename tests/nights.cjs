@@ -20,6 +20,58 @@ vm.runInContext(require("./load.cjs")()+`
  assert.equal(clanOf(chain(entry,[2,1,0])),null);
  assert(storyNames(nos).includes("ruth"));
  assert(storyNames(tzimisce).includes("silas"));
+ assert.match(SCENES.trapwake.body,/Silas lets the rooms/);
+ assert.match(SCENES.trapwake.body,/blood/i);
+ assert.match(SCENES.trapwake.body,/rent/i);
+ assert.equal(embraceMemory(entry),"");
+ for(const start of [brujah,nos,tzimisce]){
+   const responses=STORY_PAYOFFS[start.node];
+   for(const choice of [0,1]){
+     const shop=move(start,choice);
+     const memory=embraceMemory(shop);
+     assert(memory.startsWith(SCENES[start.node].body));
+     assert(memory.endsWith(storyPayoff(shop)));
+     assert(memory.includes(responses[choice]));
+     assert(!memory.includes(responses[1-choice]));
+     assert.equal(embraceMemory({...shop,beat:null,node:"end"}),memory);
+   }
+   const old=embraceMemory({...start,flags:{},node:"end"});
+   assert(!responses.some(reply=>old.includes(reply)));
+ }
+ for(const start of [brujah,nos]){
+   const meals=mealMenu(move(start,0));
+   assert(meals.length&&!meals.some(m=>m.id==="guest"));
+ }
+ for(const choice of [0,1]){
+   const shop=move(tzimisce,choice);
+   assert.equal(shop.node,"counterplan");
+   const guest=mealMenu(shop).find(m=>m.id==="guest");
+   assert.match(guest.label,/Silas’s tenants/);
+   assert.match(guest.label,/rent/);
+   assert.equal(guest.amount,2);
+   assert(feed(shop,"guest"));
+   assert.equal(shop.hunger,1);
+   assert.equal(shop.stains,1);
+   assert.match(shop.meal,/Silas/);
+   assert.match(shop.meal,/rent book/);
+   assert.doesNotMatch(shop.meal,/your tenant/i);
+   assert.equal(shop.logs[0],"Feeding · "+guest.label+" · Hunger 2 → 1");
+
+   // A save made immediately after feeding stores both the reply and the journal entry.
+   const legacy={...shop,meal:"Your tenant wants a receipt against next month’s rent. The paper sticks to your fingers.",
+     logs:["Feeding · Accept a tenant’s offer · −2 Hunger, 1 Stain for the debt · Hunger 2 → 1",...shop.logs.slice(1)]};
+   localStorage.getItem=()=>JSON.stringify(legacy);
+   const resumed=restore();
+   assert.equal(resumed.meal,shop.meal);
+   assert.deepEqual(resumed.logs,shop.logs);
+   assert.equal(resumed.hunger,shop.hunger);
+   assert.equal(resumed.stains,shop.stains);
+   assert.deepEqual(resumed.sources,["guest"]);
+   const later=chain(resumed,[0,0,0,0]);
+   later.hunger=3;
+   assert(mealMenu(later).some(m=>m.id==="passer8"));
+   assert(!feed(later,"guest"));
+ }
  for(const start of [brujah,nos,tzimisce]){
    const main=chain(start,[0,0,0,0,0,0]); // wake, shop, plan, bridge/porches, cross, verdict
    assert.equal(main.node,"firstDusk");
@@ -64,7 +116,7 @@ vm.runInContext(require("./load.cjs")()+`
  localStorage.getItem=()=>JSON.stringify(legacyVampire);
  const hunter=beginHunters(restore());
  assert.equal(hunter.node,"hunterLetter");
- assert.match(hunterFiction(hunter),/names in the court’s agreement never left/);
+ assert.match(hunterFiction(hunter),/names in the Camarilla’s agreement never left/);
  const branches=[
    [0,0,true,"reviewContained"],[0,0,false,"reviewAppealed"],
    [0,1,true,"testimonyTransferred"],[0,1,false,"transferDelayed"],

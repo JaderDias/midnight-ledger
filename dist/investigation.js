@@ -187,10 +187,10 @@ function vampireTransition(s){
   if(lostVan(s))return "At the bank, June slips the surviving copy into her coat. Lewis gets you into the dark of a coal cellar before the sky clears. By Sunday night he still hasn’t found the van.";
   return ({
     daylight:"The investigator gives June the reference number. The county has opened a case. When you wake on Sunday evening, Ada has put the cutting from Saturday’s paper under your door.",
-    truce:"Vale’s hunting rights are suspended. A clerk goes to open the road and Lenore walks you back to the mill before sunrise. On Sunday evening the barrier is still up.",
+    truce:"The Prince suspends Vale’s hunting rights. A clerk goes to open the road and Lenore walks you back to the mill before sunrise. On Sunday evening the barrier is still up.",
     shelter:"June counts the passengers in the van a final time before dawn. On Sunday she leaves a message with Ada. The road is open, but the ledger is still in Bellwick.",
     keep:"The county won’t open a case. June wraps the surviving copy in a tea towel and tucks it into a biscuit tin. That tin is the first thing you see when you get back to the shop on Sunday evening.",
-    debt:"Vale keeps his office. The court keeps the original ledger. Your pass gets the last three people through before dawn. On Sunday evening a clerk calls the shop to ask when you can repay the favor.",
+    debt:"Vale keeps his office. The Camarilla keeps the original ledger. Your pass gets the last three people through before dawn. On Sunday evening a clerk calls the shop to ask when you can repay the favor.",
     scar:"June gets you up the bank with a hand under your shoulder. The van has made it through. By Sunday night you’ve had two calls asking how much longer that way out will hold."
   })[s.ending]||"";
 }

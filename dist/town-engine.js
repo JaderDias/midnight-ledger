@@ -223,7 +223,7 @@ function townSyncStory(t,s){
    if(f.ghoulTerms==="bind")effects.push("The company works under compulsion. Your reputation falls by two.");
    if(f.ghoulTerms==="release")effects.push("The company pools its supplies with the shop. People come in to say thanks.");
    if(f.wardRoom)effects.push("Anca’s ward has a key of his own. He opens the back room for deliveries.");
-   if(f.courtDebt)effects.push("The court collects £60 each week on your debt.");
+   if(f.courtDebt)effects.push("The Camarilla collects £60 each week on your debt.");
    if(f.warWatch)effects.push("The county seals the till until the next shop day.");
    if(f.warExile||f.warDone==="depart")effects.push("Ada runs the counter. You direct the business by letter.");
    t.aftermath={effects,remote:!!f.warExile||f.warDone==="depart",ward:!!f.wardRoom,

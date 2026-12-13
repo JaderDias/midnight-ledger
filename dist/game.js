@@ -71,6 +71,21 @@ const SIRE={
   Tzimisce:["Silas Venn","Daysleep needs a chosen charge"]
 };
 const clanOf=s=>s.turned?(Object.hasOwn(SIRE,s.clan)?s.clan:"Brujah"):null;
+const AWAKENING={Brujah:"embrace",Nosferatu:"underwake",Tzimisce:"trapwake"};
+function awakeningText(node,name){
+  const body=SCENES[node].body;
+  if(!name)return body;
+  if(node==="embrace")return body.replace("Ada calls your name.",()=>`“${name}?” Ada calls from the landing.`);
+  if(node==="underwake")return body.replace("“It’s me,” Mara calls.",()=>`“${name}? It’s me,” Mara calls.`);
+  return body.replace("Mara calls your name.",()=>`“${name}?” It’s Mara.`);
+}
+function embraceMemory(s){
+  const node=AWAKENING[clanOf(s)];
+  if(!node)return "";
+  // Older saves may have no record of the player's first decision.
+  const answer=s.flags.truth?0:s.flags.discipline?1:null;
+  return joinStory(awakeningText(node,s.profile.name),STORY_PAYOFFS[node][answer],FIRST_DAWN[node]);
+}
 const STORY_INTRODUCTIONS={
   road:["lewis"],street:["mara"],inn:["nell"],repair:["mara"],morning:["mara"],
   church:["colm"],cafe:[],shopday:["beth"],valevisit:["vale"],refuge:["miriam"],supper:["nell","lewis","mara"],knock:["lenore"],
@@ -107,14 +122,14 @@ function beginHunters(s){return canBeginHunters(s)?{...s,node:"hunterLetter",rol
 function hunterFiction(s){
   if(s.node==="hunterLetter"){
     const home=s.flags.nightsDone==="leave"?"You came back to the shop for the promised call. Ada says she hasn't written down where you moved.":"You were meant to be at the shop until closing. Ada leaves the spare key beside the till.";
-    const source=s.ending==="daylight"?"The case you helped open gave the reviewer a place to start.":s.flags.bindingTerms?"The names in the court’s agreement never left the hearing. The reviewer started with public registration papers for Vale’s trust.":"The reviewer started with public registration papers for Vale’s trust. He never needed to see the ledger.";
+    const source=s.ending==="daylight"?"The case you helped open gave the reviewer a place to start.":s.flags.bindingTerms?"The names in the Camarilla’s agreement never left the hearing. The reviewer started with public registration papers for Vale’s trust.":"The reviewer started with public registration papers for Vale’s trust. He never needed to see the ledger.";
     return home+" "+source;
   }
   if(s.node==="hunterDawn"){
     if(s.flags.reviewContained)return "The investigator confirms that the local file is still open, but the reviewer can no longer draw copies from it. June keeps her appointment next week.";
     if(s.flags.reviewAppealed)return "The investigator kept the case, but the reviewer got a list of properties before she could stop the transfer. She'll tell each household herself. June asks you not to use the old refuge until she calls again.";
     if(s.flags.testimonyTransferred)return "The receiving office has signed for the sealed testimony. The local interviews are on hold, but nobody has to give their account a second time.";
-    if(s.flags.transferDelayed)return "The far office refused custody without a supervisor’s signature. The testimony is still sealed, but June has lost her hearing date. She asks you to ring in a week, so she won’t have to be the one who remembers.";
+    if(s.flags.transferDelayed)return "The far office refused custody without a supervisor’s signature. The testimony is still sealed, but June has lost her county hearing date. She asks you to ring in a week, so she won’t have to be the one who remembers.";
     if(s.flags.lineProtected)return "June confirms that every willing witness got a call from somebody they knew. The night line stays open. The investigator can still hear their accounts one at a time.";
     if(s.flags.lineSuspended)return "One of the people you reached had already arranged to meet the reviewer. June went along at their request and brought them home. Until she knows who else was approached, the shared number will stay silent.";
     if(s.flags.hunterRelocated)return "Ruth will take you to somewhere you can sleep before dawn. The witnesses can choose to stay where they are. You've given up a refuge, not the right to decide who gets to call you.";
@@ -136,8 +151,8 @@ function nightFiction(s){
   if(s.node==="darkNetwork"&&c==="Brujah")return "You can feel what Miriam meant about mistaking certainty for strength. Used carefully, that force might get the room to listen before the loudest man decides who can speak.";
   if(s.node==="nightFinish"){
     if(s.flags.bindingTerms)return "June sets her copy of the protective terms on Ada’s counter. Your own reprieve is temporary, but the Sheriff’s office has to record a breach of those terms.";
-    if(s.flags.limitedTerms)return "June kept her statement. The officer would only promise one night’s passage, so Ruth has found a covered room up the river until the court answers again.";
-    if(s.flags.networkSafe)return "The last witness has gone home by the back stair. Three households have asked June to keep the line open. Nobody signed the court’s blank sheet.";
+    if(s.flags.limitedTerms)return "June kept her statement. The officer would only promise one night’s passage, so Ruth has found a covered room up the river until the Prince’s court answers again.";
+    if(s.flags.networkSafe)return "The last witness has gone home by the back stair. Three households have asked June to keep the line open. Nobody signed the Camarilla’s blank sheet.";
     if(s.flags.networkTracked)return "The watcher saw which door the witnesses used. June has moved the meeting across the river and will call each person herself.";
   }
   if(s.node==="end"&&s.flags.nightsDone)return s.flags.nightsDone==="stay"?"You take the night shift. At midnight the phone rings once, then twice. The caller asks if this is still the shop. You look at Ada’s coat on its own hook and say that it is.":"Ada keeps a key. At the new refuge you dial her number before you unpack. No one can order you to make that call, and no one says you have to stop making it.";
@@ -423,6 +438,7 @@ function boot(){
       if(detail)body=joinStory(body,detail);
     }
     const name=s.profile.name;
+    if(s.node===AWAKENING[clanOf(s)])body=awakeningText(s.node,name);
     if(name&&s.node==="house")body=body.replace("your name on the front",()=>`“${name}” on the front`);
     if(name&&s.node==="letter")body=body.replace(/^My dear,/,()=>`My dear ${name},`);
     if(name&&s.node==="ada")body=body.replace("I should have told you years ago,",()=>`I should have told you years ago, ${name},`);
@@ -453,11 +469,13 @@ function boot(){
     const clues=Object.keys(CLUES).filter(k=>s.flags[k]).map(k=>'<li>'+CLUES[k]+'</li>').join("");
     sheet.innerHTML='<p class="eyebrow">FIELD NOTES</p><h2 class="profile-name">'+escape(s.profile.name||"Bellwick")+'</h2><ol class="progress" aria-label="Chapter '+(ch+1)+' of '+CHAPTERS.length+'">'+CHAPTERS.map((_,i)=>'<li class="'+(i===ch?'current':i<ch?'done':'')+'"></li>').join("")+'</ol><div class="scene-label">'+(s.turned?escape(clanOf(s).toUpperCase())+' · FLEDGLING':'HUMAN')+'</div><dl>'+numbers("Observation",s.notice,6,"human")+numbers("Rapport",s.ties,6,"human")+numbers("Resolve",s.resolve,6,"expose")+(s.turned?numbers("Hunger",s.hunger,5,"")+numbers("Humanity",s.humanity,10,"human"):"")+'</dl>'+
     '<div class="ribbon">'+chip("Willpower",willLeft(s)+"/"+sheetValues(s).willpower)+chip("XP",s.xp)+(ch<9?chip("Proof",s.proof+"/9"):"")+'</div>'+
-    (s.turned?'<div class="ribbon">'+chip("Court",s.courtFavor)+chip("Anarchs",s.freeFavor)+chip("Sire",s.sireTrust+"/3")+chip("Exposure",s.exposure+"/5")+chip("Stains",s.stains)+'</div><p class="hint">'+escape(s.powers.join(" · "))+'</p>':'')+
+    (s.turned?'<div class="ribbon">'+chip("Camarilla",s.courtFavor)+chip("Anarchs",s.freeFavor)+chip("Sire",s.sireTrust+"/3")+chip("Exposure",s.exposure+"/5")+chip("Stains",s.stains)+'</div><p class="hint">'+escape(s.powers.join(" · "))+'</p>':'')+
     (s.townSupport.timePressure&&!terminal(s)?'<p class="hint">'+escape(s.townSupport.timePressure)+'</p>':'')+
     (s.flags.valeTrail&&!s.flags.valeCountered&&ch<=8?'<p class="risk">Vale has someone following you.</p>':'')+
     (ch<9&&s.proof?'<p class="hint">'+(s.proof>=6?'Evidence secured · +1 die at the verdict':'Collect 6 proof for an extra die at the verdict.')+'</p>':'')+
     (canTown(s)&&!terminal(s)?'<hr class="rule"><details><summary>Businesses · '+s.townSupport.businessCount+' owned</summary><p class="hint">'+s.townSupport.managedCount+' managed · '+fmt(s.townSupport.cash)+' available</p>'+(s.townSupport.managerReport?'<p class="hint">'+escape(s.townSupport.managerReport)+'</p>':'')+'</details>':'')+
+    (s.turned&&ch>=7?'<details><summary>Remember your Embrace</summary><div class="prose">'+prose(embraceMemory(s))+'</div></details>':'')+
+    (ch>=5?'<details><summary>Who hears the evidence?</summary><p class="hint"><strong>County investigator</strong> · The human official who can investigate the disappearances and confinement.</p><p class="hint"><strong>Camarilla</strong> · Prince Beatrice Hales presides over the vampire court. She grants hunting rights. Her Sheriff enforces her laws.</p></details>':'')+
     (clues?'<hr class="rule"><h3>Collected clues</h3><ul class="clues">'+clues+'</ul>':'')+(s.logs.length?'<hr class="rule"><details><summary>Journal · '+s.turns+'</summary><ol class="journal">'+s.logs.map(x=>'<li>'+escape(x)+'</li>').join("")+'</ol></details>':'<p class="intro">You haven’t been back in twenty-seven years.</p>')+
     '<p class="save">'+(local?'Saves in this browser':'Browser storage unavailable')+'</p>';
     if(move){document.querySelector("#scene-title").focus({preventScroll:true});sceneArt.scrollIntoView({block:"start"});}

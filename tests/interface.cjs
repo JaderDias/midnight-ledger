@@ -67,7 +67,7 @@ assert.match(p.html("scene-art"),/data-place="road"[\s\S]+class="scene-portrait"
 assert.equal(p.get("#view-nav").hidden,true);
 assert.equal(p.get("#town-shell").hidden,true);
 assert.equal(p.get("#character-dialog").open,false);
-assert.doesNotMatch(p.html("sheet"),/Businesses|Hunger|FLEDGLING/);
+assert.doesNotMatch(p.html("sheet"),/Businesses|Hunger|FLEDGLING|Camarilla|vampire court|Remember your Embrace/);
 p.click("theme-toggle");
 assert.equal(p.get("html").dataset.theme,"light");
 assert.match(p.html("story"),/Sun up.*Sunset near/);
@@ -158,6 +158,7 @@ function hearing(){
 }
 
 // Revisit a decision hub twice, then follow Miriam into the vampire chapters.
+let millSave;
 const route={mill:1,vigil:1,offer:1,consent:1,cross:1};
 const returns=[],interludes=[],preparations=[];
 for(let step=0;step<80;step++){
@@ -199,7 +200,24 @@ for(let step=0;step<80;step++){
     assert.match(story,/Shop delay \+1 difficulty/);
     assert.match(story,/The water has covered another step/);
   }
-  if(id==="mill")hearing();
+  if(id==="mill"){
+    millSave=new Map(saves);
+    hearing();
+  }
+  if(id==="lenore")assert.match(p.html("sheet"),/Who hears the evidence.*County investigator.*Camarilla.*vampire court/);
+  if(id==="cross")assert.match(story,/county investigator at the depot.*charge against Vale to the vampire court/);
+  if(id==="court"){
+    assert.match(story,/THE VAMPIRE COURT/);
+    assert.match(art,/Prince’s officer/);
+  }
+  if(id==="embrace"){
+    assert.match(story,/the banister.*Brujah/);
+    assert.doesNotMatch(p.html("sheet"),/Remember your Embrace/);
+  }
+  if(id==="counterplan"){
+    assert.match(story,/finish the question after sunset.*Nell has brought soup/);
+    assert.match(p.html("sheet"),/Camarilla.*<details><summary>Remember your Embrace<\/summary>.*the banister.*finish the question after sunset/);
+  }
   if(id==="archive"){
     assert.doesNotMatch(story,/class="recap"/);
     retry();
@@ -317,4 +335,39 @@ assert(p.ledger().holdings.bakery.managed);
 p.restart(true,true);
 assert.equal(p.read().node,"start");
 assert.deepEqual(page().ledger().holdings,{shop:{managed:false}});
+// Reuse the mill save to follow the other sires through their first sunrise.
+for(const [path,scene,wake,dawn] of [
+  [[2,1,1],"underwake",/Ruth takes her wrist.*stranger in the polished metal/,/whole day’s messages/],
+  [[3,2],"trapwake",/“Robin\?” It’s Mara.*Silas lets the rooms/,/fist around the little key/]
+]){
+  saves.clear();
+  for(const [key,value] of millSave)saves.set(key,value);
+  const mill=JSON.parse(saves.get(p.key));
+  mill.veteran=true;
+  mill.profile.name="Robin";
+  saves.set(p.key,JSON.stringify(mill));
+  p=page();
+  for(const i of path)p.choose(i);
+  assert.equal(p.read().node,scene);
+  assert.match(p.html("story"),wake);
+  assert.match(p.html("story"),/Sun down.*Sunrise near/);
+  p.choose(1);
+  assert.equal(p.read().node,"counterplan");
+  const shop=p.html("story");
+  assert.match(shop,dawn);
+  const memory=page().html("sheet");
+  assert.match(memory,/<details><summary>Remember your Embrace<\/summary>/);
+  assert.match(memory,wake);
+  assert.match(memory,dawn);
+  assert.doesNotMatch(memory,/the banister/);
+  assert(shop.search(dawn)<shop.indexOf("Nell has brought soup"));
+  if(scene==="trapwake"){
+    assert.match(shop,/data-feed="guest".*Mr Pye, one of Silas’s tenants/);
+    p.story("feed",{feed:"guest"});
+    const resumed=page();
+    assert.match(resumed.html("story"),/Mr Pye opens his rent book/);
+    assert.doesNotMatch(resumed.html("story"),/Your tenant|data-feed="guest"/);
+    assert.deepEqual(resumed.ledger().holdings,JSON.parse(millSave.get(p.townKey)).holdings);
+  }else assert.doesNotMatch(shop,/Mr Pye|data-feed="guest"/);
+}
 console.log("Page scripts, businesses, story, saved rolls, ending and fresh restart passed.");

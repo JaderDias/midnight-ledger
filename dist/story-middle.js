@@ -104,9 +104,15 @@ Her feet are bare. You give her your socks. Lenore has arranged a distraction: t
 lenore:S(5,"WEDNESDAY · PUMP OFFICE","What Lenore owes",`
 Lenore is already at the pump office, pretending to reconcile a drawer of keys. Through the wall you hear the guard call in the room numbers in order. He won't reach this one for another minute. Lenore taps a page where she has entered the wrong number twice on purpose. It isn't the first time she's used a clerical mistake to buy somebody a little time.
 
-“The Camarilla is the sect that runs the court in the city,” Lenore says. “Its Prince, Beatrice Hales, let Vale oversee hunting here because he promised to keep it out of sight. She didn’t give him leave to run this.” Lenore slides out the report she sends to the court. You look for June’s name and find a tick beside the words no exposure.
+Lenore slips a report out of the drawer. It has Vale’s signature at the bottom.
 
-“First Tradition. The Masquerade. Keep mortals from finding out we exist.” She’s used the word we, even though you saw her at the window in daylight. “He’ll say the rota kept feeding off the street. That report says nobody saw him. You did. So did June. He’s been sending clean reports because he knows what the Sheriff would do with the real ones.”
+“Who gets this? The county?”
+
+“The Camarilla,” she says. “The vampires have their own court. Their Prince, Beatrice Hales, let Vale oversee hunting here because he promised to keep it out of sight. She didn’t give him leave to run this.”
+
+You look for June’s name and find a tick beside the words no exposure.
+
+“First Tradition. The Masquerade. Keep mortals from finding out we exist.” She’s used the word we, even though you saw her at the window in daylight. “He’ll say the rota kept feeding off the street. That report says nobody saw him. You did. So did June. The Prince has a Sheriff to enforce her laws. Imagine what she’d do with a true account of this place.”
 
 “And the people at the mill?” You show her the split-pearl mark Ada left beside the number. “The Anarchs. Vampires too. They keep themselves hidden, but they don’t accept that a Prince gets to settle everybody’s affairs. A group of them keeps the mill; a woman there called Miriam has kept a way out open before. That doesn’t make her harmless. Ask what she wants before you ask what she’ll do for you.”
 
@@ -132,19 +138,45 @@ underterms:S(6,"THURSDAY · THE CELLAR UNDER THE MILL","The key and the bargain"
 
 You could still go upstairs. You decide to ask the other question plainly. Ruth listens without trying to guess which answer you came for. “I can turn you. If I do, your face won’t let you keep being the person the woman at the post office thinks she knows.” She draws a coin out of her sleeve and lays it on the table. “I learned to get a stranger to look at this instead of at me. It takes practice. It doesn’t stop a camera from being a camera.”
 
-She tells you what daylight would do, and how quietly a person can die while trying not to hurt somebody. The Prince has given her no right to sire. If the Sheriff comes, Ruth will name herself and stand with you; she cannot promise they’ll accept only one of you at the hearing.
+She tells you what daylight would do, and how quietly a person can die while trying not to hurt somebody. The Prince has given her no right to sire. If the Prince’s Sheriff comes, Ruth will name herself and stand with you. She can’t promise the Camarilla will let you go.
 
 She plugs the working telephone into the wall. It rings on the first try. “Human or otherwise, you can have that key. Don’t confuse a job with a debt.”
 `,[O("Keep the key, refuse the Embrace and go back upstairs","human",{ties:1,flag:"drainKey"}),O("Ask Ruth to sire you, knowing the cost and the risk","underwake",{turn:"Nosferatu",flag:"drainKey"})]),
 underwake:S(6,"FRIDAY · THE CELLAR UNDER THE MILL","The face in the kettle",`
-There was a point at which Ruth asked you to speak, and you could not form the sound. That is the last thing you remember before the kettle begins to ring. It isn't boiling. Rain is dripping through the boards onto its lid, and you can hear the water making the whole length of the trip.
+The last thing you hear while Ruth drinks is the kettle ringing.
 
-Ruth pushes a wrapped pouch across the table and waits while you drink. She keeps her sleeve over her wrist, away from you. “Good,” she says. “You stopped when you meant to stop.”
+There it is again. A drop of rain comes through the boards, strikes the lid and breaks into smaller drops. You can pick out the one that hits the floor.
 
-You pick up the kettle because you used to tip it to see if it was full. In the bent metal is a face that seems to be looking past you. When you put it down, you make a deliberate effort not to put it down too hard. Ruth does not tell you it doesn’t matter.
+Ruth takes her wrist from your mouth. You follow it halfway across the table before you can stop yourself. Her blood is still on your lips. You lick them clean.
 
-Upstairs, Mara knocks twice. She has been keeping Ada company, and there is a clean coat folded over her arm. Ruth tells you the cellar has a second staircase. You don’t have to use it. You do have to decide who gets to see you before you’ve decided how you feel about being seen.
-`,[O("Ask Mara to come down alone and tell her what you chose","counterplan",{ties:1,flag:"truth"}),O("Leave by Ruth’s covered stair and meet the others after dusk","counterplan",{notice:1,flag:"discipline"})]),
+“How long was I gone?”
+
+The words come out in a whisper, with a whistle through the middle of the last one. Your tongue goes looking for the familiar ridge behind your front teeth. It’s gone. Further back there’s a sharp new edge. You run your tongue along it and feel the tooth slide down.
+
+Upstairs somebody takes a step. A warm, salty smell comes down through the boards. You’re on the ladder with your face pressed to the crack before you know whose soap that is.
+
+Mara’s.
+
+“Here,” Ruth says, very quietly.
+
+She’s opened a pouch of blood. You come down backwards, one rung at a time. For the first few swallows you can still smell Mara. By the time you can taste the plastic you’re sitting on the floor.
+
+You lift the kettle to see whether there’s water left in it. A stranger in the polished metal reaches back.
+
+You straighten the kettle. One corner of the mouth stays drawn up, showing a long strip of gum. You put your finger there. You can feel the cold of your fingertip on your teeth.
+
+“Will it go back?”
+
+Ruth brings a lamp close so you can see her face properly. “Mine didn’t.”
+
+You sit side by side for a while. You go to breathe on the metal to polish off a thumbprint. It takes a moment to remember how to fill your lungs. Even then the metal won’t mist.
+
+Two knocks overhead. “It’s me,” Mara calls. “I’ve got your coat.”
+
+Ruth sets the lamp on the bottom step of a second stair. “That one comes out behind the millrace. We can stay down here till dark.”
+
+Mara’s still there. You hear a button on your coat tap against the door.
+`,[O("Ask Mara to come down alone and tell her what you chose","counterplan",{ties:1,flag:"truth"}),O("Ask Ruth to take you out by the covered stair after dusk","counterplan",{notice:1,flag:"discipline"})]),
 trap:S(6,"THURSDAY · THE LOWER LANDING","A voice on a borrowed line",`
 The message said Beth’s brother would be waiting at the lower landing on Orchard Lane. From the path you can see a light against the boards, exactly where you’d set one for a person coming by water. There is a second light inside the boat shed. It goes out when you stop walking.
 
@@ -152,23 +184,51 @@ The radio says your name. Not the way Mara says it. Somebody is reading it from 
 
 Miriam’s contact warned her about the man who took the lower landing. He was seen carrying the key to a room that had belonged to his family before the reservoir. He has been buying names off Vale’s men since Vale started losing hold of them. With a name, he knows which missing person will get you to walk the last twenty yards.
 
-Miriam breaks through the noise. “His name’s Silas. He’s looking for someone to turn. If he gets you inside he won’t ask.” There’s a cough behind the boards. The way back to the mill is still open.
+Miriam breaks through the noise. “His name’s Silas. He’s looking for someone to turn. If he gets you inside, he won’t take no for an answer.” There’s a cough behind the boards. The way back to the mill is still open.
 `,[O("Back away and raise the alarm from the mill","human",{ties:1,flag:"trapEscaped"}),O("Look through the window for a prisoner · Failure forces a permanent Tzimisce Embrace","human",{onPass:"trapEscaped",onFail:"sireTrap",failTo:"trapwake",failTurn:"Tzimisce"},"notice")]),
 trapwake:S(6,"FRIDAY · THE LOWER LANDING","Something you did not agree to",`
-You come back to yourself under the slant of the boat ramp. There is a pressed leaf stuck to the inside of your sleeve. Dawn has not broken, though you could swear it has been hours. The last thing you remember saying is no.
+You wake under the boat ramp with your cheek in the water. A wave covers your mouth and nose. You wait for the cough, the burning in your chest, the desperate scramble to get your head up.
 
-“Silas Venn,” the man in the shed had said, before telling you what he would do. He called himself Tzimisce. You remember his claim more clearly than his face: a childe of his blood could carry a claim to the riverside properties when he could not cross the Prince’s boundary himself. He had called that an inheritance. You remember telling him you didn't want it.
+Another wave comes.
 
-There is no prisoner waiting in the shed. There is only a bundle of coats where the light went out. You make it as far as the door with two hands and a shoulder, and that is where the person coming down the embankment finds you.
+You sit up. Water runs out of your nose. You can’t find a pulse under your jaw. There’s a taste in your mouth like the penny you once swallowed, and you remember a man pressing his bleeding wrist to your lips.
 
-Mara says your name once. She doesn't touch you until you take her hand. The other woman introduces herself as Ruth, the drain keeper who heard the false dispatch. She shows you the shadow beneath the ramp and says you can wait there until you're ready for the van. Nobody asks you to call what happened a choice.
-`,[O("Tell Mara what Silas did and ask her to stay","counterplan",{ties:1,flag:"truth"}),O("Ask Ruth to help you keep his claim out of the shop","counterplan",{resolve:1,flag:"discipline"})]),
+He asked if you wanted to live forever. The very last thing you remember saying is no.
+
+Silas Venn. He told you his name before he took your blood. Tzimisce, he said, as though you’d asked about his family. The Prince had barred him from these banks. He’d risked one trip back to make a childe who could act for him here. He called it an inheritance.
+
+The shed is empty apart from the coats piled on a chair. You find a little brass key on a string round your neck. You’ve never seen it before.
+
+You try to throw it in the river.
+
+Your arm swings out all right. It’s the fingers that won’t open. When you get one loose, the others close so hard the teeth of the key come through the skin. You tuck it inside your shirt. The relief is horrible.
+
+Gravel shifts on the bank. You smell wet wool and then, so sharply you can taste it, the blood moving under somebody’s skin. You crouch in the shelter of the ramp. Whoever it is will have to pass within reach.
+
+Mara calls your name.
+
+“Stay up there.” It takes all the air you’ve just drawn in.
+
+She stops. “All right. I’ve got Ruth Nairn with me. She heard the call on the mill line.”
+
+Ruth comes down alone. You can hear Mara’s heart from here. From Ruth, nothing. She sets a flask on the ramp and steps back. The blood in it is cold. You drink until you can hear the river over Mara’s pulse.
+
+There’s an envelope pinned to the shed door. Inside is a rent slip for a Mr Pye. Your name is printed under the space for a signature.
+
+“Silas lets the rooms above the boatyard,” Ruth says. “He takes blood when they can’t pay. He’s told them you can sign for him.”
+
+“Do I have to?”
+
+“No.”
+
+You ask her to say it again. She does.
+`,[O("Tell Mara what Silas did and ask her to stay","counterplan",{ties:1,flag:"truth"}),O("Ask Ruth to help you keep Silas’s claim out of the shop","counterplan",{resolve:1,flag:"discipline"})]),
 firstDusk:S(9,"SUNDAY · AFTER DARK · ADA’S SHOP","The first hour is yours",`
 The shop bell sounds different when you can hear the spring move before it rings. Ada lets the door close against a mat. She has put a chair on the far side of the counter for herself. You know why she's done it when she takes a splinter out of one finger and you forget what she was saying.
 
 There are two bags on the counter. In one is the little bit of what Ada and Mara managed to bring out from the reservoir. In the other are sandwiches, because Ada packed them by habit and won't pretend she didn't. Beyond the glass a bus rocks on its springs. A passenger has fallen asleep against the window. When the driver eases off the brake, the man’s cheek leaves a warm oval on the glass.
 
-Mara left a note about the rooms above the repair shop. Under it is a message signed Ruth Nairn, the drain keeper. Ruth asks you to ring if you need a second ration. Someone has been looking at the windows before first light. You don't know if it was the Sheriff’s people, Vale’s, or the landlord, but you will need to spend the day somewhere you can defend with a closed door rather than an argument.
+Mara left a note about the rooms above the repair shop. Under it is a message signed Ruth Nairn, the drain keeper. Ruth asks you to ring if you need a second ration. Someone has been looking at the windows before first light. You don't know if it was the Prince’s Sheriff, one of Vale’s men or the landlord, but you will need to spend the day somewhere you can defend with a closed door rather than an argument.
 
 Ada asks whether you want her to go. The answer is easier to give if you decide first what you mean to do about the hunger.
 `,[O("Drink the blood Ruth put aside and keep Ada company","hungerAid",{hunger:-2,flag:"ration"}),O("Save the ration and get the shop clear before you feed","nightHunt",{resolve:1})]),
@@ -196,20 +256,20 @@ Ruth takes you through the north room. There is brick where the window was, and 
 Ruth says she can tell the network where you settle. She doesn't mean tell everybody. She means one person at a time, beginning with someone you name yourself. You look at the two keys on her palm and think about how often Bellwick’s trouble began with somebody choosing who was allowed to know where a person slept.
 `,[O("Keep the north room and give Ada the emergency key","caller",{ties:1,flag:"sharedHaven"}),O("Keep your refuge private in the wheel house","caller",{notice:1,flag:"hiddenHaven"})]),
 caller:S(10,"MONDAY · AFTER DARK · THE OLD MILL","A visitor on the other side",`
-At dusk the front bell rings. The cord isn't attached. You go to the stairs and find a court messenger has tapped the bell from the underside with a pen.
+At dusk the front bell rings. The cord isn't attached. You go to the stairs and find a messenger from the Prince’s court tapping the bell from the underside with a pen.
 
-She has a sealed statement for you and an unsealed statement about you. The Prince hasn't withdrawn the charge of unauthorized siring. You check the name on the summons, in case you’re being called as a witness rather than as the evidence. The written offer is narrower than pardon: testify about Vale’s records under the protection of one night’s safe conduct. The unsealed statement is for the mill if it refuses to give you up. It says the court makes no promise not to enter.
+She has a sealed statement for you and an unsealed statement about you. The Prince hasn't withdrawn the charge of unauthorized siring. You check the name on the summons, in case you’re being called as a witness rather than as the evidence. The written offer is narrower than pardon: testify about Vale’s records under the protection of one night’s safe conduct. The unsealed statement is for the mill if it refuses to give you up. The Prince reserves the right to send her Sheriff inside.
 
 There is a second visitor by the yard wall. June saw the messenger take the turn at the bridge and followed. She says a driver from Vale’s trust has been buying back appointment notices from the families. He is not threatening them. He doesn't need to. Some of them can buy next week's groceries with the money.
 
 The messenger will wait long enough for an answer. She looks at June and asks whether she is part of the arrangement. You tell her June makes her own arrangements. June doesn't thank you for answering a question she was perfectly capable of answering herself.
-`,[O("Reply with a demand for a witnessed hearing, not a private bargain","darkCourt",{flag:"soughtHearing",ties:1}),O("Turn down the summons and help June keep the witness network open","darkNetwork",{flag:"keptNetwork",notice:1})]),
-darkCourt:S(11,"TUESDAY · THE OLD COURTHOUSE","A name in a separate file",`
-The court has turned off the outside light and left the lamps behind the blinds burning. You can see the outline of June’s head where she is sitting beside the door. She brought her own papers. The officer asks to see them only after June holds them up herself.
+`,[O("Demand a hearing before the Prince’s court with witnesses present","darkCourt",{flag:"soughtHearing",ties:1}),O("Turn down the summons and help June keep the witness network open","darkNetwork",{flag:"keptNetwork",notice:1})]),
+darkCourt:S(11,"TUESDAY · THE VAMPIRE COURT","A name in a separate file",`
+The light over the steps of the old courthouse is off. The Camarilla keeps the lamps burning behind the blinds. You can see the outline of June’s head where she is sitting beside the door. She brought her own papers. The officer asks to see them only after June holds them up herself.
 
 The hearing about Vale is meant to end before yours begins. It doesn't. His advocate reads the line on the notice that allowed a household representative to give consent. When June asks for the original signature, he changes the subject to the unlawful presence of a fledgling in the room. You can hear one of the people on the far bench stop breathing when he says fledgling, and another start, deliberately, when she notices she has stopped.
 
-Nobody has asked you to forgive Vale. They are asking whether a deal on paper can protect the people who testified, and whether you will accept the court’s right to make it. You can press for a copy that goes home with June. Or you can keep the secret parts of the ledger out of this court entirely, even if keeping them means leaving before your own case is heard.
+Nobody has asked you to forgive Vale. They are asking whether a deal on paper can protect the people who testified, and whether you accept the Prince’s right to make it. You can press for a copy that goes home with June. Or you can keep the feeding records out of the Camarilla’s hands, even if keeping them means leaving before your own case is heard.
 
 The officer puts the two files side by side. June puts her hand on only one.
 `,[O("Win written protection for June without bargaining away her statement","nightFinish",{onPass:"bindingTerms",onFail:"limitedTerms"},"ties"),O("Name the records they can verify without taking your only copy","nightFinish",{onPass:"bindingTerms",onFail:"limitedTerms"},"notice")]),

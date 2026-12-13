@@ -50,6 +50,22 @@ vm.runInContext(require("./load.cjs")()+`
  assert.deepEqual(Object.entries(SCENES).filter(([,scene])=>scene.options.some(o=>o.changes.turn)).map(([k])=>k).sort(),["consent","underterms"]);
  assert.match(SCENES.ada.body,/welfare checks.*feeding rota/s);
  assert.match(SCENES.lenore.body,/Prince, Beatrice Hales.*didn’t give him leave.*no exposure/s);
+ assert.match(SCENES.lenore.body,/Camarilla.*vampires have their own court/s);
+ assert.match(SCENES.counterplan.body,/county investigator.*bus depot.*Prince’s court/s);
+ assert.match(SCENES.cross.body,/county investigator.*Camarilla.*right to hunt/s);
+ for(const turned of [false,true]){
+   const gate={...at("cross"),turned};
+   assert.match(options(gate)[0].label,/county investigator/);
+   assert.match(options(gate)[1].label,/vampire court/);
+   for(const pass of [true,false]){
+     const county=choose(gate,0,pass),prince=choose(gate,1,pass);
+     assert.equal(county.node,"public");
+     assert.match(SCENES[county.node].when,/COUNTY INVESTIGATOR/);
+     assert.equal(prince.node,"court");
+     assert.match(storyPayoff(prince),/Prince’s officer/);
+   }
+ }
+ for(const node of ["court","darkCourt","warCouncil"])assert.match(SCENES[node].when,/VAMPIRE COURT/);
  assert.match(SCENES.court.body,/Sheriff’s office.*signed exposure report/s);
  assert.match(SCENES.public.body,/notes about feeding aren’t in the packet/);
  assert.match(SCENES.offer.body,/hasn’t given permission.*Third Tradition, Progeny.*both of you/s);

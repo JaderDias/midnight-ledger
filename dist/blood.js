@@ -9,7 +9,7 @@ const CLAN_STUDIES={
 const BLOOD_ARTS={
   Potence:["resolve",2,"Move what would take three people. A public display risks exposure."],
   Celerity:["notice",2,"Read a moving scene in the space of a heartbeat."],
-  Presence:["ties",2,"Hold a room. Win a hearing and gain a court favor."],
+  Presence:["ties",2,"Hold a room. Gain favor with the Camarilla on a win."],
   Animalism:["notice",2,"Borrow the eyes of the animals along the water."],
   Obfuscate:["resolve",2,"Slip past a watcher. Success removes one exposure."],
   Protean:["resolve",2,"Change your shape to fit the task. A public display risks exposure."],
@@ -21,12 +21,22 @@ function freshRules(){
     practice:{notice:0,ties:0,resolve:0},xp:0,spentWill:0,stains:0,exposure:0,sireTrust:0,courtFavor:0,freeFavor:0,
     powers:[],fed:[],sources:[],events:[],pending:null,interlude:null,echo:"",veteran:false};
 }
+const RENT_FEED={
+  label:"Take rent in blood from Mr Pye, one of Silas’s tenants · −2 Hunger, 1 Stain",
+  reply:"Mr Pye opens his rent book. “Silas said you could sign for him.” You write PAID beside next month’s rent. He checks the date twice before he rolls up his sleeve."
+};
 function migrateRules(x){
   const old=x.rules!==3;
   const s={...freshRules(),...x};
   if(old){
     s.rules=3;s.runId="legacy";s.humanity=clamp(Math.round((x.humanity??5)*1.4),1,10);
     if(s.turned){s.powers=[CLAN_STUDIES[clanOf(s)][0]];s.xp=3;s.sireTrust=clanOf(s)==="Tzimisce"?0:1;}
+  }
+  // The old feeding text and journal label were saved verbatim.
+  if(s.sources.includes("guest")){
+    if(s.meal==="Your tenant wants a receipt against next month’s rent. The paper sticks to your fingers.")s.meal=RENT_FEED.reply;
+    const oldFeed="Feeding · Accept a tenant’s offer · −2 Hunger, 1 Stain for the debt · ";
+    s.logs=s.logs.map(line=>typeof line==="string"&&line.startsWith(oldFeed)?"Feeding · "+RENT_FEED.label+" · "+line.slice(oldFeed.length):line);
   }
   if(s.flags.hunterRelocated||s.flags.nightsDone==="leave")delete s.flags.hiddenHaven;
   return s;
@@ -208,9 +218,9 @@ const SIRE_SCENES={
   Nosferatu:["A family likeness","Ruth Nairn has turned the corridor mirror to the wall. A boy has drawn a face on the back in blue chalk. In the left cheek he’s put a patch of scales.\n\n“He saw me bringing his mother in,” Ruth says. “He wants a picture to send her. She asked who helped.”",
     ["Make the drawing together and trust him · Exposure +1","You take the chalk. He corrects the chin. Ruth writes her real name in the margin, then shows you where she keeps the letters that come back."],
     ["Ask Ruth to carry the message without a face · Lose a contact","You fold a letter into his hand. When he asks who to draw, you tell him to draw the building. The next time you pass the mirror it faces the wall again."]],
-  Tzimisce:["A thing returned","A parcel waits on the step. It contains the missing oak handle of Ada’s counter drawer and a return envelope addressed to Silas. The paper inside smells of river mud. He will give you the deed to the wheel house if you add one more tenant to his list.\n\nIn the yard a woman asks whether her old room is still free.",
-    ["Send Silas a false name and take the deed · 1 Stain","Silas sends back the deed with a key. The name you invented has already acquired a room number. You move the crates to the room you actually use."],
-    ["Break the seal and give the tenant her room · Defy Silas","She fixes the handle with two odd screws. You carry the drawer together to the place you mean to sleep. Down by the water a messenger waits for an envelope that never comes."]]
+  Tzimisce:["A thing returned","A parcel waits on the step. It contains the missing oak handle of Ada’s counter drawer and a return envelope addressed to Silas. The paper inside smells of river mud. Silas offers you the deed to the wheel house. He wants the name of whoever takes the empty room at the boatyard in return.\n\nA woman waits in the yard with a suitcase. She used to rent that room from Silas. When you show her the brass key he left round your neck, she points to a spot of green paint beside the hole. “That’s mine. Can I have it back without him knowing I’m here?”",
+    ["Send Silas a false name and take the deed · 1 Stain","You give her the brass key. Silas sends back the deed and a slip matching the name you invented to her room number. You move the crates to the room you actually use."],
+    ["Give her the key and leave the form blank · Defy Silas","You lay your fist on the table. This time, one finger at a time, you get it open. She takes the brass key. Before she leaves she fixes the handle with two odd screws. Down by the water a messenger waits for an envelope that never comes."]]
 };
 const PROMISES={
   abandon:["A woman who gave evidence is waiting on the depot steps. The last bus has gone. She says she can wait alone. A car turns into the road for the third time.",
@@ -236,8 +246,8 @@ function bloodScene(s){
     "Mara turns the bag inside out. “The next one was for the mill. They’ll be here in twenty minutes.” A woman in an oilskin is already waiting under the awning.",
     [["Give up your reserve to replace it · Hunger +1","replace"],["Put tomorrow’s collection in your own name · Exposure +1","sign"]]);
   if(s.interlude==="trace")return make("A second set of prints","THURSDAY · HIGH STREET · THE PHOTOGRAPHER’S WINDOW",
-    "There are two pictures of the same street. In the first your mouth is closed. The second has been enlarged and pinned inside a folder with the crest of the county office. The photographer asks whether the Sheriff will pay as well as the man who ordered it.",
-    [["Tell the Sheriff and give the court a claim · Exposure −2","sheriff"],["Warn the households and let the photographs go · Risk the inquiry","warn"]]);
+    "There are two pictures of the same street. In the first your mouth is closed. The second has been enlarged and pinned inside a folder with the crest of the county office. The photographer asks whether the Prince’s Sheriff will pay as well as the man who ordered it.",
+    [["Give the Sheriff the prints · Owe the Camarilla a favor · Exposure −2","sheriff"],["Warn the households and let the photographs go · Risk the inquiry","warn"]]);
   const p=PROMISES[s.background.line]||PROMISES.abandon;
   return make("The call you said you’d take","FRIDAY · THE LAST DARK HOUR",
     "The shop telephone rings at three. It’s "+anchorName(s)+". You’ve been turning away calls all week. You take this one.\n\n"+p[0]+"\n\nThere’s a strip of pale sky above the roofs. The nearest cellar is two streets away.",
@@ -258,7 +268,7 @@ function resolveInterlude(s,i,rng){
     }else if(c==="Brujah"&&accept&&willLeft(s))n.spentWill++;
     else if(c==="Nosferatu"&&!accept)changeTrack(n,"freeFavor",-1);
     else changeTrack(n,"exposure",1);
-    if(accept)n.events.push("Sire’s aid · +1 die at the next hearing or night line");
+    if(accept)n.events.push("Sire’s aid · +1 die at the Prince’s hearing or on the night line");
   }else if(s.interlude==="phone"){
     const keep=key==="keep";
     const p=PROMISES[n.background.line]||PROMISES.abandon;
@@ -268,7 +278,7 @@ function resolveInterlude(s,i,rng){
     if(keep){n.spentWill=Math.max(0,n.spentWill-1);changeTrack(n,"freeFavor",1);gainXP(n,1);}
     else{changeTrack(n,"stains",2);changeTrack(n,"freeFavor",-1);}
   }else if(s.interlude==="trace"){
-    if(key==="sheriff"){changeTrack(n,"exposure",-2);n.flags.sheriffDebt=true;n.echo="The Sheriff collects both prints. His clerk asks what evenings you can spare.";}
+    if(key==="sheriff"){changeTrack(n,"exposure",-2);n.flags.sheriffDebt=true;n.echo="The Sheriff collects both prints. Her clerk asks what evenings you can spare.";}
     if(key==="warn"){changeTrack(n,"freeFavor",1);n.echo="Every house on High Street draws its curtains before the next flash.";}
   }else{
     delete n.flags.oweMara;
@@ -294,7 +304,7 @@ function mealMenu(s){
   const clan=clanOf(s);
   if(clan==="Brujah")add("crew","Ask the night crew for a donor · −2 Hunger, +1 exposure",2,"A volunteer from the shift shuts the office door. Someone on the stairs stops to listen.",{exposure:1});
   if(clan==="Nosferatu")add("rats","Hunt beneath the Orchard Lane bakery · −1 Hunger",1,"Ruth showed you where the flour sacks split. By morning the rats will have moved to the next cellar.");
-  if(clan==="Tzimisce")add("guest","Accept a tenant’s offer · −2 Hunger, 1 Stain for the debt",2,"Your tenant wants a receipt against next month’s rent. The paper sticks to your fingers.",{stains:1});
+  if(clan==="Tzimisce")add("guest",RENT_FEED.label,2,RENT_FEED.reply,{stains:1});
   add("passer"+ch,"Hunt without permission · −2 Hunger, +1 exposure, 1 Stain",2,
     ({7:"A shopper comes back for a scarf and finds the side door locked. You can still taste peppermint.",8:"A driver wakes on the bus bench with no memory of sitting down.",10:"One of the visitors to the mill asks Ruth for a chair and a glass of water.",11:"Someone has seen you leaving the passage. Your description reaches the inn before you do.",12:"A witness goes to the clinic at 4 Church Lane. The reviewer asks for the time of admission.",13:"One of the new arrivals has lost an hour. June takes down their account in a fresh book."})[ch],{exposure:1,stains:1});
   return options;

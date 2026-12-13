@@ -231,11 +231,11 @@ ARCS.deposit={
     {
       "place": "bank",
       "title": "A Prince without a crown",
-      "body": "Prince Beatrice Hales is a Ventrue who has learned to make the bank’s smallest interview room seem sufficient. The coat stand has no coat on it. If you had come here for a mortgage, you would have been offered a seat before she asked your business.\n\nInstead she asks what you think the Camarilla is for. You look at the frosted glass that separates her from the dark banking hall. “Among other things,” she says, before you answer, “it keeps the people on that side of a pane alive long enough to think it is only a pane.” On the desk is a letter ordering the Sheriff to deliver one elder, Isidore Fenn, from the river to the old vault, enclosed in his coffin.\n\nHales says Isidore is in torpor and won't wake on his own tonight. His old estate still owns the debt on two dozen homes. She wants both the elder and the books locked away; the court can settle the question later. There is no date on this later.",
+      "body": "Prince Beatrice Hales is a Ventrue who has learned to make the bank’s smallest interview room seem sufficient. The coat stand has no coat on it. If you had come here for a mortgage, you would have been offered a seat before she asked your business.\n\nInstead she asks what you think the Camarilla is for. You look at the frosted glass that separates her from the dark banking hall. “Among other things,” she says, before you answer, “it keeps the people on that side of a pane alive long enough to think it is only a pane.” On the desk is a letter ordering the Sheriff to deliver one elder, Isidore Fenn, from the river to the old vault, enclosed in his coffin.\n\nHales says Isidore is in torpor and won't wake on his own tonight. His old estate still owns the debt on two dozen homes. She wants both the elder and the books locked away until her vampire court can decide who owns the debt. The space for a date is blank.",
       "choices": [
         {
-          "label": "Agree to bring the coffin in, but demand a public hearing inside the court",
-          "after": "Hales signs the transfer writ, then adds a line requiring the hearing to open before witnesses inside the court. You keep the copy that still carries the pressure of her pen.",
+          "label": "Bring the coffin in on condition the Prince’s court admits witnesses",
+          "after": "Hales signs the transfer writ, then adds a line requiring the Camarilla to hear the case before witnesses. You keep the copy that still carries the pressure of her pen.",
           "e": {
             "favor": "hales",
             "mark": "depositHearing",
@@ -293,10 +293,10 @@ ARCS.deposit={
     {
       "place": "mill",
       "title": "What the river kept",
-      "body": "Rook shows you the dog bowls first. They have been filled and moved higher up the steps each night the water rose. Down at the mark made by the last flood, somebody has attached an iron tag to the mill wall. The tag is the same shape as the one drawn on Ada's receipt, but it turns out there were always two. One went with the coffin. The other stayed with the people who could say it had passed.\n\nYou ask what the Camarilla says about this arrangement. Rook answers by showing you the holes in her sleeve where she used to wear the Prince's pin. The holes are neater than the rest of the cloth.\n\nShe'll put people beside the crossing to get the ferry hands home. But she wants you to promise that the route she shows you will not wind up on a court map where the next Prince could find it.",
+      "body": "Rook shows you the dog bowls first. They have been filled and moved higher up the steps each night the water rose. Down at the mark made by the last flood, somebody has attached an iron tag to the mill wall. The tag is the same shape as the one drawn on Ada's receipt, but it turns out there were always two. One went with the coffin. The other stayed with the people who could say it had passed.\n\nYou ask what the Camarilla says about this arrangement. Rook answers by showing you the holes in her sleeve where she used to wear the Prince's pin. The holes are neater than the rest of the cloth.\n\nShe'll put people beside the crossing to get the ferry hands home. But she wants you to promise that the route she shows you will not wind up on a Camarilla map where the next Prince could find it.",
       "choices": [
         {
-          "label": "Promise to leave the river route out of the court record",
+          "label": "Promise to leave the river route out of the Camarilla’s records",
           "after": "Rook waits for you to shut your notebook before she starts giving directions. She points with her whole hand; there’s nothing she expects you to write down.",
           "e": {
             "favor": "rook",
@@ -327,10 +327,10 @@ ARCS.deposit={
     {
       "place": "church",
       "title": "The company of two lights",
-      "body": "Hester Quinn has arranged the candles in pairs on the inside sill. The bright one is to make the room look occupied; the low one is to keep the person on watch from mistaking their own reflection for a face at the door. She is Brujah, like a number of people the Prince stopped inviting once they started asking who had paid for the new vault.\n\nHalf the church volunteers believe the thing on the ferry is a painting. Hester has not corrected them. They agreed to leave the crossing clear without having to sort the world into people who deserved to get home and people who did not. She has been trying to find a way to ask the same favor of the court for ten years.\n\nPinned beneath the candle tray is a list of the addresses that went into Isidore’s accounts. They are the destinations of tonight's volunteer deliveries.",
+      "body": "Hester Quinn has arranged the candles in pairs on the inside sill. The bright one is to make the room look occupied; the low one is to keep the person on watch from mistaking their own reflection for a face at the door. She is Brujah, like a number of people the Prince stopped inviting once they started asking who had paid for the new vault.\n\nHalf the church volunteers believe the thing on the ferry is a painting. Hester has not corrected them. They agreed to leave the crossing clear without having to sort the world into people who deserved to get home and people who did not. She has been trying to find a way to ask the same favor of the Prince’s court for ten years.\n\nPinned beneath the candle tray is a list of the addresses that went into Isidore’s accounts. They are the destinations of tonight's volunteer deliveries.",
       "choices": [
         {
-          "label": "Promise to keep the addresses out of the evidence you show the court",
+          "label": "Promise to keep the addresses out of the evidence you show the Prince’s court",
           "after": "Hester lifts the address list from under the tray and folds it toward herself. She leaves the delivery words visible and covers the doors they belong to.",
           "e": {
             "favor": "hester",
@@ -339,7 +339,7 @@ ARCS.deposit={
           }
         },
         {
-          "label": "Ask Hester to take the list in herself if there’s a hearing",
+          "label": "Ask Hester to take the list to the Prince’s hearing herself",
           "after": "Hester puts the list inside her coat. “I'll bring it,” she says. “But I say whose names can be read from it, and I don't do that without asking.”",
           "e": {
             "favor": "hester",
@@ -478,7 +478,7 @@ ARCS.deposit={
     {
       "place": "bank",
       "title": "An account with the dead",
-      "body": "The coffin rests downstairs beneath a light meant to let a cashier count coins. Isidore Fenn is the only elder they transported, and old enough that his first loan was written before the bank had windows. He lies motionless while Vittoria draws her finger across the old ledger. For sale, a door. For arrears, a family name. For silence, a house. These were never the terms on the papers a family signed in the room above.\n\nIona reads the porter’s name first. The Prince lets her finish. Safiya has people waiting out of sight of the windows, not because there is an honest way to make this a secret again, but because it might yet become the difference between a night the living survive and a night they do not.\n\nFor the length of one breath the coffin gives the bank back its proper proportions: a basement beneath a place where people came with the money they had. You do not have to decide whether Isidore deserves a grave. You have to decide what everyone else is allowed to keep.",
+      "body": "The coffin rests downstairs beneath a light meant to let a cashier count coins. Isidore Fenn is the only elder they transported, and old enough that his first loan was written before the bank had windows. He lies motionless while Vittoria draws her finger across the old ledger. For sale, a door. For arrears, a family name. For silence, a house. These were never the terms on the papers a family signed in the room above.\n\nWhen the Prince convenes her court in the vault, Iona reads the porter’s name first. Hales lets her finish. Safiya has people waiting out of sight of the windows, not because there is an honest way to make this a secret again, but because it might yet become the difference between a night the living survive and a night they do not.\n\nFor the length of one breath the coffin gives the bank back its proper proportions: a basement beneath a place where people came with the money they had. You do not have to decide whether Isidore deserves a grave. You have to decide what everyone else is allowed to keep.",
       "choices": [
         {
           "label": "Give Vittoria the first word on who can testify",
