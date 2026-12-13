@@ -42,10 +42,6 @@ const leads={
  deposit:[["nell"],["vittoria"],["wen"],["iona"],["beatrice"],["safiya","rook"],["rook"],["hester"],
    ["safiya"],["anca"],["rook","anca"],["vittoria","isidore","iona"],["beatrice","vittoria"],[]]
 };
-const leadLight={
- bread:["day","day","day","dusk"],radio:["day","day","night","dawn"],
- archive:["day","day","warm","day"],winter:["day","dusk","night","dusk"]
-};
 // Some decisions share a story node. Give the moment on screen its own frame,
 // including who is physically present, before considering the ordinary node.
 function storyFrame(node,ending,beat,phase,s){
@@ -110,7 +106,9 @@ const palette={
  day:["#51748a","#c1cbc1","#688282","#32434a","#e6c887"],
  night:["#141832","#66638b","#343554","#182337","#ffd089"],
  warm:["#31212b","#985d4d","#59404a","#2c2732","#ffd094"],
- dawn:["#39364f","#df9d84","#57576a","#25333e","#f1b992"]
+ dawn:["#39364f","#df9d84","#57576a","#25333e","#f1b992"],
+ predawn:["#202440","#8c7c9c","#444967","#20283c","#e0bcad"],
+ twilight:["#24213f","#aa6575","#534669","#24223a","#ffbd82"]
 };
 const ink="#151923", pale="#ead3a1";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -131,7 +129,7 @@ function inks(light,t){
  const linear=(id,attrs,...values)=>'<linearGradient id="ml-'+artId+'-'+id+'" '+attrs+'>'+stops(...values)+'</linearGradient>';
  const vertical=(id,...h)=>linear(id,'x2="0" y2="1"',...h);
  const halo=(id,tone,strength)=>'<radialGradient id="ml-'+artId+'-'+id+'"><stop stop-color="'+tone+'" stop-opacity="'+strength+'"/><stop offset="1" stop-color="'+tone+'" stop-opacity="0"/></radialGradient>';
- const morning=light==="day"||light==="dawn",dark=light==="night";
+ const morning=light==="day"||t===palette.dawn,dark=light==="night"||t===palette.predawn;
  return '<defs>'+vertical("sky",a,b,dark?"#9c8291":"#fce3af",ground)+
   vertical("lake",dark?"#666683":morning?"#9cb6ac":"#c79785",dark?"#354662":"#596577","#1a2336")+
   vertical("wall",ink,dark?"#514454":morning?"#7a6e65":"#825151","#2c2432")+
@@ -232,8 +230,12 @@ const stair=()=>seq(10,i=>path(`M${265-i*18} ${157+i*11}h${566+i*36}`,"none","#b
 const shoreline="M0 206 Q95 170 208 173 Q335 177 437 140 Q493 121 581 119 Q677 111 810 137 Q932 148 1052 137 L1200 125";
 function skyline(t,x=625,y=51){
  const [,,,,light]=t,night=t===palette.night;
+ const hidden=t===palette.predawn||t===palette.twilight;
+ if(t===palette.dusk||t===palette.dawn)y+=37;
+ // Twilight light comes from below the horizon, without a solar disc.
  return (night?path(seq(68,i=>`M${(i*131)%1198} ${(i*i*37)%122}h1.2v1.2h-1.2z`),pale):"")+
- glow(x,y,265,142,night)+ell(x,y,night?26:31,night?26:31,night?"#f8e4bd":"#ffe3ad")+
+ (hidden?glow(x,138,393,110):glow(x,y,265,142,night)+
+   ell(x,y,night?26:31,night?26:31,night?"#f8e4bd":"#ffe3ad",night?'data-sky="moon"':'data-sky="sun"'))+
  (night?level(.47,ell(x-12,y-6,19,21,t[0])):"")+
  level(.42,seq(23,i=>at((43+i*149)%1400-200,(23+i*i*13)%89,path("M0 6l101-5 32 2 37-3 104 6-93-1-17 3Z",i%3===0?light:t[2]),.4+i%5*.27)))+
  stroke("M442 40q7 0 12 6 5-8 11-8m13 13q5 1 8 5 3-6 9-6m-78-20q6-1 9 5 4-5 9-6",ink,1.5,.84);
@@ -741,9 +743,9 @@ function sceneDetails(key){
  const drawing=draw();
  return drawing?still(key,drawing):"";
 }
-function backdrop(place,light,key){
+function backdrop(place,light,key,time){
  artId++;
- const t=palette[light]||palette.dusk;
+ const t=!time.up&&light==="dawn"?palette.predawn:!time.up&&light==="dusk"?palette.twilight:palette[light];
  const exterior=outdoors.has(place);
  const frame=exterior?outside(place,t,key):inside(place,t);
  const foreground=exterior?fringe(place,t,key):roomLight(place,t);
@@ -817,13 +819,14 @@ function namesFromLeads(seen){
  return Object.entries(leadIntroductions).flatMap(([id,steps])=>steps.flatMap((names,i)=>seen?.[id]?.[i]===true?names:[]));
 }
 const townCast={market:"elsie",inn:"nell",bridge:"lewis",repair:"mara",church:"colm",archive:"owen",mill:"lenore"};
-function figure(place,light,people=[],compact=false,key="",known=new Set(["ada"])) {
+function figure(place,time,people,compact,key,known,warm=false) {
+ const light=warm&&time.light==="night"?"warm":time.light;
  if(!placeNames[place])place="street";
  const identified=people.map(id=>[id==="stranger"?"lenore":id,portraitLabel(id,key,known)]).filter(([id,label])=>cast[id]&&label);
  const faces=identified.map(([id,label])=>portrait(id,label)).join("");
  const visibleNames=identified.map(([,label])=>label);
  const label=place==="road"?"County Road 6: a bus stops before a stone bridge over the reservoir; valley slopes cradle the distant village":placeNames[place];
- return `<figure class="scene-art${compact?" scene-art-inline":""}" data-place="${place}" data-light="${light}" role="img" aria-label="${esc(label+(visibleNames.length?" · "+visibleNames.join(", "):""))}">${backdrop(place,light,key)}
+ return `<figure class="scene-art${compact?" scene-art-inline":""}" data-place="${place}" data-light="${light}" data-sun="${time.up?"up":"down"}" role="img" aria-label="${esc(label+(visibleNames.length?" · "+visibleNames.join(", "):""))}">${backdrop(place,light,key,time)}
  <figcaption class="scene-art-label">${esc(placeNames[place])}</figcaption>
  ${faces?`<div class="scene-portraits" aria-hidden="true">${faces}</div>`:""}</figure>`;
 }
@@ -835,19 +838,19 @@ function paint(el,key,figureMarkup){
 return {
  scenes,endings,leads,placeNames,cast,portraitLabel,namesFromLeads,
  story(el,node,ending,beat,known=new Set(["ada"]),phase=null,s=null){
-  const [key,place,light,...people]=storyFrame(node,ending,beat,phase,s);
-  const cache=[key,place,light,people.join(","),[...known].sort().join(",")].join(":");
-  paint(el,cache,()=>figure(place,light,people,false,key,known));
+  const [key,place,tone,...people]=storyFrame(node,ending,beat,phase,s);
+  const time=BellwickSun.story(s||{node,ending});
+  const cache=[key,place,tone,time.light,time.up,people.join(","),[...known].sort().join(",")].join(":");
+  paint(el,cache,()=>figure(place,time,people,false,key,known,tone==="warm"));
  },
- town(el,mode,location,night,known=new Set(["ada"])){
+ town(el,mode,location,time,known=new Set(["ada"])){
   const place=(mode==="shop"||mode==="inventory"?"shop":location)||"shop";
   const people=(mode==="town"||mode==="contacts")&&townCast[place]?[townCast[place]]:[];
-  const light=night?"night":"day";
-  paint(el,"town:"+mode+":"+place+":"+light+":"+[...known].sort().join(","),()=>figure(place,light,people,false,"town:"+mode,known));
+  const cache=["town",mode,place,time.light,time.up,[...known].sort().join(",")].join(":");
+  paint(el,cache,()=>figure(place,time,people,false,"town:"+mode,known));
  },
- lead(id,index,place,known=new Set(["ada"])){
-  const light=id==="deposit"?(index===13?"dawn":"night"):leadLight[id]?.[index]||"day";
-  return figure(place,light,leads[id]?.[index]||[],true,id+":"+index,known);
+ lead(id,index,place,known=new Set(["ada"]),time=BellwickSun.lead(id,index)){
+  return figure(place,time,leads[id]?.[index]||[],true,id+":"+index,known);
  }
 };
 })();

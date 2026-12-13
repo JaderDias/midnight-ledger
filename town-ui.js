@@ -54,11 +54,11 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
      tab("Return to story","story",locked?"accent":"")+
      (locked?"":btn(risk?"Trade ahead · +1 difficulty":"Start next day","day","","",false,"accent"))+'</div></div>';
  }
- function status(){
+ function status(time){
    const f=townForecast(t);
    const closed=t.reviewHold===t.day?'<p class="town-message">Inspection today. The shop cannot trade until tomorrow. Deliveries and market work are still possible.</p>':'';
    return '<div class="town-strip"><div><small>SHOP DAY</small><strong>'+t.day+'</strong></div><div><small>ACTIONS</small><strong>'+t.ap+' / '+TOWNLIMIT+'</strong></div><div><small>CASH</small><strong>'+fmt(t.cash)+'</strong></div><div><small>REPUTATION</small><strong>'+t.rep+' / 20</strong></div></div>'+
-     '<div class="forecast"><span><strong>'+f.name+'</strong> · '+f.desc+'</span></div>'+dayControls()+closed+
+     '<div class="forecast"><span><strong>Trading forecast · '+f.name+'</strong> · '+f.desc+'</span>'+BellwickSun.badge(time)+'</div>'+dayControls()+closed+
      (t.buffer?'<p class="town-message">Overhead due '+fmt(t.buffer)+'. Market shifts can help cover it.</p>':'');
  }
  // Returning to an unfinished scene should put the decision first. Save what
@@ -87,7 +87,7 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
    const pending=Object.entries(ARCS).filter(([id,a])=>["ready","active"].includes(arcStatus(t,id))&&a.steps[t.stages[id]||0].place===t.place);
    let out=head("FREE ROAM",p.name,p.when);
    const names=knownCast();
-   if(leadReply)out+='<div class="town-narration" tabindex="-1">'+para(leadReply.narration)+'<p class="hint">'+word(leadReply.progress)+'</p></div>';
+   if(leadReply)out+='<div class="town-narration" tabindex="-1">'+BellwickSun.badge(leadReply.time)+para(leadReply.narration)+'<p class="hint">'+word(leadReply.progress)+'</p></div>';
    out+=firstRead("place-"+t.place,c&&!names.has(id)?(anonymousPlace[t.place]||p.copy):p.copy,"Look around again");
    if(c){const known=names.has(id), trust=townTrust(t,id), contract=CONTRACTS[id], accepted=t.accepted[id];
      out+='<div class="town-card contact-spot"><div><h2>'+(known?c.name:c.role)+'</h2><p>'+(known?c.role+' · Rapport '+trust+'/6':'Not yet introduced')+'</p></div><div class="row">'+btn(known?"Talk to "+c.name.split(" ")[0]:"Introduce yourself","talk",id,"",!t.ap||!!t.used[id])+btn("Bring "+STOCK[c.gift].name.toLowerCase(),"gift",id,"",!t.ap||!!t.used[id]||!t.items[c.gift])+'</div>'+
@@ -97,15 +97,16 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
    if(t.place==="market")out+='<div class="row">'+btn(t.used.shift?"Today’s delivery unloaded":"Unload a delivery · "+MARKET_HOURS+"h × "+fmt(STAFF_RATE)+"/h = "+fmt(MARKET_HOURS*STAFF_RATE)+" once a day","work","","",!t.ap||t.used.shift,"accent")+tab("Check supplier prices","shop")+'</div>';
    out+=pending.map(([id,a])=>{
      const index=t.stages[id]||0,step=a.steps[index];
-     const scene=firstRead("lead-"+id+"-"+index,arcText(t,id,step),"Reread this scene",BellwickArt.lead(id,index,step.place,names));
+     const time=BellwickSun.lead(id,index,t.turned);
+     const scene=firstRead("lead-"+id+"-"+index,arcText(t,id,step),"Reread this scene",BellwickArt.lead(id,index,step.place,names,time));
      const hint=id==="deposit"&&index<12?'<p class="hint">'+(depositNeeds(t)?'Joint custody still needs '+depositNeeds(t)+'.':'You have both the witness and the documents for joint custody.')+'</p>':'';
      const choices=step.choices.map((o,i)=>{
        const e=o.e, why=!arcChoiceAllowed(t,e)?"Needs "+depositNeeds(t):!a.afterHours&&!t.ap?"Needs 1 action":e.pay&&t.cash<e.pay?"Needs "+fmt(e.pay):e.stock&&t.items[e.stock[0]]<e.stock[1]?"Needs "+e.stock[1]+" × "+STOCK[e.stock[0]].name:"";
        return btn(o.label+(why?" · "+why:""),"arc",id,i,!!why);
      });
-     return '<section class="lead-scene"><p class="eyebrow">LEAD · '+a.title+(a.afterHours?' · AFTER HOURS':'')+'</p><h2>'+step.title+'</h2>'+scene+hint+'<div class="row">'+choices.join("")+'</div></section>';
+     return '<section class="lead-scene"><div class="scene-meta"><p class="eyebrow">LEAD · '+a.title+(a.afterHours?' · AFTER HOURS':'')+'</p>'+BellwickSun.badge(time)+'</div><h2>'+step.title+'</h2>'+scene+hint+'<div class="row">'+choices.join("")+'</div></section>';
    }).join("");
-   out+='<h2 class="town-h2">Where next?</h2><p class="town-foot">Travel is free. Trade, conversations and daytime leads use actions. After-hours leads are free.</p><div class="town-grid">'+townPlaces(t).map(k=>'<div class="town-card map-card '+(k===t.place?"selected":"")+'"><p class="eyebrow">'+PLACES[k].when+'</p><h3>'+PLACES[k].name+'</h3>'+(k!==t.place?go("Visit "+PLACES[k].name,k):'<p class="here">You are here</p>')+'</div>').join("")+'</div>';
+   out+='<h2 class="town-h2">Where next?</h2><p class="town-foot">Travel is free. Trade, conversations and ordinary leads use actions. After-hours leads are free.</p><div class="town-grid">'+townPlaces(t).map(k=>'<div class="town-card map-card '+(k===t.place?"selected":"")+'"><p class="eyebrow">'+PLACES[k].when+'</p><h3>'+PLACES[k].name+'</h3>'+(k!==t.place?go("Visit "+PLACES[k].name,k):'<p class="here">You are here</p>')+'</div>').join("")+'</div>';
    return out;
  }
  function availability(id,n,rush){
@@ -226,9 +227,10 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
    navState();
    if(mode==="story"){shell.hidden=true;onStory(false);return;}
    shell.hidden=false;onStory(true);
-   BellwickArt.town(sceneArt,mode==="businesses"?"shop":mode,t.place,Object.entries(ARCS).some(([id,a])=>mode==="town"&&a.afterHours&&["ready","active"].includes(arcStatus(t,id))&&a.steps[t.stages[id]||0]?.place===t.place),knownCast());
+   const time=BellwickSun.town(getStory());
+   BellwickArt.town(sceneArt,mode==="businesses"?"shop":mode,t.place,time,knownCast());
    const v={town:townView,shop:shopView,businesses:businessView,inventory:inventoryView,contacts:contactsView,leads:leadsView};
-   shell.innerHTML=status()+'<section class="town-stage">'+(flash?'<p class="town-message" role="status" tabindex="-1">'+word(flash)+'</p>':'')+(v[mode]||v.town)()+footer()+'</section>';
+   shell.innerHTML=status(time)+'<section class="town-stage">'+(flash?'<p class="town-message" role="status" tabindex="-1">'+word(flash)+'</p>':'')+(v[mode]||v.town)()+footer()+'</section>';
    if(focus){shell.querySelector("#town-title").focus({preventScroll:true});sceneArt.scrollIntoView({block:"start"});}
  }
  function show(view,focus=true){
@@ -241,7 +243,10 @@ function createTownUI({getStory,onStory,shell,nav,sceneArt,announce}){
    if(!canTown(getStory()))return;
    const {action,arg,n}=a.dataset;
    if(action==="view"){show(arg);return;}
-   const r=townPerform(t,action,arg,n===""?undefined:Number(n));leadReply=r.narration?r:null;flash=leadReply?"":r.msg;
+   const step=t.stages[arg]||0;
+   const r=townPerform(t,action,arg,n===""?undefined:Number(n));
+   leadReply=r.narration?{...r,time:BellwickSun.lead(arg,step,t.turned)}:null;
+   flash=leadReply?"":r.msg;
    if(r.ok)save();
    if(action==="travel"&&r.ok){mode="town";render(true);}else {
      render(false);

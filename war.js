@@ -50,7 +50,7 @@ One of the first Harrowby families is already at the bridge on Reservoir Road. T
     O("Force a compact at the courthouse · Risk a public breach","warAfter",{warAim:"court",onPass:"warHeld",onFail:"warCostly",difficulty:4},"ties")
   ]),
   warAfter:S(13,"SUNDAY · BEFORE DAWN · ADA’S SHOP","The book of things lent",`
-The shop door sticks where someone used a borrowed key and left a little brass in the lock. You and Ada agree to leave it alone until morning. She can still get out through the back. She shows you twice, because the first time you are looking at the floor.
+The shop door sticks where someone used a borrowed key and left a little brass in the lock. You and Ada agree to leave it alone until the locksmith opens. She can still get out through the back. She shows you twice, because the first time you are looking at the floor.
 
 There’s paper all over the counter. Ada puts the receipts in one pile and the names of people who want a call in another. A few have asked to be left alone until they get in touch. She leaves the backs of their slips blank and feeds them to the stove.
 
@@ -218,6 +218,12 @@ function warApply(s,n,o){
   }
   if(n.beat)n.beat.warStep=c.ghoulTerms||c.rooms||c.relief||c.warClan||c.flag||null;
 }
+// The rescue starts as direct light reaches the yard. Subsequent choices
+// at the counter stay on the daylight side of the same sunrise.
+function warSunrise(s){
+  const phase=warPhase(s);
+  return phase==="rescue"||phase==="confirm"||phase==="close"&&!!s.flags.relief;
+}
 function warScene(s){
   if(s.node==="warPrep"&&warAssets(s).length){
     const report={
@@ -230,8 +236,10 @@ function warScene(s){
     return {title:"One call left",when:"SECOND NIGHT · THE BACK COUNTER",body:report+"\n\nMara holds out the receiver. The county exchange is due to switch over in three minutes. There’s time for one more agreement."};
   }
   const phase=warPhase(s);
-  if(!phase||phase==="close")return null;
-  const scene=(title,body)=>({when:"SUNDAY · BEFORE DAWN · ADA’S SHOP",title,body});
+  if(!phase)return null;
+  const when=warSunrise(s)?"SUNDAY · SUNRISE · ADA’S SHOP":SCENES.warAfter.when;
+  if(phase==="close")return s.flags.relief?{...SCENES.warAfter,when}:null;
+  const scene=(title,body)=>({when,title,body});
   if(phase==="kit")return scene("Next month’s blood",`Kit takes an empty vial out of his pocket. A twist of paper round its neck carries the date of the next dose.
 
 “Will you still give us blood when you don’t need us?”

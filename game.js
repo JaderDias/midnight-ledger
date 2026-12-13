@@ -442,7 +442,9 @@ function boot(){
     const recap=returning&&!end?'<details class="recap"><summary>Reread this scene</summary>'+roll+storyText+'</details>':roll+storyText;
     const events=s.events?.length?'<p class="effects">'+escape(s.events.join(" · "))+'</p>':"";
     const lock=s.node===LOCK_SCENE&&!backgroundLocked(s)?'<div class="notice"><strong>Last chance to revise your backstory</strong><p>Leaving this scene locks your answers. Your sheet will count toward late checks.</p><button class="smallbtn" type="button" data-review-background>Review your backstory</button></div>':"";
-    const head='<div class="scene-label">'+(end?'AFTERMATH':escape(sc.when))+'</div><p class="eyebrow">CHAPTER '+(ch+1)+' / '+escape(CHAPTERS[ch])+'</p><h1 id="scene-title" tabindex="-1">'+escape(title)+'</h1>';
+    const time=BellwickSun.story(s);
+    const head='<div class="scene-meta" id="scene-time"><span class="scene-label">'+(end?'AFTERMATH':escape(sc.when))+'</span>'+BellwickSun.badge(time)+'</div>'+
+      '<p class="eyebrow">CHAPTER '+(ch+1)+' / '+escape(CHAPTERS[ch])+'</p><h1 id="scene-title" tabindex="-1" aria-describedby="scene-time">'+escape(title)+'</h1>';
     story.innerHTML=head+(s.pending?pendingHTML():recap+events+storyIdentity()+prep+(question?memoryCard(question,true):"")+lock+
       (end?endingHTML():'<div id="decision">'+choicesHTML()+'</div>'+growth()));
     if(s.pending)document.querySelector("#view-nav").hidden=true;
