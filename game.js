@@ -88,7 +88,7 @@ function storyNames(s){
   return [...new Set(known)];
 }
 function init(){return {...freshRules(),profile:cleanProfile(),background:{},childhoodCrush:"",backgroundLocked:false,knownPeople:["ada"],node:"start",notice:3,ties:3,resolve:3,proof:0,pressure:0,turned:false,clan:null,hunger:0,humanity:7,visits:[],flags:{},logs:[],roll:null,turns:0,ending:null};}
-function restartStory(s){return {...init(),profile:cleanProfile(s.profile),veteran:!!(s.veteran||s.node==="end"||s.ending)};}
+function restartStory(s){return {...init(),restarted:true,profile:cleanProfile(s.profile),veteran:!!(s.veteran||s.node==="end"||s.ending)};}
 function options(s){
   if(s.interlude)return bloodScene(s).options;
   return warOptions(s)||investigationOptions(s)||SCENES[s.node]?.options.filter(({changes:c})=>(!c.unvisited||!s.visits.includes(c.visit))&&(!c.minVisits||s.visits.length>=c.minVisits)&&(!c.warAsset||!warAssets(s).includes(c.warAsset)))||[];}
@@ -436,7 +436,8 @@ function boot(){
     const roll=renderRoll(s.roll);
     const prep=s.node==="warPrep"?'<div class="notice"><strong>Agreements '+warAssets(s).length+' / 2 · '+fmt(s.townSupport.cash)+' available</strong><p>'+escape(warPrepHint(s))+'</p></div>':'';
     const question=end||s.interlude?null:MEMORIES.find(m=>m.node===s.node);
-    restart.hidden=!s.turns&&!s.pending&&Object.keys(s.background).length===0;
+    // A pre-update restart can leave a town ledger even at the opening scene.
+    restart.hidden=!s.turns&&!s.pending&&!s.townSupport.hasTownProgress&&Object.keys(s.background).length===0;
     const storyText='<div class="prose">'+prose(joinStory(crush?.[1],payoff,s.echo,body))+'</div>';
     const recap=returning&&!end?'<details class="recap"><summary>Reread this scene</summary>'+roll+storyText+'</details>':roll+storyText;
     const events=s.events?.length?'<p class="effects">'+escape(s.events.join(" · "))+'</p>':"";
@@ -483,7 +484,7 @@ function boot(){
     if(lockDialog.returnValue==="lock"&&choice!==null)select(choice,true);
     lockDialog.returnValue="";
   });
-  story.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if(b.hasAttribute("data-restart")){restart.click();return;}
+  story.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if(b.hasAttribute("data-restart")||b.hasAttribute("data-new")){restartGame();return;}
     if(s.pending){
       const {index,roll}=s.pending;
       if(b.hasAttribute("data-accept"))commitChoice(index,roll);
@@ -507,7 +508,7 @@ function boot(){
       return;
     }
     if(b.hasAttribute("data-war")||b.hasAttribute("data-hunters")||b.hasAttribute("data-afterdark")){returning=false;art=null;}
-    if(b.hasAttribute("data-war")){s=beginWar(s);save();render(true);return;}if(b.hasAttribute("data-hunters")){s=beginHunters(s);save();render(true);return;}if(b.hasAttribute("data-afterdark")){s=beginNights(s);save();render(true);return;}if(b.hasAttribute("data-review-background")){openCharacter(true);return;}if(b.dataset.memory){setMemory(b);return;}if(b.dataset.crush){if(answerCrush(s,b.dataset.crush)){save();render();story.querySelector('[data-crush][aria-pressed="true"]')?.focus({preventScroll:true});}return;}if(b.hasAttribute("data-new")){s=restartStory(s);art=null;returning=false;save();render(true);}else if(b.hasAttribute("data-town")){town.show(b.dataset.town);}else if(b.hasAttribute("data-choice")){select(Number(b.dataset.choice));}});
+    if(b.hasAttribute("data-war")){s=beginWar(s);save();render(true);return;}if(b.hasAttribute("data-hunters")){s=beginHunters(s);save();render(true);return;}if(b.hasAttribute("data-afterdark")){s=beginNights(s);save();render(true);return;}if(b.hasAttribute("data-review-background")){openCharacter(true);return;}if(b.dataset.memory){setMemory(b);return;}if(b.dataset.crush){if(answerCrush(s,b.dataset.crush)){save();render();story.querySelector('[data-crush][aria-pressed="true"]')?.focus({preventScroll:true});}return;}if(b.hasAttribute("data-town")){town.show(b.dataset.town);}else if(b.hasAttribute("data-choice")){select(Number(b.dataset.choice));}});
   story.addEventListener("change",ev=>{
     if(ev.target.id==="power"){
       art=ev.target.value||null;
@@ -533,7 +534,15 @@ function boot(){
     const data=new FormData(form);
     keepStoryIdentity(field,field==="orientation"&&data.get(field)===CUSTOM_IDENTITY?data.get(field+"-custom"):data.get(field));
   });
-  restart.addEventListener("click",()=>{if(confirm("Restart the main story? Your story progress and backstory answers will be cleared, including your childhood crush. Your name, gender, orientation, and town progress will be kept.")){s=restartStory(s);art=null;returning=false;save();render(true);}});
+  function restartGame(){
+    const start=initialTown();
+    if(!confirm("Restart the game? This clears your story, backstory answers and all town progress, including purchased businesses. You’ll start on day 1 with "+fmt(start.cash)+" and only Ada’s shop. Your character’s name, gender and orientation will stay."))return;
+    s=restartStory(s);
+    pendingChoice=null;art=null;returning=false;
+    storyLayout.hidden=false;
+    save();render(true);
+  }
+  restart.addEventListener("click",restartGame);
   document.querySelector("#rules").addEventListener("click",()=>help.showModal());
   document.addEventListener("keydown",ev=>{if(storyLayout.hidden||help.open||character.open||lockDialog.open||ev.target?.closest?.("input,select,textarea,[contenteditable]")||ev.repeat||ev.altKey||ev.ctrlKey||ev.metaKey||!/^[1-9]$/.test(ev.key))return;select(Number(ev.key)-1);});
   render();
