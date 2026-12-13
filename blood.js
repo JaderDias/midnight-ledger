@@ -236,11 +236,29 @@ const PROMISES={
     "Let her decide and stand watch outside","Order her into hiding so nobody can trace you",
     "She turns off the porch light and passes you a cushion through the letter box.","She takes her coat. She leaves the key in the lock on the inside."]
 };
+function sireEcho(s){
+  const f=s.flags;
+  switch(clanOf(s)){
+    case "Brujah":
+      if(f.stayCounter)return "She catches you looking at her hands. She sets the chair down and spreads her fingers on the seat.";
+      if(f.shutDoor)return "She steps clear of the doorway and lets the boy see that he can shut it on her if he wants.";
+      break;
+    case "Nosferatu":
+      if(f.signedTin)return "Ruth lays a blank envelope beside the mirror. “Can we put the shop down for replies? Like you did for June?” She leaves you the pencil.";
+      if(f.lostTin)return "“Your fellow from the gate came by,” Ruth adds. “They never docked him for the tin.” Ruth hands you your IOU, folded into a little boat.";
+      break;
+    case "Tzimisce":
+      if(f.candleReceipt)return "Inside the return envelope is the tally you signed for Mr Pye. A strip of paper covers everything except your signature.";
+      if(f.rentMeeting)return "Venn has pencilled a date on the envelope for the next tenants’ meeting. He’s put it down for Ada’s shop.";
+      break;
+  }
+  return "";
+}
 function bloodScene(s){
   const make=(title,when,body,list)=>({title,when,body,options:list.map(([label,key])=>O(label,s.node,{bloodKey:key}))});
   if(s.interlude==="sire"){
     const [title,body,a,b]=SIRE_SCENES[clanOf(s)];
-    return make(title,"MONDAY · AT DUSK",joinStory(nightFiction(s),body),[[clanOf(s)==="Brujah"&&!willLeft(s)?"Call on the network and give up a quiet address · Exposure +1":a[0],"accept"],[b[0],"decline"]]);
+    return make(title,"MONDAY · AT DUSK",joinStory(nightFiction(s),body,sireEcho(s)),[[clanOf(s)==="Brujah"&&!willLeft(s)?"Call on the network and give up a quiet address · Exposure +1":a[0],"accept"],[b[0],"decline"]]);
   }
   if(s.interlude==="ration")return make("The empty pocket","SUNDAY · MARA’S WORKBENCH",
     "Mara turns the bag inside out. “The next one was for the mill. They’ll be here in twenty minutes.” A woman in an oilskin is already waiting under the awning.",

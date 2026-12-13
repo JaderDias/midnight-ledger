@@ -18,7 +18,36 @@ Nell saw lights at the Rells' house that night. Lewis saw a car on the lane. Mar
 “She knew enough to get you out,” says Lewis. “I should have told you sooner.”
 
 Nobody reaches for the last apple. You look at the tape recorder and ask Mara when she can play the rest of the recording. She needs a day to repair the damaged splice. You agree to meet here again tomorrow night.
-`,[O("Ask Lewis what he promised Ada after you left","tape",{ties:1,flag:"lewis"}),O("Compare tonight’s account with your childhood memory","tape",{notice:1,flag:"tom"})]),
+`,[O("Ask Lewis what he promised Ada after you left","lightBill",{ties:1,flag:"lewis"}),O("Compare tonight’s account with your childhood memory","lightBill",{notice:1,flag:"tom"})]),
+lightBill:S(3,"MONDAY · LATE · ADA’S KITCHEN","The price of light",`
+You’re drying the last plate after supper when the telephone rings. By the time you’ve dried your hands it’s rung four times.
+
+“Be so good as to settle a bet.”
+
+“I think you want the shop. This is Ada’s house.”
+
+“I know. She used to bring the book home on Mondays. Have you got it there?”
+
+It’s under the cushion on the chair where Lewis sat.
+
+The man gives his name as Venn. He lets the rooms above the boatyard. Mr Pye, the man who bought the candles, has sent him a blue slip from the shop in place of this week’s lighting charge.
+
+“Has he had any light?” you ask.
+
+“The electrician says he has. Mr Pye says the whole landing’s been dark since Friday. You could save me a trip. Which of my other tenants bought candles?”
+
+You open Ada’s book. On three different pages you find the same little drawing of a flame. Ada used to let you do those when you were small.
+
+“I can tell you how many.”
+
+“If Mr Pye asked his neighbours for their names I doubt he’d get one. Do you think they’d give them to you?”
+
+You turn the drying cloth round your hand.
+
+“Why are you asking me?”
+
+“Because when their lights went out, every one of them went to you.”
+`,[O("Put your name to the count and keep the customers’ names private","tape",{flag:"candleReceipt"}),O("Invite the tenants to bring their rent books to the shop together","tape",{flag:"rentMeeting"})]),
 tape:S(3,"TUESDAY · 10:34 P.M.","The other side of the tape",`
 Mara rigs the recorder on the dry end of the drainboard and winds the tape by hand until the splice passes the head. Whatever else the machine contains, it also contains ten seconds of Ada singing a song you thought you had invented. You wait through the verse before you ask Mara to turn it up.
 
@@ -122,25 +151,53 @@ A red tab marks the current night. One of the names belongs to June, one to Ada.
 `,[O("Make a copy of the entries before moving the book","ledger",{proof:1,flag:"copied"},"notice"),O("Let Lenore guide you to the people still on the list","ledger",{ties:1,flag:"lenore"},"ties")]),
 });
 Object.assign(SCENES,{
-underwell:S(6,"THURSDAY · THE CELLAR UNDER THE MILL","What the drains carry",`
-The tapping Miriam told you about comes from below the floor, three clear notes. You find the ladder behind the bins. At the bottom a woman in an old water-board coat has set a dead telephone beside a working one. The cord from the dead set runs into the ceiling and ends in a loose knot.
+underwell:S(6,"THURSDAY · THE CELLAR UNDER THE MILL","What the drains carry",f=>`
+The tapping comes again. You find the ladder behind the bins. At the bottom a woman in an old water-board coat sits between two telephones. The cord from one ends in a loose knot.
 
-“People feel better when they see two lines,” she says. “I’m Ruth Nairn. Tell me which one you think they cut first.”
+“Which one do you think they’ll cut first?”
 
-The shape of her face is wrong for the shadow it throws. She sees you look and sets the lamp down instead of turning it away. “Nosferatu,” she says. “The word means my blood, not where I stand with the Prince. Vale paid me to tell him when somebody talked. Then he started asking me to tell him from which house. I stopped taking his money.”
+${f.signedTin||f.lostTin?"You know that voice. “You were on the extension at the shop.”":"“You keep the drain line?”"}
 
-She opens a tin of keys. Each is tagged with a place, not a person. NELL’S BACK STEP. OLD FUSE ROOM. MILL, DRY. The radio upstairs had sounded like the work of one woman. Down here you see all the people Miriam was listening for.
+“I’m Ruth Nairn.” She points to the working telephone. ${f.stayCounter||f.shutDoor?"“I had the line again tonight while you two were down at the inn.”":"“That one works.”"}
 
-Ruth wants a second keeper for the line. She asks you to leave one key in the tin: the person who comes after you ought to have a way in, too.
+The shape of her face is wrong for the shadow it throws. She sees you look and sets the lamp down instead of turning it away. “Nosferatu,” she says. “That tells you whose blood I’ve got. You’ll have to ask me whose side I’m on.”
+
+She opens a tin of keys. Each is tagged with a place. NELL’S BACK STEP. OLD FUSE ROOM. MILL, DRY.
+
+“Vale used to pay me every time somebody rang for help. Just the time of the call, I told myself. Then he wanted to know which house.”
+
+${f.signedTin?"“Last night you put your shop’s address down in place of June’s. You’d known her, what, a day? Took me six years to stop taking Vale’s money.”":f.lostTin?"“You made sure the fellow who brought the tin wouldn’t lose his pay over June. I’d have let him take the loss. I used to tell myself it was all right to do that to people who worked for Vale.”":"“I stopped taking his money. Some of the people who ring still know my voice.”"}
+
+She unhooks a small square key. “I could use a second keeper. Ever worked a switchboard?”
 `,[O("Take Ruth’s spare key and keep the daytime line open","human",{ties:1,flag:"drainKey"}),O("Ask what keeping the line with her after dark would mean","underterms")]),
 underterms:S(6,"THURSDAY · THE CELLAR UNDER THE MILL","The key and the bargain",`
 “I meant the telephone,” says Ruth. She puts one hand over the keys as if to stop them answering for her.
 
-You could still go upstairs. You decide to ask the other question plainly. Ruth listens without trying to guess which answer you came for. “I can turn you. If I do, your face won’t let you keep being the person the woman at the post office thinks she knows.” She draws a coin out of her sleeve and lays it on the table. “I learned to get a stranger to look at this instead of at me. It takes practice. It doesn’t stop a camera from being a camera.”
+“I know. I’m asking if you’d make me one of you.”
 
-She tells you what daylight would do, and how quietly a person can die while trying not to hurt somebody. The Prince has given her no right to sire. If the Prince’s Sheriff comes, Ruth will name herself and stand with you. She can’t promise the Camarilla will let you go.
+She looks up at the trapdoor. “There are two of Vale’s people who know the tunnels as well as I do. If they catch me down here, how long before they’ve got the whole line?”
 
-She plugs the working telephone into the wall. It rings on the first try. “Human or otherwise, you can have that key. Don’t confuse a job with a debt.”
+“You could teach me the tunnels.”
+
+“I could teach you every turn by Sunday. I could teach you to walk past a man who’s looking straight at you and have him swear the passage was empty. That part takes my blood.”
+
+She rolls a coin across her knuckles and sets it spinning on the table. You’re still watching it when she speaks from the bottom of the ladder.
+
+“I’ve sent three good keepers home because I couldn’t get them past the watch. I’m tired of going alone.”
+
+“Why would you trust me with that?”
+
+“Suppose I asked you to write down the time of every call we get from the inn. What would you say?”
+
+“Who wants to know?”
+
+“There.” She comes back to the table and pockets the coin. “My last keeper would have asked me where I kept the pencil.”
+
+She brings the lamp close to her face. “This comes with it. And the trick with the coin won’t fool a camera.”
+
+She tells you how she’d drain you and give you her blood, how you’d wake hungry and how quickly sunlight could destroy you. The Prince has given her no right to sire. If the Prince’s Sheriff comes, Ruth will name herself and stand with you. She can’t promise the Camarilla will let you go.
+
+She sets the square key on your palm. “Human or otherwise, you can have that key. Don’t confuse a job with a debt.”
 `,[O("Keep the key, refuse the Embrace and go back upstairs","human",{ties:1,flag:"drainKey"}),O("Ask Ruth to sire you, knowing the cost and the risk","underwake",{turn:"Nosferatu",flag:"drainKey"})]),
 underwake:S(6,"FRIDAY · THE CELLAR UNDER THE MILL","The face in the kettle",`
 The last thing you hear while Ruth drinks is the kettle ringing.
@@ -177,14 +234,18 @@ Ruth sets the lamp on the bottom step of a second stair. “That one comes out b
 
 Mara’s still there. You hear a button on your coat tap against the door.
 `,[O("Ask Mara to come down alone and tell her what you chose","counterplan",{ties:1,flag:"truth"}),O("Ask Ruth to take you out by the covered stair after dusk","counterplan",{notice:1,flag:"discipline"})]),
-trap:S(6,"THURSDAY · THE LOWER LANDING","A voice on a borrowed line",`
+trap:S(6,"THURSDAY · THE LOWER LANDING","A voice on a borrowed line",f=>`
 The message said Beth’s brother would be waiting at the lower landing on Orchard Lane. From the path you can see a light against the boards, exactly where you’d set one for a person coming by water. There is a second light inside the boat shed. It goes out when you stop walking.
 
-The radio says your name. Not the way Mara says it. Somebody is reading it from the appointment sheet, carefully, as if they have never spoken to you. You ask for Beth’s brother and hear the answering voice come from the shed, not the radio.
+The radio crackles. You ask for Beth’s brother. A man answers from inside the shed.
 
-Miriam’s contact warned her about the man who took the lower landing. He was seen carrying the key to a room that had belonged to his family before the reservoir. He has been buying names off Vale’s men since Vale started losing hold of them. With a name, he knows which missing person will get you to walk the last twenty yards.
+${f.candleReceipt?"“Be so good as to sign for one more thing. Just your name, like you offered to do for Mr Pye.”":f.rentMeeting?"“Be so good as to tell me how you did it. I couldn’t get my tenants in a room together in ten years. You managed it on Tuesday with one day’s notice.”":"He reads your name off an appointment sheet. Through a gap in the boards you can see his finger following the line."}
 
-Miriam breaks through the noise. “His name’s Silas. He’s looking for someone to turn. If he gets you inside, he won’t take no for an answer.” There’s a cough behind the boards. The way back to the mill is still open.
+${f.candleReceipt||f.rentMeeting?"You know the voice from Monday’s telephone call. “Mr Venn?”":"“Who are you?”"}
+
+Miriam’s contact warned her about the man who took the lower landing. He was seen carrying a brass key to one of the rooms above the boatyard. He has been buying names off Vale’s men since Vale started losing hold of them. Someone coughs behind the boards. It sounds like a second man.
+
+Miriam breaks through the noise. “His name’s Silas. He’s looking for someone to turn. If he gets you inside, he won’t take no for an answer.” The way back to the mill is still open.
 `,[O("Back away and raise the alarm from the mill","human",{ties:1,flag:"trapEscaped"}),O("Look through the window for a prisoner · Failure forces a permanent Tzimisce Embrace","human",{onPass:"trapEscaped",onFail:"sireTrap",failTo:"trapwake",failTurn:"Tzimisce"},"notice")]),
 trapwake:S(6,"FRIDAY · THE LOWER LANDING","Something you did not agree to",`
 You wake under the boat ramp with your cheek in the water. A wave covers your mouth and nose. You wait for the cough, the burning in your chest, the desperate scramble to get your head up.
@@ -195,7 +256,15 @@ You sit up. Water runs out of your nose. You can’t find a pulse under your jaw
 
 He asked if you wanted to live forever. The very last thing you remember saying is no.
 
-Silas Venn. He told you his name before he took your blood. Tzimisce, he said, as though you’d asked about his family. The Prince had barred him from these banks. He’d risked one trip back to make a childe who could act for him here. He called it an inheritance.
+Silas Venn. Tzimisce, he said, as though you’d asked about his family. The Prince had barred him from these banks. He’d risked one trip back to make a childe who could act for him here.
+
+“Why me?” you’d asked.
+
+“Send my man to collect and they bolt the door. At your aunt’s counter they queue up and wait their turn.”
+
+“I won’t collect a penny for you.”
+
+“I know,” he said. “Wait till you’re hungry.”
 
 The shed is empty apart from the coats piled on a chair. You find a little brass key on a string round your neck. You’ve never seen it before.
 

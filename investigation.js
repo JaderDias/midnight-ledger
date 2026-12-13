@@ -51,6 +51,8 @@ const THIRD_STOP=`A strip of yesterday’s newspaper flutters on the empty bench
 Mara spreads the plans across the table. The garden wall on one runs into the church path on the next. From the landing you could see the path come out by a narrow gate in the side of the overflow building. Mara draws in a second way out.`;
 
 function investigationScene(s){
+  const scene=SCENES[s.node];
+  if(scene?.bodyFor)return {...scene,body:scene.bodyFor(s.flags).trim()};
   if(s.node==="return1"&&s.visits.length===2){
     const next=Object.keys(LEAD_BITS).find(id=>!s.visits.includes(id));
     const place={archive:"the archive",church:"St. Orison’s",ferry:"the ferry landing"}[next];
