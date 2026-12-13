@@ -61,6 +61,8 @@ function page(){
 
 let p=page();
 assert.match(p.html("story"),/The road into Bellwick/);
+assert.match(p.html("story"),/Sun up.*Sunset near/);
+assert.match(p.html("story"),/aria-describedby="scene-time"/);
 assert.match(p.html("scene-art"),/data-place="road"[\s\S]+class="scene-portrait" data-person="Bus driver"><svg/);
 assert.equal(p.get("#view-nav").hidden,true);
 assert.equal(p.get("#town-shell").hidden,true);
@@ -68,6 +70,7 @@ assert.equal(p.get("#character-dialog").open,false);
 assert.doesNotMatch(p.html("sheet"),/Businesses|Hunger|FLEDGLING/);
 p.click("theme-toggle");
 assert.equal(p.get("html").dataset.theme,"light");
+assert.match(p.html("story"),/Sun up.*Sunset near/);
 
 function visitBusinesses(){
   const scene=p.html("story"),before=p.read();
@@ -75,6 +78,7 @@ function visitBusinesses(){
   p.story("town",{town:"businesses"});
   assert.equal(p.get("#story-layout").hidden,true);
   assert.match(p.html("town-shell"),/Premises for sale/);
+  assert.match(p.html("town-shell"),/class="sun-state" data-sun="up"/);
   for(const [price,profit] of [[1950,389],[3350,669],[4750,948]]){
     assert(p.html("town-shell").includes("Estimated weekly profit · £"+profit));
     assert(p.html("town-shell").includes("Buy with manager · £"+price.toLocaleString("en-GB")+" · Need £"+(price-200).toLocaleString("en-GB")+" more"));
@@ -111,6 +115,7 @@ function retry(){
   const pending=p.read(),display=p.html("story");
   assert(pending.pending&&!pending.pending.roll.ok);
   assert.match(display,/One more chance/);
+  assert.match(display,/class="sun-state" data-sun="up"/);
   assert.equal(p.get("#view-nav").hidden,true);
   p=page();
   assert.equal(p.get("html").dataset.theme,"light");
@@ -135,6 +140,7 @@ function hearing(){
   for(const [i,place] of places.entries()){
     if(p.html("town-shell").includes('data-action="travel" data-arg="'+place+'"'))p.town("travel",place);
     assert.match(p.html("town-shell"),/class="scene-art scene-art-inline"/);
+    assert.match(p.html("town-shell"),/AFTER HOURS[\s\S]*?class="sun-state" data-sun="down"/);
     if(i===10){
       assert.match(p.html("town-shell"),/Wen states what/);
       p.view("leads");
@@ -158,6 +164,13 @@ for(let step=0;step<80;step++){
   const s=p.read(),id=s.node,story=p.html("story"),art=p.html("scene-art");
   assert.match(art,/^<figure class="scene-art"/);
   assert.doesNotMatch(story,/undefined|NaN/);
+  const sun=story.match(/class="sun-state" data-sun="(up|down)"/);
+  assert(sun,id+" must show the light outside");
+  assert(art.includes('data-sun="'+sun[1]+'"'),id+" art and label disagree");
+  if(id==="letter"||id==="valevisit"||id==="warPrep")assert.equal(sun[1],"down");
+  if(id==="morning")assert.match(story,/Sun up.*Just risen/);
+  if(["haven","hunterDawn","public","court","escape"].includes(id)&&!s.interlude)
+    assert.match(story,/Sun down.*Sunrise near/);
   if(id==="end"){
     if(!s.flags.warDone){p.story("war");continue;}
     assert.equal(s.clan,"Brujah");
@@ -229,6 +242,8 @@ assert.deepEqual(interludes,["sire","phone"]);
 assert.equal(page().html("story"),p.html("story"));
 p.view("businesses");
 assert.match(p.html("town-shell"),/Next round in 3 days/);
+assert.match(p.html("town-shell"),/class="sun-state" data-sun="down"/);
+assert.match(p.html("scene-art"),/data-light="night"/);
 p.town("day","");p.town("day","");
 assert.match(p.html("town-shell"),/Delivery rota · Due tomorrow/);
 assert.match(p.html("town-shell"),/Hire 1 driver · £120 and advance/);

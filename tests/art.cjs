@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict"), fs=require("node:fs"), vm=require("node:vm");
-const files=["story.js","story-middle.js","story-end.js","war.js","town-data.js","town-stories.js","portraits.js","scene-art.js"];
+const files=["story.js","story-middle.js","story-end.js","war.js","town-data.js","town-stories.js","portraits.js","sunlight.js","scene-art.js"];
 const context=vm.createContext({assert});
 vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
  const el={dataset:{},innerHTML:""};
@@ -12,6 +12,9 @@ vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
  for(const [id,entry] of Object.entries(BellwickArt.scenes)){
    validate(entry);
    BellwickArt.story(el,id,null);
+   const sun=BellwickSun.story({node:id});
+   assert(el.innerHTML.includes('data-sun="'+(sun.up?"up":"down")+'"'),id);
+   assert(!el.innerHTML.includes(sun.up?'data-sky="moon"':'data-sky="sun"'),id);
    assert(el.innerHTML.includes('data-place="'+entry[0]+'"'));
    if(id!=="start")assert(el.innerHTML.includes('data-detail="'+id+'"'),"Missing prop in "+id);
    assert(!el.innerHTML.includes("undefined"));
@@ -44,12 +47,21 @@ vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
      assert(markup.includes('data-place="'+step.place+'"'),step.title);
      assert(markup.includes('data-detail="'+id+':'+i+'"'),step.title);
      assert(!markup.includes("undefined"));
+     const late=BellwickArt.lead(id,i,step.place,new Set(),BellwickSun.lead(id,i,true));
+     assert(late.includes('data-sun="down"'));
+     assert(!late.includes('data-sky="sun"'));
    }
  }
  for(const id of Object.keys(PLACES)){
-   BellwickArt.town(el,"town",id,false);
+   BellwickArt.town(el,"town",id,BellwickSun.story({node:"square"}));
    assert(el.innerHTML.includes('data-place="'+id+'"'));
  }
+ // The same place at the two sides of dawn must repaint, even if
+ // both illustrations have the warm dawn palette.
+ BellwickArt.town(el,"town","bridge",BellwickSun.story({node:"haven"}));
+ assert(!el.innerHTML.includes('data-sky="sun"'));
+ BellwickArt.town(el,"town","bridge",BellwickSun.story({node:"morning"}));
+ assert(el.innerHTML.includes('data-sky="sun"'));
  BellwickArt.story(el,"start");assert(el.innerHTML.includes("stone bridge over the reservoir"));
  BellwickArt.story(el,"landing",null,{from:"knock",index:0},new Set(["lenore","mara"]));assert(el.innerHTML.includes('data-person="Lenore"'));
  BellwickArt.story(el,"landing",null,{from:"knock",index:1},new Set(["lenore","mara"]));assert(el.innerHTML.includes('data-person="Mara"'));assert(!el.innerHTML.includes('data-person="Lenore"'));

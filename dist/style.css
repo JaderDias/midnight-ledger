@@ -295,3 +295,22 @@ dialog{width:min(515px,calc(100% - 28px));max-width:calc(100% - 28px)}
 .delivery p{margin:.4em 0 .75em}
 .town-strip strong{overflow-wrap:anywhere}
 @media(max-width:850px){.forecast{flex-wrap:wrap}.forecast .row{flex:1 1 100%}}
+
+/* The sky outside, independent of the reading theme and indoor lighting. */
+.scene-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 13px}
+.scene-meta :is(.scene-label,.eyebrow){margin:0;min-width:0}
+.sun-state{
+  display:inline-flex;align-items:center;gap:.48em;flex:none;
+  font:700 .76rem/1.4 var(--mono);letter-spacing:.065em;text-transform:uppercase;
+  color:#ffda8d;background:#38291d;border:1px solid #896740;border-radius:3px;
+  padding:5px 9px;white-space:nowrap;vertical-align:middle
+}
+.sun-state svg{display:block;flex:none}
+.sun-state>span{font-weight:500;letter-spacing:.025em}
+.sun-state[data-sun="down"]{background:#1c2436;color:#c3d9ff;border-color:#516586}
+[data-theme="light"] .sun-state{color:#704109;background:#fff0cb;border-color:#bd8b4a}
+[data-theme="light"] .sun-state[data-sun="down"]{color:#263f6a;background:#e3eaf5;border-color:#8196b8}
+@media(max-width:560px){
+  .scene-meta{align-items:flex-start;flex-direction:column}
+  .sun-state{font-size:.71rem;padding:4px 7px;gap:.38em}
+}

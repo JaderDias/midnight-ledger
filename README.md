@@ -8,6 +8,8 @@ After twenty-seven years away, you return to Bellwick with a letter from a solic
 
 Choose an action by clicking, tapping, or pressing its number. At Ada’s house, pick Robin or Alex for the name on her envelope, write your own, or keep reading. Change it any time under **Character**, where gender and orientation also stay available. Your memories affect your character sheet and lock in Chapter 8. Light mode uses a parchment background. Both themes use the same original SVG illustrations, which reflect the time, location, people and evidence in the scene.
 
+Each scene shows **Sun up** or **Sun down** beside its time and location. A second cue marks the approach of sunrise or sunset and the moments just after. The indicator follows the story in both themes. Side leads have their own times.
+
 The opening investigation spans nine chapters. The order you visit witnesses matters. A third stop costs time. Coming back to a conversation lets you pick up the remaining decisions, with earlier text available to reread.
 
 Checks show the odds before a reroll. A die showing 6 or higher counts as a success. Each pair of tens adds two more successes. On a failure or messy critical, spend one Willpower to reroll up to three ordinary dice once. A pending roll survives a refresh. Training costs experience, and practice can also raise Observation, Rapport and Resolve.
