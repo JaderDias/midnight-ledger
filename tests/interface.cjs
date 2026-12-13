@@ -55,6 +55,7 @@ function page(){
     },
     story:(attr,data)=>click("story",attr,data),
     choose:i=>click("story","choice",{choice:String(i)}),
+    press:key=>document.events.keydown({key:String(key),target:document}),
     view:view=>click("view-nav","view",{view}),
     town:(action,arg,n="")=>click("town-shell","action",{action,arg,n:String(n)})};
 }
@@ -157,6 +158,45 @@ function hearing(){
   assert.match(p.html("story"),/<summary>Reread this scene<\/summary>/);
 }
 
+// Answering an in-scene question is not a story decision, roll or shop day.
+const memories={
+  letter:["past","medic"],cafe:["anchor","sam"],supper:["instinct","listen"],
+  ada:["line","abandon"],gatehouse:["need","ada"],plan:["future","root"]
+};
+function answerQuestion(){
+  const before=p.read(),id=before.node,ledger=p.ledger(),prompt=p.html("story");
+  assert.doesNotMatch(prompt,/data-(?:choice|study|feed|town|review-background)\b|Optional\. Answer now, or keep going/);
+  assert.equal(p.get("#view-nav").hidden,true,id);
+  p=page();
+  assert.equal(p.html("story"),prompt,id+" question survives reload");
+  assert.equal(p.get("#view-nav").hidden,true,id);
+  for(let i=1;i<=9;i++)p.press(i);
+  assert.deepEqual(p.read(),before,id+" keyboard shortcut bypassed question");
+  assert.equal(p.get("#lock-dialog").open,false);
+  if(id==="house"){
+    assert.match(prompt,/data-name="Robin".*data-name="Alex".*data-profile-field="name"/);
+    p.story("skip-name");
+    assert.equal(p.read().profile.name,"");
+  }else if(id==="square"){
+    p.story("crush",{crush:"private"});
+    assert.equal(p.read().childhoodCrush,"private");
+  }else{
+    const [memory,answer]=memories[id];
+    p.story("memory",{memory,answer});
+    assert.deepEqual(p.read().background,{...before.background,[memory]:answer});
+  }
+  const ready=p.html("story"),after=p.read();
+  assert.doesNotMatch(ready,/data-(?:memory|crush|skip-name)\b/);
+  assert.match(ready,/data-choice="0"/,id);
+  assert.match(ready,/data-study=/,id);
+  assert.equal(p.get("#view-nav").hidden,id==="house"||id==="letter",id);
+  for(const field of ["node","turns","logs","roll","pending","xp","spentWill","hunger","backgroundLocked"])
+    assert.deepEqual(after[field],before[field],id+" changed "+field);
+  p=page();
+  assert.equal(p.html("story"),ready,id+" answer survives reload");
+  assert.deepEqual(p.ledger(),ledger,id+" changed town progress");
+}
+
 // Revisit a decision hub twice, then follow Miriam into the vampire chapters.
 let millSave;
 const route={mill:1,vigil:1,offer:1,consent:1,cross:1};
@@ -180,8 +220,8 @@ for(let step=0;step<80;step++){
     assert.doesNotMatch(story,/data-war/);
     break;
   }
+  if(id==="house"||id==="square"||memories[id])answerQuestion();
   if(id==="letter"){
-    p.story("memory",{memory:"past",answer:"medic"});
     p.click("edit-character");
     assert(p.get("#character-dialog").open);
     assert.equal(p.get("#tabletop-sheet").hidden,false);
@@ -229,6 +269,8 @@ for(let step=0;step<80;step++){
     continue;
   }
   if(id==="return1"){
+    if(!returns.length)assert.match(story,/data-profile-field="orientation"/);
+    assert.equal(s.profile.orientation,"");
     returns.push(story.match(/<div class="prose">.*?<\/div>/)[0]);
     if(returns.length===2)assert.match(art,/data-person="Council clerk"/);
   }
@@ -245,15 +287,28 @@ for(let step=0;step<80;step++){
     assert(story.includes("Agreements "+preparations.length+" / 2"));
     preparations.push(story.match(/<div class="prose">.*?<\/div>/)[0]);
   }
-  const available=[...story.matchAll(/data-choice="(\d+)">/g)];
+  const available=[...p.html("story").matchAll(/data-choice="(\d+)">/g)];
   assert(available.length,"No enabled choices at "+id);
-  p.choose(route[id]??available[0][1]);
+  if(id==="letter")p.press(1);
+  else p.choose(route[id]??available[0][1]);
   if(id==="plan"){
     const dialog=p.get("#lock-dialog");
+    assert(dialog.open);
+    assert.deepEqual(p.read().background,Object.fromEntries(Object.values(memories)));
+    dialog.returnValue="cancel";
+    dialog.close();
+    assert.equal(p.read().node,"plan");
+    assert.equal(p.read().backgroundLocked,false);
+    p.press(1);
     assert(dialog.open);
     dialog.returnValue="lock";
     dialog.close();
     assert(p.read().backgroundLocked);
+    assert.equal(p.read().turns,s.turns+1);
+    p.click("edit-character");
+    assert.match(p.html("tabletop-sheet"),/Backstory locked/);
+    assert.doesNotMatch(p.html("tabletop-sheet"),/data-memory=/);
+    p.click("skip-character");
   }
   if(s.interlude)assert.notEqual(p.html("scene-art"),art);
   assert(!p.read().pending);
@@ -309,8 +364,17 @@ p=page();
 assert.deepEqual(p.ledger(),ledger);
 assert.equal(p.get("#restart").hidden,true);
 assert.equal(p.get("html").dataset.theme,"light");
-for(let i=0;i<10&&p.read().node!=="square";i++)p.choose(0);
+for(let i=0;i<10&&p.read().node!=="square";i++){
+  if(p.read().node==="house")p.story("name",{name:"Robin"});
+  if(p.read().node==="letter"){
+    assert.match(p.html("story"),/My dear Robin/);
+    p.story("memory",{memory:"past",answer:"driver"});
+  }
+  p.choose(0);
+}
 assert.equal(p.read().node,"square");
+p.story("crush",{crush:"elin"});
+assert.equal(p.read().childhoodCrush,"elin");
 p.view("businesses");
 assert.match(p.html("town-shell"),/1 owned · 0 managed/);
 assert.match(p.html("town-shell"),/Search day 1 of 4 · 0 delays/);
@@ -377,4 +441,4 @@ for(const [path,scene,wake,dawn] of [
     assert.deepEqual(resumed.ledger().holdings,JSON.parse(millSave.get(p.townKey)).holdings);
   }else assert.doesNotMatch(shop,/Mr Pye|data-feed="guest"/);
 }
-console.log("Page scripts, businesses, story, saved rolls, ending and fresh restart passed.");
+console.log("Page scripts, backstory questions, businesses, story, saved rolls, ending and fresh restart passed.");

@@ -61,6 +61,12 @@ for(const text of [custom.story(),custom.sheet()]){
   assert.doesNotMatch(text,/<img>/);
 }
 const skipped=page(legacy);
+assert.doesNotMatch(skipped.story(),/data-choice=/);
+skipped.click("choice","1");
+assert.equal(skipped.read().node,"house");
+skipped.click("skip-name","");
+assert.equal(skipped.read().turns,legacy.turns);
+assert.match(page(skipped.read()).story(),/data-choice="1"/);
 skipped.click("choice","1");
 assert.match(skipped.story(),/My dear,/);
 assert.equal(skipped.read().profile.name,"");

@@ -6,7 +6,7 @@ After twenty-seven years away, you return to Bellwick with a letter from a solic
 
 ## Playing
 
-Choose an action by clicking, tapping, or pressing its number. At Ada’s house, pick Robin or Alex for the name on her envelope, write your own, or keep reading. Change it any time under **Character**, where gender and orientation also stay available. Your memories affect your character sheet and lock in Chapter 8. Light mode uses a parchment background. Both themes use the same original SVG illustrations, which reflect the time, location, people and evidence in the scene.
+Choose an action by clicking, tapping, or pressing its number. At Ada’s house, pick Robin or Alex for the name on her envelope, write your own, or keep reading. Change it any time under **Character**, where gender and orientation also stay available. Answer each backstory question to reveal the scene’s actions. This takes no time and costs no turn. Your answers shape your character sheet, and you can revise them under **Character** until you leave the planning scene in Chapter 8. Light mode uses a parchment background. Both themes use the same original SVG illustrations, which reflect the time, location, people and evidence in the scene.
 
 Each scene shows **Sun up** or **Sun down** beside its time and location. A second cue marks the approach of sunrise or sunset and the moments just after. The indicator follows the story in both themes. Side leads have their own times.
 

@@ -93,7 +93,45 @@ vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
  const inspection=frame("end","truce",{ending:"truce"});
  assert(has(inspection,"equipment-gate")&&has(inspection,"wicket-closed")&&has(inspection,"pulley-chain"));
  for(const f of ["bracing-boot","worker-at-chain","worker-at-door"])assert(!has(inspection,f),f);
- assert(!has(frame("landing","landing"),"equipment-gate"));
+ // The same bend of the reservoir has three different sight lines.
+ // Check both the subjects of each illustration and their paint order.
+ const layers=(view,...features)=>{
+   let prev=-1;
+   for(const name of features){
+     const pos=view.indexOf('data-feature="'+name+'"');
+     assert(pos>prev,"Missing or misplaced layer "+name);
+     prev=pos;
+   }
+ };
+ const slip=frame("ferry","ferry"),arch=frame("landing","landing");
+ const shed=frame("trap","trap"),wake=frame("trapwake","trapwake");
+ layers(slip,"cottages-on-dry-bank","dry-slip","ferry-on-sleepers","tender-board");
+ layers(arch,"cottages-on-dry-bank","retaining-wall","gallery-light","lifting-grille","gate-bell","numbered-steps");
+ assert(has(arch,"submerged-lane")&&!has(arch,"equipment-gate"));
+ for(const view of [shed,wake]){
+   layers(view,"cottages-on-dry-bank","gravel-bank","ramp-piles","boat-ramp","boat-shed");
+   assert(!has(view,"retaining-wall"));
+ }
+ for(const view of [arch,shed,wake])assert(!has(view,"ferry-on-sleepers")&&!has(view,"dry-slip"));
+ for(const view of [arch,slip])assert(!has(view,"boat-shed"));
+ layers(shed,"boat-ramp","light-in-shed","light-on-ramp");
+ const [lx,ly]=anchor(shed,"light-on-ramp");
+ assert(lx>510&&lx<710&&ly>=195&&ly<=209,"Lantern rests on boards beyond the shed");
+ assert(has(wake,"coats-on-chair")&&!has(shed,"coats-on-chair"));
+ assert(!has(wake,"light-in-shed")&&!has(wake,"light-on-ramp"));
+ const kitchen=frame("house","house");
+ layers(kitchen,"street-through-glass","council-cap","behind-clock");
+ assert(!has(frame("letter","letter"),"behind-clock"));
+ assert(has(frame("witness","witness"),"wall-phone"));
+ assert(has(frame("ada","ada"),"index-slip"));
+ for(const i of [0,3]){
+   const bench=BellwickArt.lead("radio",i,"repair");
+   layers(bench,"bench-radios","lit-dial");
+   const sets=bench.split('data-feature="radio-set"');
+   assert.equal(sets.length-1,3,"No extra radio on the bench");
+   const dial=anchor(bench,"lit-dial");
+   assert(sets[2].startsWith('><g transform="translate('+dial.join(" ")+') '),"Dial on the middle set");
+ }
  const hooks=frame("culvert","culvert");
  assert(has(hooks,"coat-rack")&&has(hooks,"school-blazer"));
  assert.equal(hooks.split('data-feature="coat-hook"').length-1,16);

@@ -3,7 +3,7 @@ const KEY="midnight-ledger-fenmere-v2";
 const NAMES={notice:"Observation",ties:"Rapport",resolve:"Resolve"};
 const CLUES={chalk:"Chalk at the bridge · 14 Old School Road",photo:"The inn photograph",recording:"Ada’s cassette recording",parcel:"The two land grants · parcel nine",register:"St. Orison’s register",watermap:"The ferry tender’s drawing · lower landing, Orchard Lane",tom:"Tom Rell’s name",copied:"Copied ledger entries",redacted:"Addresses shielded",copies:"Distributed copies",exit:"A second route out",warned:"Households warned"};
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
-const MEMORIES=[{"id":"past","node":"letter","ch":0,"title":"What did you do after you left Bellwick?","lead":"The paper smells faintly of the drawer Ada kept the good pens in. She has twenty-seven years to catch up on. If she came through the kitchen door right now, where would you start?","options":[["medic","I worked nights on an ambulance.","Paramedic",["Composure","Wits","Stamina","Resolve","Dexterity","Intelligence"],["Medicine","Awareness","Athletics"],"notice","You learned to notice the small thing everyone else had stopped looking at."],["organizer","I organized tenants when the rents went up.","Tenant organizer",["Charisma","Resolve","Manipulation","Composure","Wits","Dexterity"],["Persuasion","Politics","Insight"],"ties","You learned that the first person to open a door is rarely the bravest, just the least alone."],["repairer","I made a living fixing things people couldn’t replace.","Repair technician",["Dexterity","Intelligence","Wits","Stamina","Composure","Resolve"],["Craft","Technology","Investigation"],"notice","A device tells you where it broke if you can stop trying to make it work for a minute."],["driver","I drove freight. I knew the roads better than the towns.","Freight driver",["Resolve","Stamina","Wits","Dexterity","Composure","Strength"],["Drive","Survival","Awareness"],"resolve","You learned to finish a difficult journey without pretending the road was safe."]]},{"id":"anchor","node":"cafe","ch":1,"title":"Whose call would you still answer at three in the morning?","lead":"The waitress sets the phone back in its cradle. You catch yourself looking at the coiled cord. There is one person you would put the whole afternoon down for.","options":[["ruth","Ruth, the neighbor who kept a light on for me.","Ruth · a neighbor who made room for you"],["ellie","Ellie, the friend who helped me start over.","Ellie · a friend from the years away"],["sam","Sam, the sibling I still owe a long conversation.","Sam · a sibling you never quite lost"],["noor","Noor, my old coworker who always told me the truth.","Noor · a former coworker who knows you well"]]},{"id":"instinct","node":"supper","ch":2,"title":"What has experience taught you to do when a room goes quiet?","lead":"The serving spoon strikes the dish and then everyone can hear the clock. You have been in rooms like this before. What did you learn to do in the silence?","options":[["listen","Listen for what nobody has said yet.","Insight","ties"],["look","Look for the detail that doesn’t fit.","Investigation","notice"],["steady","Stay put when everyone else wants to move.","Awareness","resolve"],["way","Work out another way out without making a show of it.","Survival","resolve"]]},{"id":"line","node":"ada","ch":3,"title":"What line won’t you cross, even now?","lead":"Ada is waiting for you to finish thinking. There is a question you cannot answer by finding more evidence. What would you refuse to do even if it made the rest of the night easier?","options":[["abandon","I don’t leave people behind.","Never leave someone to face danger alone."],["trade","I won’t trade someone else’s safety for mine.","Never buy safety with someone else’s life."],["record","I won’t erase someone’s story to make mine easier.","Never erase a person to protect a tidy story."],["choice","I don’t get to decide what someone else can live with.","Never take away someone’s right to choose."]]},{"id":"need","node":"gatehouse","ch":3,"title":"What do you need before this night is over?","lead":"At the gate you stop thinking in weeks or years. You think about what you need to be able to say to yourself when it’s light again.","options":[["ada","Know that Ada is safe.","Get Ada to safety."],["names","Get the missing people’s names into the open.","Make sure the missing are named."],["way","Keep a way out open for whoever comes next.","Keep a way out open."]]},{"id":"future","node":"plan","ch":4,"title":"If you get another year, what will you do with it?","lead":"There is room on the back of the paper for a year you might not get. You can picture one thing worth doing with it.","options":[["root","Make Bellwick somewhere people can afford to stay.","Put down roots and make the town livable."],["truth","Find out who else was written out of the record.","Recover the stories the town lost."],["home","Make a home I don’t have to earn by being useful.","Build a home on your own terms."]]}];
+const MEMORIES=[{"id":"past","node":"letter","ch":0,"title":"What did you do after you left Bellwick?","lead":"The paper smells faintly of the drawer Ada kept the good pens in. She has twenty-seven years to catch up on. If she came through the kitchen door right now, where would you start?","options":[["medic","I worked nights on an ambulance.","Paramedic",["Composure","Wits","Stamina","Resolve","Dexterity","Intelligence"],["Medicine","Awareness","Athletics"],"notice","You learned to notice the small thing everyone else had stopped looking at."],["organizer","I organized tenants when the rents went up.","Tenant organizer",["Charisma","Resolve","Manipulation","Composure","Wits","Dexterity"],["Persuasion","Politics","Insight"],"ties","You learned that the first person to open a door is rarely the bravest, just the least alone."],["repairer","I made a living fixing things people couldn’t replace.","Repair technician",["Dexterity","Intelligence","Wits","Stamina","Composure","Resolve"],["Craft","Technology","Investigation"],"notice","A device tells you where it broke if you can stop trying to make it work for a minute."],["driver","I drove freight. I knew the roads better than the towns.","Freight driver",["Resolve","Stamina","Wits","Dexterity","Composure","Strength"],["Drive","Survival","Awareness"],"resolve","You learned to finish a difficult journey without pretending the road was safe."]]},{"id":"anchor","node":"cafe","ch":1,"title":"Whose call would you still answer at three in the morning?","lead":"There’s a telephone behind the counter. If you picked it up now, there’s one number you could still dial from memory.","options":[["ruth","Ruth, the neighbor who kept a light on for me.","Ruth · a neighbor who made room for you"],["ellie","Ellie, the friend who helped me start over.","Ellie · a friend from the years away"],["sam","Sam, the sibling I still owe a long conversation.","Sam · a sibling you never quite lost"],["noor","Noor, my old coworker who always told me the truth.","Noor · a former coworker who knows you well"]]},{"id":"instinct","node":"supper","ch":2,"title":"What has experience taught you to do when a room goes quiet?","lead":"The serving spoon strikes the dish and then everyone can hear the clock. You have been in rooms like this before. What did you learn to do in the silence?","options":[["listen","Listen for what nobody has said yet.","Insight","ties"],["look","Look for the detail that doesn’t fit.","Investigation","notice"],["steady","Stay put when everyone else wants to move.","Awareness","resolve"],["way","Work out another way out without making a show of it.","Survival","resolve"]]},{"id":"line","node":"ada","ch":3,"title":"What line won’t you cross, even now?","lead":"Ada is waiting for you to finish thinking. There is a question you cannot answer by finding more evidence. What would you refuse to do even if it made the rest of the night easier?","options":[["abandon","I don’t leave people behind.","Never leave someone to face danger alone."],["trade","I won’t trade someone else’s safety for mine.","Never buy safety with someone else’s life."],["record","I won’t erase someone’s story to make mine easier.","Never erase a person to protect a tidy story."],["choice","I don’t get to decide what someone else can live with.","Never take away someone’s right to choose."]]},{"id":"need","node":"gatehouse","ch":3,"title":"What do you need before this night is over?","lead":"At the gate you stop thinking in weeks or years. You think about what you need to be able to say to yourself when it’s light again.","options":[["ada","Know that Ada is safe.","Get Ada to safety."],["names","Get the missing people’s names into the open.","Make sure the missing are named."],["way","Keep a way out open for whoever comes next.","Keep a way out open."]]},{"id":"future","node":"plan","ch":4,"title":"If you get another year, what will you do with it?","lead":"There is room on the back of the paper for a year you might not get. You can picture one thing worth doing with it.","options":[["root","Make Bellwick somewhere people can afford to stay.","Put down roots and make the town livable."],["truth","Find out who else was written out of the record.","Recover the stories the town lost."],["home","Make a home I don’t have to earn by being useful.","Build a home on your own terms."]]}];
 const ATTR_GROUPS=[["Physical","Strength","Dexterity","Stamina"],["Social","Charisma","Manipulation","Composure"],["Mental","Intelligence","Wits","Resolve"]];
 function cleanBackground(value){return Object.fromEntries(MEMORIES.flatMap(m=>m.options.some(o=>o[0]===value?.[m.id])?[[m.id,value[m.id]]]:[]));}
 function memoryChoice(s,id){const m=MEMORIES.find(x=>x.id===id);return m?.options.find(o=>o[0]===s.background?.[id]);}
@@ -305,14 +305,22 @@ function boot(){
   skip.addEventListener("click",()=>finishCharacter(false));
   character.addEventListener("cancel",ev=>{ev.preventDefault();finishCharacter(false);});
   profileForm.addEventListener("submit",ev=>{ev.preventDefault();finishCharacter(true);});
-  function storyIdentity(){
-    if(s.node==="house"&&!s.profile.name){
+  // Keep the question and the action on the same scene. A saved roll has
+  // already committed to an action, even in a save from before this change.
+  function unansweredPrompt(){
+    if(s.pending||s.interlude||backgroundLocked(s))return null;
+    if(s.node==="house"&&!s.profile.name&&!s.flags.unnamed)return "name";
+    if(s.node==="square"&&!s.childhoodCrush)return "crush";
+    return MEMORIES.find(m=>m.node===s.node&&!memoryChoice(s,m.id))?.id||null;
+  }
+  function storyIdentity(prompt){
+    if(prompt==="name"){
       return '<fieldset class="memory-card story-identity"><legend>What name did Ada write on the envelope?</legend><p>Choose your character’s name.</p>'+
         '<div class="row">'+["Robin","Alex"].map(name=>'<button class="smallbtn" type="button" data-name="'+name+'">'+name+'</button>').join("")+'</div>'+
         '<form data-profile-field="name"><label for="story-name">Or write your own</label><div class="row"><input id="story-name" name="name" maxlength="'+PROFILE_LIMITS.name+'" autocomplete="off" required pattern=".*\\S.*" placeholder="Your character’s name"><button class="smallbtn" type="submit">Keep this name</button></div></form>'+
-        '<p class="hint">You can keep reading without a name or change it later under Character.</p></fieldset>';
+        '<button type="button" class="smallbtn" data-skip-name>Continue without a name</button><p class="hint">You can change your name under Character.</p></fieldset>';
     }
-    if(s.node==="square"){
+    if(prompt==="crush"){
       return '<fieldset class="memory-card"><legend>Who did you have a crush on back then?</legend><div class="memory-options">'+Object.entries(CHILDHOOD_CRUSHES).map(([id,[label]])=>'<button type="button" class="smallbtn" data-crush="'+id+'" aria-pressed="'+(s.childhoodCrush===id)+'">'+label+'</button>').join("")+'</div></fieldset>';
     }
     if(s.node==="return1"&&s.visits.length===1&&!s.profile.orientation){
@@ -324,8 +332,8 @@ function boot(){
   function memoryCard(m,inline){
     const picked=memoryChoice(s,m.id);
     if(backgroundLocked(s))return '<div class="memory-card"><p class="eyebrow">'+escape(m.title)+'</p><p>'+escape(picked?.[1]||"Left unanswered")+'</p></div>';
-    if(inline&&picked)return '<section class="memory-card" tabindex="-1"><p class="eyebrow">BACKSTORY</p><p><strong>'+escape(picked[1])+'</strong>'+(m.id==="past"?' '+escape(picked[6]):'')+'</p><p class="hint">Recorded on your character sheet. You can rehearse a different answer under Character.</p></section>';
-    return '<fieldset class="memory-card"><legend>'+escape(m.title)+'</legend>'+(inline?'<p>'+escape(m.lead)+'</p><p class="hint">Optional. Answer now, or keep going.</p>':'')+'<div class="memory-options">'+m.options.map(o=>'<button type="button" class="smallbtn" data-memory="'+m.id+'" data-answer="'+o[0]+'" aria-pressed="'+(o[0]===picked?.[0])+'">'+escape(o[1])+'</button>').join("")+'</div></fieldset>';
+    if(inline&&picked)return '<section class="memory-card" tabindex="-1"><p class="eyebrow">BACKSTORY</p><p><strong>'+escape(picked[1])+'</strong>'+(m.id==="past"?' '+escape(picked[6]):'')+'</p><p class="hint">You can change this answer under Character.</p></section>';
+    return '<fieldset class="memory-card"><legend>'+escape(m.title)+'</legend>'+(inline?'<p>'+escape(m.lead)+'</p><p class="hint">Choose an answer to see what you can do next.</p>':'')+'<div class="memory-options">'+m.options.map(o=>'<button type="button" class="smallbtn" data-memory="'+m.id+'" data-answer="'+o[0]+'" aria-pressed="'+(o[0]===picked?.[0])+'">'+escape(o[1])+'</button>').join("")+'</div></fieldset>';
   }
   function renderTabletop(){
     const {origin,attributes,skills,health,willpower}=sheetValues(s);
@@ -338,11 +346,17 @@ function boot(){
     return '<hr class="rule"><h3>Character sheet</h3><p class="hint">Inspired by Vampire: The Masquerade V5.</p><p class="hint">'+(backgroundLocked(s)?'Backstory locked for this playthrough. Late checks add one die for a relevant attribute rated 3+ and one for a relevant skill rated 2+.':'Backstory editable until you leave the planning scene in Chapter 8. Early checks can gain one die from a relevant background or instinct.')+'</p><p class="hint"><strong>Late-game dice:</strong> '+escape(latePools)+'</p><dl class="profile-summary">'+info.map(([k,v])=>'<div><dt>'+escape(k)+'</dt><dd>'+escape(v||"Not yet defined")+'</dd></div>').join("")+'</dl><div class="attributes">'+ATTR_GROUPS.map(([group,...keys])=>'<section><h4>'+group+'</h4><dl>'+keys.map(k=>dots(k,attributes[k])).join("")+'</dl></section>').join("")+'</div><p class="hint">Willpower '+willLeft(s)+' / '+willpower+' · Experience '+s.xp+' XP · Health capacity '+health+' (reference).</p><h4>Skills</h4>'+(Object.keys(skills).length?'<dl>'+Object.entries(skills).map(([k,v])=>dots(k,v)).join("")+'</dl>':'<p class="hint">Your skills take shape as you answer questions in the story.</p>')+
     (MEMORIES.some(m=>unlockedMemory(s,m))?'<details><summary>Review your backstory</summary><div class="sheet-memories">'+MEMORIES.filter(m=>unlockedMemory(s,m)).map(m=>memoryCard(m,false)).join("")+'</div></details>':'');
   }
+  function showDecisions(){
+    save();render();
+    if(character.open)return;
+    const next=story.querySelector("#decision");
+    next?.focus({preventScroll:true});
+    next?.scrollIntoView({block:"nearest"});
+  }
   function setMemory(b){
     const m=MEMORIES.find(m=>m.id===b.dataset.memory);if(s.pending||!m||!unlockedMemory(s,m)||!answerMemory(s,m.id,b.dataset.answer))return;
-    save();render();
+    showDecisions();
     if(character.open){const box=character.querySelector("#tabletop-sheet");box.innerHTML=renderTabletop();box.querySelector("details").open=true;box.querySelector('button[data-memory="'+m.id+'"][aria-pressed="true"]')?.focus();}
-    else story.querySelector(".memory-card")?.focus({preventScroll:true});
   }
   character.addEventListener("click",ev=>{const b=ev.target.closest("button[data-memory]");if(b)setMemory(b);});
   const prose=b=>b.trim().split(/\n\s*\n/).map(x=>{
@@ -467,6 +481,7 @@ function boot(){
     const payoff=s.flags.lostSelf?"":warPayoff(s)||joinStory(storyPayoff(s),investigationPayoff(s));
     const roll=renderRoll(s.roll);
     const prep=s.node==="warPrep"?'<div class="notice"><strong>Agreements '+warAssets(s).length+' / 2 · '+fmt(s.townSupport.cash)+' available</strong><p>'+escape(warPrepHint(s))+'</p></div>':'';
+    const prompt=unansweredPrompt();
     const question=end||s.interlude?null:MEMORIES.find(m=>m.node===s.node);
     // A pre-update restart can leave a town ledger even at the opening scene.
     restart.hidden=!s.turns&&!s.pending&&!s.townSupport.hasTownProgress&&Object.keys(s.background).length===0;
@@ -477,11 +492,12 @@ function boot(){
     const time=BellwickSun.story(s);
     const head='<div class="scene-meta" id="scene-time"><span class="scene-label">'+(end?'AFTERMATH':escape(sc.when))+'</span>'+BellwickSun.badge(time)+'</div>'+
       '<p class="eyebrow">CHAPTER '+(ch+1)+' / '+escape(CHAPTERS[ch])+'</p><h1 id="scene-title" tabindex="-1" aria-describedby="scene-time">'+escape(title)+'</h1>';
-    story.innerHTML=head+(s.pending?pendingHTML():recap+events+storyIdentity()+prep+(question?memoryCard(question,true):"")+lock+
-      (end?endingHTML():'<div id="decision">'+choicesHTML()+'</div>'+growth()));
-    if(s.pending)document.querySelector("#view-nav").hidden=true;
-    if(!s.pending&&!end&&s.beat?.from==="shopfront")story.insertAdjacentHTML("beforeend",'<div class="story-open-town"><p>Jo can run the shop while you follow Ada’s trail. You can also buy other businesses in town.</p><div class="row"><button class="filledbtn" data-town="businesses">Appoint a manager or buy premises</button><button class="smallbtn" data-town="inventory">Count the shelves</button><button class="smallbtn" data-town="shop">Open Ada’s ledger</button></div></div>');
-    else if(!s.pending&&!end&&canTown(s))story.insertAdjacentHTML('beforeend','<div class="story-open-town"><div class="row"><button class="smallbtn" data-town="town">Explore Bellwick</button><button class="smallbtn" data-town="businesses">Your businesses</button><button class="smallbtn" data-town="leads">Check your leads</button></div></div>');
+    const decisions=prompt||s.pending?"":end?endingHTML():lock+
+      '<div id="decision" role="group" aria-label="Story choices" tabindex="-1">'+choicesHTML()+'</div>'+growth();
+    story.innerHTML=head+(s.pending?pendingHTML():recap+events+storyIdentity(prompt)+prep+(question?memoryCard(question,true):"")+decisions);
+    if(s.pending||prompt)document.querySelector("#view-nav").hidden=true;
+    else if(!end&&s.beat?.from==="shopfront")story.insertAdjacentHTML("beforeend",'<div class="story-open-town"><p>Jo can run the shop while you follow Ada’s trail. You can also buy other businesses in town.</p><div class="row"><button class="filledbtn" data-town="businesses">Appoint a manager or buy premises</button><button class="smallbtn" data-town="inventory">Count the shelves</button><button class="smallbtn" data-town="shop">Open Ada’s ledger</button></div></div>');
+    else if(!end&&canTown(s))story.insertAdjacentHTML('beforeend','<div class="story-open-town"><div class="row"><button class="smallbtn" data-town="town">Explore Bellwick</button><button class="smallbtn" data-town="businesses">Your businesses</button><button class="smallbtn" data-town="leads">Check your leads</button></div></div>');
     const clues=Object.keys(CLUES).filter(k=>s.flags[k]).map(k=>'<li>'+CLUES[k]+'</li>').join("");
     sheet.innerHTML='<p class="eyebrow">FIELD NOTES</p><h2 class="profile-name">'+escape(s.profile.name||"Bellwick")+'</h2><ol class="progress" aria-label="Chapter '+(ch+1)+' of '+CHAPTERS.length+'">'+CHAPTERS.map((_,i)=>'<li class="'+(i===ch?'current':i<ch?'done':'')+'"></li>').join("")+'</ol><div class="scene-label">'+(s.turned?escape(clanOf(s).toUpperCase())+' · FLEDGLING':'HUMAN')+'</div><dl>'+numbers("Observation",s.notice,6,"human")+numbers("Rapport",s.ties,6,"human")+numbers("Resolve",s.resolve,6,"expose")+(s.turned?numbers("Hunger",s.hunger,5,"")+numbers("Humanity",s.humanity,10,"human"):"")+'</dl>'+
     '<div class="ribbon">'+chip("Willpower",willLeft(s)+"/"+sheetValues(s).willpower)+chip("XP",s.xp)+(ch<9?chip("Proof",s.proof+"/9"):"")+'</div>'+
@@ -504,7 +520,7 @@ function boot(){
     s=n;art=null;returning=false;save();render(true);
   }
   function select(i,confirmed=false){
-    if(s.pending)return;
+    if(s.pending||unansweredPrompt())return;
     const o=options(s)[i];if(!o||warBlocked(s,o))return;
     if(s.node===LOCK_SCENE&&!backgroundLocked(s)&&!confirmed){
       pendingChoice=i;lockDialog.showModal();return;
@@ -533,6 +549,10 @@ function boot(){
       return;
     }
     if(b.dataset.name){keepStoryIdentity("name",b.dataset.name);return;}
+    if(b.hasAttribute("data-skip-name")&&unansweredPrompt()==="name"){s.flags.unnamed=true;showDecisions();return;}
+    if(b.dataset.memory){setMemory(b);return;}
+    if(b.dataset.crush&&unansweredPrompt()==="crush"&&answerCrush(s,b.dataset.crush)){showDecisions();return;}
+    if(unansweredPrompt())return;
     if(b.dataset.study){
       if(training(s,b.dataset.study)){
         save();render();const detail=story.querySelector(".study");detail.open=true;detail.querySelector("summary").focus({preventScroll:true});
@@ -544,7 +564,7 @@ function boot(){
       return;
     }
     if(b.hasAttribute("data-war")||b.hasAttribute("data-hunters")||b.hasAttribute("data-afterdark")){returning=false;art=null;}
-    if(b.hasAttribute("data-war")){s=beginWar(s);save();render(true);return;}if(b.hasAttribute("data-hunters")){s=beginHunters(s);save();render(true);return;}if(b.hasAttribute("data-afterdark")){s=beginNights(s);save();render(true);return;}if(b.hasAttribute("data-review-background")){openCharacter(true);return;}if(b.dataset.memory){setMemory(b);return;}if(b.dataset.crush){if(answerCrush(s,b.dataset.crush)){save();render();story.querySelector('[data-crush][aria-pressed="true"]')?.focus({preventScroll:true});}return;}if(b.hasAttribute("data-town")){town.show(b.dataset.town);}else if(b.hasAttribute("data-choice")){select(Number(b.dataset.choice));}});
+    if(b.hasAttribute("data-war")){s=beginWar(s);save();render(true);return;}if(b.hasAttribute("data-hunters")){s=beginHunters(s);save();render(true);return;}if(b.hasAttribute("data-afterdark")){s=beginNights(s);save();render(true);return;}if(b.hasAttribute("data-review-background")){openCharacter(true);return;}if(b.hasAttribute("data-town")){town.show(b.dataset.town);}else if(b.hasAttribute("data-choice")){select(Number(b.dataset.choice));}});
   story.addEventListener("change",ev=>{
     if(ev.target.id==="power"){
       art=ev.target.value||null;
@@ -560,8 +580,7 @@ function boot(){
     if(!allowed||s.profile[field])return;
     const next=cleanProfile({...s.profile,[field]:value});
     if(!next[field])return;
-    s.profile=next;save();render();
-    document.querySelector("#scene-title").focus({preventScroll:true});
+    s.profile=next;showDecisions();
   }
   story.addEventListener("submit",ev=>{
     const form=ev.target,field=form.dataset.profileField;
