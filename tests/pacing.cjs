@@ -27,7 +27,11 @@ vm.runInContext(require("./load.cjs")()+`
  assert.equal(choose(at("tomsearch"),0).node,"supper");
  assert.match(SCENES.valevisit.when,/AFTER SUNSET/);
  assert.equal(choose(at("gatehouse"),0).node,"refuge");
- assert.equal(choose(at("refuge"),0).node,"nightwork");
+ assert.equal(choose(at("supper"),0).node,"lightBill");
+ assert.equal(choose(at("lightBill"),0).node,"tape");
+ assert.equal(choose(at("refuge"),0).node,"workTin");
+ assert.equal(choose(at("workTin"),0).node,"pinprick");
+ assert.equal(choose(at("pinprick"),0).node,"nightwork");
  assert.equal(choose(at("nightwork"),0).node,"mill");
  assert.equal(choose(at("human"),0).node,"counterplan");
  assert.equal(choose(at("embrace"),0).node,"counterplan");

@@ -200,7 +200,11 @@ for(let step=0;step<80;step++){
     assert.match(story,/Shop delay \+1 difficulty/);
     assert.match(story,/The water has covered another step/);
   }
+  if(id==="lightBill")assert.match(story,/Venn.*Mr Pye.*tenants/);
+  if(id==="nightwork")assert.match(story,/bandaged thumb.*told me about your thumb/);
+  if(id==="vigil")assert.match(story,/exactly where to put my hands.*take the calls/);
   if(id==="mill"){
+    assert.match(story,/silver thimble/);
     millSave=new Map(saves);
     hearing();
   }
@@ -216,6 +220,7 @@ for(let step=0;step<80;step++){
   }
   if(id==="counterplan"){
     assert.match(story,/finish the question after sunset.*Nell has brought soup/);
+    assert.match(p.html("sheet"),/Why Miriam chose you.*hands on the glass.*Edie/);
     assert.match(p.html("sheet"),/Camarilla.*<details><summary>Remember your Embrace<\/summary>.*the banister.*finish the question after sunset/);
   }
   if(id==="archive"){
@@ -357,6 +362,8 @@ for(const [path,scene,wake,dawn] of [
   assert.match(shop,dawn);
   const memory=page().html("sheet");
   assert.match(memory,/<details><summary>Remember your Embrace<\/summary>/);
+  if(scene==="underwake")assert.match(memory,/Why Ruth chose you.*shop’s address/);
+  else assert.match(memory,/Why Silas chose you.*original tally/);
   assert.match(memory,wake);
   assert.match(memory,dawn);
   assert.doesNotMatch(memory,/the banister/);

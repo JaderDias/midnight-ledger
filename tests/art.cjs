@@ -98,6 +98,20 @@ vm.runInContext(files.map(f=>fs.readFileSync("dist/"+f,"utf8")).join("\n")+`
  assert(has(hooks,"coat-rack")&&has(hooks,"school-blazer"));
  assert.equal(hooks.split('data-feature="coat-hook"').length-1,16);
  assert.equal(frame("supper","supper").split('data-feature="apple"').length-1,4);
+ const bill=frame("lightBill","lightBill"),tin=frame("workTin","workTin"),pin=frame("pinprick","pinprick");
+ people(bill);people(tin);people(pin,"Miriam");
+ assert(bill.includes('data-place="house"')&&has(bill,"kitchen-phone")&&has(bill,"candle-account"));
+ for(const view of [tin,pin]){
+   assert(view.includes('data-place="shop"')&&view.includes('data-sun="down"'));
+   assert(has(view,"extension-phone")&&has(view,"sewing-tin")&&has(view,"brass-lid"));
+   const [x,y]=anchor(view,"sewing-tin");
+   assert(x>395&&x<712&&y>=157&&y<172,"Tin on shop counter, within mobile crop");
+ }
+ assert.deepEqual(anchor(pin,"sewing-tin"),anchor(tin,"sewing-tin"));
+ assert(tin.includes('data-state="closed"')&&has(tin,"receipt"));
+ assert(pin.includes('data-state="ajar"')&&!has(pin,"receipt"));
+ for(const detail of ["pins","protruding-pin","red-thread","sewing-cloth"])
+   assert(has(pin,detail)&&!has(tin,detail),detail);
  const road=frame("escape","escape"),shore=frame("end","scar",{ending:"scar"});
  assert(has(road,"cattle-gate")&&!has(shore,"cattle-gate"));
  for(const view of [road,shore])assert(has(view,"dry-service-road")&&has(view,"lantern-on-bank"));

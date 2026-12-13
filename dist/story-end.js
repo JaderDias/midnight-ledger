@@ -27,8 +27,62 @@ Ada doesn't take the pass. She waits by the frame, holding a blanket around the 
 
 The breaker is near enough to reach. So is the worker with the boot in the door. If he sees your reasons, he can open the wide gate. If he refuses, you still have June and the small opening. But someone getting a clear look at you here gives Vale a way to find the people you take out.
 `,[O("Ask the worker to disobey Vale and open the wide gate","refuge",{ties:1,onPass:"serviceClear",onFail:"valeTrail"},"ties"),O("Black out the corridor and take the smaller door","refuge",{onPass:"exit",onFail:"valeTrail"},"notice")]),
-mill:S(6,"THURSDAY · THE OLD MILL","Where the river runs free",`
-Back at the mill on Thursday evening, you find Miriam mending a tear in the window screen. She hands you a cup of tea and checks the radio.
+workTin:S(6,"WEDNESDAY · AFTER SUNSET · ADA’S SHOP","The green tin",`
+You sleep through most of Wednesday. Just after sunset June rings from the farm. She left her sewing tin under the bed at the reservoir. Her mother’s thimble is in it.
+
+“I asked a fellow there to bring it to the shop. Would you mind staying a bit?”
+
+The last light has gone from the shop windows by the time the man comes. It’s the man who had his boot in the gate. You recognize the pocket June mended. He puts a green tin on the counter and a delivery form on top.
+
+“He wants her forwarding address,” he says.
+
+“Vale?”
+
+The man nods. “I said I’d have to ask at the shop. He said that would do nicely.”
+
+You ring the number for the mill. Three taps sound in the receiver.
+
+“Drain line. Tell me what you need.”
+
+You explain. The woman asks you to let him pick up the extension by the till so the three of you can talk.
+
+“I could say it went missing between the ward and the gate,” the man says. “Comes out of my pay if he makes a fuss.”
+
+“Or you sign for it at the shop,” says the woman. “Then Vale knows where June sends her friends.”
+
+The man has brought his own pen. He takes the cap off and puts it carefully in his good pocket.
+`,[O("Sign for the tin at 18 High Street and take the risk yourself","pinprick",{flag:"signedTin"}),O("Ask the worker if he’ll risk reporting the tin lost","pinprick",{flag:"lostTin"})]),
+pinprick:S(6,"WEDNESDAY · LATE · ADA’S SHOP","The other side of the counter",`
+Miriam comes to the back door with a loaf under her arm. You’ve been trying to get the tin into a paper bag without tearing it.
+
+“June says wrap it in a tea towel,” she says. “Mara will take it up in the morning.”
+
+“Does everybody at the mill listen in?”
+
+“Only the ones who spend all day asleep and wake up dying for a bit of gossip.”
+
+You laugh. As you pull the bag free, a dressmaker’s pin caught under the lid pricks your thumb.
+
+The loaf hits the floor.
+
+Miriam has both hands flat on the counter. Her fingertips are white against the glass.
+
+“Get that under the tap,” she says.
+
+You run cold water over your thumb. When you turn round she’s right behind you. You never heard her move.
+
+“Miriam.”
+
+She gets back behind the counter. Her lip has caught on a tooth. It takes her two tries to free it.
+
+“I fed before I came out,” she says. “I thought I’d be all right.”
+
+You wrap a clean cloth round your thumb. There’s a bolt on the inside of the stockroom door. The telephone is out here with her.
+
+“Tell me what you want me to do,” she says.
+`,[O("Have Miriam keep her hands on the counter while you dress the cut","nightwork",{flag:"stayCounter"}),O("Bolt the stockroom door and ask Miriam to call Mara","nightwork",{flag:"shutDoor"})]),
+mill:S(6,"THURSDAY · THE OLD MILL","Where the river runs free",f=>`
+Back at the mill on Thursday evening, you find Miriam mending a tear in the window screen. She hands you a cup of tea.
 
 You ask what brought her to Bellwick.
 
@@ -40,11 +94,11 @@ She has been helping people leave Vale's territory ever since. Not all of the An
 
 Mara’s van pulls into the yard. She has picked Ada up from the village and June from the farm for an agreed meeting at the mill. June brings a written statement and asks for a copy of the ledger page with her name. Ada has packed sandwiches. Mara will drive them back after they have finished going through the papers. You can go with them.
 
-Before you go, she asks how you intend to use the evidence. You tell her that the addresses are not yours to trade. She smiles for the first time since you met her.
+${f.signedTin||f.lostTin?"June slips a silver thimble on her finger and taps it on the table to get your attention. “Mara brought it up this morning. I’ve taken that pin out, by the way.”\n\n":""}Miriam asks what you’d give Vale in exchange for safe passage. “He can have my address,” you tell her. “He’ll have to ask the others for theirs.” She sets down her sewing.
 
-“Good. I could use somebody who understands that.”
+“I could have done with you the night I handed that boy over. I’ve been looking for a partner on the night run.”
 
-Mara calls from the yard to ask whether you need a lift. Miriam puts down her tea. “I’ll be here tomorrow night as well, if you want to help with the calls.”
+Mara calls from the yard to ask whether you need a lift. Miriam puts the needle through her sleeve for safekeeping. “I’ll be here tomorrow night as well, if you want to help with the calls.”
 
 Three taps come from under the floor. “That’s my friend keeping the drain line,” Miriam says. “She heard about a man buying appointment names down by the landing.” The radio cuts in with a message about a late pickup for Beth’s brother. Miriam reaches for it too late to ask who sent the message.
 `,[O("Help Mara get everyone into the van","human",{resolve:1}),O("Stay long enough to ask what Miriam wants from a partner","vigil"),O("Follow Miriam’s three taps to the drain keeper","underwell"),O("Check the pickup message at the Orchard Lane landing","trap")]),
@@ -57,17 +111,37 @@ You spread the records out in the van and start separating the copies from the o
 
 By the time you close the cargo door, the group no longer looks like a collection of people you got out of a difficult place. It looks like people deciding where to go next.
 `,[O("Let June decide which evidence travels with her","counterplan",{ties:1,flag:"june"}),O("Make separate copies for each destination","counterplan",{proof:1,flag:"copies"})]),
-vigil:S(6,"THURSDAY · THE MILL YARD","Someone has to go back",`
-Miriam brings an old radio out to the yard and sets it on the wall between you. She checks on two people you haven’t met. One is stuck on a late shift. The other wants to know whether the county bus depot has toilets that stay open after midnight. Miriam has the answer to the second question. For the first person she tells Mara which road to try, and has her repeat it. None of this looks like the way Vale runs his rooms.
+vigil:S(6,"THURSDAY · THE MILL YARD","Someone has to go back",f=>`
+Miriam sets the radio on the yard wall. A driver wants to know if the county bus depot has toilets that stay open after midnight. She tells him which door to use.
 
-“Every season I get someone as far as the road and have nobody left to go back with,” she says. “I could do with a partner who knows where their home is. I don't need one who agrees with me when they're hungry.” She remembers the woman you met by the inn, and how you waited while she made up her mind. But she would ask you to work with her whether or not you ever wanted her blood.
+“Would I be driving?”
 
-The radio crackles again. She writes the time beside a name and draws a box around it. You think about how many days you could spend doing this while still able to catch the morning bus. It occurs to you that she'd have to make the opposite calculation, every day, for as long as she kept doing it.
+“Some nights. Other nights you’d be sitting on a doorstep with a person who can’t bear to leave, listening to me on here telling you it’s time to go.” She gives the radio a little shake.
 
-You can help from the daylight side. You can also ask what would happen if you chose to live by her hours. She keeps checking the radio while you decide what question you actually mean.
+“Hard to find people for that?”
+
+“I’ve had offers. There’s a fellow up the valley who’d love that van. He’s got a list of people he’d like to put in it.”
+
+“Why me?”
+
+${f.stayCounter?"“Last night you were bleeding and I was close enough to have you. You told me exactly where to put my hands.” She lays them flat on the wall, a little way apart. “My friends usually tell me afterwards that I scared them.”":f.shutDoor?"“You bolted that door on me last night. I sat on the step thinking, well, that’s the last I’ll see of you.” She looks across at the light in the kitchen. “And there you were tonight, taking the chair by the door.”":"“You brought June out of there. You wouldn’t give up so much as an address to buy her a way out. I wish I’d had your sense at the start.”"}
+
+${f.dayContact?"“And you’ve just offered to take the calls while I’m dead to the world. I’d gladly take you up on that.”":f.nightNetwork?"“Tonight you found us a spare driver just by sitting down with the book. I’ve been sending two cars up the same street for a fortnight.”":"“I could use somebody I trust on the other end of this radio.”"}
+
+The driver comes back on. He’s found the door. He wants her to know they’ve put a ramp in.
+
+“When there’s somebody on that doorstep and I’m shouting at you to hurry,” Miriam says, turning the volume down, “I reckon you’d make me wait.”
 `,[O("Keep my life in daylight and help from there","human",{ties:1}),O("Ask whether she would turn you, and what it would cost","offer")]),
 offer:S(6,"THURSDAY · BY THE MILL WHEEL","The terms of Miriam’s offer",`
-“I would consider it,” Miriam says. “That’s different from saying you ought to let me.” She lays a piece of white cloth on the mill wall and puts a key on top. The key opens a room where the shutters have been bricked up. She has slept in worse places. If you say yes, she would start by teaching you how to tell which rooms you can safely enter before the sun comes up.
+“Yes,” Miriam says. “I’d turn you.”
+
+She unfolds a piece of white cloth on the mill wall. Inside is a key to a room with bricked-up shutters. There are two initials scratched into the brass.
+
+“Who was E. B.?”
+
+“Edie Brook. Drove for me for forty years. When her hands got bad I used to do up the buttons on her coat. She’d make me turn round while she did the last one.”
+
+She rubs the key between her palms, then lays it back on the cloth. “I buried her in March. I want somebody who’ll still be here in forty years. There. That’s the bit I’m ashamed of.”
 
 She calls the act the Embrace. First you die. You wake needing human blood, and need it on days when the thought of taking it revolts you as much as it does now. Sunlight can destroy you.
 
@@ -79,9 +153,11 @@ She calls the act the Embrace. First you die. You wake needing human blood, and 
 
 “It means I don’t recognize her right to decide. It doesn’t mean she can’t send someone here.” Miriam points upriver, where an old house stands dark. There’s a room there the mill keeps in reserve. She’d get you across the boundary if the Prince sent for you. She can promise you the room and her company. She can’t promise Hales will stop looking.
 
-You ask what would happen if you said yes for the sake of getting Ada out. “I’d tell you to look outside.” Ada and June are waiting in the van for their lift home, disagreeing about whether to open the window. Mara is in the driver’s seat. A cup of tea is cooling on the step for you. The work goes ahead either way.
+“What if I leave you in a year?”
 
-Miriam takes the key off the cloth. “If you want to go, go. If you want to think, I’ll wait. You don't owe me your answer standing in my doorway.”
+“You might.” She works a loose thread free of the cloth. “Edie could have left any night she pleased. That was half the pleasure of seeing her headlights come round the bend.”
+
+Miriam takes the key off the cloth. “If you want to go, go. If you want to think, I’ll wait. It’s cold out here. We can sit inside.”
 `,[O("Refuse and join the others in the van","human",{resolve:1}),O("Ask her to wait while you think it through","consent")]),
 consent:S(6,"THURSDAY · THE MILL CELLAR","What you want to keep",`
 You sit on the bottom stair. Miriam stays on the far side of the room, where you could walk up the steps without brushing against her. There is a clock on a crate that runs slow. You watch it long enough to see the minute hand move twice. Nobody calls down to tell you what time it is.
@@ -209,11 +285,45 @@ On the far side of the water someone has put a lantern down at ground level. You
 `,[O("Guide the van past the sagging gate","end",{ending:"shelter",failEnding:"keep"},"notice"),O("Stay at the gate until the last person is through","end",{ending:"shelter",failEnding:"scar"},"resolve")])
 });
 Object.assign(SCENES,{
-shopday:S(2,"SUNDAY · ADA’S PROVISIONS","The first customers","On Sunday you are behind Ada’s counter when Beth comes in for tea.\n\n“Have you got the loose stuff? She used to keep it in the drawer.”\n\nYou find it, weigh it out and reach for a paper bag. A man waiting to buy candles asks if he can pay next week. Ada’s ledger already has a page for him.\n\nBeth waits until he has gone. Then she takes an envelope out of her handbag.\n\n“My brother got this before he disappeared. Ada told me to hang on to it.”\n\nThe letter is headed NOTICE OF APPOINTMENT. Near the bottom is a line allowing a household representative to confirm attendance on someone else’s behalf.\n\n“Did your brother agree to go?”\n\n“He never saw the letter. I found it after he’d gone.”\n\nYou ask if she has been to the police.\n\n“They sent me to the council. I got the same woman who signed this.” Beth taps the name with a fingernail. “If they find out I’ve brought it here, will you tell them where I live?”\n\n“No.”\n\nShe looks at you for a moment, then slides the letter across the counter. The scales are still set to the weight of her tea. You move the bag aside to make room.",[O("Ask Beth for permission to retain a copy","valevisit",{"proof":1,"flag":"appointment"}),O("Offer Beth a private way to contact you again","valevisit",{"ties":1,"flag":"bethTrust"})]),
+shopday:S(2,"SUNDAY · ADA’S PROVISIONS","The first customers","On Sunday you are behind Ada’s counter when Beth comes in for tea.\n\n“Have you got the loose stuff? She used to keep it in the drawer.”\n\nYou find it, weigh it out and reach for a paper bag. Mr Pye, from the rooms above the boatyard, asks if he can pay for his candles next week. Ada’s ledger already has a page for him. You enter the price and tear off the blue copy for him to keep.\n\nBeth waits until he has gone. Then she takes an envelope out of her handbag.\n\n“My brother got this before he disappeared. Ada told me to hang on to it.”\n\nThe letter is headed NOTICE OF APPOINTMENT. Near the bottom is a line allowing a household representative to confirm attendance on someone else’s behalf.\n\n“Did your brother agree to go?”\n\n“He never saw the letter. I found it after he’d gone.”\n\nYou ask if she has been to the police.\n\n“They sent me to the council. I got the same woman who signed this.” Beth taps the name with a fingernail. “If they find out I’ve brought it here, will you tell them where I live?”\n\n“No.”\n\nShe looks at you for a moment, then slides the letter across the counter. The scales are still set to the weight of her tea. You move the bag aside to make room.",[O("Ask Beth for permission to retain a copy","valevisit",{"proof":1,"flag":"appointment"}),O("Offer Beth a private way to contact you again","valevisit",{"ties":1,"flag":"bethTrust"})]),
 valevisit:S(2,"SUNDAY · AFTER SUNSET","A generous man","By closing time the sun has set. Mara has come over with a repaired radio and is testing the dial when a well-dressed man knocks on the shop window.\n\n“Elias Vale,” he says when you let him in. He takes a jar of Ada’s preserves from the shelf. “Are you still using her recipe?”\n\nYou tell him you haven’t changed the stock and ask when he last saw her.\n\n“Not long before she went away. She was worried about some of the families in the lower ward. I wouldn’t be surprised if she’d needed a rest.”\n\n“Without her suitcase?”\n\nHe sets the jar down. “People sometimes leave in a hurry.”\n\nHe takes a document from his briefcase. His trust will cover the shop’s outstanding accounts if you appoint it as temporary custodian. Near the bottom is a clause granting it access to all records kept on the premises.\n\nMara turns the radio off.\n\n“Does that include the till receipts?” you ask.\n\n“Anything relevant to Ada’s affairs.”\n\n“Her private papers?”\n\nVale reaches for his pen and lays it on the signature line. “We look after our own in Bellwick.”",[O("Refuse the agreement and ask about his appointments","tomsearch",{"resolve":1,"flag":"valeRefused"}),O("Keep a copy of the proposed agreement without signing","tomsearch",{"proof":1,"flag":"valeOffer"})]),
 tomsearch:S(3,"MONDAY · OLD SCHOOL ROAD","The summer you left","Mara meets you outside the old school. The building is closed, but Nell has borrowed a box of photographs from a retired teacher who kept the attendance registers.\n\nInside is a class photograph from your last summer in Bellwick. You recognize Elin and Jamie. A boy at the edge holds a pear with a bite taken out of it. On the back someone has written Tom Rell.\n\nYou remember his mother calling him home for supper. You remember Ada coming to the orchard and telling you that the holiday was over.\n\nMara finds a list of pupils transferred during that term. Your name has a destination. Tom’s has none, only a note: guardian notified.\n\nNell arrives carrying a bag of rolls. When you show her the list, she sits beside you.\n\n“I remember his mother coming into the inn. She kept asking whether anybody had seen her son.”\n\n“What did she do after that?”\n\n“Stopped coming in.”\n\nNell turns the photograph over. “Lewis was on the council road crew that summer. He used to bring me the gatehouse’s tea order. Ask him about the night the Rells’ lights went out.”\n\nYou look up Old School Road toward Ada’s house.",[O("Copy the transfer record and date","supper",{"proof":1,"flag":"schoolRecord"}),O("Ask Nell to tell Lewis you want the truth, not blame","supper",{"ties":1,"flag":"nell"})]),
-refuge:S(6,"WEDNESDAY · BEFORE DAWN","A room with a lock","You reach the mill yard with Ada and June. Lenore shows the split-pearl cloth to a woman at the door. She checks the stitches on the reverse and lets you in.\n\n“I’m Miriam. There’s a kettle in the shed, and blankets under the bench.”\n\nJune asks for clean water and a dressing. You find both in a cupboard and leave them beside her. Ada sits down and pulls at the wet socks you gave her below the reservoir.\n\nMiriam points to a pair of dry socks and tells you to help yourself.\n\n“Where are we meant to go?” June asks.\n\nMiriam unfolds a road map. Holly Farm, out on County Road 6, has two spare rooms. In the village, a woman Miriam trusts rents out the top floor of 6 Church Lane.\n\n“Can the farm door lock from inside?”\n\n“Yes. I’ll give you the owner’s number. You can speak to her before you go.”\n\n“I’ll take that one.”\n\nAda asks how far it is from Church Lane to the shop. Mara says it’s a five-minute walk and offers to drive them both.\n\n“Tomorrow evening,” Ada says, “let’s come back here and sort the papers out.”\n\nJune looks at the map again. “Can I ring you when I’ve decided whether I want to come?”\n\nMara tears a corner off a receipt and writes her number down.",[O("Ask June what she needs before making any more plans","nightwork",{"ties":1,"flag":"juneRest"}),O("Arrange two separate places for people and evidence","nightwork",{"proof":1,"flag":"separateShelter"})]),
-nightwork:S(6,"THURSDAY · AFTER SUNSET","The night route","On Thursday evening you find Miriam at the mill, with a radio on the table and a telephone beside it. She slides a chair toward you.\n\nThe phone rings.\n\n“Mill,” she says.\n\nA woman speaks so quietly that Miriam has to ask her to repeat herself. Her sister has received an appointment notice. A car came round earlier, and the driver said someone would be back for her at ten.\n\n“Where are you now?” Miriam asks.\n\n“Behind the Bream Inn on High Street. I’ve got my daughter with me.”\n\nMiriam tells her to stay there if she wants, and the two of you walk down to meet her. The woman is waiting beside the bins, holding a shopping bag. Her daughter is wearing slippers.\n\n“There’s a room at the farm,” Miriam says.\n\n“I can’t go that far. My sister’s still here.”\n\n“All right. Nell has a room upstairs. You can use her phone.”\n\nThe woman asks whether she will have to tell Nell why she is there. Miriam shakes her head and asks you to knock on the kitchen door.\n\nNell comes out in an apron. She looks at the child’s feet. “Come on, love. I’ve got some dry shoes upstairs.”\n\nWhen they have gone inside, Miriam takes out her notebook. Beside the woman’s name she writes SAFE FOR TONIGHT. The line for her sister is still blank.\n\n“Could I take some of those calls?” you ask.\n\nMiriam turns the notebook around. “Which hours can you manage?”",[O("Offer to keep a daytime contact point at the shop","mill",{"ties":1,"flag":"dayContact"}),O("Help Miriam organize the night route’s reports","mill",{"notice":1,"flag":"nightNetwork"})]),
+refuge:S(6,"WEDNESDAY · BEFORE DAWN","A room with a lock","You reach the mill yard with Ada and June. Lenore shows the split-pearl cloth to a woman at the door. She checks the stitches on the reverse and lets you in.\n\n“I’m Miriam. There’s a kettle in the shed, and blankets under the bench.”\n\nJune asks for clean water and a dressing. You find both in a cupboard and leave them beside her. Ada sits down and pulls at the wet socks you gave her below the reservoir.\n\nMiriam points to a pair of dry socks and tells you to help yourself.\n\n“Where are we meant to go?” June asks.\n\nMiriam unfolds a road map. Holly Farm, out on County Road 6, has two spare rooms. In the village, a woman Miriam trusts rents out the top floor of 6 Church Lane.\n\n“Can the farm door lock from inside?”\n\n“Yes. I’ll give you the owner’s number. You can speak to her before you go.”\n\n“I’ll take that one.”\n\nAda asks how far it is from Church Lane to the shop. Mara says it’s a five-minute walk and offers to drive them both.\n\n“Tomorrow evening,” Ada says, “let’s come back here and sort the papers out.”\n\nJune looks at the map again. “Can I ring you when I’ve decided whether I want to come?”\n\nMara tears a corner off a receipt and writes her number down. Miriam gives you the number for the mill and asks whether you can spare an evening on the phones.",[O("Ask June what she needs before making any more plans","workTin",{"ties":1,"flag":"juneRest"}),O("Arrange two separate places for people and evidence","workTin",{"proof":1,"flag":"separateShelter"})]),
+nightwork:S(6,"THURSDAY · AFTER SUNSET","The night route",f=>`
+On Thursday evening you find Miriam at the mill, with a radio on the table and a telephone beside it.
+
+${f.stayCounter?"She holds up both hands. You show her your bandaged thumb. She pulls out a chair for you on the other side of the table.":f.shutDoor?"“I wasn’t sure you’d come,” she says. She leaves the chair nearest the door for you.":"She slides a chair toward you."}
+
+The phone rings.
+
+“Mill,” she says.
+
+A woman speaks so quietly that Miriam has to ask her to repeat herself. Her sister has received an appointment notice. A car came round earlier, and the driver said someone would be back for her at ten.
+
+“Where are you now?” Miriam asks.
+
+“Behind the Bream Inn on High Street. I’ve got my daughter with me.”
+
+Miriam asks if she’d like some company. When the woman says yes, you ask the drain keeper to take the next call.
+
+${f.signedTin||f.lostTin?"Three taps. “I know that voice. Miriam told me about your thumb. Still got it?”\n\n“Still attached. Can you keep the line free for her sister?”\n\n“I can do that.”\n\n":""}You and Miriam walk down to the inn. The woman is waiting beside the bins, holding a shopping bag. Her daughter is wearing slippers.
+
+“There’s a room at the farm,” Miriam says.
+
+“I can’t go that far. My sister’s still here.”
+
+“All right. Nell has a room upstairs. You can use her phone.”
+
+The woman asks whether she will have to tell Nell why she is there. Miriam shakes her head and asks you to knock on the kitchen door.
+
+Nell comes out in an apron. She looks at the child’s feet. “Come on, love. I’ve got some dry shoes upstairs.”
+
+When they have gone inside, Miriam takes out her notebook. Beside the woman’s name she writes SAFE FOR TONIGHT. The line for her sister is still blank.
+
+“Could I take some of those calls?” you ask.
+
+Miriam turns the notebook around. “Which hours can you manage?”
+`,[O("Offer to keep a daytime contact point at the shop","mill",{"ties":1,"flag":"dayContact"}),O("Help Miriam organize the night route’s reports","mill",{"notice":1,"flag":"nightNetwork"})]),
 counterplan:S(7,"FRIDAY · AFTER SUNSET","The notice in the window","You meet the others at the shop on Friday after sunset. Nell has brought soup. Ada is sitting behind the till.\n\nMara unfolds a letter delivered that afternoon. It announces a special inspection of the lower ward before dawn on Saturday and names Ada as a household representative.\n\nJune reads the reference number. “That’s the office that sent the appointments.”\n\n“Who’s inspecting?” you ask.\n\n“Vale’s people,” Lenore says. “They want the witnesses and the book before the Prince hears about either.”\n\nAda picks up the telephone. “First thing, then. Who needs a lift?”\n\nJune starts a list of people who have asked to leave. “The county investigator will meet us at the bus depot,” Mara says. “She wants to know who locked you in.”\n\n“And who drank my blood?”\n\nLenore takes a chair beside June. “That part goes to the Prince’s court. I can bring a charge against Vale if you’ll stand up with me.”\n\nNell takes the soup off the counter to make room for a map.\n\n“Some of them won’t want to leave town,” June says.\n\n“Then we ask them,” Ada replies.\n\nThe telephone rings. Ada answers it and puts a finger to her lips. Mara pushes the map toward you and points to the depot and the road out of Bellwick.",[O("Ask the county investigator to be ready before dawn","plan",{"proof":1,"flag":"investigatorReady"}),O("Organize the shop as a private contact point","plan",{"ties":1,"flag":"shopNetwork"})])
 });
 const ENDINGS={

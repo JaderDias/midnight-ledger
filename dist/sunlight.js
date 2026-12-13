@@ -11,8 +11,8 @@ const BellwickSun=(()=>{
  const scenes={
    start:sunset,road:sunset,street:sunset,inn:sunset,repair:sunset,house:dusk,letter:night,
    morning:sunrise,shopfront:day,square:day,archive:day,church:day,ferry:day,return1:day,cafe:day,
-   shopday:day,valevisit:dusk,tomsearch:day,supper:night,tape:night,knock:night,landing:night,culvert:night,
-   witness:night,ada:night,lenore:night,ledger:night,lockdown:night,gatehouse:night,refuge:beforeDawn,
+   shopday:day,valevisit:dusk,tomsearch:day,supper:night,lightBill:night,tape:night,knock:night,landing:night,culvert:night,
+   witness:night,ada:night,lenore:night,ledger:night,lockdown:night,gatehouse:night,refuge:beforeDawn,workTin:dusk,pinprick:night,
    nightwork:dusk,mill:night,vigil:night,offer:night,consent:night,underwell:night,underterms:night,
    trap:night,human:night,embrace:beforeDawn,underwake:beforeDawn,trapwake:beforeDawn,
    counterplan:dusk,plan:night,porches:night,press:night,bridge:night,cross:beforeDawn,

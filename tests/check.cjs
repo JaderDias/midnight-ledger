@@ -3,7 +3,7 @@ const context=vm.createContext({assert});
 vm.runInContext(require("./load.cjs")()+`
 const visited=new Set(),ends=new Set(),checkRuns=[];
 assert.equal(CHAPTERS.length,14);
-assert.equal(Object.keys(SCENES).length,67);
+assert.equal(Object.keys(SCENES).length,70);
 for(const [id,scene] of Object.entries(SCENES)){
   assert(scene.body.split(/\\s+/).length>=146,id+' too short');
   assert(scene.options.every(o=>o.to==='end'||Object.hasOwn(SCENES,o.to)));

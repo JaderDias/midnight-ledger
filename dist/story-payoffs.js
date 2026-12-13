@@ -73,6 +73,10 @@ const STORY_PAYOFFS={
     "Lewis turns the fourth apple in his hand. “I promised I wouldn’t tell you the boy was dead because it made the rest of the story easier,” he says. He sets it in the middle of the table. “I should have told you what happened years ago.”",
     "You remember the boy saving his best apple for the walk back down, and the sound his shoes made on the metal ladder. You say those things instead of trying to remember a face. Lewis puts down the fourth apple when you’ve finished."
   ],
+  lightBill:[
+    "“You’ll sign for all of them?” Venn asks. You say you will. On Tuesday Mr Pye takes your signed tally to the boatyard office. That evening he comes back to show you the credit in his rent book. “Funny thing. He wanted the original. Wouldn’t have a copy.”",
+    "“I’ll call again tomorrow, after dark,” Venn says. By the time he calls, every chair in the shop is taken. Mr Pye reads out the rebate they’ve agreed on. Venn asks to speak to you alone. “Who else could have got them all in one room?”"
+  ],
   tape:[
     "Mara puts a blank cassette in the second deck. While the reels turn, you wait behind the door without lifting the chain. She keeps the duplicate in a different room before waving you over.",
     "You tell Mara that you’d spent twenty-seven years mistaking a bus ride for a decision you’d made. She doesn’t tell you what Ada meant. She takes her hand off the recorder and lets you finish speaking."
@@ -123,7 +127,7 @@ const STORY_PAYOFFS={
   ],
   mill:[
     "Miriam holds the yard gate while you count people into the van. When you pause at the last seat, she tells you to take it if you want it, not to leave it empty in case you're supposed to be useful somewhere else.",
-    "Miriam takes the receipt out to the wall. She asks you to leave the yard door open so you can still see the van. “I’d rather talk while we both know how you can leave,” she says."
+    "Miriam takes the radio out to the yard. She asks you to leave the yard door open so you can still see the van. “I’d rather talk while we both know how you can leave,” she says."
   ],
   human:[
     "June sorts the papers into two piles and takes the smaller one. You don’t ask her to justify what she leaves out. She keeps the envelope on her lap when the van pulls away.",
@@ -131,7 +135,7 @@ const STORY_PAYOFFS={
   ],
   vigil:[
     "You take the radio frequency down to use from the shop. Miriam has you read the last digit back, and rubs it out when she hears herself mistake a six for a five. It is the first agreement tonight you can both keep without anybody handing over a key.",
-    "You ask her to say what turning someone actually means. She goes quiet for long enough to make you wonder if you’ve offended her. “All right,” she says. “I’ll tell you the parts people usually wait to tell you later.”"
+    "“If I asked you to make me a vampire, would you do it?” She picks up the radio and walks you round to the mill wheel. You can feel the spray from it on your face."
   ],
   offer:[
     "“Then go,” Miriam says, without making you thank her. She holds the door while you step out. Mara opens the passenger side of the van when she sees you cross the yard.",
@@ -206,9 +210,17 @@ Object.assign(STORY_PAYOFFS,{
     "June asks for a phone and a few hours of sleep. Mara drives her to Holly Farm, then takes Ada on to Church Lane. You leave a note with the owner so June can call you when she wakes.",
     "Mara drives June to Holly Farm and Ada to Church Lane. Lenore takes the sealed evidence packet elsewhere. You agree to meet at the mill on Thursday evening if June wants to come."
   ],
+  workTin:[
+    "You sign for the tin. The woman on the extension asks you to read back the address. “Eighteen High Street,” you say. “If he comes asking, he can ask me.” You hear her ask someone beside her to see you safely home.",
+    "“I’ll chance it,” he says. You ask how much a replacement costs and read him the IOU as you write it. “If he docks you, bring me this.” The woman on the extension waits until the door shuts. “I’ll send somebody over. Stay there a minute.”"
+  ],
+  pinprick:[
+    "“Hands where I can see them.” Miriam spreads her fingers on the glass. You wind the plaster round your thumb with your teeth. When you’ve finished she asks whether she can pick up the bread. By the time you walk back to Ada’s house together the loaf is cool.",
+    "Behind the bolt you listen to Miriam dial. “I frightened somebody,” she tells Mara. “Can you come and walk them home?” She waits on the step outside. When Mara arrives, Miriam gives her the loaf to take home with you."
+  ],
   "nightwork": [
     "Miriam gives you a number that can be used during daylight. You agree that a customer asking for a private word can be put in touch with the right person without being entered on another list.",
-    "You arrange the reports by time and location, leaving the names in a separate envelope. Miriam notices a gap in the route and asks you to help her check it tomorrow."
+    "You arrange the reports by time and location, keeping the names in a separate envelope. Miriam spots two drivers booked for the same street. She frees one to go back for the woman’s sister."
   ],
   "counterplan": [
     "Mara calls the county investigator from a separate telephone and arranges a meeting at the depot. She asks what paperwork will be needed before anyone leaves the shop.",

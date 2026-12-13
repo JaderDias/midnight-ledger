@@ -79,6 +79,23 @@ function awakeningText(node,name){
   if(node==="underwake")return body.replace("“It’s me,” Mara calls.",()=>`“${name}? It’s me,” Mara calls.`);
   return body.replace("Mara calls your name.",()=>`“${name}?” It’s Mara.`);
 }
+// Reading a memory never retriggers a choice or its effects. Only recall
+// encounters recorded on this run, including when loading a pre-encounter save.
+function sireMotive(s){
+  const f=s.flags;
+  switch(clanOf(s)){
+    case "Brujah":
+      return joinStory(f.stayCounter?"I made her keep her hands on the glass until I’d bandaged my thumb. She wanted someone who could tell her to stop.":f.shutDoor?"I put a bolt between us when she frightened me. What mattered to her was that I came back the next night.":"",
+        "Miriam’s last partner, Edie, drove for her for forty years. Miriam had buried her in March. She wanted a partner she wouldn’t have to bury.");
+    case "Nosferatu":
+      return joinStory(f.signedTin?"Ruth heard me give the shop’s address to keep June’s off Vale’s form.":f.lostTin?"Ruth heard me promise to cover the gate worker’s lost pay. She said she’d have let him take the loss.":"",
+        "Ruth wanted someone who could slip past the watchers with her and who’d question what she did with the calls. She knew how little Vale had needed to get her to betray a caller.");
+    case "Tzimisce":
+      return joinStory(f.candleReceipt?"Venn kept the original tally I signed for his tenants. By the time I got to the landing he’d already put my name on a rent slip.":f.rentMeeting?"I got every household on the landing to the shop in one evening. Venn wanted that kind of trust for himself.":"",
+        "The Prince had barred Silas from the riverbank. He wanted a collector people would let in. He thought Hunger would make me do it. I told him no.");
+    default:return "";
+  }
+}
 function embraceMemory(s){
   const node=AWAKENING[clanOf(s)];
   if(!node)return "";
@@ -148,7 +165,7 @@ function nightFiction(s){
   if(s.node==="haven"&&c==="Tzimisce")return "Ada lets you take the stockroom things she saved from the flood: a counter drawer, six wooden crates, and the long board on which she used to tally orders. You choose the collection as your charge and put it around the cot in the north room. You can still sleep in the wheel house, but you will wake shaken if you spend the day away from the things in your care.";
   if(s.node==="caller"&&c==="Tzimisce"&&s.flags.hiddenHaven)return "You wake in the wheel house with the feeling that somebody has unfastened a part of you. The collection is still in the north room. It takes two tries to say your name when Ruth calls from below.";
   if(s.node==="darkNetwork"&&c==="Nosferatu")return "Ruth taught you to let a watcher lose the thread of where you are. There’s a blind corner beyond the car. Go that way and you can make his attention slip without walking past the inn’s camera.";
-  if(s.node==="darkNetwork"&&c==="Brujah")return "You can feel what Miriam meant about mistaking certainty for strength. Used carefully, that force might get the room to listen before the loudest man decides who can speak.";
+  if(s.node==="darkNetwork"&&c==="Brujah")return "The anger comes as quickly as it did on the cellar stairs. You feel your fingers curl and open them again. This time you can put that force into your voice.";
   if(s.node==="nightFinish"){
     if(s.flags.bindingTerms)return "June sets her copy of the protective terms on Ada’s counter. Your own reprieve is temporary, but the Sheriff’s office has to record a breach of those terms.";
     if(s.flags.limitedTerms)return "June kept her statement. The officer would only promise one night’s passage, so Ruth has found a covered room up the river until the Prince’s court answers again.";
@@ -410,7 +427,6 @@ function boot(){
     if(s.node==="knock"&&!s.logs.some(l=>l.startsWith("Thank Nell without asking")||l.startsWith("Remember the date on the photograph")))body=body.replace("She mentions the old photograph on the inn wall before you ask. “I was there. I'll explain when we have time.”","You recognize her from the square. She notices you looking at her. “I'll explain when we have time.”");
     if(s.node==="witness"&&!s.flags.valeRefused&&!s.flags.valeOffer)body=body.replace("It is Elias Vale, the man who stood at Ada’s counter on Sunday. He dabs his mouth with a napkin. “I take it you’ve reconsidered my offer.”","He dabs his mouth with a napkin. “Elias Vale,” he says.");
     if(s.node==="mill"&&!s.flags.dayContact&&!s.flags.nightNetwork)body=body.replace("Back at the mill on Thursday evening, you find Miriam mending a tear in the window screen.","At the mill, a woman introduces herself as Miriam.").replace("She has picked Ada up from the village and June from the farm for an agreed meeting at the mill.","Ada and June are waiting beside it.");
-    if(s.node==="vigil"&&!s.flags.dayContact&&!s.flags.nightNetwork)body=body.replace("She remembers the woman you met by the inn, and how you waited while she made up her mind.","She asks how you managed to get June out of the reservoir.");
     if(s.node==="counterplan"&&s.turned)body+="\n\nAda hands you the spare key to the shuttered storeroom. She and Mara agree to handle the daylight hours while you work after sunset. You will need to decide how to run the shop together.";
     if(s.node==="counterplan"&&s.flags.appointment)body+="\n\nYou take Beth’s copy from the folder. The office reference matches the one on Ada’s notice. June asks you to leave Beth’s address out of the evidence packet.";
     if(s.node==="counterplan"&&s.flags.bethTrust)body+="\n\nYou leave Beth a message at the number she gave you. She calls back to ask whether her neighbors can meet June without going through the council.";
@@ -474,7 +490,7 @@ function boot(){
     (s.flags.valeTrail&&!s.flags.valeCountered&&ch<=8?'<p class="risk">Vale has someone following you.</p>':'')+
     (ch<9&&s.proof?'<p class="hint">'+(s.proof>=6?'Evidence secured · +1 die at the verdict':'Collect 6 proof for an extra die at the verdict.')+'</p>':'')+
     (canTown(s)&&!terminal(s)?'<hr class="rule"><details><summary>Businesses · '+s.townSupport.businessCount+' owned</summary><p class="hint">'+s.townSupport.managedCount+' managed · '+fmt(s.townSupport.cash)+' available</p>'+(s.townSupport.managerReport?'<p class="hint">'+escape(s.townSupport.managerReport)+'</p>':'')+'</details>':'')+
-    (s.turned&&ch>=7?'<details><summary>Remember your Embrace</summary><div class="prose">'+prose(embraceMemory(s))+'</div></details>':'')+
+    (s.turned&&ch>=7?'<details><summary>Remember your Embrace</summary><details><summary>Why '+SIRE[clanOf(s)][0].split(" ")[0]+' chose you</summary>'+prose(sireMotive(s))+'</details><div class="prose">'+prose(embraceMemory(s))+'</div></details>':'')+
     (ch>=5?'<details><summary>Who hears the evidence?</summary><p class="hint"><strong>County investigator</strong> · The human official who can investigate the disappearances and confinement.</p><p class="hint"><strong>Camarilla</strong> · Prince Beatrice Hales presides over the vampire court. She grants hunting rights. Her Sheriff enforces her laws.</p></details>':'')+
     (clues?'<hr class="rule"><h3>Collected clues</h3><ul class="clues">'+clues+'</ul>':'')+(s.logs.length?'<hr class="rule"><details><summary>Journal · '+s.turns+'</summary><ol class="journal">'+s.logs.map(x=>'<li>'+escape(x)+'</li>').join("")+'</ol></details>':'<p class="intro">You haven’t been back in twenty-seven years.</p>')+
     '<p class="save">'+(local?'Saves in this browser':'Browser storage unavailable')+'</p>';

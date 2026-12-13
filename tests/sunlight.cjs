@@ -26,10 +26,10 @@ function check(time,phase,where){
 const byPhase={
   day:"shopfront square archive church ferry return1 cafe shopday tomsearch",
   setting:"start road street inn repair",
-  dusk:"house valevisit nightwork counterplan",
+  dusk:"house valevisit workTin nightwork counterplan",
   sunrise:"morning",
   predawn:"refuge embrace underwake trapwake cross public court escape haven hunterDawn warAfter",
-  night:"letter supper tape knock landing culvert witness ada lenore ledger lockdown gatehouse mill vigil offer consent underwell underterms trap human plan porches press bridge firstDusk hungerAid nightHunt caller darkCourt darkNetwork nightFinish hunterLetter hunterDepot hunterInn warCouncil warPrep warDeployment"
+  night:"letter supper lightBill tape knock landing culvert witness ada lenore ledger lockdown gatehouse pinprick mill vigil offer consent underwell underterms trap human plan porches press bridge firstDusk hungerAid nightHunt caller darkCourt darkNetwork nightFinish hunterLetter hunterDepot hunterInn warCouncil warPrep warDeployment"
 };
 const nodes=Object.values(byPhase).flatMap(keys=>keys.split(" ")).sort();
 assert.deepEqual(nodes,Object.keys(SCENES).sort());

@@ -1,6 +1,10 @@
 "use strict";
 const CHAPTERS=["The Road Back","A Shop to Keep","The Missing","The Second Bell","Below the Waterline","The Midnight Ledger","The Price of Power","The Last Night","What Remains","The First Thirst","A Place Before Dawn","Names After Midnight","The Second Inquisition","The War for Bellwick"];
-const S=(ch,when,title,body,options)=>({ch,when,title,body:body.trim(),options});
+const S=(ch,when,title,body,options)=>{
+  // The default reading also serves saves from before these decisions existed.
+  if(typeof body==="function")return {ch,when,title,body:body({}).trim(),bodyFor:body,options};
+  return {ch,when,title,body:body.trim(),options};
+};
 const O=(label,to,changes={},test=null)=>({label,to,changes,test});
 const ADA_NOTE="If I’m still away on Saturday, mind the shop until I can turn the sign myself.\nThe change tin is for stock. Don’t spend it twice.";
 const SCENES={

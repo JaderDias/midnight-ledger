@@ -9,7 +9,7 @@ const scenes={
   letter:["house","night"],morning:["house","dawn","mara"],shopfront:["shop","day","mara"],square:["market","day","mara","stranger"],
   archive:["archive","day","owen"],church:["church","day","colm"],ferry:["ferry","day","mara"],
   return1:["cafe","day","mara"],cafe:["cafe","day","mara","stranger"],
-  supper:["house","warm","nell","lewis","mara"],tape:["house","night","mara"],
+  supper:["house","warm","nell","lewis","mara"],lightBill:["house","night"],tape:["house","night","mara"],
   knock:["porch","night","lenore"],landing:["ferry","night"],culvert:["culvert","night"],
   witness:["witness","night","vale","june"],ada:["room","warm","ada"],lenore:["pump","night","lenore"],
   ledger:["pump","warm"],lockdown:["pump","night","vale","ada"],gatehouse:["gate","night","june","ada"],
@@ -17,7 +17,8 @@ const scenes={
   vigil:["mill","night","miriam","mara"],offer:["mill","night","miriam"],consent:["cellar","night","miriam"],embrace:["cellar","night","miriam"],plan:["warehouse","night","lewis","mara"],
   porches:["ward","night","june"],press:["inn","night","mara","june","nell"],bridge:["bridge","night","lewis"],
   shopday:["shop","day","beth"],valevisit:["shop","warm","vale","mara"],tomsearch:["school","day","mara","nell"],
-  refuge:["mill","dawn","ada","june","miriam"],nightwork:["mill","night","miriam"],counterplan:["shop","night","ada","mara","june"],
+  refuge:["mill","dawn","ada","june","miriam"],workTin:["shop","dusk"],pinprick:["shop","night","miriam"],
+  nightwork:["mill","night","miriam"],counterplan:["shop","night","ada","mara","june"],
   cross:["warehouse","night","vale","lewis","june"],public:["depot","dawn","investigator","mara","june"],
   court:["court","dawn","officer","lenore","vale"],escape:["service","dawn","lewis","ada"],
   underwell:["cellar","night","ruth"],underterms:["cellar","night","ruth"],underwake:["cellar","night","ruth"],
@@ -593,7 +594,8 @@ function inside(p,t,key){
  if(p==="archive"||p==="shop")return room+shelves(88,28,292,p==="shop"?"jars":"books")+
    shelves(806,24,314,p==="shop"?"jars":"books")+
    (key==="challenge"||key==="rebuild"?shopDoor():"")+windowPane(497,35,148,104,true,windowTraffic(key))+
-   counter(376,157,390,93)+papers(589,151)+(p==="shop"?at(460,104,rect(0,48,75,15,ink)+path("M8 48 19 14H60l11 34Z","#5f706d",ink,3)+rect(29,20,26,8,pale)):lit(715,131));
+   counter(376,157,390,93)+(key==="workTin"||key==="pinprick"?"":papers(589,151))+
+   (p==="shop"?at(460,104,rect(0,48,75,15,ink)+path("M8 48 19 14H60l11 34Z","#5f706d",ink,3)+rect(29,20,26,8,pale)):lit(715,131));
  if(p==="bank")return room+seq(7,i=>at(102+i*147,12,rect(0,0,12,187,"#a38b85")+path("M-12 0h36m-33 12h30m-36 169h45","none",pale,2,'opacity=".48"')))+
    stoneArch(458,-49,250,225)+ell(583,103,71,70,"#53515b",'stroke="#ad8f79" stroke-width="8"')+
    ell(583,103,49,49,"#39434d",'stroke="#89797b" stroke-width="3"')+
@@ -621,7 +623,7 @@ function inside(p,t,key){
    p==="house"?shelves(767,43,191,"jars"):p==="inn"?shelves(806,15,291,"bar"):"")+
   (p==="witness"?stoneArch(124,-16,160,197):"")+
   (p==="witness"?"":lamp(551,84))+counter(246,164,543,81)+
-  ell(408,165,33,7,"#bf9f86")+ell(408,163,23,5,"#574353")+papers(530,165)+
+  (key==="lightBill"?"":ell(408,165,33,7,"#bf9f86")+ell(408,163,23,5,"#574353")+papers(530,165))+
   (p==="house"?radio(663,128,.72):p==="inn"?lit(681,134):p==="witness"?lit(688,132):
   at(682,141,rect(0,7,28,18,"#d2b291",'rx="3"')+ell(28,16,7,7,"none",'stroke="#d2b291" stroke-width="3"')));
 }
@@ -787,6 +789,33 @@ function sceneDetails(key){
  const jar=(x,y,k=1,c=rose)=>at(x,y,shade(0,1,23)+rect(-18,-42,36,42,c,'rx="8" stroke="#231922" stroke-width="2"')+rect(-16,-46,32,8,brass,'rx="2"')+rect(-14,-30,28,20,ivory,'rx="2"')+ell(0,-20,6,6,c)+stroke("M-13-35v20",ivory),k);
  const cup=(x,y,k=1)=>at(x,y,shade(1,3,31)+ell(0,0,28,5,"#afa594")+ell(17,-11,10,8,"none",'stroke="#dcc8ad" stroke-width="5"')+path("M-19-25H19Q17 2 0 0-17 2-19-25",ivory,ink,2)+ell(0,-25,19,5,"#5b3734",'stroke="#ebd2a7" stroke-width="2"')+stroke("M-15-15Q0-11 15-15","#656c83"),k);
  const tin=(x,y,k=1)=>at(x,y,shade(0,3,40)+rect(-30,-44,60,46,"#48635f",'rx="7" stroke="#211d27" stroke-width="2"')+rect(-32,-48,64,10,brass,'rx="3"')+rect(-21,-30,42,21,ivory)+stroke("M-15-24h30m-29 5h19m-20 5h24","#74534b",1.5),k);
+ // Keep June's tin and the extension in the same spots on both visits.
+ const sewingCounter=open=>'<g data-feature="extension-phone">'+phone(418,163,.95)+'</g>'+
+   '<g data-feature="sewing-tin">'+at(587,163,
+    shade(0,1,48)+rect(-41,-31,82,33,"#35705c",'rx="7" stroke="#171d28" stroke-width="3"')+
+    stroke("M-35-21v15h69","#719879",1.8)+stroke("M-31-2h64","#1c4949",2)+
+    ell(0,-13,12,7,"#244a44",'stroke="#dfb667" stroke-width="2"')+stroke("M-5-16l10 6m-10 0 10-6",ivory)+
+    (open?'<g data-feature="pins">'+path("M-41-32l7-6h68l7 6v6h-82Z","#1e373b",ink,2)+
+      ell(-6,-32,29,6,rose)+seq(3,i=>at(-20+i*11,-32,
+       stroke("M0 0l-3-11",ink,3)+stroke("M0 0l-3-11",ivory,1.5)+
+       ell(-3,-11,3.3,3.3,i%2?"#cd514a":ivory,'stroke="#3a2029" stroke-width="1"')))+'</g>':"")+
+    '<g data-feature="brass-lid" data-state="'+(open?"ajar":"closed")+'" transform="rotate('+(open?16:0)+' 41 -26)">'+
+    path("M-44-32l7-7h74l7 7Z",ivory,ink,2)+
+    rect(-44,-33,88,9,brass,'rx="3" stroke="#49312a" stroke-width="2"')+stroke("M-40-31H40",ivory,2)+'</g>'+
+    (open?'<g data-feature="protruding-pin">'+stroke("M-25-32l-34-25",ink,4)+
+     stroke("M-25-32l-34-25","#fff5d4",1.8)+ell(-25,-32,4,4,"#db4c45",'stroke="#3a2029" stroke-width="1"')+
+     twinkle(-59,-57)+'</g>':""))+'</g>';
+ const thread=()=>'<g data-feature="sewing-cloth">'+
+   path("M648 153l92 1 23 17-6 48-32-6-52 6-31-4-7-42Z",ivory,ink,2)+
+   path("M636 173h126l-6 45-31-6-52 6-30-4Z","#c8a988")+
+   stroke("M647 175l3 34 24 2 51-6 25 5 3-31","#86665f",1.8,'stroke-dasharray="4 4"')+
+   stroke("M638 171h121","#fcdfb9",3)+'</g>'+
+   '<g data-feature="red-thread">'+at(719,160,shade(0,2,22)+
+    ell(0,0,20,6,"#a76c45",'stroke="#302433" stroke-width="2"')+
+    rect(-16,-30,32,30,"#ac303c")+seq(8,i=>stroke(`M-15 ${-27+i*3.5}q14 5 30 0`,i%2?"#ec6754":"#7f263b",2))+
+    ell(0,-30,20,6,brass,'stroke="#302433" stroke-width="2"')+ell(0,-30,7,3,ink))+
+   stroke("M704 154C692 169 666 150 659 170S700 206 706 181Q709 171 698 181T678 191","#a12c3f",3)+
+   stroke("M678 191l-14 11",ink,3)+stroke("M678 191l-14 11",ivory,1.4)+'</g>';
  const bottle=(x,y,k=1,fill="#cec4ab")=>at(x,y,shade(0,0,19)+path("M-7-65H7V-46L14-37V-3Q14 2 0 2T-14-3V-37L-7-46Z",fill,ink,2)+rect(-9,-69,18,7,brass)+stroke("M-10-32v21M-4-58v13",ivory),k);
  const thermos=(x,y)=>at(x,y,shade(0,1,26)+rect(-17,-78,34,78,"#36645f",'rx="7" stroke="#26212c" stroke-width="2"')+rect(-17,-78,34,19,"#afa291",'rx="4"')+stroke("M-17-54h34m-34 46h34","#b79578",4)+stroke("M-10-48v31",ivory));
  const coin=(x,y,k=1)=>at(x,y,shade(0,2,15)+ell(0,0,14,8,"#a86b42",'stroke="#db9e5d" stroke-width="2"')+ell(0,-3,14,7,"#d59459",'stroke="#ffe1a4" stroke-width="1.5"')+stroke("M-4-3h7","#975b3f",3),k);
@@ -846,6 +875,13 @@ function sceneDetails(key){
   case "challenge":return latch()+jar(623,155,1.3)+bag(682,149,1.47);
   case "tomsearch":return crate(438,239,1.2)+print(438,183,1.17)+bag(549,217,1.42);
   case "supper":return cassette(601,119)+apple(446,157,rose)+apple(474,155,"#c17c48")+apple(460,167,"#ad5141")+apple(525,161,rose);
+  case "lightBill":return '<g data-feature="kitchen-phone">'+phone(425,168,1.18)+'</g>'+
+    '<g data-feature="candle-account">'+book(570,149)+
+    seq(4,i=>stroke(`M506 ${155+i*4}l41 -3m28 1 46 7`,"#83614b",1.5))+
+    path("M496 166q-9-1-2-13 10 11 2 13",rose)+
+    path("M601 152l49-4 8 31-49 7Z","#8cb7c4",ink,1.6)+
+    stroke("M622 158l24-4m-22 9 19-3m-16 9 17-3m-18 9 23-4","#344353",1.8)+
+    stroke("M615 176l-2-10",ivory,7)+path("M613 164q-6-1-2-9 6 6 2 9",rose)+'</g>';
   case "tape":return cassette(546,116)+stroke("M569 137c11 30-32 28-47 9s-54 15-5 23 75-14 57-29","#362733",3);
   case "knock":return at(565,217,shade(-3,0,19)+path("M-9-84L17-6-9 0Z","#8d425c",ink,2)+stroke("M-9-87v-20q-10-15-16 1",brass,4)+stroke("M-9-74L6-4","#d18b79"));
   case "landing":return at(525,102,
@@ -865,6 +901,10 @@ function sceneDetails(key){
   case "lockdown":return seq(6,i=>stroke(`M${490+i*32} 15v107`,ink,2,'opacity=".5"'))+phone(559,156)+keyring(635,156);
   case "gatehouse":return wicket(true)+hoist(true)+gateCrew();
   case "refuge":return desk(map(490,203)+blankets(399,199));
+  case "workTin":return sewingCounter(false)+'<g data-feature="receipt">'+
+    path("M662 149l89 8-18 20-95-7Z",ivory,ink,2)+stroke("M667 155l35 3m-41 2 25 2m5 6 39 3","#76504c",1.7)+
+    at(744,159,pen(0,0),.72)+'</g>';
+  case "pinprick":return sewingCounter(true)+thread();
   case "nightwork":return desk(radio(409,150)+phone(554,206,1.15));
   case "mill":return van(390,137,1.1);
   case "human":return bag(819,185,1.73)+envelope(780,194);
@@ -1064,6 +1104,9 @@ function figure(place,time,people,compact,key,known,warm=false) {
  const faces=identified.map(([id,label])=>portrait(id,label)).join("");
  const visibleNames=identified.map(([,label])=>label);
  const label=key==="gatehouse"?"The service gate. One worker wedges a boot in the small door while another untwists the pulley chain.":
+   key==="lightBill"?"Ada’s kitchen. The telephone stands beside her open ledger and a blue candle slip.":
+   key==="workTin"?"Ada’s shop. A green sewing tin with a brass lid sits between the extension phone and a delivery form.":
+   key==="pinprick"?"Ada’s shop. A pin sticks out from under the brass lid. A spool of red thread rests on the tea towel.":
    place==="road"?"County Road 6: a bus stops before a stone bridge over the reservoir; valley slopes cradle the distant village":placeNames[place];
  return `<figure class="scene-art${compact?" scene-art-inline":""}" data-place="${place}" data-light="${light}" data-sun="${time.up?"up":"down"}" role="img" aria-label="${esc(label+(visibleNames.length?" · "+visibleNames.join(", "):""))}">${backdrop(place,light,key,time)}
  <figcaption class="scene-art-label">${esc(placeNames[place])}</figcaption>
