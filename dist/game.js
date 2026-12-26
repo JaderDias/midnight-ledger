@@ -599,7 +599,6 @@ function boot(){
   }
   restart.addEventListener("click",restartGame);
   document.querySelector("#rules").addEventListener("click",()=>help.showModal());
-  document.addEventListener("keydown",ev=>{if(storyLayout.hidden||help.open||character.open||lockDialog.open||ev.target?.closest?.("input,select,textarea,[contenteditable]")||ev.repeat||ev.altKey||ev.ctrlKey||ev.metaKey||!/^[1-9]$/.test(ev.key))return;select(Number(ev.key)-1);});
+  document.addEventListener("keydown",ev=>{if(document.querySelector("#bellwick").hidden||storyLayout.hidden||help.open||character.open||lockDialog.open||ev.target?.closest?.("input,select,textarea,[contenteditable]")||ev.repeat||ev.altKey||ev.ctrlKey||ev.metaKey||!/^[1-9]$/.test(ev.key))return;select(Number(ev.key)-1);});
   render();
 }
-if(typeof document!=="undefined")boot();

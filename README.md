@@ -2,6 +2,23 @@
 
 [Play The Midnight Ledger](https://jaderdias.github.io/midnight-ledger/)
 
+## Story collection
+
+Choose any story from the menu. **Stories** returns to the collection without resetting the active game. Each card shows its setting and a separate resume or replay state.
+
+| Game setting | Story | Comic publication |
+| --- | --- | --- |
+| Spring 2003 | [Giovanni](https://jaderdias.github.io/midnight-ledger/#giovanni) · The Machiavelli Conundrum | January 2003 |
+| Summer 2003 | [Isabel](https://jaderdias.github.io/midnight-ledger/#isabel) · The Road Back | January 2003 |
+| Autumn 2003 | [Lucita](https://jaderdias.github.io/midnight-ledger/#lucita) · The Succubus Club | September 2003 |
+| 2026 | [Bellwick](https://jaderdias.github.io/midnight-ledger/#bellwick) · The Midnight Ledger | Original game |
+
+The three unofficial adaptations use an illustrative calendar because the comics leave the exact years open. The order introduces Isabel in Giovanni before her summer festival in Beijing. Lucita looks back at the 1993 attack in Chicago. Bellwick’s twenty-seven-year gap follows a photograph from 1999. [Comic publication listing](https://www.keycollectorcomics.com/series/vampire-the-masquerade-1,95063/).
+
+The short stories have fixed protagonists and two scores each. Choose an action or press its number. Higher scores unlock further decisions. Each story has three endings, including alternate outcomes created for the game. Field notes let you review earlier scenes. Restart affects only the story you’re playing. The adaptations use new prose and original SVG scenes. See the collection menu for creative credits.
+
+## Bellwick
+
 After twenty-seven years away, you return to Bellwick with a letter from a solicitor. Your aunt Ada is missing. Her shop is still stocked, her bills are paid, and the bus driver refuses to take you across the causeway.
 
 ## Playing
@@ -43,7 +60,7 @@ The people you protect, your exposure, and agreements with local factions can af
 
 ## Saves and hosting
 
-Reopening the game resumes the current save. Confirming **Restart** clears the story, backstory answers and all town progress, including purchases, managers, inventory changes, leads and elapsed days. When you take the keys again, you start on day 1 with £200 and only Ada’s shop. Your character’s name, gender, orientation, theme and any unlocked replay option stay available. Upgrading an older save does not trigger a restart.
+Choosing Bellwick resumes the existing campaign and town save. Confirming **Restart** clears the story, backstory answers and all town progress, including purchases, managers, inventory changes, leads and elapsed days. When you take the keys again, you start on day 1 with £200 and only Ada’s shop. Your character’s name, gender, orientation, theme and any unlocked replay option stay available. Upgrading an older save does not trigger a restart.
 
 Publish the contents of `dist/` on a static web server, or keep the directory together and open `dist/index.html` locally. There is no build step, backend or external asset service. The live page uses the existing GitHub Pages publishing branch.
 

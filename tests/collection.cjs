@@ -1,0 +1,79 @@
+"use strict";
+const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
+const index=fs.readFileSync("dist/index.html","utf8");
+const scripts=Array.from(index.matchAll(/<script\b[^>]*\bsrc="([^"?#]+)/g),([,file])=>
+  new vm.Script(fs.readFileSync("dist/"+file,"utf8"),{filename:file}));
+const saves=new Map();
+function page(hash="") {
+  const elements=new Map();
+  function get(id) {
+    if (!elements.has(id)) elements.set(id,{
+      hidden:false,dataset:{},options:[{value:""}],innerHTML:"",value:"",parentElement:{},
+      elements:{namedItem:get},querySelector:get,querySelectorAll:()=>[],getElementById:get,
+      focus(){},scrollTo(){},scrollIntoView(){},setAttribute(){},insertAdjacentHTML(){},
+      addEventListener(name,fn){this[name]=fn;}
+    });
+    return elements.get(id);
+  }
+  for(const [tag,id] of index.matchAll(/<[^>]*\bid="([^"]+)"[^>]*>/g))get("#"+id).hidden=/\bhidden\b/.test(tag);
+  const document=get("document"),window=get("window"),location={hash};
+  document.documentElement=get("html");
+  let approve=false;
+  const ctx=vm.createContext({document,window,location,confirm:()=>approve,
+    localStorage:{getItem:k=>saves.get(k)??null,setItem:(k,v)=>saves.set(k,v)}});
+  for (const script of scripts) script.runInContext(ctx);
+  document.DOMContentLoaded();
+  return {
+    route(to){location.hash="#"+to;window.hashchange();},
+    press(key){const e={key};document.keydown?.(e);window.keydown(e);},
+    restart(ok){approve=ok;get("#restart-book").click();},
+    html:()=>get("#collection").innerHTML,
+    get,ctx
+  };
+}
+let p=page();
+const menu=p.html();
+assert.match(menu,/Choose a story/);
+let last=-1;
+for(const date of ["Spring 2003","Summer 2003","Autumn 2003","2026"]){
+  const pos=menu.indexOf(date);
+  assert(pos>last);
+  last=pos;
+}
+assert.equal(saves.size,0);
+p.route("bellwick");
+p.press("1");
+const original=new Map(saves);
+assert(original.has(vm.runInContext("KEY",p.ctx)));
+p.route("giovanni");
+assert.match(p.html(),/Two beds/);
+p.press("1");
+assert.match(p.html(),/An address in pencil/);
+p.route("isabel");
+p.press("2");
+p.route("lucita");
+p.press("1");
+p=page("#giovanni");
+assert.match(p.html(),/An address in pencil/);
+p.restart(false);
+assert.match(p.html(),/An address in pencil/);
+p.restart(true);
+assert.match(p.html(),/Two beds/);
+p.route("isabel");
+assert.match(p.html(),/Three emperors/);
+p.route("lucita");
+assert.match(p.html(),/Visiting hours/);
+p.route("stories");
+assert.equal(p.html().match(/Resume · 1 decision →</g).length,3);
+for(const [k,v] of original) assert.equal(saves.get(k),v);
+for(const id of ["giovanni","isabel","lucita"]){
+  p.route(id);
+  for(let n=0;n<16 && !p.html().includes("data-replay");n++) p.press("1");
+  assert.match(p.html(),/data-replay/);
+  p=page("#"+id);
+  assert.match(p.html(),/data-replay/);
+  p.route("stories");
+}
+assert.equal(p.html().match(/View ending/g).length,3);
+for(const [k,v] of original) assert.equal(saves.get(k),v);
+console.log("Calendar, campaign isolation, keyboard, switching, resume, restart and ending saves passed.");

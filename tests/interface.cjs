@@ -28,7 +28,7 @@ function page(){
   for(const [tag,id] of index.matchAll(/<[^>]*\bid="([^"]+)"[^>]*>/g))get("#"+id).hidden=/\bhidden\b/.test(tag);
   const document=get("document");
   document.documentElement=get("html");
-  const ctx=vm.createContext({document,confirm:message=>{prompt=message;return agree;},localStorage:{getItem:k=>saves.get(k)??null,setItem:(k,v)=>saves.set(k,v)}});
+  const ctx=vm.createContext({document,location:{hash:"#bellwick"},window:{addEventListener(){}},confirm:message=>{prompt=message;return agree;},localStorage:{getItem:k=>saves.get(k)??null,setItem:(k,v)=>saves.set(k,v)}});
   const random=value=>vm.runInContext("Math.random=()=>"+value,ctx);
   random(0.75); // Successful dice without a pair of tens.
   for(const script of scripts)script.runInContext(ctx);
