@@ -173,76 +173,106 @@ const Chronicles = (() => {
     tracks:["Hunt","Candour"],
     advice:"A clean hunt earns control of the club’s cages. Tell Mariko the truth to learn what she wants. Four in both can save a life. Some shortcuts cost you the pack’s trail.",
     scenes:{
-      start:scene("Level four","Chicago · Wednesday, 10.45 pm",{width:935, height:216, alt:"A werewolf bears down on Lucita between parked cars"},
-        "In the polished flank of a parked car you see a man drop to all fours. By the time he reaches the next car he’s too big to pass between them.|You’re Lucita de Aragón, of Clan Lasombra. When you reach for the dark beneath a sedan, it reaches back. A rope of shadow catches the first werewolf across the ribs. You hear something go.|“Josh!” The pack leader, Daniel, abandons the chase to lift his friend. Your employer was very particular about bringing the Garou in alive.",
-        pick("Follow Daniel’s car to the emergency clinic.","clinic","He drives with one arm across Josh’s chest to keep him upright.",{Hunt:1}),
-        pick("Leave a number for Daniel on the windscreen.","call","You write it with one finger in the steam on the glass.")),
-      clinic:scene("Visiting hours","Chicago · The clinic",{width:845, height:282, alt:"Lucita leaning over a hospital bed"},
-        "A curtain on plastic rings separates Josh from a cop with a broken thumb. Josh is back in human shape. A little silver syringe lies in the hollow of your palm.|There’s a necklace on the bedside cabinet. You remember Daniel winding it round Josh’s hand in the car.",
-        pick("Sedate Josh. Take the necklace as bait.","contract","The orderly accepts a transfer form. A van from the club collects Josh at the loading dock.",{Hunt:1}),
-        pick("Tell Josh who hired you. Ask him to get Daniel out of town.","contract","“He won’t leave without me.” He gives you the necklace to prove you spoke.",{Candour:1})),
-      call:scene("A voice from the payphone","Chicago · Lower Wacker Drive",{width:242, height:411, alt:"A member of the pack by a car"},
-        "“Name your price,” Daniel says. Every few seconds a train drowns him out. You know the station and the only working phone on the platform.|“For what?”|“For leaving the boy in that hospital alone.”",
-        pick("Trade the boy’s safety for a meeting with the pack.","contract","He gives you an alley and a time. You make him repeat both over the next train.",{Hunt:1}),
-        pick("Tell him there’s a bounty on every one of them.","contract","Daniel asks who’s paying. You offer him a drink if he lives long enough to find out.",{Candour:1})),
-      contract:scene("Guest list","Chicago · Thursday · The Succubus Club",{width:542, height:419, alt:"The proprietor at her desk"},
-        "Sennuwy draws a fingernail down a seating plan. Ten years ago, in 1993, werewolves and the Sabbat tore through Chicago. The Succubus Club went down with them. On Sunday the vampires of the city will be invited back for a private reckoning.|“I want them breathing when the curtains open.” She puts a key on the plan.|Your pager vibrates. Mariko, the mortal who manages your investments, has finally agreed to meet you in person.",
-        pick("Inspect the cages before you accept the key.","dinner","One key for the whole bank. You have a copy cut on the way to dinner.",{Hunt:1}),
-        pick("Call Mariko and tell her your work could put her at risk.","dinner","“I’ve seen your portfolio,” she says. “I’d like to hear you explain that in person.”",{Candour:1})),
-      dinner:scene("A bad investment","Chicago · Friday, 8.30 pm · Azteka’s",{width:377, height:453, alt:"Lucita arrives at the restaurant"},
-        "Mariko puts a red line through a column of figures. “You told me never to buy a company that depends on one person. Then you put me in charge of everything.”|You’ve been listening to her voice on the telephone for years. In person you notice how she waits out a silence. You have to stop yourself counting the beats at her throat.|In all your centuries you’ve never made a childe. On the way here you caught yourself rehearsing the invitation.",
-        pick("Let her see the date on your first account.","account","She holds the paper up to the candle to look for a watermark."),
-        pick("Close the folder. Ask her to go dancing on Sunday.","alley","She writes her home number on the bill. Outside you catch the scent of wet fur.",{Hunt:1})),
-      account:scene("Compound interest","Chicago · Azteka’s",{width:333, height:393, alt:"Mariko checks a file"},
-        "“Either you’re the fourth woman in your family to sign her name that way or you were making deposits before my grandmother was born.”|“Which would worry you more?”|“The first. Have you any idea how much work a succession like that makes for me?”|When she laughs you let her see your teeth. She stops laughing.",
-        pick("Tell her what you are. Give her the weekend to decide about the dance.","alley","She takes the account sheet with her. “I’ll call on Sunday. Don’t call me first.”",{Candour:2}),
-        pick("Say you’ll explain on Sunday. Get her a cab home.","alley","You memorise the plates of the two cars that follow her cab.",{Hunt:1})),
-      alley:scene("The second car","Chicago · Saturday · Behind the club",{width:935, height:258, alt:"Lucita faces a charging werewolf"},
-        "You turn into the alley and find the pack waiting. Daniel’s people know what a Lasombra can do in the dark. They’ve brought a bank of work lights and a portable generator.|A woman is watching from the second car. You recognise Chloe, the vampire Tyler made. A strip of photographs hangs from the mirror. Chloe and Mariko in a booth at the pier, pulling four ridiculous faces.",
-        pick("Put a bullet through the fuel line. Take the pack in the dark.","dance","When the van leaves for the club, Daniel alone is missing from your count.",{Hunt:2}),
-        pick("Kill the lights at the switch. Follow Chloe.","friend","The club’s men net several wolves. You lose Daniel’s trail in the rush.",{Hunt:-1})),
-      friend:scene("The extension","Chicago · Outside Mariko’s building",{width:303, height:364, alt:"Chloe on a payphone"},
-        "Through the open window you hear Chloe on the answering machine. “I thought Sundays were ours.” A click. Mariko has picked up the extension.|“One night, Chloe. You’ve cancelled on me every sunny afternoon since I’ve known you.”|On the pavement below, Tyler takes the phone out of her childe’s hand. “You do not have my leave to turn that girl.”",
-        pick("Leave Mariko a warning about Chloe.","dance","She calls you after sunset on Sunday. Her first question is whether she can still trust you.",{Candour:2}),
-        pick("Ask Tyler to keep her childe away from the club.","dance","Tyler gives you the number of the man watching the service entrance.",{Hunt:1})),
-      dance:scene("One slow number","Chicago · Sunday · The dance floor",{width:596, height:625, alt:"Two women at the club"},
-        "Mariko kicks off her shoes and tucks them under your chair. For one song the job is somewhere else. Then her cheek brushes yours.|“You’re cold. Chloe’s cold too.”|At the far end of the floor a tall man in a borrowed dinner jacket is trying to catch your eye. Daniel. The bulge under his arm spoils the line of the suit.",
-        pick("Take Mariko somewhere quiet. Tell her what an Embrace costs.","terms","She carries her shoes up to the mezzanine by their straps.",{Candour:1}),
-        pick("Have her driven home. Set a trap in the empty ballroom.","blanks","The driver rings from her lobby. He saw her get into the lift.",{Hunt:1})),
-      terms:scene("Her conditions","Chicago · The mezzanine",{width:208, height:270, alt:"Mariko on the mezzanine"},
-        "“I’d have to drain you. You’d die. Then I’d give you some of my blood. You’d wake hungry and you’d never see the sun again.”|Mariko waits a long time. “If I say no, will you still come to dinner on Friday?”|You think of your sire, Monçada. You can’t remember him ever asking you anything he didn’t already know the answer to.",
-        pick("“Yes. Friday, eight-thirty. And I’ll ask again before I do anything.”","blanks","“Good. I want to be awake when I answer.” She takes a cab home.",{Candour:1}),
-        pick("Admit you don’t know. Have the driver take her home.","blanks","“Thank you for telling me.” On the way out she points out Daniel’s lookout.",{Hunt:1})),
-      blanks:scene("A convincing death","Chicago · The ballroom",{width:333, height:320, alt:"Daniel with his weapon drawn"},
-        "Daniel kicks the doors in. Three shots. Your body hits the boards exactly as rehearsed. The club’s gunman used blanks. Daniel comes close enough to make sure.|You drive the stun gun into his side. He falls beside you. Under the stage, the cage lift starts to climb.|Your phone lights up. Mariko’s number. Over the line a cup breaks and a woman says, “Hold still, you’ll make it worse.”",
-        pick("Leave the fee. Go straight to the apartment.","bite","The doorman is pointing at the stairs before you get through the door.",{Candour:1}),
-        pick("Collect payment and get the override for the lift.","bite","Sennuwy signs for Daniel. You take the service exit two steps at a time.",{Hunt:1}),
-        pick("Open the cages and take Daniel with you to stop Chloe.","rescue","You give Daniel the address. “My sister’s a nurse. She lives in that building.” He grabs his coat.",{},{Hunt:4,Candour:4})),
-      bite:scene("The broken cup","Chicago · Mariko’s apartment",{width:462, height:512, alt:"Lucita bending over Mariko on the sofa"},
-        "Chloe slips down the fire escape with Mariko’s blood on her mouth. She’s fled before she could finish the Embrace. Mariko is breathing, shallow and fast. You lay her on the bed and press a towel to the wound.|On the telephone table is a photograph of Mariko’s father. You reach for it to turn it face down. Monçada used to do that to your pictures.|For months you’ve been trying to fill his empty chair. You’d even picked out someone to sit at his feet.",
-        pick("Keep pressure on the wound and call an ambulance.","medic","The dispatcher asks you to count the breaths out loud.",{},{Candour:4}),
-        pick("Get the neighbour to stay with her. Go back for Chloe.","curtain","A woman in a dressing gown takes over the towel. You tell her to call an ambulance and lock the door.")),
-      curtain:scene("Sunday, 11.58 pm","Chicago · The Succubus Club",{width:227, height:327, alt:"The hostess addresses her guests"},
-        "The curtain rises on cages. Sennuwy raises a glass to 1993 and hands her guests the keys. The first scream cuts through the applause.|Tyler pushes Chloe towards you. “I warned her. Whatever you do now is between the two of you.”|“She asked me to stay,” Chloe says. “She didn’t want to be alone.”",
-        pick("Take Chloe back to see what she’s done.","wolf","You make her climb the stairs. Outside Mariko’s door you can hear claws scoring the wood."),
-        pick("Drop the cage lift below the stage. Offer Daniel a truce.","medic","You trade an unlocked service gate for safe passage to the hospital. Tyler takes Chloe back.",{},{Hunt:5})),
-      wolf:scene("The last wolf","Chicago · The third floor",{width:462, height:296, alt:"A shadow in the shattered window"},
-        "The neighbour has fled. Outside, a siren is getting closer. You make Chloe look at the bed. When she turns on you, the dark closes round her throat. By the time it opens there’s only ash on the carpet.|The last free wolf comes through the door behind you. You drive it back through the window, but a sweep of its claws has opened Mariko’s side.|You bite your wrist. One swallow could bring her back. In the glass you can almost see Monçada watching you decide.",
-        pick("Close your hand over the wound in your wrist.","shadow","You put your ear beside her mouth. She can no longer answer you."),
-        pick("Keep her awake long enough to ask her yourself.","ask","You say her name the way you did on the telephone. Her eyes open.",{},{Candour:3})),
-      ask:scene("Friday at eight-thirty","Chicago · Beside the bed",{width:323, height:528, alt:"Lucita looks down at Mariko"},
+      start:scene("Level four","Wednesday, 10.45 pm · Chicago · Parking garage",{width:935, height:216, alt:"A werewolf bears down on Lucita between parked cars"},
+        "In the polished flank of a parked car you see a man drop to all fours. By the time he reaches the next car he’s too big to pass between them.|You’re Lucita de Aragón, of Clan Lasombra. When you reach for the dark beneath a sedan, it reaches back. A rope of shadow catches the first werewolf across the ribs. You hear something go.|“Josh!” The pack leader, Daniel, abandons the chase to lift his friend. Daniel bundles Josh into a car. You let them go. Sennuwy, the vampire who runs the Succubus Club, is paying you to deliver the whole pack alive by midnight on Sunday. You need Daniel to lead you to the others.",
+        pick("Follow Daniel’s car to the emergency clinic.","clinic","You follow his tail lights down four ramps and across town. Daniel gets Josh through the clinic doors, then heads out to move the car. You slip through the ambulance entrance.",{Hunt:1}),
+        pick("Leave a number for Daniel on the windscreen.","call","Before Daniel gets behind the wheel, you tuck your card under his wiper. On the back you’ve written, “Call me about Josh.” Forty-five minutes later, parked under the streetlights on Lower Wacker, you get a call.")),
+      clinic:scene("Visiting hours","Wednesday, 11.30 pm · Emergency clinic",{width:845, height:282, alt:"Lucita leaning over a hospital bed"},
+        "A curtain on plastic rings separates Josh from a cop with a broken thumb. Josh is back in human shape. A little silver syringe lies in the hollow of your palm.|There’s a necklace on the bedside cabinet. You saw Daniel wrap it round Josh’s hand before he went out. Josh catches you looking. “He gave it to me the night I joined the pack.”",
+        pick("Sedate Josh. Take the necklace as bait.","contract","Josh’s eyes close as you empty the syringe. You pocket the necklace and sign a false transfer order. Once the club’s van has Josh, you call Sennuwy. She wants to hear your plan in person tomorrow night.",{Hunt:1}),
+        pick("Tell Josh who hired you. Ask him to get Daniel out of town.","contract","“Daniel won’t leave without me.” Josh presses the necklace into your hand. “Show him this. He’ll listen.” You leave Josh in the care of the night nurse. Tomorrow you’ll have to explain the empty van to Sennuwy.",{Candour:1})),
+      call:scene("A voice from the payphone","Wednesday, 11.30 pm · Lower Wacker Drive",{width:242, height:411, alt:"A member of the pack by a car"},
+        "“Name your price,” Daniel says when you answer. Every few seconds a train drowns him out. You know the station and the only working payphone on the platform.|“For what?”|“For leaving the boy in that hospital alone.”",
+        pick("Trade the boy’s safety for a meeting with the pack.","contract","“Leave Josh alone and I’ll bring the others. Saturday at ten, behind the club.” You promise. You ask Sennuwy for a meeting on Thursday. You’ll have to sell her on a pack one wolf short.",{Hunt:1}),
+        pick("Tell him there’s a bounty on every one of them.","contract","“Who’s paying?” You give him the name of the club and tell him to get his people out of Chicago. When you hang up, there’s a message from Sennuwy asking for a progress report tomorrow night.",{Candour:1})),
+      contract:scene("Guest list","Thursday night · The Succubus Club",{width:542, height:419, alt:"The proprietor at her desk"},
+        past => [
+          past.clinic===0 ? "You lay Josh’s necklace on Sennuwy’s desk. “Daniel will come for this. Have your men ready behind the club on Saturday.”" :
+          past.clinic===1 ? "“You let him go?” Sennuwy asks. You show her the necklace. “If I’d taken him, Daniel would have come here shooting. Give me until Saturday to bring him in.”" :
+          past.call===0 ? "“Josh stays in hospital,” you tell Sennuwy. “That was the price of getting Daniel here on Saturday.” She crosses one name off the list. “It comes out of your fee.”" :
+          "Sennuwy turns her security monitor towards you. Daniel is outside, photographing the loading bay. “Someone told him where to find me.” You keep your eyes on the screen. He’s chosen to fight.",
+          "She unrolls a seating plan. Ten years ago, werewolves and the Sabbat tore through Chicago. The Succubus Club went down with them. On Sunday the vampires of the city will be invited back for a private reckoning.",
+          "“The cages go under the stage. I want the wolves breathing when the curtain goes up.” She puts a key on the plan.",
+          "Your pager vibrates. Mariko, the mortal who manages your investments, has finally agreed to meet you in person. Dinner tomorrow at Azteka’s. You’ve spent years wondering what you’d say to her."
+        ].join("|"),
+        pick("Inspect the cages before you accept the key.","dinner","You try the key in every lock. It opens them all. On Friday evening you have a copy cut, then take a cab to Azteka’s. You recognise Mariko by the red pencil tucked behind her ear.",{Hunt:1}),
+        pick("Call Mariko and tell her your work could put her at risk.","dinner","“I’ve seen your portfolio,” she says. “Explain the dangerous part over dinner.” On Friday she’s waiting at Azteka’s with two glasses of water and a folder with your name on it.",{Candour:1})),
+      dinner:scene("A bad investment","Friday, 8.30 pm · Azteka’s",{width:377, height:453, alt:"Lucita arrives at the restaurant"},
+        "Mariko puts a red line through a column of figures. “You told me never to buy a company that depends on one person. Then you put me in charge of everything.”|You’ve been listening to her voice on the telephone for years. In person you notice how she waits out a silence. You have to stop yourself counting the beats at her throat.|You meant to ask her to dance at the club on Sunday, before the private party. Now you’re thinking about a second invitation. In all your centuries you’ve never made a childe. How do you ask someone if she’d like to be a vampire?",
+        pick("Let her see the date on your first account.","account","You slide the oldest deposit slip across the table. Mariko checks the date, then the signature. She holds it up to the candle to look for a watermark."),
+        pick("Close the folder. Ask her to go dancing on Sunday.","alley","“One dance. Then you tell me what you do for a living.” She writes her number on the bill. Outside, a man from Daniel’s pack watches you put her in a cab.",{Hunt:1})),
+      account:scene("Compound interest","Friday · Over dessert at Azteka’s",{width:333, height:393, alt:"Mariko checks a file"},
+        "“Either you’re the fourth woman in your family to sign her name that way or you were making deposits before my grandmother was born.”|“Which would worry you more?”|“The first. Have you any idea how much work a succession like that makes for me?”|You ask if she’ll come dancing with you on Sunday. “Only if you tell me how old you are.” When she laughs you let her see your teeth. She stops laughing.",
+        pick("Tell her what you are. Give her the weekend to decide about the dance.","alley","“I’m a vampire, Mariko.” She folds the slip into a neat square. “I’ll call on Sunday. Don’t call me first.” You wait at the kerb until her taxi turns the corner.",{Candour:2}),
+        pick("Say you’ll explain on Sunday. Get her a cab home.","alley","“Sunday, then. One dance and a straight answer.” You walk her to the taxi and take down the number of the car that follows it.",{Hunt:1})),
+      alley:scene("The second car","Saturday, 10 pm · Behind the Succubus Club",{width:935, height:258, alt:"Lucita faces a charging werewolf"},
+        past => [
+          past.clinic===0 ? "On Saturday you send Daniel the necklace in a matchbox. Inside the lid you write, “Come for Josh. Club loading bay. Ten tonight.” At ten, headlights sweep across the loading bay." :
+          past.clinic===1 ? "On Saturday you call Daniel and offer to return Josh’s necklace. At ten he pulls up beside the loading bay. You pass it through his window. “Josh said you’d listen,” you tell him. “Take him and go.” Daniel looks up at the windows. He’s spotted Sennuwy’s men." :
+          past.call===0 ? "You’re at the loading bay a minute early for your meeting. “You kept your word about Josh,” Daniel says, stepping out of the first car. “Now let’s see who’s hiding in that van.”" :
+          "On Saturday the doorman calls. Daniel’s back with the pack. By the time you get to the loading bay they’ve cut the phone line and blocked both ends of the alley.",
+          "Daniel whistles. A generator sputters to life and work lights blaze down the alley. The pack know what a Lasombra can do in the dark. Your shadow shrinks to a puddle under your shoes.",
+          "A second car pulls up behind Daniel’s. You know the driver. Chloe, a young vampire whose sire, Tyler, is upstairs with Sennuwy. A strip of photographs swings from Chloe’s mirror. In all four, she’s cheek to cheek with Mariko."
+        ].join("|"),
+        pick("Put a bullet through the fuel line. Take the pack in the dark.","dance","The generator coughs out. Your shadows pin the wolves while the club’s men drag them inside. Daniel gets away. Before dawn you have Sennuwy’s gunman put a box of blanks aside. Daniel will come back for his pack.",{Hunt:2}),
+        pick("Kill the lights at the switch. Follow Chloe.","friend","In the dark the club’s men net several wolves. Daniel gets away while you follow Chloe’s tail lights to Mariko’s street. She parks by a payphone. A second pair of footsteps stops just behind her.",{Hunt:-1})),
+      friend:scene("The extension","Saturday, 10.30 pm · Outside Mariko’s building",{width:303, height:364, alt:"Chloe on a payphone"},
+        "Chloe dials. Through Mariko’s open window you hear the answering machine take the call. “I thought Sundays were ours.” A click as Mariko picks up.|“One night, Chloe. You’ve cancelled on me every sunny afternoon since I’ve known you.”|Tyler steps out of the doorway behind Chloe and takes the receiver from her. “You do not have my leave to turn that girl.”",
+        pick("Leave Mariko a warning about Chloe.","dance","You leave a message warning Mariko that Chloe means to turn her. When Mariko calls on Sunday she asks, “Can I trust you?” You tell her to pick a public place. “Your club,” she says. “In front of everybody.”",{Candour:2}),
+        pick("Ask Tyler to keep her childe away from the club.","dance","Tyler calls the doormen herself and gives them Chloe’s description. On Sunday Mariko rings to confirm your date. You arrange to meet under the mirror ball, well before Sennuwy’s guests arrive.",{Hunt:1})),
+      dance:scene("One slow number","Sunday, 11 pm · The Succubus Club",{width:596, height:625, alt:"Two women at the club"},
+        past => [
+          past.alley===0 ? "On Sunday evening Mariko calls. “Does that offer of a dance still stand?” You give her the club’s address. At eleven you find her under the mirror ball. You ask about the photographs. “Chloe’s my best friend. Why?”" : past.friend===0 ? "Under the mirror ball Mariko offers you her hand. “I came because I want to hear this from you. What would Chloe have to do to turn me?”" : "Mariko’s waiting under the mirror ball. “Chloe tried to come with me,” she says. “What did she do to get herself barred?”",
+          "The dance floor is still open to the public. Behind the velvet rope, Sennuwy’s men are setting up for midnight. Mariko kicks off her shoes and tucks them under your chair.",
+          past.account===0 ? "Her cheek brushes yours. “Chloe’s skin feels just like yours. Is she a vampire too?” You nod. Mariko misses a step." : "Her cheek brushes yours. “You’re cold. Chloe’s cold too.” You owe her a straight answer. “We’re both vampires, Mariko.”",
+          "At the far end of the floor a tall man in a borrowed dinner jacket lifts his lapel just enough to show you a gun. Daniel has come for the prisoners."
+        ].join("|"),
+        pick("Take Mariko somewhere quiet. Tell her what an Embrace costs.","terms","You signal the bouncer to keep Daniel on the public side of the rope. Mariko carries her shoes upstairs. “Start with what happens to me,” she says.",{Candour:1}),
+        pick("Have her driven home. Set a trap in the empty ballroom.","blanks","You give Mariko her shoes and put her in the club car. When the driver calls from her lobby to say she’s safely upstairs, you send word to Daniel that you’ll meet him in the ballroom.",{Hunt:1})),
+      terms:scene("Her conditions","Sunday · Above the dance floor",{width:208, height:270, alt:"Mariko on the mezzanine"},
+        "“It’s called the Embrace. I’d have to drain you. You’d die. Then I’d give you some of my blood. You’d wake hungry and you’d never see the sun again.”|Mariko waits a long time. “If I say no, will you still come to dinner on Friday?”|You think of your sire, Monçada. You can’t remember him ever asking you anything he didn’t already know the answer to.",
+        pick("“Yes. Friday, eight-thirty. And I’ll ask again before I do anything.”","blanks","“Good. I want to be awake when I answer.” You see her into a taxi and ask her to ring when she’s home. Downstairs, Daniel’s demanding to see his pack. You tell the bouncer to send him to the ballroom.",{Candour:1}),
+        pick("Admit you don’t know. Have the driver take her home.","blanks","“Thank you for telling me.” On her way to the car she points out Daniel’s lookout at the bar. You lean over his shoulder. “Tell Daniel he can have his friends back. Ballroom. Come alone.”",{Hunt:1})),
+      blanks:scene("A convincing death","Sunday, 11.35 pm · The club’s private ballroom",{width:333, height:320, alt:"Daniel with his weapon drawn"},
+        past => [
+          "The ballroom is empty except for you and Sennuwy’s gunman. “When Daniel comes in,” you tell him, “aim at me. Let him see me fall.” He shows you the blanks in his revolver.",
+          "Daniel kicks the doors in. Three shots. Your body hits the boards. He steps over you to reach the cage lift. You drive the stun gun into his side. He falls beside you.",
+          "As the guards buckle Daniel into the last cage, your phone rings. Mariko’s number. A cup breaks. You hear Mariko gasp, “Chloe, get off me.” Then the line goes dead.",
+          (past.contract===0 ? "You’ve still got the duplicate key." : "The guard leaves the key in the lock.")+" Daniel, coming round, hears you give the driver Mariko’s address. “My sister lives there. I know a quicker way in.”"
+        ].join("|"),
+        pick("Leave the fee. Go straight to the apartment.","bite","You leave Sennuwy holding your pay envelope and run the three blocks to Mariko’s building. The doorman points upstairs. On the third floor you find her door standing open.",{Candour:1}),
+        pick("Collect payment and get the override for the lift.","bite","Sennuwy signs for Daniel and hands you the envelope and the lift override. By the time you reach Mariko’s building, the doorman has already heard the scream. You run up to the third floor.",{Hunt:1}),
+        pick("Open the cages and take Daniel with you to stop Chloe.","rescue","You unlock the cages. Daniel sends the pack out through the loading bay and leads you across the adjoining roofs. He rings his sister on the way. “She’s a nurse. She’ll meet us on the stairs.”",{},{Hunt:4,Candour:4})),
+      bite:scene("The broken cup","Sunday, 11.45 pm · Mariko’s apartment",{width:462, height:512, alt:"Lucita bending over Mariko on the sofa"},
+        "Chloe looks up from the sofa with Mariko’s blood on her mouth. Before you can reach her she’s out of the window and down the fire escape. You hear her on her phone. “Tyler, I’ve done something awful.”|Mariko is still breathing. Chloe drained her but ran before giving her blood in return. You carry Mariko to bed and press a towel to the wound.|There’s a photograph of Mariko’s father by the telephone. You reach to turn it face down. Your sire, Monçada, used to do that to your pictures.|Your phone buzzes. A message from Tyler. “I’ve brought Chloe to the stage door. Come and get her.” The neighbour knocks to ask about the noise.",
+        pick("Keep pressure on the wound and call an ambulance.","medic","The dispatcher has you count Mariko’s breaths aloud until the paramedics take over. You ride beside her to County. The operating theatre doors swing shut between you.",{},{Candour:4}),
+        pick("Get the neighbour to stay with her. Go back for Chloe.","curtain","The neighbour takes over the towel and calls an ambulance. You hear her give the address before you leave. You run back to the club and find Tyler holding Chloe by the stage door.")),
+      curtain:scene("Sunday, 11.58 pm","Sunday · The Succubus Club",{width:227, height:327, alt:"The hostess addresses her guests"},
+        past => [
+          "The curtain rises on cages. Sennuwy raises a glass to the dead of 1993 and hands her guests the keys. The first scream cuts through the applause.",
+          "Tyler pushes Chloe towards you. “I warned her. Whatever you do now is between the two of you.”",
+          "“She asked me to stay,” Chloe says. “She didn’t want to be alone.”",
+          (past.blanks===1 ? "Your thumb finds the lift override in your pocket." : "The stagehand leaves the lift controls to join the crowd.")+" Daniel catches your eye through the bars. “One of mine’s out. He followed you to the girl’s flat. Let us go and I’ll call him off.”"
+        ].join("|"),
+        pick("Take Chloe back to see what she’s done.","wolf","You drag Chloe out past the doorman and back up Mariko’s street. The neighbour runs past you on the stairs. From the third floor comes the sound of claws scoring the door."),
+        pick("Drop the cage lift below the stage. Offer Daniel a truce.","medic","You lower the cages out of sight and open the service gate. Daniel calls off the wolf outside Mariko’s door. You leave Chloe with Tyler and get back in time to ride with Mariko to County. They take her straight into surgery.",{},{Hunt:5})),
+      wolf:scene("The last wolf","Monday, just after midnight · Mariko’s apartment",{width:462, height:296, alt:"A shadow in the shattered window"},
+        "You chase the wolf down the landing and slam the door behind you. Outside, a siren is getting closer. You make Chloe look at the bed. When she turns on you, the dark closes round her throat. By the time it opens there’s only ash on the carpet.|The wolf doubles back and splinters the door. You drive it back through the window, but a sweep of its claws has opened Mariko’s side.|Mariko’s pulse is fading. You bite your wrist. To make her a vampire, you’d have to take the last of her blood and give her yours. Monçada made that decision for you once.",
+        pick("Close your hand over the wound in your wrist.","shadow","You cover the bite in your wrist and press both hands to Mariko’s side. When the paramedics burst in you move aside to give them room."),
+        pick("Keep her awake long enough to ask her yourself.","ask","You kneel beside the bed and say her name the way you did on the telephone. Her eyes open. “I can give you my blood,” you tell her. “But you have to choose now.”",{},{Candour:3})),
+      ask:scene("One more Friday","Monday · Beside Mariko’s bed",{width:323, height:528, alt:"Lucita looks down at Mariko"},
         "“Is this the part where I die?”|You tell her yes. She asks you to put the choice in plain words. You tell her what your blood would do. She listens with her eyes shut.|“I want another Friday. I know what I’m asking for, Lucita. Do you?”",
-        pick("Give her your blood. Stay for the waking.","childe","Her fingers close round your wrist of their own accord."),
-        pick("Tell her you can’t do it. Hold her hand.","shadow","She asks you to leave the lamp burning.")),
-      rescue:scene("Three flights","Chicago · Mariko’s building",{width:392, height:512, alt:"The car waiting in the street"},
-        "On the second landing Daniel scents the blood. You take the stairs in a single rush. Chloe has Mariko by the hair. Your shadow prises them apart.|Daniel’s sister pushes you both out of the way. “You in the expensive dress. Bring me the phone.”|From the carpet Mariko points at you. “She stays.”",
-        pick("Make the call and wait with her.","medic","You ride in the ambulance. Daniel takes the pack out of the city.")),
-      medic:scene("The visitor’s chair","Chicago · County hospital",{width:278, height:359, alt:"Mariko with the accounts"},
-        "The surgeon comes out in his socks. Someone’s walked away with his clogs. He tells you she’s going to live.|On Friday a nurse brings in two trays at eight-thirty. Mariko has ordered for you both. Under the second silver cover is the folder of accounts and a red pencil.|“You’re going to have to start doing some of this yourself,” she says."),
-      childe:scene("Opening balance","Chicago · The following night",{width:402, height:297, alt:"Lucita holding Mariko’s face"},
-        "You send the paramedics away. The next evening, Mariko wakes at the bottom of the wardrobe where you’ve hidden her from the sun. The first thing she hears is the man in the flat below cutting himself shaving.|“It hurts,” she says. “How do you stand it?”|You sit on the floor beside her. When you start to tell her how Monçada taught you, she stops you. “I asked how you do it.”"),
-      shadow:scene("The empty chair","Chicago · Before dawn",{width:318, height:459, alt:"Lucita with her back to the room"},
-        "The paramedics work on her for twenty minutes. When they stop, you draw the sheet up over Mariko’s shoulders. It takes two tries to say goodbye.|Halfway down the block you realise you’re still carrying her shoes. You set them together on the step and walk on.|The shadows of the railings reach after you, one by one.")
+        pick("Give her your blood. Stay for the waking.","childe","Mariko draws your wrist to her lips. You drink from her throat until her heart stops. For a moment she lies still. Then you feel her swallow."),
+        pick("Tell her you can’t do it. Hold her hand.","shadow","“Leave the lamp on,” she says. You hold her hand while the paramedics unpack their bags on the bed.")),
+      rescue:scene("Three flights","Sunday, 11.40 pm · Mariko’s building",{width:392, height:512, alt:"The car waiting in the street"},
+        "Daniel kicks open the roof door. On the landing he scents blood. You take the last flight down in a single rush. Chloe has Mariko by the hair. Your shadow prises them apart.|Daniel’s sister pushes you both out of the way. “You in the expensive dress. Bring me the phone.”|From the carpet Mariko points at you. “She stays.”",
+        pick("Make the call and wait with her.","medic","You call for an ambulance. Daniel and his sister keep Chloe away while you ride with Mariko to County. A nurse shows you where to wait outside the operating theatre.")),
+      medic:scene("The visitor’s chair","Later that night · County hospital",{width:278, height:359, alt:"Mariko with the accounts"},
+        "The surgeon comes out in his socks. Someone’s walked away with his clogs. He tells you she’s going to live.|On Friday evening at eight-thirty, a nurse brings in two trays. Mariko has ordered for you both. Under the second silver cover is the folder of accounts and a red pencil.|“You’re going to have to start doing some of this yourself,” she says."),
+      childe:scene("Opening balance","Monday after sunset · Mariko’s apartment",{width:402, height:297, alt:"Lucita holding Mariko’s face"},
+        "You hear the paramedics on the stairs and pull the dark across the bedroom door. They pass within a yard of you. Before sunrise you carry Mariko into the windowless walk-in wardrobe and shut yourself in beside her.|After sunset on Monday she wakes with her hand still round your wrist. The first thing she hears is the man in the flat below cutting himself shaving.|“It hurts,” she says. “How do you stand it?”|You sit up beside her. When you start to tell her how Monçada taught you, she stops you. “I asked how you do it.”"),
+      shadow:scene("The empty chair","Monday before dawn · Mariko’s street",{width:318, height:459, alt:"Lucita with her back to the room"},
+        "The paramedics work on her for twenty minutes. When they stop, you draw the sheet up over Mariko’s shoulders. It takes two tries to say goodbye.|At the door you pick up the shoes she wore to the dance. Halfway down the block you stop. You go back, set them together on her step and walk on.|The shadows of the railings reach after you, one by one.")
     }
   };
 
@@ -337,11 +367,18 @@ const Chronicles = (() => {
   const allowed = (state, choice) => Object.entries(choice.need).every(([k,n])=>state.scores[k]>=n);
   function replay(book, moves) {
     const scores = Object.fromEntries(book.tracks.map(k=>[k,0]));
-    const state = {node:"start", scores, history:[]};
+    // Resolve each scene with the choices already made when it was entered.
+    // The journal keeps that reading even after the player makes later decisions.
+    const past = {};
+    function reading(id) {
+      const scene = book.scenes[id];
+      return typeof scene.text === "function" ? {...scene,text:scene.text(past)} : scene;
+    }
+    const state = {node:"start", scene:reading("start"), scores, history:[]};
     if (!Array.isArray(moves)) return state;
     for (const index of moves) {
       if (!Number.isInteger(index)) break;
-      const from = book.scenes[state.node];
+      const from = state.scene;
       const choice = from.choices[index];
       if (!choice || !allowed(state,choice)) break;
       const changes = {};
@@ -351,7 +388,9 @@ const Chronicles = (() => {
         changes[k] = scores[k]-before;
       }
       state.history.push({from,choice,index,changes});
+      past[state.node] = index;
       state.node = choice.to;
+      state.scene = reading(state.node);
     }
     return state;
   }
