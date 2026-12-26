@@ -10,7 +10,7 @@ function page(hash="") {
     if (!elements.has(id)) elements.set(id,{
       hidden:false,dataset:{},options:[{value:""}],innerHTML:"",value:"",parentElement:{},
       elements:{namedItem:get},querySelector:get,querySelectorAll:()=>[],getElementById:get,
-      focus(){},scrollTo(){},scrollIntoView(){},setAttribute(){},insertAdjacentHTML(){},
+      showModal(){this.open=true;},close(){this.open=false;},focus(){},scrollTo(){},scrollIntoView(){},setAttribute(){},insertAdjacentHTML(){},
       addEventListener(name,fn){this[name]=fn;}
     });
     return elements.get(id);
@@ -35,7 +35,7 @@ let p=page();
 const menu=p.html();
 assert.match(menu,/Choose a story/);
 let last=-1;
-for(const date of ["Spring 2003","Summer 2003","Autumn 2003","2026"]){
+for(const date of ["World War II & 2002","Spring 2003","Summer 2003","Autumn 2003","2026"]){
   const pos=menu.indexOf(date);
   assert(pos>last);
   last=pos;
@@ -45,6 +45,21 @@ p.route("bellwick");
 p.press("1");
 const original=new Map(saves);
 assert(original.has(vm.runInContext("KEY",p.ctx)));
+p.route("beckett");
+assert.match(p.html(),/A man in the rain/);
+p.get("#collection").click({target:{closest:s=>s==="[data-panel]"}});
+assert(p.get("#panel-dialog").open);
+assert.match(p.get("#panel-detail").innerHTML,/beckett\/start.webp/);
+p.press("2");
+assert.match(p.html(),/A man in the rain/);
+p.get("#panel-dialog").close();
+p.press("2");
+p.press("1");
+assert.match(p.html(),/Beckett · World War II/);
+p=page("#beckett");
+assert.match(p.html(),/The rendezvous/);
+p.restart(true);
+p.route("bellwick");
 p.route("giovanni");
 assert.match(p.html(),/Two beds/);
 p.press("1");
@@ -66,7 +81,7 @@ assert.match(p.html(),/Visiting hours/);
 p.route("stories");
 assert.equal(p.html().match(/Resume · 1 decision →</g).length,3);
 for(const [k,v] of original) assert.equal(saves.get(k),v);
-for(const id of ["giovanni","isabel","lucita"]){
+for(const id of ["beckett","giovanni","isabel","lucita"]){
   p.route(id);
   for(let n=0;n<16 && !p.html().includes("data-replay");n++) p.press("1");
   assert.match(p.html(),/data-replay/);
@@ -74,6 +89,6 @@ for(const id of ["giovanni","isabel","lucita"]){
   assert.match(p.html(),/data-replay/);
   p.route("stories");
 }
-assert.equal(p.html().match(/View ending/g).length,3);
+assert.equal(p.html().match(/View ending/g).length,4);
 for(const [k,v] of original) assert.equal(saves.get(k),v);
 console.log("Calendar, campaign isolation, keyboard, switching, resume, restart and ending saves passed.");

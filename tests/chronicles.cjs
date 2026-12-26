@@ -1,10 +1,25 @@
 "use strict";
 const assert = require("node:assert/strict");
 const {books,replay,allowed,key} = require("../dist/chronicles.js");
+const fs = require("node:fs");
 const draw = require("../dist/chronicle-art.js");
-assert.deepEqual(books.map(b=>b.id),["giovanni","isabel","lucita"]);
+assert.deepEqual(books.map(b=>b.id),["beckett","giovanni","isabel","lucita"]);
 assert.equal(new Set(books.map(key)).size,books.length);
+const panels=new Set();
+function checkPanel(book,id,art) {
+  const img = draw(book,id);
+  const src = img.match(/src="([^"]+)"/)[1];
+  assert.equal(src,"panels/"+book.id+"/"+id+".webp");
+  const file=fs.readFileSync("dist/"+src);
+  assert.equal(file.toString("ascii",8,16),"WEBPVP8 ");
+  assert.equal(file.readUInt16LE(26)&16383,art.width);
+  assert.equal(file.readUInt16LE(28)&16383,art.height);
+  assert(art.alt && art.alt.length>10);
+  assert(!panels.has(src));
+  panels.add(src);
+}
 for (const book of books) {
+  checkPanel(book,"cover",book.cover);
   const edges = new Set(), reached = new Set(), ends = new Set();
   let paths = 0, min = Infinity, max = 0;
   function walk(moves) {
@@ -37,7 +52,7 @@ for (const book of books) {
   walk([]);
   for (const [id,scene] of Object.entries(book.scenes)) {
     assert(reached.has(id),id);
-    assert(draw(scene.art).includes("</svg>"));
+    checkPanel(book,id,scene.art);
     scene.choices.forEach((c,i)=>{
       assert(edges.has(id+"/"+i),book.id+" unreachable choice "+id+"/"+i);
       assert(c.result && c.label);
@@ -49,3 +64,4 @@ for (const book of books) {
   for (const corrupt of [null,{},["0"],[999],[-1],[0.2]]) assert.equal(replay(book,corrupt).node,"start");
   console.log(book.name,{scenes:reached.size,choices:edges.size,paths,min,max,endings:ends.size});
 }
+assert.equal(panels.size,75);

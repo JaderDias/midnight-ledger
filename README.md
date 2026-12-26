@@ -8,14 +8,15 @@ Choose any story from the menu. **Stories** returns to the collection without re
 
 | Game setting | Story | Comic publication |
 | --- | --- | --- |
+| World War II & 2002 | [Beckett](https://jaderdias.github.io/midnight-ledger/#beckett) · Nights Remembered | July 2002 |
 | Spring 2003 | [Giovanni](https://jaderdias.github.io/midnight-ledger/#giovanni) · The Machiavelli Conundrum | January 2003 |
 | Summer 2003 | [Isabel](https://jaderdias.github.io/midnight-ledger/#isabel) · The Road Back | January 2003 |
 | Autumn 2003 | [Lucita](https://jaderdias.github.io/midnight-ledger/#lucita) · The Succubus Club | September 2003 |
 | 2026 | [Bellwick](https://jaderdias.github.io/midnight-ledger/#bellwick) · The Midnight Ledger | Original game |
 
-The three unofficial adaptations use an illustrative calendar because the comics leave the exact years open. The order introduces Isabel in Giovanni before her summer festival in Beijing. Lucita looks back at the 1993 attack in Chicago. Bellwick’s twenty-seven-year gap follows a photograph from 1999. [Comic publication listing](https://www.keycollectorcomics.com/series/vampire-the-masquerade-1,95063/).
+The four unofficial adaptations use an illustrative calendar. Beckett moves between wartime Berlin and a modern museum heist. We use 2002 for the latter and label the two periods separately in play. The order introduces Isabel in Giovanni before her summer festival in Beijing. Lucita looks back at the 1993 attack in Chicago. Bellwick’s twenty-seven-year gap follows a photograph from 1999. [Comic publication listing](https://www.keycollectorcomics.com/series/vampire-the-masquerade-1,95063/).
 
-The short stories have fixed protagonists and two scores each. Choose an action or press its number. Higher scores unlock further decisions. Each story has three endings, including alternate outcomes created for the game. Field notes let you review earlier scenes. Restart affects only the story you’re playing. The adaptations use new prose and original SVG scenes. See the collection menu for creative credits.
+The short stories have fixed protagonists and two scores each. Choose an action or press its number. Higher scores unlock further decisions. Each story has three endings, including alternate outcomes created for the game. Field notes let you review earlier scenes. Restart affects only the story you’re playing. The adaptations use new prose with details from the original covers and panels. Tap a panel for a larger view. The four books load their images individually, with an independent WebP file for each scene under `dist/panels/`. Bellwick retains its original SVG artwork. See the collection menu for creative credits.
 
 ## Bellwick
 
