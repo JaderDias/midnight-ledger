@@ -27,6 +27,9 @@ for (const book of books) {
     assert.equal(s.history.length,moves.length);
     assert(moves.length < Object.keys(book.scenes).length,"cycle in "+book.id);
     const here = book.scenes[s.node];
+    assert.equal(typeof s.scene.text,"string",s.node);
+    assert(!s.scene.text.includes("undefined"));
+    assert.equal(s.scene.title,here.title);
     reached.add(s.node);
     assert(here,s.node);
     assert(Object.values(s.scores).every(v=>v>=0));
@@ -65,3 +68,23 @@ for (const book of books) {
   console.log(book.name,{scenes:reached.size,choices:edges.size,paths,min,max,endings:ends.size});
 }
 assert.equal(panels.size,75);
+
+// All four approaches meet at the club. The guest list, alley and journal
+// must preserve how Lucita arranged the encounter.
+const lucita=books.find(book=>book.id==="lucita");
+for (const [opening,meeting,alley] of [
+  [[0,0],/lay Josh’s necklace/,/matchbox/],
+  [[0,1],/You let him go/,/pass it through his window/],
+  [[1,0],/Josh stays in hospital/,/kept your word/],
+  [[1,1],/photographing the loading bay/,/cut the phone line/]
+]) {
+  const s=replay(lucita,[...opening,0,1]);
+  assert.equal(s.node,"alley");
+  assert.match(s.scene.text,alley);
+  assert.match(s.history[2].from.text,meeting);
+}
+const dinner=[0,0,0,0];
+assert.match(replay(lucita,[...dinner,0,0]).scene.text,/Is she a vampire too/);
+assert.match(replay(lucita,[...dinner,1,0]).scene.text,/We’re both vampires/);
+assert.match(replay(lucita,[...dinner,1,0,1,0,1]).scene.text,/stagehand/);
+assert.match(replay(lucita,[...dinner,1,0,1,1,1]).scene.text,/override in your pocket/);

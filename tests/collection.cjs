@@ -67,7 +67,19 @@ assert.match(p.html(),/An address in pencil/);
 p.route("isabel");
 p.press("2");
 p.route("lucita");
-p.press("1");
+// A tap completes one decision. Its result has to be read before the new artwork.
+p.get("#collection").click({target:{closest:s=>s==="[data-pick]" ? {dataset:{pick:"0"}} : null}});
+function checkTransition() {
+  const html=p.html();
+  const label=html.indexOf("Follow Daniel’s car");
+  const consequence=html.indexOf("You follow his tail lights");
+  const picture=html.indexOf("panels/lucita/clinic.webp");
+  assert(label>=0 && label<consequence && consequence<picture && picture<html.indexOf("Visiting hours"));
+  assert.match(html,/Decisions · 1</);
+}
+checkTransition();
+p=page("#lucita");
+checkTransition();
 p=page("#giovanni");
 assert.match(p.html(),/An address in pencil/);
 p.restart(false);
@@ -78,6 +90,7 @@ p.route("isabel");
 assert.match(p.html(),/Three emperors/);
 p.route("lucita");
 assert.match(p.html(),/Visiting hours/);
+checkTransition();
 p.route("stories");
 assert.equal(p.html().match(/Resume · 1 decision →</g).length,3);
 for(const [k,v] of original) assert.equal(saves.get(k),v);

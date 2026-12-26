@@ -73,8 +73,7 @@
       <span><b>${choice.label}</b>${tags.length?`<small class="tag">${tags.join(" · ")}</small>`:""}</span></button>`;
   }
   function render() {
-    const {node,history,scores} = state;
-    const scene = active.scenes[node];
+    const {node,history,scores,scene} = state;
     const end = scene.choices.length===0;
     const [speaker,...place] = scene.place.split(" · ");
     const split = active.id==="isabel" && ["Isabel","Nicholas"].includes(speaker);
@@ -83,7 +82,14 @@
     const sun = scene.place.includes("Outside time")?"No sunlight":scene.place.includes("Sunrise near")?"☾ Sun down · Sunrise near":"☾ Sun down";
     const next = catalogue[catalogue.indexOf(active)+1];
     const date = active.id==="beckett" ? (scene.place.startsWith("Wartime")?"World War II":"2002") : active.date;
-    collection.innerHTML = `<section class="panel-title" aria-labelledby="book-title">
+    // Finish the action in the scene where it happened, before changing location or POV.
+    const transition = previous ? `<section class="choice-result" id="choice-result" tabindex="-1"
+        aria-labelledby="last-action" aria-describedby="last-result">
+      <div id="last-action"><span>You chose</span> ${previous.choice.label}</div>
+      <p id="last-result">${previous.choice.result}</p>
+      <small>${outcome(previous)}</small>
+    </section>` : "";
+    collection.innerHTML = `${transition}<section class="panel-title" aria-labelledby="book-title">
       <button class="panel-open" data-panel aria-label="Enlarge artwork · ${scene.art.alt}" aria-haspopup="dialog">
         ${ChronicleArt(active,node)}
         <span aria-hidden="true">⤢</span>
@@ -96,8 +102,7 @@
     </section>
     <div class="layout"><section class="story" aria-labelledby="book-title">
         ${unsaved.has(active.id)?'<p role="alert">Storage unavailable. Progress lasts until you close or reload this page.</p>':""}
-        <div class="prose">${previous?`<p class="echo">${previous.choice.result}<small>${outcome(previous)}</small></p>`:""}
-          <div class="narrator">Playing as ${pov}</div>${paragraphs(scene.text)}</div>
+        <div class="prose"><div class="narrator">Playing as ${pov}</div>${paragraphs(scene.text)}</div>
         <div class="meter-row">${Object.entries(scores).map(([k,n])=>`<span>${k} <strong>${n}</strong></span>`).join("")}</div>
         ${end?`<div class="end-links"><a class="filledbtn" href="#stories">All stories</a>
           <a class="smallbtn" href="#${next.id}">${progress(next)?"Open":"Start"} ${next.name} →</a>
@@ -112,7 +117,8 @@
       <hr class="rule"><small>Adapted from ${active.name} · ${active.by}</small></aside></div>`;
   }
   function top() {
-    $("book-title").focus({preventScroll:true});
+    const first = active && state.history.length ? $("choice-result") : $("book-title");
+    first.focus({preventScroll:true});
     window.scrollTo(0,0);
   }
   function choose(i) {
