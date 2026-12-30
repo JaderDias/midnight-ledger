@@ -18,6 +18,12 @@ The four unofficial adaptations use an illustrative calendar. Beckett moves betw
 
 The short stories have fixed protagonists and two scores each. Choose an action or press its number. Higher scores unlock further decisions. Each story has three endings, including alternate outcomes created for the game. Field notes let you review earlier scenes. Restart affects only the story you’re playing. The adaptations use new prose with details from the original covers and panels. Tap a panel for a larger view. The four books load their images individually, with an independent WebP file for each scene under `dist/panels/`. Bellwick retains its original SVG artwork. See the collection menu for creative credits.
 
+## Calling in a favour
+
+Each story offers a favour you can use once per playthrough. Using it early can get you past trouble. If you hold it back, the later offer may open a route your scores alone wouldn’t allow. The first offer previews the later requirements. Locked actions show exactly how many points you’re missing. Switching stories or reloading preserves the decision.
+
+In Bellwick, Lenore can arrange a diversion at the switchboard. Use it for a guaranteed copy of the entries or risk trying to move the people and records before the lockdown. Finding an exit in advance adds two dice to the attempt. A delay that makes the lockdown harder also affects the shortcut. The favour is spent even if the roll fails.
+
 ## Bellwick
 
 After twenty-seven years away, you return to Bellwick with a letter from a solicitor. Your aunt Ada is missing. Her shop is still stocked, her bills are paid, and the bus driver refuses to take you across the causeway.

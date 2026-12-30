@@ -201,6 +201,7 @@ function answerQuestion(){
 let millSave;
 const route={mill:1,vigil:1,offer:1,consent:1,cross:1};
 const returns=[],interludes=[],preparations=[];
+let officeSave;
 for(let step=0;step<80;step++){
   const s=p.read(),id=s.node,story=p.html("story"),art=p.html("scene-art");
   assert.match(art,/^<figure class="scene-art"/);
@@ -220,6 +221,7 @@ for(let step=0;step<80;step++){
     assert.doesNotMatch(story,/data-war/);
     break;
   }
+  if(id==="lenore")officeSave=new Map(saves);
   if(id==="house"||id==="square"||memories[id])answerQuestion();
   if(id==="letter"){
     p.click("edit-character");
@@ -442,3 +444,33 @@ for(const [path,scene,wake,dawn] of [
   }else assert.doesNotMatch(shop,/Mr Pye|data-feed="guest"/);
 }
 console.log("Page scripts, backstory questions, businesses, story, saved rolls, ending and fresh restart passed.");
+
+// Both ways to use the switchboard survive a reload and the gatehouse
+// question still gates the next action after the shortcut.
+for(const early of [true,false]){
+  saves.clear();
+  for(const [k,v] of officeSave)saves.set(k,v);
+  p=page();
+  assert.match(p.html("story"),/Spend favour · No roll/);
+  p.choose(early?2:0);
+  p=page();
+  assert.equal(p.read().node,"ledger");
+  if(early){
+    assert.match(p.html("story"),/Favour used to copy/);
+    assert.doesNotMatch(p.html("story"),/data-choice="2"/);
+    p.press(3);
+    assert.equal(p.read().node,"ledger");
+  }else{
+    assert.match(p.html("story"),/Spend favour even on failure/);
+    p.random(0.01);
+    p.choose(2);
+    assert(p.read().pending);
+    assert.match(p.html("story"),/successes · [0-9]+ short/);
+    p=page();
+    p.story("reroll");
+    assert.equal(p.read().node,"gatehouse");
+    assert(p.read().flags.switchboardUsed);
+    assert.match(p.html("story"),/data-memory="need"/);
+    assert.doesNotMatch(p.html("story"),/data-choice=/);
+  }
+}

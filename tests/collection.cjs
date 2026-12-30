@@ -105,3 +105,35 @@ for(const id of ["beckett","giovanni","isabel","lucita"]){
 assert.equal(p.html().match(/View ending/g).length,4);
 for(const [k,v] of original) assert.equal(saves.get(k),v);
 console.log("Calendar, campaign isolation, keyboard, switching, resume, restart and ending saves passed.");
+
+// Use actual keyboard controls, reload between offers and try the hidden number.
+for(const [id,before,after] of [
+  ["beckett","111111111",""],
+  ["giovanni","111111111",""],
+  ["isabel","111111","1"],
+  ["lucita","11111","21"]
+]){
+  p=page("#"+id);
+  p.restart(true);
+  for(const key of before)p.press(key);
+  assert.match(p.html(),/The later option needs/);
+  const spend=p.html().match(/data-pick="(\d+)" [^>]*><span class="key">\d+<\/span>\s*<span><b>[^<]+<\/b><small class="tag">Spend favour/);
+  assert(spend,id);
+  p.press(String(Number(spend[1])+1));
+  assert.match(p.html(),/Favour used/);
+  for(const key of after)p.press(key);
+  p=page("#"+id);
+  assert.match(p.html(),/Favour used at/);
+  assert.doesNotMatch(p.html(),/Spend favour/);
+  const html=p.html();
+  p.press(String((html.match(/data-pick=/g)||[]).length+1));
+  assert.equal(p.html(),html);
+  p.restart(true);
+  for(const key of before)p.press(key);
+  assert.match(p.html(),/Spend favour/);
+}
+p=page("#lucita");
+p.restart(true);
+for(const key of "1112")p.press(key);
+assert.match(p.html(),/1 more Candour needed \(0\/1\)/);
+assert.match(p.html(),/data-pick="2" disabled/);

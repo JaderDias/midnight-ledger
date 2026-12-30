@@ -88,3 +88,32 @@ assert.match(replay(lucita,[...dinner,0,0]).scene.text,/Is she a vampire too/);
 assert.match(replay(lucita,[...dinner,1,0]).scene.text,/We’re both vampires/);
 assert.match(replay(lucita,[...dinner,1,0,1,0,1]).scene.text,/stagehand/);
 assert.match(replay(lucita,[...dinner,1,0,1,1,1]).scene.text,/override in your pocket/);
+
+// Both uses are reachable. The later one opens a route that would otherwise
+// be locked, and even a forged extra number can't spend the same favour twice.
+for(const book of books){
+  const {first,last}=book.favour;
+  const seen=new Set();
+  function visit(moves){
+    const s=replay(book,moves);
+    const spent=s.history.filter(h=>h.choice.favour);
+    assert(spent.length<=1);
+    assert.equal(s.spentAt,spent.length?spent[0].from.title===book.scenes[last].title?last:first:null);
+    const choices=s.scene.choices;
+    if(s.node===last){
+      const late=choices.at(-1);
+      assert(late.favour);
+      if(s.spentAt){
+        assert(!allowed(s,late));
+        assert.equal(replay(book,[...moves,choices.length-1]).history.length,moves.length);
+        seen.add("spent");
+      }else if(allowed(s,late)&&!choices.some(c=>!c.favour&&c.to===late.to&&allowed(s,c))){
+        seen.add("new route");
+      }
+      return;
+    }
+    choices.forEach((c,i)=>{if(allowed(s,c))visit([...moves,i]);});
+  }
+  visit([]);
+  assert.deepEqual(seen,new Set(["spent","new route"]),book.id);
+}
