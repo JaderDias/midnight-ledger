@@ -107,11 +107,14 @@ const STORY_PAYOFFS={
     {ok:"You hold the book flat and copy both sides of the red tab. Lenore checks the page numbers and sets the original on the table beside the carbon copies.",
      fail:"The wet corner tears as you turn it. You save the lines beside the red tab, but the sound makes the person at the file cabinet in the next room stop what they’re doing."},
     {ok:"Lenore draws a short route across the desk with her finger, stopping at two rooms and the service gate. She marks the turn on a scrap of paper for you before going to fetch the people she’s named.",
-     fail:"Lenore gets as far as the first room and comes back. Somebody has moved the people without writing it down. She leaves you the ledger and goes to check the second door herself."}
+     fail:"Lenore gets as far as the first room and comes back. Somebody has moved the people without writing it down. She leaves you the ledger and goes to check the second door herself."},
+    "You push the plug home. The guard answers the telephone, mutters something about the stairs and leaves his chair spinning. By the time he comes back you have every signature in your pocket. Lenore drops the plug down a drain."
   ],
   ledger:[
     "You put a clean sheet over the address column of the carbon copies and tuck them into your coat. Lenore wraps Vale’s original ledger and puts it in her satchel for safekeeping.",
-    "You repeat the names until you can say them without looking down. Lenore slips the book under her coat so your hands are free. She moves toward the service corridor while you listen for the people still in the hall."
+    "You repeat the names until you can say them without looking down. Lenore slips the book under her coat so your hands are free. She moves toward the service corridor while you listen for the people still in the hall.",
+    {ok:"You push in the plug. As the guard runs upstairs you spot a latch behind his chair. It opens onto the passage by Ada’s room. Lenore slips the book and the signed sheets into her satchel. June counts everyone through. By the time Vale turns his key, you’re on the far side of the door.",
+     fail:"The guard takes the fault call. You’re still looking for the latch when he glances back and sees the book under Lenore’s arm. He calls up to the road and reads out the description on your visitor’s slip. You hear Vale’s keys."}
   ],
   lockdown:[
     {ok:"You recite the line countersigned by Vale, then the one in which he changed the date. He recognizes both. He goes to the phone to get the corresponding register removed before you can name it to anyone else. For as long as that call lasts, the service corridor is out of his sight.",

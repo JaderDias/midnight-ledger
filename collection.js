@@ -63,10 +63,26 @@
     return Object.entries(record.changes).map(([k,n])=>n===0 ? k+" stays at zero" :
       (n>0?"+":"")+n+" "+k).join(" · ");
   }
+  function favourNote() {
+    const {name,first,last,hint} = active.favour;
+    if (state.node !== first && state.node !== last) return "";
+    const later = active.scenes[last].choices.find(c=>c.favour);
+    const requirement = Object.entries(later.need).map(([k,n])=>n+" "+k).join(" and ");
+    const firstOption = active.scenes[first].choices.find(c=>c.favour);
+    const note = state.spentAt ? "Favour used at “"+active.scenes[state.spentAt].title+"”." :
+      state.node===first ? (allowed(state,firstOption) ? hint : "You can still save the favour.")+" The later option needs "+requirement+"." :
+      allowed(state,later) ? "Last chance to call in this favour." : "You kept the favour but fell short of the requirements.";
+    return `<div class="favour-note"><strong>${name}</strong> ${note}</div>`;
+  }
   function option(choice,index) {
+    if (choice.favour && state.spentAt) return "";
     const can = allowed(state,choice);
     const tags = [
-      ...Object.entries(choice.need).map(([k,n])=>`Requires ${n} ${k}`),
+      ...(choice.favour ? ["Spend favour"] : []),
+      ...Object.entries(choice.need).map(([k,n])=>{
+        const gap = n-state.scores[k];
+        return gap>0 ? `${gap} more ${k} needed (${state.scores[k]}/${n})` : `${n} ${k} met`;
+      }),
       ...Object.entries(["count","hunter"].includes(state.node)?{}:choice.change).map(([k,n])=>`${n>0?"+":""}${n} ${k}`)
     ];
     return `<button class="choice" data-pick="${index}" ${can?"":"disabled"}><span class="key">${index+1}</span>
@@ -87,7 +103,7 @@
         aria-labelledby="last-action" aria-describedby="last-result">
       <div id="last-action"><span>You chose</span> ${previous.choice.label}</div>
       <p id="last-result">${previous.choice.result}</p>
-      <small>${outcome(previous)}</small>
+      <small>${[previous.choice.favour && "Favour used",outcome(previous)].filter(Boolean).join(" · ")}</small>
     </section>` : "";
     collection.innerHTML = `${transition}<section class="panel-title" aria-labelledby="book-title">
       <button class="panel-open" data-panel aria-label="Enlarge artwork · ${scene.art.alt}" aria-haspopup="dialog">
@@ -107,11 +123,11 @@
         ${end?`<div class="end-links"><a class="filledbtn" href="#stories">All stories</a>
           <a class="smallbtn" href="#${next.id}">${progress(next)?"Open":"Start"} ${next.name} →</a>
           <button class="smallbtn" data-replay>Play again</button></div>`:
-          `<p class="prompt">What do you do?</p><div class="choices">${scene.choices.map(option).join("")}</div>`}
+          `${favourNote()}<p class="prompt">What do you do?</p><div class="choices">${scene.choices.map(option).join("")}</div>`}
       </section>
       <aside class="sheet"><p class="eyebrow">Field notes</p><h2>${active.subtitle}</h2>
       <p>${active.advice}</p>
-      <details><summary>How to play</summary><p>Choose an action or press its number. Each score starts at zero and cannot fall below zero. Requirements unlock choices without spending points. Return to Stories whenever you like.</p></details>
+      <details><summary>How to play</summary><p>Choose an action or press its number. Each score starts at zero and cannot fall below zero. Requirements unlock choices without spending points. Each story has one favour. Use it now or keep it for a later choice. Return to Stories whenever you like.</p></details>
       <hr class="rule"><h3>Decisions · ${history.length}</h3>
       ${history.length ? history.slice().reverse().map(({from,choice})=>`<details class="memory"><summary>${from.title}</summary>${paragraphs(from.text)}<p><strong>${choice.label}</strong></p><p>${choice.result}</p></details>`).join("") : "<p>Open a past decision here to reread it.</p>"}
       <hr class="rule"><small>Adapted from ${active.name} · ${active.by}</small></aside></div>`;

@@ -10,7 +10,11 @@ const Chronicles = (() => {
   function pick(label, to, result, change = {}, need = {}) {
     return {label, to, result, change, need};
   }
+  function favour(...args) {
+    return {...pick(...args), favour:true};
+  }
   const giovanni = {
+    favour:{name:"Jial", first:"bid", last:"reckoning", hint:"Bypass the ambush now, or let Jial fetch evidence against Tony."},
     id:"giovanni", name:"Giovanni", subtitle:"The Machiavelli Conundrum",
     date:"Spring 2003", published:"January 2003", location:"Venice & New York",
     by:"Robert Weinberg · Art by Richard Clark · Colours by Thomas Mason",
@@ -61,18 +65,20 @@ const Chronicles = (() => {
         pick("Write Ursula’s number on the back of his ticket.","bid","He mouths the digits once before he hands over his coat.",{Loyalty:1}),
         pick("Take his knife and make him name the ambush.","bid","“West side. Before you get to the Hudson tubes.” He has another knife in his shoe.",{Leverage:1})),
       bid:scene("Fifty million","Manhattan · The rostrum",{width:288, height:206, alt:"Von Gelb with the hammer raised"},
-        "Isabel bends until her lips almost brush the devil’s cuff. A rusty whorl shows through the varnish. “Draco,” she whispers. Then, quite distinctly, “Fifty million dollars.”|The hammer falls. Von Gelb rolls the painting into a watertight tube and wishes you a pleasant evening. A limousine with Tony’s crest on the door is waiting just beyond the carpet.|The locks drop together. The man at the wheel takes off a chauffeur’s cap. It’s one of Penz’s men.",
-        pick("Smash the partition and steer into Penz’s escort car.","tunnel","Two wrecks block the count’s pursuit. You leave by the same broken window.",{Leverage:1}),
-        pick("Shield Isabel through the crash. Go out on foot.","tunnel","Isabel drags you out of the wreck by your belt. The tube is still across your knees.",{Loyalty:1})),
+        "Isabel bends until her lips almost brush the devil’s cuff. A rusty whorl shows through the varnish. “Draco,” she whispers. Then, quite distinctly, “Fifty million dollars.”|The hammer falls. Von Gelb rolls the painting into a watertight tube and wishes you a pleasant evening. A limousine with Tony’s crest on the door is waiting just beyond the carpet.|The locks drop together. The man at the wheel takes off a chauffeur’s cap. It’s one of Penz’s men.|Your phone vibrates. Jial’s voice is barely audible over the engine. “I’m in the car behind you. Flash the brake lights and I’ll block the drive. Otherwise I’ll head back and get those orders out of Tony’s safe. He changes the combination at midnight.”",
+        pick("Smash the partition and steer into Penz’s escort car.","tunnel","The driver heads west. At the turn for the tunnels you wrench the wheel sideways. Two wrecks block the count’s pursuit. You and Isabel climb out through the same broken window.",{Leverage:1}),
+        pick("Shield Isabel through the crash. Go out on foot.","tunnel","The driver runs a red light on the West Side and the escort car hits you broadside. Isabel drags you out of the wreck by your belt. The tube is still across your knees.",{Loyalty:1}),
+        favour("Have Jial block the drive and take you straight to Tony.","reckoning","You kick the back of the driver’s seat. He hits the brakes. Jial pulls across the drive. The chauffeur gets out to move her car and you break the lock with your elbow. On the ride back you tell Jial what Junior said about Swayd. She lets you and Isabel into Tony’s office by the back stairs.",{"Loyalty":1,"Leverage":1},{"Loyalty":2})),
       tunnel:scene("West side","New York · The Hudson approaches",{width:337, height:347, alt:"Junior confronts Madeleine with a knife"},
         "Junior comes out of a doorway, blade low. Swayd waits across the road, well outside the reach of either of you. He doesn’t see Isabel step into the street behind him.|Junior’s wrist turns in your hand. A little more pressure and the point will go in under his chin.|“Is this when you kill me?” he asks.",
-        pick("Throw him through the gate. Give him time to run.","reckoning","The gate slams shut behind him. Across the road Isabel drops Swayd’s empty coat.",{Loyalty:1}),
-        pick("Make him tell Tony you’re dead. Let him go.","reckoning","Tony answers on the first ring. “Bring me the tube.” You hear a roomful of guns being cocked.",{Leverage:1})),
+        pick("Throw him through the gate. Give him time to run.","reckoning","The gate slams shut behind him. Across the road Isabel drops Swayd’s empty coat. You take a cab back to the Barracuda with the tube between you.",{Loyalty:1}),
+        pick("Make him tell Tony you’re dead. Let him go.","reckoning","Tony answers on the first ring. “Bring me the tube.” You hear a roomful of guns being cocked. You borrow Junior’s jacket and carry the tube up the back stairs at the Barracuda.",{Leverage:1})),
       reckoning:scene("Ten thousand nights","New York · The darkened Barracuda",{width:477, height:293, alt:"Armed men in the dark"},
         "Tony turns on one lamp. His men line the walls. “With that picture in my safe, your grandfather and I can finally talk as equals.”|Isabel slowly takes off her earrings. You know Pietro’s punishment for betrayal. Each sundown, for ten thousand nights, someone comes to open the wounds again.|One man between you and the alley has started counting on his fingers.",
         pick("Describe the first night. Give the men a minute to leave.","price","Tony runs out of men before you run out of minutes. Behind you the Barracuda goes up in flames."),
         pick("Put the choice to the staff. Ask them to walk out together.","price","Jial takes the barman’s hand. One by one the others follow her into the alley. Tony is still calling their names.",{Loyalty:1},{Loyalty:4}),
-        pick("Swap the tube for Tony’s signed orders and keep the canvas.","copy","He signs without opening the tube. Inside is a roll of drinks menus.",{},{Leverage:4})),
+        pick("Swap the tube for Tony’s signed orders and keep the canvas.","copy","He signs without opening the tube. Inside is a roll of drinks menus.",{},{Leverage:4}),
+        favour("Signal Jial to bring the orders from the safe to the alley.","copy","Three taps at the service door. You crack it just wide enough to take the papers. “Your signature, Tony. Shall I read this to your men?” When he reaches for the orders, Isabel slips through the door with the painting. You follow her into the rain.",{},{"Loyalty":3,"Leverage":2})),
       price:scene("The commission","Venice · The private gallery",{width:277, height:336, alt:"Pietro turns away in the gallery"},
         "“Fear won,” Isabel says as you hang the picture. “They ran.”|“If they’d loved him they’d have stayed.”|Pietro corrects the angle of the frame. He commissioned the painting. He had Rosselli killed and the suicide arranged. Even the rumours that drove up the bidding were his. A test for Tony, a test for Isabel. For you, a lesson in what it costs to disappoint him.|The telephone rings. It’s Sister Ursula. Jane has packed again.",
         pick("Go to Milan and give Jane your word.","word","You leave your grandfather standing on the ladder."),
@@ -88,6 +94,7 @@ const Chronicles = (() => {
   };
 
   const isabel = {
+    favour:{name:"Boatman", first:"door", last:"roof", hint:"Sail past the guards now, or keep a crossing for the ashes."},
     id:"isabel", name:"Isabel", subtitle:"The Road Back",
     date:"Summer 2003", published:"January 2003", location:"Beijing",
     by:"Jason Henderson · Art by Steve Ellis · Greytone by Wally Lowe",
@@ -128,10 +135,11 @@ const Chronicles = (() => {
         pick("“Dragon flesh.” Tighten the binding.","door","“And this?” He points to the cutting loop. “What do you call what you’re doing now?” You release him a little late.",{Pattern:-1}),
         pick("Undo the binding and ask what becomes of Heng.","door","“They’ll give the king his cruelty. They’ll make the boy give her up.”",{Trust:1})),
       door:scene("Order number seventy-three","Nicholas · Near Tiananmen Square",{width:183, height:242, alt:"A poster at the restaurant"},
-        "You’re Nicholas. There’s a fast-food restaurant where the two sets of figures meet. On every seventy-third order a door opens behind the fryers. Through it you see a flooded hall and a bank of earth rising out of the water like bread.|Sung calls the earth Shirang. The dragon Kun stole it to hold back a flood. To get it out, the court needs an act of cruelty.|A guard holds Heng’s head over the sink. Sung puts your hand on the back of her neck.",
+        "You’re Nicholas. There’s a fast-food restaurant where the two sets of figures meet. On every seventy-third order a door opens behind the fryers. Through it you see a flooded hall and a bank of earth rising out of the water like bread.|Sung calls the earth Shirang. The dragon Kun stole it to hold back a flood. To get it out, the court needs an act of cruelty.|A guard holds Heng’s head over the sink. Sung puts your hand on the back of her neck.|In the steel of the sink you see a boatman lift an oar. A red thread runs from his wrist to Isabel’s finger in the reflection. “He owes me one crossing,” she says. “The Queen of Pestilence keeps Heng’s ashes under her bed. I can send you in. Or I can save the fare to bring the ashes home.”",
         pick("Pull her free and count the guard’s pulse.","blood","There are two more guards between you and the back door."),
         pick("Wait for the next order and take Heng through the gap.","jade","For half a second you can smell hot oil and the deep sea together.",{},{Pattern:3}),
-        pick("Tell Heng to do what she came here to do.","under","She closes her hand on your collar. The water in the sink rises to meet you.",{},{Trust:3})),
+        pick("Tell Heng to do what she came here to do.","under","She closes her hand on your collar. The water in the sink rises to meet you.",{},{Trust:3}),
+        favour("Let Heng steer the boat straight to the queen.","shell","You catch the guard’s wrist in both hands. Heng pulls you through the reflection. She knows every turn of the flooded passage. At the last bend you count the strokes it takes for the boatman’s oar to touch bottom twice. Heng helps you ashore and slips her jade necklace over your head. The red thread parts.",{"Trust":1,"Pattern":1},{"Trust":2,"Pattern":1})),
       blood:scene("Three times three","Nicholas · The service exit · Sunrise near",{width:427, height:428, alt:"A fanged guardian lunges"},
         "Nine pints in a man. Three guards, each standing a yard from the next. You can make the blood in the first one move. What you can’t do is put it back.|Heng takes your wrist. “There’s a bolt on the outside of that door. I can reach through.”",
         pick("Give her the three seconds she needs.","jade","The first blow costs you two teeth. The second hits the door as it swings shut.",{Trust:1}),
@@ -153,7 +161,8 @@ const Chronicles = (() => {
         "The restaurant is still serving order seventy-three. You make it three roofs before you hear claws on the tiles. Isabel vaults the parapet and cuts the thing loose from your back. It falls seven storeys without a sound.|Below you, a courier is emptying a collection box. Isabel pushes an empty mailing tube into your hand. There’s an address on it in the looping hand you recognise from Isabel’s letters. Highborne Cemetery, Boston.|“Quickly,” Isabel says. “They’ll search us at the airport.”",
         pick("Seal the urn inside and drop the tube to the courier.","project","He signs for it on his own knee. Isabel watches the van all the way to the corner."),
         pick("Calculate a passage for the ashes without a courier.","return","You step between two strokes of the drum. For once you let Heng decide when to step out.",{},{Trust:4,Pattern:4}),
-        pick("Ask Heng where she wants the parcel sent.","book","She whispers a different address. You turn the label over.",{},{Trust:6})),
+        pick("Ask Heng where she wants the parcel sent.","book","She whispers a different address. You turn the label over.",{},{Trust:6}),
+        favour("Call the boatman. Let Heng choose the other bank.","return","The boat noses up against the tiles. Heng whispers a destination in the boatman’s ear. You count him into the gap between beats. As the red thread snaps, the oar rasps against a row of books.",{},{"Trust":3,"Pattern":3})),
       project:scene("Project Heng","Isabel · In flight · Over the Pacific · Night",{width:432, height:175, alt:"Isabel’s Project Heng folder"},
         "You’re Isabel. Nicholas sleeps under an airline blanket. The court will look for the stolen earth in your luggage. Let them.|You put a photograph of the young mathematician beside a photograph of the drowned woman in the file. The difficult part was getting them to meet. After that he found his own way into hell, and even arranged the shipping.|In Boston your students of necromancy are waiting at the cemetery. You underline the first question on their worksheet. How did she stop the stone?"),
       return:scene("A new remainder","Nicholas · Boston · Sun down",{width:362, height:232, alt:"The plane silhouetted against the open sky"},
@@ -164,6 +173,7 @@ const Chronicles = (() => {
   };
 
   const lucita = {
+    favour:{name:"Cab driver", first:"alley", last:"bite", hint:"Follow both leads tonight, or keep the cab on call for Sunday."},
     id:"lucita", name:"Lucita", subtitle:"The Succubus Club",
     date:"Autumn 2003", published:"September 2003", location:"Chicago",
     by:"Bryan Edwards & Mike Reynolds · Pencils by Chris Marrinan · Inks by Keith Williams · Greytone by Corey Greene",
@@ -212,19 +222,21 @@ const Chronicles = (() => {
           past.call===0 ? "You’re at the loading bay a minute early for your meeting. “You kept your word about Josh,” Daniel says, stepping out of the first car. “Now let’s see who’s hiding in that van.”" :
           "On Saturday the doorman calls. Daniel’s back with the pack. By the time you get to the loading bay they’ve cut the phone line and blocked both ends of the alley.",
           "Daniel whistles. A generator sputters to life and work lights blaze down the alley. The pack know what a Lasombra can do in the dark. Your shadow shrinks to a puddle under your shoes.",
-          "A second car pulls up behind Daniel’s. You know the driver. Chloe, a young vampire whose sire, Tyler, is upstairs with Sennuwy. A strip of photographs swings from Chloe’s mirror. In all four, she’s cheek to cheek with Mariko."
+          "A second car pulls up behind Daniel’s. You know the driver. Chloe, a young vampire whose sire, Tyler, is upstairs with Sennuwy. A strip of photographs swings from Chloe’s mirror. In all four, she’s cheek to cheek with Mariko.",
+          "The cab at the kerb flashes its lights twice. The cabbie owes you a favour for getting his brother off Sennuwy’s payroll. He’ll follow one car for you, or stay on call tomorrow night."
         ].join("|"),
         pick("Put a bullet through the fuel line. Take the pack in the dark.","dance","The generator coughs out. Your shadows pin the wolves while the club’s men drag them inside. Daniel gets away. Before dawn you have Sennuwy’s gunman put a box of blanks aside. Daniel will come back for his pack.",{Hunt:2}),
-        pick("Kill the lights at the switch. Follow Chloe.","friend","In the dark the club’s men net several wolves. Daniel gets away while you follow Chloe’s tail lights to Mariko’s street. She parks by a payphone. A second pair of footsteps stops just behind her.",{Hunt:-1})),
+        pick("Kill the lights at the switch. Follow Chloe.","friend","In the dark the club’s men net several wolves. Daniel gets away while you follow Chloe’s tail lights to Mariko’s street. She parks by a payphone. A second pair of footsteps stops just behind her.",{Hunt:-1}),
+        favour("Send the cab after Chloe while you take the pack.","dance","You point to Chloe’s car and shoot out the generator. Your shadows pin the wolves until the club’s men arrive. Daniel escapes, but the rest go into the cages. The driver calls from Mariko’s street. He heard Tyler forbid Chloe to turn her. You leave a warning on Mariko’s answering machine. Before dawn you arrange for the club’s gunman to have blanks ready when Daniel comes back.",{"Hunt":1,"Candour":1},{"Hunt":1,"Candour":1})),
       friend:scene("The extension","Saturday, 10.30 pm · Outside Mariko’s building",{width:303, height:364, alt:"Chloe on a payphone"},
         "Chloe dials. Through Mariko’s open window you hear the answering machine take the call. “I thought Sundays were ours.” A click as Mariko picks up.|“One night, Chloe. You’ve cancelled on me every sunny afternoon since I’ve known you.”|Tyler steps out of the doorway behind Chloe and takes the receiver from her. “You do not have my leave to turn that girl.”",
         pick("Leave Mariko a warning about Chloe.","dance","You leave a message warning Mariko that Chloe means to turn her. When Mariko calls on Sunday she asks, “Can I trust you?” You tell her to pick a public place. “Your club,” she says. “In front of everybody.”",{Candour:2}),
         pick("Ask Tyler to keep her childe away from the club.","dance","Tyler calls the doormen herself and gives them Chloe’s description. On Sunday Mariko rings to confirm your date. You arrange to meet under the mirror ball, well before Sennuwy’s guests arrive.",{Hunt:1})),
       dance:scene("One slow number","Sunday, 11 pm · The Succubus Club",{width:596, height:625, alt:"Two women at the club"},
         past => [
-          past.alley===0 ? "On Sunday evening Mariko calls. “Does that offer of a dance still stand?” You give her the club’s address. At eleven you find her under the mirror ball. You ask about the photographs. “Chloe’s my best friend. Why?”" : past.friend===0 ? "Under the mirror ball Mariko offers you her hand. “I came because I want to hear this from you. What would Chloe have to do to turn me?”" : "Mariko’s waiting under the mirror ball. “Chloe tried to come with me,” she says. “What did she do to get herself barred?”",
+          past.alley===2 ? "On Sunday Mariko asks to meet you in public. Under the mirror ball she tells you she’s known Chloe since school. “She said she could keep us both young. Is that what you meant by turning me?”" : past.alley===0 ? "On Sunday evening Mariko calls. “Does that offer of a dance still stand?” You give her the club’s address. At eleven you find her under the mirror ball. You ask about the photographs. “Chloe’s my best friend. Why?”" : past.friend===0 ? "Under the mirror ball Mariko offers you her hand. “I came because I want to hear this from you. What would Chloe have to do to turn me?”" : "Mariko’s waiting under the mirror ball. “Chloe tried to come with me,” she says. “What did she do to get herself barred?”",
           "The dance floor is still open to the public. Behind the velvet rope, Sennuwy’s men are setting up for midnight. Mariko kicks off her shoes and tucks them under your chair.",
-          past.account===0 ? "Her cheek brushes yours. “Chloe’s skin feels just like yours. Is she a vampire too?” You nod. Mariko misses a step." : "Her cheek brushes yours. “You’re cold. Chloe’s cold too.” You owe her a straight answer. “We’re both vampires, Mariko.”",
+          past.alley===2 ? "“Yes. It would kill you first.” Mariko takes her hand out of yours. “And you? Is that why you asked me here?” “I’m a vampire too, Mariko. I wanted to know if you’d ever ask me to do it.”" : past.account===0 ? "Her cheek brushes yours. “Chloe’s skin feels just like yours. Is she a vampire too?” You nod. Mariko misses a step." : "Her cheek brushes yours. “You’re cold. Chloe’s cold too.” You owe her a straight answer. “We’re both vampires, Mariko.”",
           "At the far end of the floor a tall man in a borrowed dinner jacket lifts his lapel just enough to show you a gun. Daniel has come for the prisoners."
         ].join("|"),
         pick("Take Mariko somewhere quiet. Tell her what an Embrace costs.","terms","You signal the bouncer to keep Daniel on the public side of the rope. Mariko carries her shoes upstairs. “Start with what happens to me,” she says.",{Candour:1}),
@@ -246,7 +258,8 @@ const Chronicles = (() => {
       bite:scene("The broken cup","Sunday, 11.45 pm · Mariko’s apartment",{width:462, height:512, alt:"Lucita bending over Mariko on the sofa"},
         "Chloe looks up from the sofa with Mariko’s blood on her mouth. Before you can reach her she’s out of the window and down the fire escape. You hear her on her phone. “Tyler, I’ve done something awful.”|Mariko is still breathing. Chloe drained her but ran before giving her blood in return. You carry Mariko to bed and press a towel to the wound.|There’s a photograph of Mariko’s father by the telephone. You reach to turn it face down. Your sire, Monçada, used to do that to your pictures.|Your phone buzzes. A message from Tyler. “I’ve brought Chloe to the stage door. Come and get her.” The neighbour knocks to ask about the noise.",
         pick("Keep pressure on the wound and call an ambulance.","medic","The dispatcher has you count Mariko’s breaths aloud until the paramedics take over. You ride beside her to County. The operating theatre doors swing shut between you.",{},{Candour:4}),
-        pick("Get the neighbour to stay with her. Go back for Chloe.","curtain","The neighbour takes over the towel and calls an ambulance. You hear her give the address before you leave. You run back to the club and find Tyler holding Chloe by the stage door.")),
+        pick("Get the neighbour to stay with her. Go back for Chloe.","curtain","The neighbour takes over the towel and calls an ambulance. You hear her give the address before you leave. You run back to the club and find Tyler holding Chloe by the stage door."),
+        favour("Call the cabbie to clear the stairs for the paramedics. Stay with Mariko.","medic","You give him the address. “Call an ambulance and get the crew up here. Third floor.” He wedges the street door open and meets the crew at the kerb. You keep both hands on the towel until someone kneels beside you. At County you wait outside the theatre.",{},{"Hunt":2,"Candour":2})),
       curtain:scene("Sunday, 11.58 pm","Sunday · The Succubus Club",{width:227, height:327, alt:"The hostess addresses her guests"},
         past => [
           "The curtain rises on cages. Sennuwy raises a glass to the dead of 1993 and hands her guests the keys. The first scream cuts through the applause.",
@@ -277,6 +290,7 @@ const Chronicles = (() => {
   };
 
   const beckett = {
+    favour:{name:"Museum attendant", first:"alarm", last:"train", hint:"Take the van past the gunmen now, or save the workshop drawings for the station."},
     id:"beckett", name:"Beckett", subtitle:"Nights Remembered",
     date:"World War II & 2002", published:"July 2002", location:"Berlin",
     by:"Mike Reynolds · Art by Greg Scott · Colours by Felix Serrano",
@@ -327,9 +341,10 @@ const Chronicles = (() => {
         pick("Leave her in peace. Find cover.","alarm","Her laughter follows you down the cellar steps. Decades later you hear it again in the squeak of a polished shoe.",{Mercy:1}),
         pick("Take enough blood to get underground fast.","alarm","Her pulse stumbles. You leave her breathing. Decades later you still know the taste of her blood.",{Mercy:-1,Research:1})),
       alarm:scene("Glass under glass","Berlin · East gallery",{width:621, height:399, alt:"Beckett opening the glass display"},
-        "The watchman snaps his lighter shut. The reflections settle into place. For a moment you see a woman in a plum coat behind you. When you turn, the gallery is empty.|You lift the case. The coin slips neatly into your palm. The box is heavier than you expected. So is the glass plate underneath it.|A bell starts ringing somewhere inside the wall.",
+        "The watchman snaps his lighter shut. The reflections settle into place. For a moment you see a woman in a plum coat behind you. When you turn, the gallery is empty.|You lift the case. The coin slips neatly into your palm. The box is heavier than you expected. So is the glass plate underneath it.|A bell starts ringing somewhere inside the wall.|The attendant at the side door has her finger on the alarm panel. Years ago you carried her father out of a burning cellar. She points at the security monitor. Three men on the steps are drawing guns. “I can give you a lift to the station,” she says. “Or ring me from the station. I’ll have the workshop drawings by then.”",
         pick("Cut the lights and slip out through the frightened crowd.","square","You put a hand on a child’s shoulder and steer him out of the crush. He thanks you in three languages.",{Mercy:1}),
-        pick("Check the coin against the painted sleeve before you run.","square","The notch only engages when the woman faces west. You feel a spring tighten inside the lid.",{Research:1})),
+        pick("Check the coin against the painted sleeve before you run.","square","The notch only engages when the woman faces west. You feel a spring tighten inside the lid.",{Research:1}),
+        favour("Ride out with the attendant in the museum van.","train","You pull the doors shut from inside. Through the slit between them you see three men run up the front steps. At the station you hold the torch while she helps you trace the seam in the lid.",{"Research":1,"Mercy":1},{"Mercy":2})),
       square:scene("An old acquaintance","Berlin · Museum forecourt",{width:928, height:501, alt:"The lamps outside the museum"},
         "Two men in good suits have you covered. A third has a very large gun and the poor judgement to call you an old man.|“On the ground.”|You oblige. By the time the bullet gets there you’re behind him. You catch a familiar scent on his collar. Clove tobacco, and underneath it the sour smell of a cellar.|Someone has gone to a great deal of trouble to bring you back to Berlin.",
         pick("Disarm them. Leave a message for their mistress.","train","“Tell her I still prefer to arrange my own transport.” You take the last taxi on the rank.",{Mercy:1}),
@@ -342,8 +357,9 @@ const Chronicles = (() => {
       train:scene("The westbound platform","Berlin · The railway station",{width:843, height:399, alt:"Passengers inside the station hall"},
         "The station clock advances a minute with a loud mechanical clunk. You turn the coin. The woman on the lid slides aside. A slip of paper flutters out.|Go west, it says. Find the place where gods play among mortals and the coin will yield its secret.|Below that, in tiny letters, is a manufacturer’s mark from Taiwan. The woman on the lid has a very old face for something made so recently. A shadow stretches across your open case. You hear a familiar laugh. The hunter from the bakery.",
         pick("Step aside and see who dives for the box.","pursuit","The hand misses the box and drives straight through the bench. There’s a knife in the other hand."),
-        pick("Test the coin against the original catch, under the false bottom.","hinge","There are two clicks. The second is too faint for a human ear.",{},{Research:5}),
-        pick("Offer the hunter a seat and half the evidence.","accord","You push the box along the bench. A woman sits down with a knife across her knees.",{},{Mercy:5,Research:3})),
+        pick("Test the coin against the original catch, under the false bottom.","hinge","There are two clicks. The second is too faint for a human ear. You carry the box to the left luggage counter. The hunter follows.",{},{Research:5}),
+        pick("Offer the hunter a seat and half the evidence.","accord","You push the box along the bench. A woman sits down with a knife across her knees.",{},{Mercy:5,Research:3}),
+        favour("Ring the attendant. Have her talk you through the workshop drawing.","hinge","“That line across the base is a hinge,” she says. “Can you get a fingernail under it?” You can. The hunter leans in to listen. When you hang up, she follows you to the left luggage counter.",{},{"Research":3,"Mercy":2})),
       hinge:scene("A printer’s trick","Berlin · Left luggage",{width:241, height:298, alt:"Beckett examining the coin"},
         "There’s a strip of copper under the false lining. Minuscule letters, all backwards. A printing plate. You press it into the soft wax of a luggage seal.|At the bottom of the impression is Alexander’s mark. In the middle is an address. The hand reaching past you has begun to tremble.",
         pick("Give Marie the decoy. Take the impression west.","proof","She snatches the box out of your hand and runs. You still have the coin and a very small piece of Berlin."),
@@ -364,7 +380,7 @@ const Chronicles = (() => {
 
   const books = [beckett, giovanni, isabel, lucita];
   const key = book => "midnight-ledger-chronicle-v1-" + book.id;
-  const allowed = (state, choice) => Object.entries(choice.need).every(([k,n])=>state.scores[k]>=n);
+  const allowed = (state, choice) => (!choice.favour || !state.spentAt) && Object.entries(choice.need).every(([k,n])=>state.scores[k]>=n);
   function replay(book, moves) {
     const scores = Object.fromEntries(book.tracks.map(k=>[k,0]));
     // Resolve each scene with the choices already made when it was entered.
@@ -374,7 +390,7 @@ const Chronicles = (() => {
       const scene = book.scenes[id];
       return typeof scene.text === "function" ? {...scene,text:scene.text(past)} : scene;
     }
-    const state = {node:"start", scene:reading("start"), scores, history:[]};
+    const state = {node:"start", scene:reading("start"), scores, history:[], spentAt:null};
     if (!Array.isArray(moves)) return state;
     for (const index of moves) {
       if (!Number.isInteger(index)) break;
@@ -388,6 +404,7 @@ const Chronicles = (() => {
         changes[k] = scores[k]-before;
       }
       state.history.push({from,choice,index,changes});
+      if (choice.favour) state.spentAt = state.node;
       past[state.node] = index;
       state.node = choice.to;
       state.scene = reading(state.node);

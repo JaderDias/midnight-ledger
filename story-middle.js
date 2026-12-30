@@ -148,7 +148,13 @@ You look for June’s name and find a tick beside the words no exposure.
 Lenore says she can walk in daylight. Vale’s blood slowed her aging, and for a long time she considered that a fair price for keeping his books. When June was put on the list a second time, Lenore was the person who copied the entry. She isn't asking you to say that helping now makes it even.
 
 A red tab marks the current night. One of the names belongs to June, one to Ada. The third is yours, carried forward from a line marked declined by guardian. Lenore puts down two keys. One opens the record cabinet and one leads to the service corridor. Out in the hall the guard has arrived at the next door.
-`,[O("Make a copy of the entries before moving the book","ledger",{proof:1,flag:"copied"},"notice"),O("Let Lenore guide you to the people still on the list","ledger",{ties:1,flag:"lenore"},"ties")]),
+
+Lenore takes a brass plug from her pocket. “The woman on the switchboard owes me a favour. Put this in the wall socket and she’ll send the guard upstairs on a fault call. That’ll give you time to copy the register. Or we can keep it for when we’ve got everyone together.”
+
+“Why can’t she do both?”
+
+“Second fault in one night, Vale goes up to the board himself.”
+`,[O("Make a copy of the entries before moving the book","ledger",{proof:1,flag:"copied"},"notice"),O("Let Lenore guide you to the people still on the list","ledger",{ties:1,flag:"lenore"},"ties"),O("Send the guard upstairs and copy the entries in full","ledger",{switchboard:true,flag:"copied",proof:1})]),
 });
 Object.assign(SCENES,{
 underwell:S(6,"THURSDAY · THE CELLAR UNDER THE MILL","What the drains carry",f=>`

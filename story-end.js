@@ -8,7 +8,7 @@ You find Tom in Vale’s original ledger, at one of the page numbers Ada marked.
 In the next room somebody opens and closes a drawer. You take a painful breath and let it go very slowly. Tom is not here for you to rescue. He survived being taken, and he had to survive being ignored when he asked why. You can avoid making another story about him in which the living person disappears behind the evidence.
 
 You close the folded letter over his address. A carbon-copy packet lies beside the book, and Lenore has left her satchel within reach.
-`,[O("Take the ledger and shield the addresses","lockdown",{proof:1,flag:"redacted"}),O("Memorize the list and prioritize getting people clear","lockdown",{ties:1,flag:"all"})]),
+`,[O("Take the ledger and shield the addresses","lockdown",{proof:1,flag:"redacted"}),O("Memorize the list and prioritize getting people clear","lockdown",{ties:1,flag:"all"}),O("Call in the fault. Get everyone and the signed records past Vale before he locks up","gatehouse",{switchboard:true,failTo:"lockdown",onFail:"valeTrail",difficulty:3},"notice")]),
 lockdown:S(5,"WEDNESDAY · THE PUMP OFFICE","The first locked door",`
 The latch drops as you reach the passage. Through the wired glass Vale holds up the keys without jingling them. Upstairs, the phone beside the coat hooks starts to ring. He tells you someone is checking the people in the lower ward against the book. If the names and the papers leave this room together, he says, the city will send somebody who won't trouble to learn the difference between a witness and a leak.
 

@@ -200,13 +200,16 @@ function settings(s,o,art=null){
   const drive=s.flags.sireHelp&&["darkNetwork","darkCourt"].includes(s.node)?1:0;
   const compulsion=s.compulsion===o.test?1:0;
   const base=o.changes.difficulty??(s.node==="house"||s.node==="cross"||s.node==="nightHunt"?2:final||night?3:2);
-  const delayed=s.townSupport?.delayedChecks?.includes(s.node)===true;
+  // Racing Vale to the latch faces the same trading delay as the lockdown.
+  const diversion=s.node==="ledger"&&o.changes.switchboard;
+  const delayed=s.townSupport?.delayedChecks?.includes(diversion?"lockdown":s.node)===true;
   const dc=base+Number(pursued)+Number(progeny)+Number(bane)+traces+Number(delayed);
   const practice=sheet?.bonus??backgroundBonus(s,o.test);
-  const raw=s[o.test]+practice+evidence+route+community+warning+advantage+prepared+coordinated+mandate+Number(gift)+support+influence+contacts+drive+(o.changes.bonus||0)-compulsion;
+  const passage=diversion&&s.flags.exit?2:0;
+  const raw=s[o.test]+passage+practice+evidence+route+community+warning+advantage+prepared+coordinated+mandate+Number(gift)+support+influence+contacts+drive+(o.changes.bonus||0)-compulsion;
   // Desperate actions always have a route to success. Critical pairs still count.
   const dice=clamp(raw+power,Math.max(3,dc),9);
-  return {dice,dc,delayed,sheet,warning,advantage,pursued,progeny,gift,bane,prepared,coordinated,mandate,support,power,compulsion,
+  return {dice,dc,passage,delayed,sheet,warning,advantage,pursued,progeny,gift,bane,prepared,coordinated,mandate,support,power,compulsion,
     evidence,route,community,influence,contacts,traces,drive,practice,raw};
 }
 function advance(s,index,rng=Math.random,rolled=null){
@@ -372,6 +375,7 @@ function boot(){
   function renderRoll(r,selectable=false){
     if(!r)return "";
     return '<div class="notice" role="status"><strong>'+rollName(r)+'</strong> · '+escape(r.name)+' · '+r.successes+' / '+r.dc+' successes'+
+      (r.successes<r.dc?' · '+(r.dc-r.successes)+' short':'')+
       (r.art?' · '+escape(r.art):'')+(r.pairs?' · +'+r.pairs*2+' for paired tens':'')+(r.rerolled?' · Willpower spent':'')+
       '<div class="dice" aria-label="Dice results">'+r.faces.map((f,i)=>{
         const kind=f.blood?'Hunger die':'Regular die',die='<span class="die '+(f.blood?'blood ':'')+(f.face>=6?'win ':'')+(f.changed?'changed':'')+'" title="'+kind+'" aria-label="'+kind+' '+f.face+'">'+f.face+'</span>';
@@ -399,16 +403,28 @@ function boot(){
       if(arts.length)tools+='<div class="invocation"><label for="power">Use the Blood on this roll</label><select id="power"><option value="">No power</option>'+arts.map(a=>'<option '+(art===a?'selected':'')+' value="'+a+'">'+a+' · +'+BLOOD_ARTS[a][1]+' '+(NAMES[BLOOD_ARTS[a][0]]||"any")+'</option>').join("")+'</select><p class="hint">'+(art?escape(BLOOD_ARTS[art][2])+' Rouse after use. Only marked choices spend it.':'A power risks +1 Hunger. Preview its effect before choosing.')+'</p></div>';
       tools+='</div>';
     }
+    if(os.some(o=>o.changes.switchboard)){
+      const message=s.node==="lenore" ? "Copy the entries without a roll, or save the diversion to try to beat the lockdown. An exit you’ve mapped or unbolted adds two dice." :
+        "Last chance. Beat the lockdown and secure the signed records. On a miss, Vale picks up your trail and locks the passage.";
+      tools+='<div class="favour-note"><strong>Switchboard</strong> '+message+'</div>';
+    }else if(s.node==="ledger"&&s.flags.switchboardUsed){
+      tools+='<div class="favour-note"><strong>Switchboard</strong> Favour used to copy the entries.</div>';
+    }
     return tools+'<div class="prompt">What do you do?</div><div class="choices">'+os.map((o,i)=>{
       const d=o.test?settings(s,o,art):null,reason=warBlockReason(s,o);
       const parts=d?[NAMES[o.test]+' · '+d.dice+' dice vs '+d.dc+' · '+Math.round(likelihood(d.dice,d.dc)*100)+'% before reroll',
-        d.power&&art+' +'+d.power,d.prepared&&'Preparations +'+d.prepared,d.coordinated&&'Both teams ready +1',d.mandate&&'Pledge +1',d.warning&&'Driver +1',d.advantage&&'Inside help +1',
+        d.passage&&'Prepared exit +2',d.power&&art+' +'+d.power,d.prepared&&'Preparations +'+d.prepared,d.coordinated&&'Both teams ready +1',d.mandate&&'Pledge +1',d.warning&&'Driver +1',d.advantage&&'Inside help +1',
         d.evidence&&'Evidence +1',d.route&&'Route +1',d.community&&'Witnesses +1',d.gift&&'Clan +1',d.contacts&&'Contacts +1',d.influence&&'Influence +1',
         d.drive&&'Sire +1',d.support&&'Earlier work '+(d.support>0?'+1':'−1'),d.compulsion&&'Compulsion −1',
         d.practice&&(d.sheet?'Sheet +'+d.practice+' ('+d.sheet.parts.join(" + ")+')':'Backstory +1'),d.pursued&&'Pursuit +1 difficulty',d.delayed&&'Shop delay +1 difficulty',
         d.progeny&&'Unauthorized Embrace +1 difficulty',d.bane&&'Clan bane +1 difficulty',d.traces&&'Exposure +1 difficulty',d.raw+d.power>9&&'9 dice maximum']: [];
+      if(o.changes.switchboard){
+        const gain=Math.min(9-s.proof,o.test?2:1);
+        parts.unshift(o.test?"Spend favour even on failure":"Spend favour · No roll",
+          gain>0&&("+"+gain+" Proof"+(o.test?" on success":"")));
+      }
       return '<button class="choice" data-choice="'+i+'"'+(reason?' disabled':'')+'><span class="key" aria-hidden="true">'+(i+1)+'</span><span><b>'+escape(o.label)+'</b>'+
-        (reason?'<small>'+escape(reason)+'</small>':'')+(d?'<small>'+escape(parts.filter(Boolean).join(' · '))+'</small>':'')+'</span></button>';
+        (reason?'<small>'+escape(reason)+'</small>':'')+(parts.length?'<small>'+escape(parts.filter(Boolean).join(' · '))+'</small>':'')+'</span></button>';
     }).join("")+'</div>';
   }
   function growth(){

@@ -95,6 +95,9 @@ A precise challenge could get him to put something on record. If he can dismiss 
 }
 
 function investigationOptions(s){
+  if(s.flags.switchboardUsed && (s.node==="lenore"||s.node==="ledger")){
+    return SCENES[s.node].options.filter(o=>!o.changes.switchboard);
+  }
   if(s.node==="valevisit"&&s.flags.questionVale){
     const q=LEAD_QUESTIONS[s.flags.questionVale];
     if(q)return [...q.answers.map((label,i)=>O(label,"tomsearch",{answerVale:i})),O("Keep the lead to yourself and let him go","tomsearch",{answerVale:-1})];
@@ -108,6 +111,14 @@ function investigationOptions(s){
 function investigationApply(s,n,o){
   const c=o.changes, f=n.flags;
   const addProof=amount=>changeTrack(n,"proof",amount);
+  if(c.switchboard){
+    f.switchboardUsed=true;
+    if(s.node==="ledger"&&n.roll?.ok){
+      addProof(2);
+      n.events.push("Signed records secured");
+    }
+    n.events.push("Switchboard favour used");
+  }
   if(s.node==="house"&&f.letterSeen)f.valeTrail=true;
   if(Object.hasOwn(LEAD_BITS,s.node)){
     if(n.roll?.ok)addProof(1);
